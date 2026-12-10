@@ -75,3 +75,28 @@ No original ROMs, assembly, build scripts or runtime changed. No native build or
 ## Direct host image comparison
 
 Fresh original ZIP decompression and CRC verification of all 33 members. Compared all 23 program/question ROMs against MSGPATLD FS.XC (17408 bytes), FS.PAT (43008 bytes) extracted by original allocation catalog, and block 156 tail (1020 bytes). Tested every reference offset for exact 16-byte seeds with >=5 distinct byte values and extended first matching occurrence forward. Only qualifying ROM/reference match: PPS1 physical $0436 versus FS.XC and FS.PAT file $09DA, at least 19 consecutive bytes. Existing src/pps1.asm identifies $0436 as active _CASES native interpreter primitive, not an unused development region. Host name attribution not independently qualified. Expanded header scan predecessor $1000–$FFFF, length 2–31, printable nonspace name containing a letter, entry CD/CF: zero candidates across 23 ROMs. This narrower entry/name test complements prior scan and does not rule out alternative or damaged headers. No qualifying exact seed in any PPQ or AC00 tail. Container clone unavailable (DNS); scan executed in connector JS with custom DEFLATE decoder and CRC checks. No local native build, operand-aware relocated match, or cross-bank byte comparison in this pass.
+
+## Cross-bank construction and post-root tails
+
+Fresh ZIP decompression, all 33 CRCs passed. Compared all 91 pairs of 16 KB question banks at corresponding offsets in $0000–$3EAD inclusive (exclude common FF tail). PPQ10/12 share 8364 bytes, longest run 5437 at $0002; PPQ5/14 longest 3213 at $3221; PPQ3/4 2583 at $3497; PPQ8/13 2096 at $0001; PPQ1/3 2095 at $0002; PPQ9/11 1940 at $371A. Only universal run >=8 bytes across all 14 is FF from $3EC0 to end. PPQ10/12 prefix starts with matching bitmap-like record $2E $2E $0C $2F, followed by packed image-like bytes. PPQ1 prefix includes pointers, CF threaded code and graphics. Do not assign all shared bytes to host residue.
+
+Existing question_roms.md establishes initial word at CPU $4000 as active eight-word root directory. Raw first word and FF boundary measured for every bank, post-root span calculated as boundary minus root minus 16. CPU addresses below, end exclusive:
+
+| Bank | Root | Root end | FF boundary | Post-root bytes |
+|---|---|---|---|---:|
+| PPQ1 | $7b60 | $7b70 | $7eae | 830 |
+| PPQ2 | $7cf7 | $7d07 | $7eae | 423 |
+| PPQ3 | $79a2 | $79b2 | $7eae | 1276 |
+| PPQ4 | $7487 | $7497 | $7eae | 2583 |
+| PPQ5 | $7eb0 | $7ec0 | $7ec0 | 0 |
+| PPQ6 | $7b76 | $7b86 | $7ebe | 824 |
+| PPQ7 | $7def | $7dff | $7eae | 175 |
+| PPQ8 | $7e37 | $7e47 | $7ebe | 119 |
+| PPQ9 | $7df5 | $7e05 | $7eae | 169 |
+| PPQ10 | $781c | $782c | $7ebe | 1682 |
+| PPQ11 | $770a | $771a | $7eae | 1940 |
+| PPQ12 | $7a2c | $7a3c | $7ebe | 1154 |
+| PPQ13 | $7e95 | $7ea5 | $7eae | 9 |
+| PPQ14 | $7211 | $7221 | $7ec0 | 3231 |
+
+PPQ13 active root ends at $7EA5 exclusive (source verifies eight tier words at $7E95–$7EA4). Remaining nine bytes 4D 6F 29 68 02 6B 6F 29 68 exactly match same-address tail in PPQ1/2/3/4/7/9/11. PPQ1 raw tail at $7E80 includes eight counted pointer lists (counts 2,2,3,3,3,2,2,2); PPQ6 retains same lists followed by eight pointers to those lists ($7E80,$7E85,$7E8A,$7E91,$7E98,$7E9F,$7EA4,$7EA9). PPQ5 current root at $7EB0 points to equivalent lists shifted +2 at $7E82 etc; PPQ14 shares identical terminal bytes including directory. This is candidate earlier compiled target-image residue, not confirmed host dictionary material. PPQ1/6 sources show post-root CF threads, FD 00 returns and counted lists, whereas PPQ5 labels those final lists as active. Need check reachability and cross-bank references before calling spans unused; no original media or executable source changed. No native build or MAME run.
