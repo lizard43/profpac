@@ -67,3 +67,7 @@ Repeated question strings at identical offsets motivate cross-bank comparison. T
 8. Commit a reproducible Node.js scanner, report per-chip offsets and evidence, and update existing research documentation as findings mature.
 
 No original ROMs, assembly, build scripts or runtime changed. No native build or MAME execution performed in this checkpoint. No confirmed host development residue yet; direct fragment comparison remains outstanding.
+
+## Ms. Gorf cross-game evidence (final checkpoint)
+
+[Ms. Gorf PR #1, commit 31e6127](https://github.com/lizard43/msgorf/commit/31e612783dd8a3e8805f03c38f87a930fa4c6488) establishes recovered host dictionary fragment at $AC00–$AFFF in allocation block 156 and earlier direct-pointer ANIM! remnants at physical block 163 on both pattern disks. Compare existing Professor Pac-Man [graphics and animation reconstruction](graphics_animation.md): APPLY_OBJECT_DESCRIPTOR at $1CB4 tests bit 7 of byte +2 and copies low nibble into per-object control flags. Earlier Ms. Gorf ANIM! likewise takes a direct pointer, reads third byte, masks $0F and tests bit 7 of that byte; later variant resolves index via $4000 then tests bit 7 of address high byte. This is a specific architecture-level correspondence, not a verified byte-identical routine. Need compare actual native instructions, structure offsets, and flag behavior. No fresh raw ROM scan or build in this checkpoint.
