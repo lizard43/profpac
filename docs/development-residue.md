@@ -1,0 +1,69 @@
+# Development Environment Archaeology
+
+Checkpoint v20261209-0001 — December 9, 2026.
+
+## Motivation and cross-game evidence
+
+Revisit Professor Pac-Man with the newly established DNA host-development signatures, independently of the existing production TERSE reconstruction. Original DNA software first.
+
+- Extra Inning: original assembly source preserved in production ROM.
+- Extra Bases: surviving 1979 host disks, TERSE source screens, vocabulary and XC provide an earlier comparison baseline.
+- [Ten Pin Deluxe X6 research](https://github.com/lizard43/tenpindx/commit/e8beb63a731d2c439d05a25110e34ec955f679ee): 116 host dictionary records, original TERSE source and inline assembler; 113 of 115 successor-inferred headers agree with host = offset + $1202. All 116 signatures correspond to July 1982 FS.XC saved definitions. X16 has a candidate screen, not a confirmed initialized screen.
+- [Demons & Dragons PR #1](https://github.com/lizard43/demndrgn/pull/1): X7 eleven named headers, ten exact predecessor links, host = offset + $16EA. All eleven align with original July 1982 FS.XC at +$000D in WB address space; 201 token occurrences (125 identical, 76 relocated). Seven X16 screens each consist of --> followed by 1021 spaces. X7 immediate --> implements file-aware screen continuation. See [body alignment](https://github.com/lizard43/demndrgn/blob/868613d3287873ae6ba7ea1d31b9ba323de4acd4/docs/x7-host-threads.md).
+- [Original WB FS.XC reference](https://github.com/lizard43/dnaTERSE-WB/blob/main/src/xc-1982/fs-xc-1982.asm). Compare Ice Terse V.19, Gas Root and Ms. Gorf as well.
+
+Professor Pac-Man already has an extensively reconstructed target interpreter, shared executive, scheduler and banked executable question modules. See [prior reassessment](PROFPAC-TERSE-REASSESSMENT-20261031.md). Host development remnants are a separate research question.
+
+## Executed initial raw-ROM scan
+
+Original roms/orig/profpac.zip fetched directly from GitHub, decompressed in memory. All 33 member CRC-32 checks passed: nine 8192-byte PPS images, fourteen 16384-byte PPQ images (303104 program/question bytes total), ten 235-byte PLD images.
+
+Every byte offset examined for little-endian predecessor in $1000–$7FFF, low-seven-bit name length 1–31, printable nonspace name and CF/CD/E1/C3 entry. Candidate triples within 512 bytes per adjacent pair checked for consistent host displacement. Also scanned literal -->, uniform runs >=64 bytes and printable runs >=16 containing three consecutive letters. This is a heuristic, not exhaustive; scanner was executed in session, not yet committed.
+
+No literal --> occurrences, no coherent three-header chains. Four isolated candidates, all weak single-character names:
+
+| ROM | Physical offset | Name | Predecessor |
+| --- | --- | --- | --- |
+| PPS2 | $13AD | . | $4701 |
+| PPS9 | $1020 | { | $36CF |
+| PPQ1 | $1804 | T | $53AC |
+| PPQ2 | $2D5B | S | $5005 |
+
+Likely coincidental; no host placement inferred.
+
+| Program ROM | Initial observations |
+| --- | --- |
+| PPS1 | No header candidates; short printable run at $17FB |
+| PPS2 | Isolated candidate; graphics-like printable bytes |
+| PPS3 | FF run at offset 3893 (78 bytes); zero run at 3975 (156 bytes) |
+| PPS4 | Graphics-like printable patterns |
+| PPS5 | Hardware diagnostic strings, including 640k memory card and super game memory card |
+| PPS6 | Operator tests; FF tail begins at decimal 3633, length 4559 |
+| PPS7 | No qualifying printable runs or headers |
+| PPS8 | Attract/question text and graphics; FF tail 220 bytes |
+| PPS9 | Isolated candidate; find initial forwards/backwards strings at decimal 5682/5704 require classification against existing RE |
+
+## Question image construction
+
+All fourteen question ROMs have one of three FF tail boundaries (physical offsets):
+
+| Boundary | Tail bytes | ROMs |
+| --- | ---: | --- |
+| $3EAE | 338 | PPQ1,2,3,4,7,9,11,13 |
+| $3EBE | 322 | PPQ6,8,10,12 |
+| $3EC0 | 320 | PPQ5,14 |
+
+Repeated question strings at identical offsets motivate cross-bank comparison. These observations alone do not establish host residue or a particular XC export mechanism. Compare common compiled code, data and image boundaries before attributing provenance.
+
+## Next passes
+
+1. Direct original FS.XC fragment matching, including unnamed and partially overwritten regions.
+2. Operand-aware host threaded sequence matching against Gas Root, Ice Terse and earlier Extra Bases host vocabulary; separate host and target execution addresses.
+3. Alternative and partial dictionary header formats; recover linked placement only from evidence.
+4. Source-screen structure: 64-byte lines, 1024-byte boundaries, partial overwrites, ASCII and inline assembler.
+5. Reconcile candidates and unreferenced regions against existing native/threaded/graphics classifications, including PPS5/PPS9 diagnostics.
+6. Compare all PPQ banks bytewise for common suffixes, shared definitions, image placement and compiler construction.
+7. Cross-game comparison with Ten Pin Deluxe, Demons & Dragons, Extra Bases and Ms. Gorf.
+8. Commit a reproducible Node.js scanner, report per-chip offsets and evidence, and update existing research documentation as findings mature.
+
+No original ROMs, assembly, build scripts or runtime changed. No native build or MAME execution performed in this checkpoint. No confirmed host development residue yet; direct fragment comparison remains outstanding.
