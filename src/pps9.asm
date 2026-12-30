@@ -7,10 +7,10 @@
 
         org     $C000
 
-        db      $00,$40,$CB,$DE,$CE,$DE,$D5,$DE,$D8,$DE,$DE,$DE,$DB,$DE,$08,$D4 ; $C000
-        db      $01,$D4,$0B,$D4,$10,$D4,$13,$D4,$00,$00,$1A,$D4,$F9,$D0,$1F,$D4 ; $C010
-        db      $40,$81,$40,$81,$D0,$80,$40,$81,$04,$0F,$AF,$EC,$BF,$F4,$BF,$20 ; $C020
-        db      $C0,$30                                                         ; $C030
+        db      $00,$40,$CB,$DE,$CE,$DE,$D5,$DE,$D8,$DE,$DE,$DE,$DB,$DE,$08,$D4
+        db      $01,$D4,$0B,$D4,$10,$D4,$13,$D4,$00,$00,$1A,$D4,$F9,$D0,$1F,$D4
+        db      $40,$81,$40,$81,$D0,$80,$40,$81,$04,$0F,$AF,$EC,$BF,$F4,$BF,$20
+        db      $C0,$30
 TERSE_COLON_C032:
         rst     $08
         dw      XT_LIT
@@ -223,18 +223,18 @@ ROUND_STATUS_DISPLAY_TASK_BR6:
         dw     XT_WAIT_FOR_CHILD_ACTIONS
         dw     XT_CLEAR_TASK_ACTIVE_BIT
         dw     XT_RETURN
-        db     $07,$63,$6F                  ; $C1B9 original data
-        db      $72,$72,$65,$63,$74,$07,$61,$6E,$73,$77,$65,$72,$73,$08,$20,$73 ; $C1BC
-        db      $6F,$20,$66,$61,$72,$20,$1A,$20,$20,$20,$20,$20,$77,$65,$6C,$6C ; $C1CC
-        db      $20,$64,$6F,$6E,$65,$20,$70,$75,$70,$69,$6C,$20,$6F,$6E,$65,$20 ; $C1DC
-        db      $21,$1B,$20,$77,$68,$6F,$6F,$70,$2D,$64,$65,$65,$20,$64,$6F,$6F ; $C1EC
-        db      $20,$70,$75,$70,$69,$6C,$20,$74,$77,$6F,$20,$21,$20,$0D,$6C,$61 ; $C1FC
-        db      $73,$74,$20,$71,$75,$65,$73,$74,$69,$6F,$6E,$0C,$73,$63,$6F,$72 ; $C20C
-        db      $65,$20,$20,$2E,$20,$2E,$20,$2E,$16,$62,$6F,$6E,$75,$73,$20,$20 ; $C21C
-        db      $20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$78,$20,$20,$32,$19 ; $C22C
-        db      $67,$65,$74,$20,$72,$65,$61,$64,$79,$20,$74,$6F,$20,$74,$72,$79 ; $C23C
-        db      $20,$61,$67,$61,$69,$6E,$20,$21,$20,$10,$20,$20,$20,$20,$20,$20 ; $C24C
-        db     $20,$20,$73,$6F,$72,$72,$79,$20,$21,$21 ; $C25C original data
+        db     $07,$63,$6F
+        db      $72,$72,$65,$63,$74,$07,$61,$6E,$73,$77,$65,$72,$73,$08,$20,$73
+        db      $6F,$20,$66,$61,$72,$20,$1A,$20,$20,$20,$20,$20,$77,$65,$6C,$6C
+        db      $20,$64,$6F,$6E,$65,$20,$70,$75,$70,$69,$6C,$20,$6F,$6E,$65,$20
+        db      $21,$1B,$20,$77,$68,$6F,$6F,$70,$2D,$64,$65,$65,$20,$64,$6F,$6F
+        db      $20,$70,$75,$70,$69,$6C,$20,$74,$77,$6F,$20,$21,$20,$0D,$6C,$61
+        db      $73,$74,$20,$71,$75,$65,$73,$74,$69,$6F,$6E,$0C,$73,$63,$6F,$72
+        db      $65,$20,$20,$2E,$20,$2E,$20,$2E,$16,$62,$6F,$6E,$75,$73,$20,$20
+        db      $20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$78,$20,$20,$32,$19
+        db      $67,$65,$74,$20,$72,$65,$61,$64,$79,$20,$74,$6F,$20,$74,$72,$79
+        db      $20,$61,$67,$61,$69,$6E,$20,$21,$20,$10,$20,$20,$20,$20,$20,$20
+        db     $20,$20,$73,$6F,$72,$72,$79,$20,$21,$21
 ; Recovered reachable question-round TERSE word.
 ROUND_TERSE_C266:
         rst    $08
@@ -494,14 +494,14 @@ RESPONSE_FEEDBACK_TASK_BR8:
         dw     XT_CLEAR_TASK_ACTIVE_BIT
         dw     XT_RETURN
 RESPONSE_FEEDBACK_ACTIONS:
-        db      $01 ; $C42D action count
-        dw      $C2B0 ; $C42E action task
-        db      $00,$0A,$04,$14,$1A,$2C,$30,$99,$99,$99,$96,$55 ; $C430 remaining data
-        db      $66,$66,$65,$66,$55,$59,$99,$59,$99,$95,$66,$95,$56,$66,$59,$56 ; $C43C
-        db      $65,$59,$95,$65,$59,$95,$66,$59,$95,$66,$55,$95,$56,$55,$99,$55 ; $C44C
-        db      $65,$59,$56,$56,$55,$95,$65,$65,$59,$56,$59,$55,$95,$65,$55,$55 ; $C45C
-        db      $56,$55,$96,$55,$55,$59,$55,$55,$55,$55,$65,$55,$55,$55,$55,$55 ; $C46C
-        db     $55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$59 ; $C47C original data
+        db      $01    ; action count
+        dw      $C2B0    ; action task
+        db      $00,$0A,$04,$14,$1A,$2C,$30,$99,$99,$99,$96,$55
+        db      $66,$66,$65,$66,$55,$59,$99,$59,$99,$95,$66,$95,$56,$66,$59,$56
+        db      $65,$59,$95,$65,$59,$95,$66,$59,$95,$66,$55,$95,$56,$55,$99,$55
+        db      $65,$59,$56,$56,$55,$95,$65,$65,$59,$56,$59,$55,$95,$65,$55,$55
+        db      $56,$55,$96,$55,$55,$59,$55,$55,$55,$55,$65,$55,$55,$55,$55,$55
+        db     $55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$59
 ; Recovered reachable question-round TERSE word.
 QUESTION_ROUND_OPEN_TASK:
         rst    $08
@@ -663,14 +663,14 @@ QUESTION_ROUND_OPEN_TASK_BR7:
         dw     XT_RETURN
 ; Direct 2-bpp object image; four-byte geometry, 4 source bytes per row, 16 rows; descriptor operand $C70C.
 PROGRAM_IMAGE_C5A6:
-        db      $0F,$00,$04,$10,$19,$2F                                              ; $C5A6
-        db      $30,$00,$00,$00,$10,$00,$00,$00,$64,$00,$00,$01,$A9,$00,$00,$06      ; $C5AC
-        db      $A4,$00,$00,$1A,$90,$00,$00,$6A,$40,$40,$01,$A9,$00,$50,$06,$A4      ; $C5BC
-        db      $00,$64,$1A,$90,$00,$69,$6A,$40,$00,$6A,$A9,$00,$00,$6A,$A4,$00      ; $C5CC
-        db      $00,$6A,$A4,$00,$00,$6A,$A9,$00,$00,$6A,$AA,$40,$00,$55              ; $C5DC
+        db      $0F,$00,$04,$10,$19,$2F
+        db      $30,$00,$00,$00,$10,$00,$00,$00,$64,$00,$00,$01,$A9,$00,$00,$06
+        db      $A4,$00,$00,$1A,$90,$00,$00,$6A,$40,$40,$01,$A9,$00,$50,$06,$A4
+        db      $00,$64,$1A,$90,$00,$69,$6A,$40,$00,$6A,$A9,$00,$00,$6A,$A4,$00
+        db      $00,$6A,$A4,$00,$00,$6A,$A9,$00,$00,$6A,$AA,$40,$00,$55
 PROGRAM_IMAGE_C5A6_END:
-        db      $55,$50                                                              ; $C5EA
-        db     $00                          ; $C5EC original data
+        db      $55,$50
+        db     $00
 ; Recovered reachable question-round TERSE word.
 ROUND_TERSE_C5ED:
         rst    $08
@@ -691,15 +691,15 @@ TERSE_COLON_C606:
         dw      XT_SET_CURRENT_OBJECT_WORD_1D
         dw      XT_ROUND_TERSE_C5ED
         dw      XT_RETURN
-        db      $07,$61,$6E,$73,$77,$65,$72,$20,$0E,$71,$75,$65,$73,$74,$69,$6F ; $C60D
-        db      $6E,$73,$20,$77,$69,$74,$68,$07,$62,$75,$74,$74,$6F,$6E,$73,$11 ; $C61D
-        db      $66,$61,$73,$74,$65,$72,$20,$72,$65,$73,$70,$6F,$6E,$73,$65,$73 ; $C62D
-        db      $20,$15,$72,$65,$63,$65,$69,$76,$65,$20,$68,$69,$67,$68,$65,$72 ; $C63D
-        db      $20,$73,$63,$6F,$72,$65,$73,$0D,$77,$72,$6F,$6E,$67,$20,$61,$6E ; $C64D
-        db      $73,$77,$65,$72,$20,$0F,$73,$75,$62,$74,$72,$61,$63,$74,$73,$20 ; $C65D
-        db      $66,$72,$75,$69,$74,$0E,$63,$6F,$72,$72,$65,$63,$74,$20,$62,$6F ; $C66D
-        db      $6E,$75,$73,$20,$11,$61,$6E,$73,$77,$65,$72,$20,$61,$64,$64,$73 ; $C67D
-        db     $20,$66,$72,$75,$69,$74      ; $C68D original data
+        db      $07,$61,$6E,$73,$77,$65,$72,$20,$0E,$71,$75,$65,$73,$74,$69,$6F
+        db      $6E,$73,$20,$77,$69,$74,$68,$07,$62,$75,$74,$74,$6F,$6E,$73,$11
+        db      $66,$61,$73,$74,$65,$72,$20,$72,$65,$73,$70,$6F,$6E,$73,$65,$73
+        db      $20,$15,$72,$65,$63,$65,$69,$76,$65,$20,$68,$69,$67,$68,$65,$72
+        db      $20,$73,$63,$6F,$72,$65,$73,$0D,$77,$72,$6F,$6E,$67,$20,$61,$6E
+        db      $73,$77,$65,$72,$20,$0F,$73,$75,$62,$74,$72,$61,$63,$74,$73,$20
+        db      $66,$72,$75,$69,$74,$0E,$63,$6F,$72,$72,$65,$63,$74,$20,$62,$6F
+        db      $6E,$75,$73,$20,$11,$61,$6E,$73,$77,$65,$72,$20,$61,$64,$64,$73
+        db     $20,$66,$72,$75,$69,$74
 ; Recovered reachable question-round TERSE word.
 RESPONSE_TIMER_TASK:
         rst    $08
@@ -1037,103 +1037,103 @@ RESPONSE_CONTROL_TASK_BR3:
         dw     XT_RETURN
 ; Extended descriptor prefix; flag bit 7 set; operand $C9FA. Variable payload begins at +3 and remains separately reviewed.
 PROGRAM_DESCRIPTOR_HEADER_C90A:
-        db      $10,$00,$81                                                          ; $C90A
+        db      $10,$00,$81
 PROGRAM_DESCRIPTOR_HEADER_C90A_END:
 ; Animation duration / little-endian frame pointer records, configuration 0; zero duration redirects to list start. Native consumer PPS1:$1708-$17CF.
 PROGRAM_FRAME_LIST_C90A:
-        db      $07                     ; $C90D frame duration
-        dw      PPS4_FRAME_BBFC_ADDR                ; $C90E frame image pointer
-        db      $07                     ; $C910 frame duration
-        dw      PPS4_FRAME_BC4A_ADDR                ; $C911 frame image pointer
-        db      $07                     ; $C913 frame duration
-        dw      PPS4_FRAME_BBFC_ADDR                ; $C914 frame image pointer
-        db      $07                     ; $C916 frame duration
-        dw      PPS4_FRAME_BC4A_ADDR                ; $C917 frame image pointer
-        db      $07                     ; $C919 frame duration
-        dw      PPS4_FRAME_BBFC_ADDR                ; $C91A frame image pointer
-        db      $07                     ; $C91C frame duration
-        dw      PPS4_FRAME_BC4A_ADDR                ; $C91D frame image pointer
-        db      $07                     ; $C91F frame duration
-        dw      PPS4_FRAME_BBFC_ADDR                ; $C920 frame image pointer
-        db      $07                     ; $C922 frame duration
-        dw      PPS4_FRAME_BC1B_ADDR                ; $C923 frame image pointer
-        db      $07                     ; $C925 frame duration
-        dw      PPS4_FRAME_BBFC_ADDR                ; $C926 frame image pointer
-        db      $07                     ; $C928 frame duration
-        dw      PPS4_FRAME_BC1B_ADDR                ; $C929 frame image pointer
-        db      $07                     ; $C92B frame duration
-        dw      PPS4_FRAME_BBFC_ADDR                ; $C92C frame image pointer
-        db      $07                     ; $C92E frame duration
-        dw      PPS4_FRAME_BC1B_ADDR                ; $C92F frame image pointer
-        db      $07                     ; $C931 frame duration
-        dw      PPS4_FRAME_BC4A_ADDR                ; $C932 frame image pointer
-        db      $07                     ; $C934 frame duration
-        dw      PPS4_FRAME_BBFC_ADDR                ; $C935 frame image pointer
-        db      $07                     ; $C937 frame duration
-        dw      PPS4_FRAME_BC4A_ADDR                ; $C938 frame image pointer
-        db      $0F                     ; $C93A frame duration
-        dw      PPS4_FRAME_BBFC_ADDR                ; $C93B frame image pointer
-        db      $00                     ; $C93D zero-duration redirect
-        dw      PROGRAM_FRAME_LIST_C90A             ; $C93E restart frame list
+        db      $07    ; frame duration
+        dw      PPS4_FRAME_BBFC_ADDR    ; frame image pointer
+        db      $07    ; frame duration
+        dw      PPS4_FRAME_BC4A_ADDR    ; frame image pointer
+        db      $07    ; frame duration
+        dw      PPS4_FRAME_BBFC_ADDR    ; frame image pointer
+        db      $07    ; frame duration
+        dw      PPS4_FRAME_BC4A_ADDR    ; frame image pointer
+        db      $07    ; frame duration
+        dw      PPS4_FRAME_BBFC_ADDR    ; frame image pointer
+        db      $07    ; frame duration
+        dw      PPS4_FRAME_BC4A_ADDR    ; frame image pointer
+        db      $07    ; frame duration
+        dw      PPS4_FRAME_BBFC_ADDR    ; frame image pointer
+        db      $07    ; frame duration
+        dw      PPS4_FRAME_BC1B_ADDR    ; frame image pointer
+        db      $07    ; frame duration
+        dw      PPS4_FRAME_BBFC_ADDR    ; frame image pointer
+        db      $07    ; frame duration
+        dw      PPS4_FRAME_BC1B_ADDR    ; frame image pointer
+        db      $07    ; frame duration
+        dw      PPS4_FRAME_BBFC_ADDR    ; frame image pointer
+        db      $07    ; frame duration
+        dw      PPS4_FRAME_BC1B_ADDR    ; frame image pointer
+        db      $07    ; frame duration
+        dw      PPS4_FRAME_BC4A_ADDR    ; frame image pointer
+        db      $07    ; frame duration
+        dw      PPS4_FRAME_BBFC_ADDR    ; frame image pointer
+        db      $07    ; frame duration
+        dw      PPS4_FRAME_BC4A_ADDR    ; frame image pointer
+        db      $0F    ; frame duration
+        dw      PPS4_FRAME_BBFC_ADDR    ; frame image pointer
+        db      $00    ; zero-duration redirect
+        dw      PROGRAM_FRAME_LIST_C90A    ; restart frame list
 PROGRAM_FRAME_LIST_C90A_END:
 ; Extended descriptor prefix; flag bit 7 set; operand $CA1F. Variable payload begins at +3 and remains separately reviewed.
 PROGRAM_DESCRIPTOR_HEADER_C940:
-        db      $0C,$00,$81                                                          ; $C940
+        db      $0C,$00,$81
 PROGRAM_DESCRIPTOR_HEADER_C940_END:
 ; Animation duration / little-endian frame pointer records, configuration 0; zero duration redirects to list start. Native consumer PPS1:$1708-$17CF.
 PROGRAM_FRAME_LIST_C940:
-        db      $04                     ; $C943 frame duration
-        dw      PPS4_FRAME_B69A_ADDR                ; $C944 frame image pointer
-        db      $04                     ; $C946 frame duration
-        dw      PPS4_FRAME_B73D_ADDR                ; $C947 frame image pointer
-        db      $04                     ; $C949 frame duration
-        dw      PPS4_FRAME_B3D3_ADDR                ; $C94A frame image pointer
-        db      $04                     ; $C94C frame duration
-        dw      PPS4_FRAME_B497_ADDR                ; $C94D frame image pointer
-        db      $04                     ; $C94F frame duration
-        dw      PPS4_FRAME_B520_ADDR                ; $C950 frame image pointer
-        db      $04                     ; $C952 frame duration
-        dw      PPS4_FRAME_B5DD_ADDR                ; $C953 frame image pointer
-        db      $04                     ; $C955 frame duration
-        dw      PPS4_FRAME_B69A_ADDR                ; $C956 frame image pointer
-        db      $04                     ; $C958 frame duration
-        dw      PPS4_FRAME_B73D_ADDR                ; $C959 frame image pointer
-        db      $04                     ; $C95B frame duration
-        dw      PPS4_FRAME_B3D3_ADDR                ; $C95C frame image pointer
-        db      $04                     ; $C95E frame duration
-        dw      PPS4_FRAME_B497_ADDR                ; $C95F frame image pointer
-        db      $04                     ; $C961 frame duration
-        dw      PPS4_FRAME_B520_ADDR                ; $C962 frame image pointer
-        db      $04                     ; $C964 frame duration
-        dw      PPS4_FRAME_B5DD_ADDR                ; $C965 frame image pointer
-        db      $00                     ; $C967 zero-duration redirect
-        dw      PROGRAM_FRAME_LIST_C940             ; $C968 restart frame list
+        db      $04    ; frame duration
+        dw      PPS4_FRAME_B69A_ADDR    ; frame image pointer
+        db      $04    ; frame duration
+        dw      PPS4_FRAME_B73D_ADDR    ; frame image pointer
+        db      $04    ; frame duration
+        dw      PPS4_FRAME_B3D3_ADDR    ; frame image pointer
+        db      $04    ; frame duration
+        dw      PPS4_FRAME_B497_ADDR    ; frame image pointer
+        db      $04    ; frame duration
+        dw      PPS4_FRAME_B520_ADDR    ; frame image pointer
+        db      $04    ; frame duration
+        dw      PPS4_FRAME_B5DD_ADDR    ; frame image pointer
+        db      $04    ; frame duration
+        dw      PPS4_FRAME_B69A_ADDR    ; frame image pointer
+        db      $04    ; frame duration
+        dw      PPS4_FRAME_B73D_ADDR    ; frame image pointer
+        db      $04    ; frame duration
+        dw      PPS4_FRAME_B3D3_ADDR    ; frame image pointer
+        db      $04    ; frame duration
+        dw      PPS4_FRAME_B497_ADDR    ; frame image pointer
+        db      $04    ; frame duration
+        dw      PPS4_FRAME_B520_ADDR    ; frame image pointer
+        db      $04    ; frame duration
+        dw      PPS4_FRAME_B5DD_ADDR    ; frame image pointer
+        db      $00    ; zero-duration redirect
+        dw      PROGRAM_FRAME_LIST_C940    ; restart frame list
 PROGRAM_FRAME_LIST_C940_END:
 ; Extended descriptor prefix; flag bit 7 set; operand $CA9B. Variable payload begins at +3 and remains separately reviewed.
 PROGRAM_DESCRIPTOR_HEADER_C96A:
-        db      $05,$00,$81                                                          ; $C96A
+        db      $05,$00,$81
 PROGRAM_DESCRIPTOR_HEADER_C96A_END:
 ; Animation duration / little-endian frame pointer records, configuration 0; zero duration redirects to list start. Native consumer PPS1:$1708-$17CF.
 PROGRAM_FRAME_LIST_C96A:
-        db      $07                     ; $C96D frame duration
-        dw      PPS4_FRAME_B3D3_ADDR                ; $C96E frame image pointer
-        db      $0C                     ; $C970 frame duration
-        dw      PPS4_FRAME_B7C6_ADDR                ; $C971 frame image pointer
-        db      $0E                     ; $C973 frame duration
-        dw      PPS4_FRAME_B869_ADDR                ; $C974 frame image pointer
-        db      $0C                     ; $C976 frame duration
-        dw      PPS4_FRAME_B8ED_ADDR                ; $C977 frame image pointer
-        db      $46                     ; $C979 frame duration
-        dw      PPS4_FRAME_B97B_ADDR                ; $C97A frame image pointer
-        db      $00                     ; $C97C zero-duration redirect
-        dw      PROGRAM_FRAME_LIST_C96A             ; $C97D restart frame list
+        db      $07    ; frame duration
+        dw      PPS4_FRAME_B3D3_ADDR    ; frame image pointer
+        db      $0C    ; frame duration
+        dw      PPS4_FRAME_B7C6_ADDR    ; frame image pointer
+        db      $0E    ; frame duration
+        dw      PPS4_FRAME_B869_ADDR    ; frame image pointer
+        db      $0C    ; frame duration
+        dw      PPS4_FRAME_B8ED_ADDR    ; frame image pointer
+        db      $46    ; frame duration
+        dw      PPS4_FRAME_B97B_ADDR    ; frame image pointer
+        db      $00    ; zero-duration redirect
+        dw      PROGRAM_FRAME_LIST_C96A    ; restart frame list
 PROGRAM_FRAME_LIST_C96A_END:
-        db      $00,$00,$90,$7A,$FF,$4E,$00,$40,$07,$00,$00,$40,$00,$00              ; $C97F
-        db      $F0,$FF,$00,$00,$18,$FC,$00,$00,$C0,$00,$00,$07,$00,$00,$00,$E8 ; $C98D
-        db      $03,$00,$00,$40,$00,$00,$F9,$FF,$00,$00,$18,$FC,$00,$00,$C0,$00 ; $C99D
-        db      $00,$05,$00,$00,$00,$E8,$03,$00,$00,$40,$00,$00,$FB,$FF,$00,$00 ; $C9AD
-        db      $18,$FC,$00,$00,$C0,$00,$00,$02,$00,$00,$00,$E8,$03,$00,$00,$40 ; $C9BD
-        db     $00,$00,$FE,$FF,$00,$00,$18,$FC,$00 ; $C9CD original data
+        db      $00,$00,$90,$7A,$FF,$4E,$00,$40,$07,$00,$00,$40,$00,$00
+        db      $F0,$FF,$00,$00,$18,$FC,$00,$00,$C0,$00,$00,$07,$00,$00,$00,$E8
+        db      $03,$00,$00,$40,$00,$00,$F9,$FF,$00,$00,$18,$FC,$00,$00,$C0,$00
+        db      $00,$05,$00,$00,$00,$E8,$03,$00,$00,$40,$00,$00,$FB,$FF,$00,$00
+        db      $18,$FC,$00,$00,$C0,$00,$00,$02,$00,$00,$00,$E8,$03,$00,$00,$40
+        db     $00,$00,$FE,$FF,$00,$00,$18,$FC,$00
 ; Recovered reachable question-round TERSE word.
 RESPONSE_DISPLAY_TASK:
         rst    $08
@@ -1354,16 +1354,16 @@ QUESTION_BANK_WINDOW_TASK_BR2:
         dw     XT_CLEAR_TASK_ACTIVE_BIT
         dw     XT_RETURN
 NATIVE_CB66:
-        pop de                          ; $CB66
-        pop hl                          ; $CB67
-        ex (sp),hl                      ; $CB68
-        ex de,hl                        ; $CB69
-        call FIXED_NVRAM_STORE_WORD     ; $CB6A
-        inc hl                          ; $CB6D
-        inc hl                          ; $CB6E
-        pop de                          ; $CB6F
-        call FIXED_NVRAM_STORE_WORD     ; $CB70
-        jp (iy)                         ; $CB73
+        pop de
+        pop hl
+        ex (sp),hl
+        ex de,hl
+        call FIXED_NVRAM_STORE_WORD
+        inc hl
+        inc hl
+        pop de
+        call FIXED_NVRAM_STORE_WORD
+        jp (iy)
 ; Recovered reachable question-round TERSE word.
 ROUND_TERSE_CB75:
         rst    $08
@@ -1532,38 +1532,38 @@ ROUND_TERSE_CB75_BR11:
         dw     XT_RETURN
 ; Animation frame with four-byte geometry, 2 source bytes per row, 12 rows; frame-list descriptor pps9:$CCEF.
 PROGRAM_IMAGE_CC99:
-        db      $05,$02,$02,$0C,$00,$00,$00,$00,$00,$00,$00,$00                      ; $CC99
-        db      $00,$00,$80,$20,$E0,$E0,$FB,$E0,$7F,$C0,$7F,$C0,$3F,$80,$0E,$00      ; $CCA5
+        db      $05,$02,$02,$0C,$00,$00,$00,$00,$00,$00,$00,$00
+        db      $00,$00,$80,$20,$E0,$E0,$FB,$E0,$7F,$C0,$7F,$C0,$3F,$80,$0E,$00
 PROGRAM_IMAGE_CC99_END:
-        db      $00,$00                                                              ; $CCB5
+        db      $00,$00
 ; Animation frame with four-byte geometry, 2 source bytes per row, 11 rows; frame-list descriptor pps9:$CCEF.
 PROGRAM_IMAGE_CCB7:
-        db      $05,$01,$02,$0B,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00              ; $CCB7
-        db      $00,$00,$08,$00,$3E,$00,$FF,$80,$7F,$00,$1C,$00                      ; $CCC5
+        db      $05,$01,$02,$0B,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        db      $00,$00,$08,$00,$3E,$00,$FF,$80,$7F,$00,$1C,$00
 PROGRAM_IMAGE_CCB7_END:
-        db      $00,$00                                                              ; $CCD1
+        db      $00,$00
 ; Animation frame with four-byte geometry, 2 source bytes per row, 12 rows; frame-list descriptor pps9:$CCEF.
 PROGRAM_IMAGE_CCD3:
-        db      $05,$01                                                              ; $CCD3
-        db      $02,$0C,$04,$00,$04,$00,$20,$80,$00,$00,$00,$00,$C0,$60,$00,$00      ; $CCD5
-        db      $00,$00,$20,$80,$04,$00,$04,$00,$00,$00                              ; $CCE5
+        db      $05,$01
+        db      $02,$0C,$04,$00,$04,$00,$20,$80,$00,$00,$00,$00,$C0,$60,$00,$00
+        db      $00,$00,$20,$80,$04,$00,$04,$00,$00,$00
 PROGRAM_IMAGE_CCD3_END:
 ; Extended descriptor prefix; flag bit 7 set; operand $CE2F. Variable payload begins at +3 and remains separately reviewed.
 PROGRAM_DESCRIPTOR_HEADER_CCEF:
-        db      $04,$00,$81                                                          ; $CCEF
+        db      $04,$00,$81
 PROGRAM_DESCRIPTOR_HEADER_CCEF_END:
 ; Animation duration / little-endian frame pointer records, configuration 0; zero duration redirects to list start. Native consumer PPS1:$1708-$17CF.
 PROGRAM_FRAME_LIST_CCEF:
-        db      $05                     ; $CCF2 frame duration
-        dw      PPS2_FRAME_3732_ADDR                ; $CCF3 frame image pointer
-        db      $15                     ; $CCF5 frame duration
-        dw      PROGRAM_IMAGE_CC99                  ; $CCF6 frame image pointer
-        db      $15                     ; $CCF8 frame duration
-        dw      PROGRAM_IMAGE_CCB7                  ; $CCF9 frame image pointer
-        db      $20                     ; $CCFB frame duration
-        dw      PROGRAM_IMAGE_CCD3                  ; $CCFC frame image pointer
-        db      $00                     ; $CCFE zero-duration redirect
-        dw      PROGRAM_FRAME_LIST_CCEF             ; $CCFF restart frame list
+        db      $05    ; frame duration
+        dw      PPS2_FRAME_3732_ADDR    ; frame image pointer
+        db      $15    ; frame duration
+        dw      PROGRAM_IMAGE_CC99    ; frame image pointer
+        db      $15    ; frame duration
+        dw      PROGRAM_IMAGE_CCB7    ; frame image pointer
+        db      $20    ; frame duration
+        dw      PROGRAM_IMAGE_CCD3    ; frame image pointer
+        db      $00    ; zero-duration redirect
+        dw      PROGRAM_FRAME_LIST_CCEF    ; restart frame list
 PROGRAM_FRAME_LIST_CCEF_END:
 ; Recovered reachable question-round TERSE word.
 ANSWER_CURSOR_TASK:
@@ -2030,7 +2030,7 @@ ROUND_TERSE_CFE2_BR3:
         dw      XT_QUESTION_MINUS_DUP
 ROUND_TERSE_CFE2_BR4:
         dw      XT_0BRANCH
-        db      $F7                                ; $D01F branch operand low; high byte at D020
+        db      $F7    ; branch operand low; high byte at D020
 TERSE_COLON_D020:
         rst     $08
         dw      XT_DUP
@@ -2102,14 +2102,14 @@ TERSE_COLON_D036:
         dw      XT_BONE
         dw      XT_RETURN
 NATIVE_D0A1:
-        call FIXED_ACCOUNT_TIME_IN_90_UNIT_BUCKETS; $D0A1
-        jp (iy)                         ; $D0A4
+        call FIXED_ACCOUNT_TIME_IN_90_UNIT_BUCKETS
+        jp (iy)
 NATIVE_D0A6:
-        call FIXED_ACCOUNT_TIME_IN_180_UNIT_BUCKETS; $D0A6
-        jp (iy)                         ; $D0A9
+        call FIXED_ACCOUNT_TIME_IN_180_UNIT_BUCKETS
+        jp (iy)
 NATIVE_D0AB:
-        call FIXED_ACCOUNT_ONE_OR_TWO_PLAYER_SCORES; $D0AB
-        jp (iy)                         ; $D0AE
+        call FIXED_ACCOUNT_ONE_OR_TWO_PLAYER_SCORES
+        jp (iy)
 TERSE_COLON_D0B0:
         rst     $08
         dw      XT_LIT
@@ -2144,8 +2144,8 @@ SELECT_SUPER_GAME_CONFIGURATION_1:
         dw      XT_OUTP
         dw      XT_RETURN
 NATIVE_D0E0:
-        call FIXED_RESET_BOOKKEEPING_CONTROL_BYTES; $D0E0
-        jp (iy)                         ; $D0E3
+        call FIXED_RESET_BOOKKEEPING_CONTROL_BYTES
+        jp (iy)
 TERSE_COLON_D0E5:
         rst     $08
         dw      XT_LITbyte
@@ -2578,38 +2578,38 @@ QUESTION_SCENE_OPEN_TASK_BR3:
         dw     XT_CLEAR_TASK_ACTIVE_BIT
         dw     XT_RETURN
 BONUS_QUESTION_OPEN_ACTIONS:
-        db      $03 ; $D401 action count
-        dw      $D36F ; $D402 action task
-        dw      $C487 ; $D404 action task
-        dw      $909F ; $D406 action task
+        db      $03    ; action count
+        dw      $D36F    ; action task
+        dw      $C487    ; action task
+        dw      $909F    ; action task
 STANDARD_QUESTION_OPEN_ACTIONS:
-        db      $01 ; $D408 action count
-        dw      $C487 ; $D409 action task
+        db      $01    ; action count
+        dw      $C487    ; action task
 BANKED_QUESTION_OPEN_ACTIONS:
-        db      $02 ; $D40B action count
-        dw      $CB1A ; $D40C action task
-        dw      $C487 ; $D40E action task
+        db      $02    ; action count
+        dw      $CB1A    ; action task
+        dw      $C487    ; action task
 ROUND_STATUS_ACTIONS:
-        db      $01 ; $D410 action count
-        dw      $C05C ; $D411 action task
+        db      $01    ; action count
+        dw      $C05C    ; action task
 RESPONSE_INPUT_ACTIONS:
-        db      $03 ; $D413 action count
-        dw      $C8B2 ; $D414 action task
-        dw      $C9D6 ; $D416 action task
-        dw      $C693 ; $D418 action task
+        db      $03    ; action count
+        dw      $C8B2    ; action task
+        dw      $C9D6    ; action task
+        dw      $C693    ; action task
 ANSWER_SELECTION_ACTIONS:
-        db      $02 ; $D41A action count
-        dw      $93E6 ; $D41B action task
-        dw      $91AF ; $D41D action task
+        db      $02    ; action count
+        dw      $93E6    ; action task
+        dw      $91AF    ; action task
 ANSWER_CURSOR_ACTIONS:
-        db      $01 ; $D41F action count
-        dw      $CD01 ; $D420 action task
-        db      $91,$01,$01,$CD ; $D422 remaining data
+        db      $01    ; action count
+        dw      $CD01    ; action task
+        db      $91,$01,$01,$CD
 ; Reachable TERSE entry in shared/overlapping game-thread bytes.
 GAME_TERSE_D426:
         rst     $08
-        db      $99,$15 ; $D427 retained byte data
-        db     $E7,$15,$09,$01,$EC,$E1,$53  ; $D429 original data
+        db      $99,$15
+        db     $E7,$15,$09,$01,$EC,$E1,$53
 ; Recovered reachable question-round TERSE word.
 COIN_CREDIT_CONTROL_TASK:
         rst    $08
@@ -2905,10 +2905,10 @@ TERSE_COLON_D628:
         dw      XT_SET_CURRENT_OBJECT_VALUE_1
         dw      XT_SET_CURRENT_OBJECT_WORD_1D
         dw      XT_RETURN
-        db      $15,$66,$69,$6E,$64,$20,$69,$6E,$69,$74,$69,$61,$6C,$20,$66,$6F ; $D631
-        db      $72,$77,$61,$72,$64,$73,$16,$66,$69,$6E,$64,$20,$69,$6E,$69,$74 ; $D641
-        db      $69,$61,$6C,$20,$62,$61,$63,$6B,$77,$61,$72,$64,$73,$0D,$65,$6E ; $D651
-        db      $74,$65,$72,$20,$69,$6E,$69,$74,$69,$61,$6C                     ; $D661
+        db      $15,$66,$69,$6E,$64,$20,$69,$6E,$69,$74,$69,$61,$6C,$20,$66,$6F
+        db      $72,$77,$61,$72,$64,$73,$16,$66,$69,$6E,$64,$20,$69,$6E,$69,$74
+        db      $69,$61,$6C,$20,$62,$61,$63,$6B,$77,$61,$72,$64,$73,$0D,$65,$6E
+        db      $74,$65,$72,$20,$69,$6E,$69,$74,$69,$61,$6C
 DRAW_INITIALS_ENTRY_INSTRUCTIONS:
         rst     $08
         dw      XT_0
@@ -3017,9 +3017,9 @@ ROUND_TERSE_D703:
         dw     XT_CLEAR_TASK_ACTIVE_BIT
         dw     XT_RETURN
 ROUND_RESULT_ANIMATION_ACTIONS:
-        db      $02 ; $D725 action count
-        dw      $D6CA ; $D726 action task
-        dw      $D703 ; $D728 action task
+        db      $02    ; action count
+        dw      $D6CA    ; action task
+        dw      $D703    ; action task
 TERSE_COLON_D72A:
         rst     $08
         dw      XT_DUP
@@ -3480,7 +3480,7 @@ TERSE_COLON_DA16:
         dw      XT_ROUND_TERSE_D8CD
         dw      XT_ROUND_TERSE_D96B
         dw      XT_RETURN
-        db     $E1,$D1,$C3,$FB,$01          ; $DA1D original data
+        db     $E1,$D1,$C3,$FB,$01
 ; Recovered reachable question-round TERSE word.
 ROUND_TERSE_DA22:
         rst    $08
@@ -4153,54 +4153,54 @@ SERVICE_THREAD:
         dw      XT_LIT
         dw      $00F3
         dw      XT_OUTP
-        dw      CFG1_SERVICE_APPLICATION_XT ; $DEC7 SERVICE_APPLICATION_WORD
+        dw      CFG1_SERVICE_APPLICATION_XT    ; SERVICE_APPLICATION_WORD
         dw      XT_RETURN
 MAIN_PROGRESSION_ACTIONS:
-        db      $01 ; $DECB action count
-        dw      $BCDB ; $DECC action task
+        db      $01    ; action count
+        dw      $BCDB    ; action task
 MAIN_CONTROL_ACTIONS:
-        db      $03 ; $DECE action count
-        dw      $D4DF ; $DECF action task
-        dw      $D489 ; $DED1 action task
-        dw      $D430 ; $DED3 action task
+        db      $03    ; action count
+        dw      $D4DF    ; action task
+        dw      $D489    ; action task
+        dw      $D430    ; action task
 ATTRACT_CHALLENGE_PROMPT_ACTIONS:
-        db      $01 ; $DED5 action count
-        dw      $B6C9 ; $DED6 action task
+        db      $01    ; action count
+        dw      $B6C9    ; action task
 ATTRACT_DEMO_QUESTION_ACTIONS:
-        db      $01 ; $DED8 action count
-        dw      $B4FC ; $DED9 action task
+        db      $01    ; action count
+        dw      $B4FC    ; action task
 GAME_OVER_ACTIONS:
-        db      $01 ; $DEDB action count
-        dw      $DB1B ; $DEDC action task
+        db      $01    ; action count
+        dw      $DB1B    ; action task
 CREDIT_START_PROMPT_ACTIONS:
-        db      $01 ; $DEDE action count
-        dw      $B8B4 ; $DEDF action task
-        db      $01,$CB,$F6,$53,$01,$12,$01,$03,$08,$02 ; $DEE1 remaining data
-        db      $EA,$03,$0D,$DF,$93,$D8,$12,$01,$61,$36,$01,$09,$01,$DA,$F6,$61 ; $DEEB
-        db      $05,$E2,$D6,$80,$09                                                  ; $DEFB
+        db      $01    ; action count
+        dw      $B8B4    ; action task
+        db      $01,$CB,$F6,$53,$01,$12,$01,$03,$08,$02
+        db      $EA,$03,$0D,$DF,$93,$D8,$12,$01,$61,$36,$01,$09,$01,$DA,$F6,$61
+        db      $05,$E2,$D6,$80,$09
 ; 17 entries, configuration byte and little-endian checksum complement; consumer pps5:$499D.
 PROGRAM_ROM_CHECKSUM_TABLE:
-        db      $00,$00,$6E,$00,$92,$5A,$00,$E7,$CC,$00,$07                          ; $DF00
-        db      $19,$20,$36,$BB,$20,$9A,$99,$20,$9E,$E8,$20,$13,$B4,$00,$2A,$D1      ; $DF0B
-        db      $40,$FF,$1F,$40,$FF,$1F,$40,$FF,$1F,$40,$FF,$1F,$60,$FF,$1F,$60      ; $DF1B
-        db      $FF,$1F,$60,$FF,$1F,$60,$FF,$1F                                      ; $DF2B
+        db      $00,$00,$6E,$00,$92,$5A,$00,$E7,$CC,$00,$07
+        db      $19,$20,$36,$BB,$20,$9A,$99,$20,$9E,$E8,$20,$13,$B4,$00,$2A,$D1
+        db      $40,$FF,$1F,$40,$FF,$1F,$40,$FF,$1F,$40,$FF,$1F,$60,$FF,$1F,$60
+        db      $FF,$1F,$60,$FF,$1F,$60,$FF,$1F
 PROGRAM_ROM_CHECKSUM_TABLE_END:
-        db      $01,$00,$0E,$00,$00                                                  ; $DF33
+        db      $01,$00,$0E,$00,$00
 ; 14 little-endian checksum complements; consumer pps5:$49B5.
 QUESTION_ROM_CHECKSUM_TABLE:
-        db      $3B,$43,$51                                                          ; $DF38
-        db      $17,$CC,$80,$D5,$47,$7F,$69,$01,$F2,$55,$1A,$12,$8F,$EA,$52,$82      ; $DF3B
-        db      $4D,$F3,$96,$6B,$72,$DA,$EE,$C1,$4F                                  ; $DF4B
+        db      $3B,$43,$51
+        db      $17,$CC,$80,$D5,$47,$7F,$69,$01,$F2,$55,$1A,$12,$8F,$EA,$52,$82
+        db      $4D,$F3,$96,$6B,$72,$DA,$EE,$C1,$4F
 QUESTION_ROM_CHECKSUM_TABLE_END:
-        db      $00,$00,$00,$00,$00,$00,$00                                          ; $DF54
-        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00 ; $DF5B
-        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00 ; $DF6B
-        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$11,$50,$52 ; $DF7B
-        db      $4F,$46,$45,$53,$53,$4F,$52,$20,$50,$41,$43,$2D,$4D,$41,$4E,$00 ; $DF8B
-        db      $0D,$43,$4F,$50,$59,$52,$49,$47,$48,$54,$20,$44,$4E,$41,$13,$41 ; $DF9B
-        db      $4C,$4C,$20,$52,$49,$47,$48,$54,$53,$20,$52,$45,$53,$45,$52,$56 ; $DFAB
-        db      $45,$44,$00,$07,$18,$83,$00,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; $DFBB
-        db      $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; $DFCB
-        db      $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; $DFDB
-        db      $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; $DFEB
-        db      $FF,$FF,$FF,$FF,$FF                                             ; $DFFB
+        db      $00,$00,$00,$00,$00,$00,$00
+        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$11,$50,$52
+        db      $4F,$46,$45,$53,$53,$4F,$52,$20,$50,$41,$43,$2D,$4D,$41,$4E,$00
+        db      $0D,$43,$4F,$50,$59,$52,$49,$47,$48,$54,$20,$44,$4E,$41,$13,$41
+        db      $4C,$4C,$20,$52,$49,$47,$48,$54,$53,$20,$52,$45,$53,$45,$52,$56
+        db      $45,$44,$00,$07,$18,$83,$00,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+        db      $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+        db      $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+        db      $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF
+        db      $FF,$FF,$FF,$FF,$FF

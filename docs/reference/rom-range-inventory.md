@@ -6,9 +6,9 @@ The original zmac listing accounts for each byte of the 23 physical ROMs. The ra
 | --- | ---: |
 | Physical ROMs | 23/23 |
 | Bytes inventoried | 303,104 |
-| Contiguous source ranges | 6,210 |
-| Source-typed bytes | 175,975 |
-| Preserved declaration / format review bytes | 127,129 |
+| Contiguous source ranges | 6,225 |
+| Source-typed bytes | 176,217 |
+| Preserved declaration / format review bytes | 126,887 |
 
 ## Per-ROM coverage
 
@@ -28,7 +28,7 @@ The original zmac listing accounts for each byte of the 23 physical ROMs. The ra
 | ppq12 | 16384 | 104 | 6932 |
 | ppq13 | 16384 | 230 | 5952 |
 | ppq14 | 16384 | 176 | 6387 |
-| pps1 | 8192 | 602 | 859 |
+| pps1 | 8192 | 617 | 617 |
 | pps2 | 8192 | 294 | 3768 |
 | pps3 | 8192 | 156 | 2486 |
 | pps4 | 8192 | 113 | 438 |
@@ -42,17 +42,16 @@ The original zmac listing accounts for each byte of the 23 physical ROMs. The ra
 
 | Type | Bytes |
 | --- | ---: |
-| Native Z80 mnemonic | 8,509 |
-| Byte declaration (review) | 109,269 |
+| Native Z80 mnemonic | 8,751 |
+| Byte declaration (review) | 109,027 |
 | Glyph pointer table | 192 |
 | TERSE colon entry | 1,085 |
-| Symbolic execution-address word | 36,658 |
-| TERSE encoding or address word | 18,050 |
+| Symbolic execution-address word | 37,116 |
+| TERSE encoding or address word | 18,058 |
 | Glyph record | 938 |
 | Pixel expansion table | 32 |
 | Motion quarter-wave magnitude table | 65 |
 | Word declaration (review) | 3,034 |
-| TERSE execution token | 466 |
 | Uniform byte declaration (review) | 6,522 |
 | Presentation pattern data | 1,143 |
 | Native 2-bpp image record | 68,869 |
@@ -85,11 +84,11 @@ equal spans in other question ROMs are identified by byte comparison.
 image records, including the four-byte geometry header. Their local action
 ownership is a separate semantic question.
 
-| Review scope | Source-typed bytes | 175,975 |
+| Review scope | Source-typed bytes | Format/consumer review bytes |
 | --- | ---: | ---: |
-| Nine program ROMs | 53,287 | 20,441 |
+| Nine program ROMs | 53,529 | 20,199 |
 | Fourteen question ROMs | 122,688 | 106,688 |
-| All devices | 175,975 | 127,129 |
+| All devices | 176,217 | 126,887 |
 
 Source-typed coverage measures the assembly representation, including known
 threaded encoding and data structure; it is distinct from physical coverage

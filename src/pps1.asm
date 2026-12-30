@@ -9,1568 +9,1568 @@
 
 ; Reset vector $0000: disable interrupts and enter COLD_START.
 RESET_ENTRY:
-        nop                             ; $0000
-        nop                             ; $0001
-        di                              ; $0002
-        jp COLD_START                   ; $0003
-        db      $25,$00                                                         ; $0006
+        nop
+        nop
+        di
+        jp COLD_START
+        db      $25,$00
 TERSE_COLON_ENTRY:
         ; RST $08 leaves the nested body address on SP. Preserve the caller's
         ; threaded IP on the downward-growing IX control stack, load the new
         ; IP into BC, and resume through the cached dispatcher in IY.
-        dec ix                          ; $0008
-        ld (ix+0),b                     ; $000A
-        dec ix                          ; $000D
-        ld (ix+0),c                     ; $000F
-        pop bc                          ; $0012
-        jp (iy)                         ; $0013
+        dec ix
+        ld (ix+0),b
+        dec ix
+        ld (ix+0),c
+        pop bc
+        jp (iy)
 ; Cold-start hardware initialization: clear I/O, set video registers, install
 ; TERSE stacks, probe screen RAM and select diagnostic/normal context.
 COLD_START:
-        di                              ; $0015
-        im 0                            ; $0016
-        ld bc,$00f4                     ; $0018
+        di
+        im 0
+        ld bc,$00f4
 COLD_CLEAR_IO_PORT_LOOP:
-        out (c),b                       ; $001B
-        ld a,c                          ; $001D
-        sub $01                         ; $001E
-        ld c,a                          ; $0020
-        jp nc,COLD_CLEAR_IO_PORT_LOOP                     ; $0021
-        ld a,$01                        ; $0024
-        out (PORT_VIDEO_MODE),a         ; $0026
-        ld bc,$0015                     ; $0028
-        in a,(c)                        ; $002B
-        ld c,$14                        ; $002D
-        in a,(c)                        ; $002F
-        ld a,$f0                        ; $0031
-        out ($f8),a                     ; $0033
-        ld a,$40                        ; $0035
-        out ($f9),a                     ; $0037
-        ld a,$0f                        ; $0039
-        out ($fa),a                     ; $003B
-        ld a,$0f                        ; $003D
-        out ($fb),a                     ; $003F
-        ld a,$03                        ; $0041
-        out ($ff),a                     ; $0043
-        ld ix,TERSE_CONTROL_STACK_TOP   ; $0045
-        ld sp,TERSE_PARAMETER_STACK_TOP ; $0049
-        ld a,$a5                        ; $004C
-        ld c,$10                        ; $004E
-        ld hl,$e280                     ; $0050
+        out (c),b
+        ld a,c
+        sub $01
+        ld c,a
+        jp nc,COLD_CLEAR_IO_PORT_LOOP
+        ld a,$01
+        out (PORT_VIDEO_MODE),a
+        ld bc,$0015
+        in a,(c)
+        ld c,$14
+        in a,(c)
+        ld a,$f0
+        out ($f8),a
+        ld a,$40
+        out ($f9),a
+        ld a,$0f
+        out ($fa),a
+        ld a,$0f
+        out ($fb),a
+        ld a,$03
+        out ($ff),a
+        ld ix,TERSE_CONTROL_STACK_TOP
+        ld sp,TERSE_PARAMETER_STACK_TOP
+        ld a,$a5
+        ld c,$10
+        ld hl,$e280
 COLD_RAM_PROBE_RESTART:
-        ld de,$0000                     ; $0053
+        ld de,$0000
 COLD_RAM_PROBE:
-        in b,(c)                        ; $0056
-        ld (hl),a                       ; $0058
-        cp (hl)                         ; $0059
-        jr z,COLD_RAM_COMPLEMENT        ; $005A
-        dec e                           ; $005C
-        jp nz,COLD_RAM_PROBE            ; $005D
-        dec d                           ; $0060
-        jp nz,COLD_RAM_PROBE            ; $0061
-        jp SCREEN_CONTROL_1_FAILURE     ; $0064
+        in b,(c)
+        ld (hl),a
+        cp (hl)
+        jr z,COLD_RAM_COMPLEMENT
+        dec e
+        jp nz,COLD_RAM_PROBE
+        dec d
+        jp nz,COLD_RAM_PROBE
+        jp SCREEN_CONTROL_1_FAILURE
 COLD_RAM_COMPLEMENT:
-        cpl                             ; $0067
-        cp $a5                          ; $0068
-        jp nz,COLD_RAM_PROBE_RESTART                     ; $006A
+        cpl
+        cp $a5
+        jp nz,COLD_RAM_PROBE_RESTART
 ; Select self-test when the active-low cabinet service switch is asserted.
 CHECK_SERVICE_SWITCH:
-        in a,(PORT_INPUT_PRIMARY)       ; $006D
-        bit 2,a                         ; $006F
-        jp nz,SERVICE_THREAD_ENTRY      ; $0071
-        ld a,$20                        ; $0074
-        out (PORT_BANK_SELECT),a        ; $0076
-        jr CHECK_FIXED_ROM              ; $0078
+        in a,(PORT_INPUT_PRIMARY)
+        bit 2,a
+        jp nz,SERVICE_THREAD_ENTRY
+        ld a,$20
+        out (PORT_BANK_SELECT),a
+        jr CHECK_FIXED_ROM
 SCREEN_CONTROL_FAILURE:
-        ld c,$c0                        ; $007A
+        ld c,$c0
 SCREEN_CONTROL_LOCK:
-        ld de,$000f                     ; $007C
-        ld a,$07                        ; $007F
-        out (PORT_COLOR_REGISTER_4),a   ; $0081
-        ld a,$28                        ; $0083
-        out (PORT_VIDEO_COLOR),a        ; $0085
+        ld de,$000f
+        ld a,$07
+        out (PORT_COLOR_REGISTER_4),a
+        ld a,$28
+        out (PORT_VIDEO_COLOR),a
 SCREEN_FAILURE_STROBE_LOOP:
-        out (c),e                       ; $0087
-        out (c),d                       ; $0089
-        jr SCREEN_FAILURE_STROBE_LOOP                        ; $008B
+        out (c),e
+        out (c),d
+        jr SCREEN_FAILURE_STROBE_LOOP
 SCREEN_CONTROL_2_FAILURE:
-        ld c,$c2                        ; $008D
-        jr SCREEN_CONTROL_LOCK          ; $008F
+        ld c,$c2
+        jr SCREEN_CONTROL_LOCK
 SCREEN_CONTROL_1_FAILURE:
-        ld c,$c1                        ; $0091
-        jr SCREEN_CONTROL_LOCK          ; $0093
+        ld c,$c1
+        jr SCREEN_CONTROL_LOCK
 CHECK_BANKED_ROM:
-        ld bc,$4000                     ; $0095
-        jp CHECKSUM_SELECTED_ROM        ; $0098
+        ld bc,$4000
+        jp CHECKSUM_SELECTED_ROM
 CHECK_FIXED_ROM:
-        ld hl,$0000                     ; $009B
-        ld de,$0000                     ; $009E
-        xor a                           ; $00A1
+        ld hl,$0000
+        ld de,$0000
+        xor a
 SELECT_8K_CHECKSUM_LENGTH:
-        ld bc,$2000                     ; $00A2
+        ld bc,$2000
 ; Sum the selected ROM window and compare against the stored checksum;
 ; caller supplies bank selection and extent. Output: status through flags.
 CHECKSUM_SELECTED_ROM:
-        out (PORT_BANK_SELECT),a        ; $00A5
-        ld a,d                          ; $00A7
-        or a                            ; $00A8
-        push af                         ; $00A9
-        push de                         ; $00AA
-        ld de,$0000                     ; $00AB
+        out (PORT_BANK_SELECT),a
+        ld a,d
+        or a
+        push af
+        push de
+        ld de,$0000
 CHECKSUM_BYTE_LOOP:
-        ld a,(hl)                       ; $00AE
-        add a,e                         ; $00AF
-        ld e,a                          ; $00B0
-        ld a,$00                        ; $00B1
-        adc a,d                         ; $00B3
-        ld d,a                          ; $00B4
-        cpi                             ; $00B5
-        jp pe,CHECKSUM_BYTE_LOOP        ; $00B7
-        pop bc                          ; $00BA
-        ex de,hl                        ; $00BB
-        add hl,bc                       ; $00BC
-        inc hl                          ; $00BD
-        ld a,$20                        ; $00BE
-        out (PORT_BANK_SELECT),a        ; $00C0
-        ld a,d                          ; $00C2
-        cp $20                          ; $00C3
-        jp z,CHECKSUM_FINAL_SEGMENT                      ; $00C5
-        pop af                          ; $00C8
+        ld a,(hl)
+        add a,e
+        ld e,a
+        ld a,$00
+        adc a,d
+        ld d,a
+        cpi
+        jp pe,CHECKSUM_BYTE_LOOP
+        pop bc
+        ex de,hl
+        add hl,bc
+        inc hl
+        ld a,$20
+        out (PORT_BANK_SELECT),a
+        ld a,d
+        cp $20
+        jp z,CHECKSUM_FINAL_SEGMENT
+        pop af
 CHECKSUM_RETURN_TO_TERSE:
-        pop bc                          ; $00C9
-        push hl                         ; $00CA
-        jp (iy)                         ; $00CB
+        pop bc
+        push hl
+        jp (iy)
 CHECKSUM_FINAL_SEGMENT:
-        pop af                          ; $00CD
-        jr nz,CHECKSUM_RETURN_TO_TERSE                     ; $00CE
-        ld a,l                          ; $00D0
-        or a                            ; $00D1
-        jp nz,SCREEN_CONTROL_FAILURE    ; $00D2
+        pop af
+        jr nz,CHECKSUM_RETURN_TO_TERSE
+        ld a,l
+        or a
+        jp nz,SCREEN_CONTROL_FAILURE
 INITIALIZE_WORK_RAM:
-        ld a,$01                        ; $00D5
-        ld d,$09                        ; $00D7
+        ld a,$01
+        ld d,$09
 WORK_RAM_FILL_PASS:
-        ld bc,$0100                     ; $00D9
-        ld hl,$efff                     ; $00DC
+        ld bc,$0100
+        ld hl,$efff
 WORK_RAM_FILL_BYTE:
-        ld (hl),a                       ; $00DF
-        cpd                             ; $00E0
-        jp pe,WORK_RAM_FILL_BYTE        ; $00E2
-        rla                             ; $00E5
-        dec d                           ; $00E6
-        jr nz,WORK_RAM_FILL_PASS        ; $00E7
-        ld bc,INITIAL_THREAD_IP         ; $00E9
-        jp TERSE_INIT                   ; $00EC
+        ld (hl),a
+        cpd
+        jp pe,WORK_RAM_FILL_BYTE
+        rla
+        dec d
+        jr nz,WORK_RAM_FILL_PASS
+        ld bc,INITIAL_THREAD_IP
+        jp TERSE_INIT
 SERVICE_THREAD_ENTRY:
-        ld bc,SERVICE_THREAD_IP         ; $00EF
+        ld bc,SERVICE_THREAD_IP
 TERSE_INIT:
-        ld iy,TERSE_NEXT                ; $00F2
+        ld iy,TERSE_NEXT
 ; Interpreter inner loop: BC -> 16-bit execution token, jump through HL;
 ; IY caches this entry for native words and control words.
 TERSE_NEXT:
         ; Direct-threaded NEXT: fetch the little-endian execution token at BC,
         ; advance BC past it, and jump directly to the native implementation.
-        ld a,(bc)                       ; $00F6
-        inc bc                          ; $00F7
-        ld l,a                          ; $00F8
-        ld a,(bc)                       ; $00F9
-        inc bc                          ; $00FA
-        ld h,a                          ; $00FB
-        jp (hl)                         ; $00FC
+        ld a,(bc)
+        inc bc
+        ld l,a
+        ld a,(bc)
+        inc bc
+        ld h,a
+        jp (hl)
 _RETURN:
         ; Restore the caller's threaded IP and release its IX control cell.
-        ld c,(ix+0)                     ; $00FD
-        inc ix                          ; $0100
-        ld b,(ix+0)                     ; $0102
-        inc ix                          ; $0105
-        jp (iy)                         ; $0107
+        ld c,(ix+0)
+        inc ix
+        ld b,(ix+0)
+        inc ix
+        jp (iy)
 _LIT:
-        ld a,(bc)                       ; $0109
-        inc bc                          ; $010A
-        ld l,a                          ; $010B
-        ld a,(bc)                       ; $010C
-        inc bc                          ; $010D
-        ld h,a                          ; $010E
-        push hl                         ; $010F
-        jp (iy)                         ; $0110
+        ld a,(bc)
+        inc bc
+        ld l,a
+        ld a,(bc)
+        inc bc
+        ld h,a
+        push hl
+        jp (iy)
 _LITbyte:
-        ld a,(bc)                       ; $0112
-        inc bc                          ; $0113
-        ld l,a                          ; $0114
-        ld h,$00                        ; $0115
-        push hl                         ; $0117
-        jp (iy)                         ; $0118
+        ld a,(bc)
+        inc bc
+        ld l,a
+        ld h,$00
+        push hl
+        jp (iy)
 ; (index -- byte-address) Uses 16-bit inline base following the token.
 _BARRAY:
-        pop hl                          ; $011A
+        pop hl
 ARRAY_INLINE_BASE_FETCH:
-        ld a,(bc)                       ; $011B
-        inc bc                          ; $011C
-        ld e,a                          ; $011D
-        ld a,(bc)                       ; $011E
-        inc bc                          ; $011F
-        ld d,a                          ; $0120
-        add hl,de                       ; $0121
-        push hl                         ; $0122
-        jp (iy)                         ; $0123
+        ld a,(bc)
+        inc bc
+        ld e,a
+        ld a,(bc)
+        inc bc
+        ld d,a
+        add hl,de
+        push hl
+        jp (iy)
 ; (index -- word-address) Doubles index then uses BARRAY base fetch.
 _ARRAY:
-        pop hl                          ; $0125
-        add hl,hl                       ; $0126
-        jp ARRAY_INLINE_BASE_FETCH                        ; $0127
+        pop hl
+        add hl,hl
+        jp ARRAY_INLINE_BASE_FETCH
 _0:
-        ld hl,$0000                     ; $012A
-        push hl                         ; $012D
-        jp (iy)                         ; $012E
+        ld hl,$0000
+        push hl
+        jp (iy)
 _1:
-        ld hl,$0001                     ; $0130
-        push hl                         ; $0133
-        jp (iy)                         ; $0134
+        ld hl,$0001
+        push hl
+        jp (iy)
 _DUP:
-        pop hl                          ; $0136
-        push hl                         ; $0137
-        push hl                         ; $0138
-        jp (iy)                         ; $0139
+        pop hl
+        push hl
+        push hl
+        jp (iy)
 _2DUP:
-        pop hl                          ; $013B
-        pop de                          ; $013C
-        push de                         ; $013D
-        push hl                         ; $013E
-        push de                         ; $013F
-        push hl                         ; $0140
-        jp (iy)                         ; $0141
+        pop hl
+        pop de
+        push de
+        push hl
+        push de
+        push hl
+        jp (iy)
 _DROP:
-        pop hl                          ; $0143
-        jp (iy)                         ; $0144
+        pop hl
+        jp (iy)
 _SWAP:
-        pop hl                          ; $0146
-        pop de                          ; $0147
-        push hl                         ; $0148
-        push de                         ; $0149
-        jp (iy)                         ; $014A
+        pop hl
+        pop de
+        push hl
+        push de
+        jp (iy)
 _at:
-        pop hl                          ; $014C
-        ld e,(hl)                       ; $014D
-        inc hl                          ; $014E
-        ld d,(hl)                       ; $014F
-        push de                         ; $0150
-        jp (iy)                         ; $0151
+        pop hl
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        push de
+        jp (iy)
 _Bat:
-        pop hl                          ; $0153
-        ld e,(hl)                       ; $0154
-        ld d,$00                        ; $0155
-        push de                         ; $0157
-        jp (iy)                         ; $0158
+        pop hl
+        ld e,(hl)
+        ld d,$00
+        push de
+        jp (iy)
 _plus:
-        pop de                          ; $015A
-        pop hl                          ; $015B
-        add hl,de                       ; $015C
-        push hl                         ; $015D
-        jp (iy)                         ; $015E
+        pop de
+        pop hl
+        add hl,de
+        push hl
+        jp (iy)
 _minussign:
-        pop de                          ; $0160
-        pop hl                          ; $0161
+        pop de
+        pop hl
 L0162:
-        xor a                           ; $0162
-        sbc hl,de                       ; $0163
-        push hl                         ; $0165
-        jp (iy)                         ; $0166
+        xor a
+        sbc hl,de
+        push hl
+        jp (iy)
 _MINUS:
-        pop de                          ; $0168
+        pop de
 L0169:
-        ld hl,$0000                     ; $0169
-        jr L0162                        ; $016C
+        ld hl,$0000
+        jr L0162
 _COM:
-        pop de                          ; $016E
-        inc de                          ; $016F
-        jr L0169                        ; $0170
+        pop de
+        inc de
+        jr L0169
 and16:
-        ld a,e                          ; $0172
-        and l                           ; $0173
-        ld e,a                          ; $0174
-        ld a,d                          ; $0175
-        and h                           ; $0176
-        ld d,a                          ; $0177
-        ret                             ; $0178
+        ld a,e
+        and l
+        ld e,a
+        ld a,d
+        and h
+        ld d,a
+        ret
 _AND:
-        pop de                          ; $0179
-        pop hl                          ; $017A
-        call and16                      ; $017B
-        push de                         ; $017E
-        jp (iy)                         ; $017F
+        pop de
+        pop hl
+        call and16
+        push de
+        jp (iy)
 or16:
-        ld a,e                          ; $0181
-        or l                            ; $0182
-        ld e,a                          ; $0183
-        ld a,d                          ; $0184
-        or h                            ; $0185
-        ld d,a                          ; $0186
-        ret                             ; $0187
+        ld a,e
+        or l
+        ld e,a
+        ld a,d
+        or h
+        ld d,a
+        ret
 _OR:
-        pop de                          ; $0188
-        pop hl                          ; $0189
-        call or16                       ; $018A
-        push de                         ; $018D
-        jp (iy)                         ; $018E
+        pop de
+        pop hl
+        call or16
+        push de
+        jp (iy)
 _1minus:
-        pop hl                          ; $0190
-        dec hl                          ; $0191
-        push hl                         ; $0192
-        jp (iy)                         ; $0193
+        pop hl
+        dec hl
+        push hl
+        jp (iy)
 _1plus:
-        pop hl                          ; $0195
-        inc hl                          ; $0196
-        push hl                         ; $0197
-        jp (iy)                         ; $0198
+        pop hl
+        inc hl
+        push hl
+        jp (iy)
 _2plus:
-        pop hl                          ; $019A
-        inc hl                          ; $019B
-        inc hl                          ; $019C
-        push hl                         ; $019D
-        jp (iy)                         ; $019E
+        pop hl
+        inc hl
+        inc hl
+        push hl
+        jp (iy)
 _2minus:
-        pop hl                          ; $01A0
-        dec hl                          ; $01A1
-        dec hl                          ; $01A2
-        push hl                         ; $01A3
-        jp (iy)                         ; $01A4
+        pop hl
+        dec hl
+        dec hl
+        push hl
+        jp (iy)
 _2splat:
-        pop hl                          ; $01A6
-        add hl,hl                       ; $01A7
-        push hl                         ; $01A8
-        jp (iy)                         ; $01A9
+        pop hl
+        add hl,hl
+        push hl
+        jp (iy)
 _2slash:
-        pop hl                          ; $01AB
-        sra h                           ; $01AC
-        rr l                            ; $01AE
-        push hl                         ; $01B0
-        jp (iy)                         ; $01B1
+        pop hl
+        sra h
+        rr l
+        push hl
+        jp (iy)
 _ABS:
-        pop hl                          ; $01B3
-        bit 7,h                         ; $01B4
-        jp p,L01C0                      ; $01B6
-        ex de,hl                        ; $01B9
-        ld hl,$0000                     ; $01BA
-        xor a                           ; $01BD
-        sbc hl,de                       ; $01BE
+        pop hl
+        bit 7,h
+        jp p,L01C0
+        ex de,hl
+        ld hl,$0000
+        xor a
+        sbc hl,de
 L01C0:
-        push hl                         ; $01C0
-        jp (iy)                         ; $01C1
+        push hl
+        jp (iy)
 _Bat_inc7:
-        pop hl                          ; $01C3
-        ld a,(hl)                       ; $01C4
-        inc hl                          ; $01C5
-        push hl                         ; $01C6
-        ld l,a                          ; $01C7
-        res 7,l                         ; $01C8
-        ld h,$00                        ; $01CA
-        push hl                         ; $01CC
-        jp (iy)                         ; $01CD
+        pop hl
+        ld a,(hl)
+        inc hl
+        push hl
+        ld l,a
+        res 7,l
+        ld h,$00
+        push hl
+        jp (iy)
 _equal:
-        pop de                          ; $01CF
+        pop de
 L01D0:
-        pop hl                          ; $01D0
-        xor a                           ; $01D1
-        sbc hl,de                       ; $01D2
-        ld hl,$0000                     ; $01D4
-        jp nz,L01DB                     ; $01D7
-        inc hl                          ; $01DA
+        pop hl
+        xor a
+        sbc hl,de
+        ld hl,$0000
+        jp nz,L01DB
+        inc hl
 L01DB:
-        push hl                         ; $01DB
-        jp (iy)                         ; $01DC
+        push hl
+        jp (iy)
 _zeroequal:
-        ld de,$0000                     ; $01DE
-        jr L01D0                        ; $01E1
+        ld de,$0000
+        jr L01D0
 _NOT:
-        jr _zeroequal                   ; $01E3
+        jr _zeroequal
 _not_equal:
-        pop de                          ; $01E5
+        pop de
 L01E6:
-        pop hl                          ; $01E6
-        xor a                           ; $01E7
-        sbc hl,de                       ; $01E8
-        ld hl,$0000                     ; $01EA
-        jp z,L01F1                      ; $01ED
-        inc hl                          ; $01F0
+        pop hl
+        xor a
+        sbc hl,de
+        ld hl,$0000
+        jp z,L01F1
+        inc hl
 L01F1:
-        push hl                         ; $01F1
-        jp (iy)                         ; $01F2
+        push hl
+        jp (iy)
 _0notequal:
-        ld de,$0000                     ; $01F4
-        jr L01E6                        ; $01F7
+        ld de,$0000
+        jr L01E6
 _Uless:
-        pop de                          ; $01F9
-        pop hl                          ; $01FA
-        xor a                           ; $01FB
-        sbc hl,de                       ; $01FC
-        ld hl,$0000                     ; $01FE
-        jp nc,L0205                     ; $0201
-        inc hl                          ; $0204
+        pop de
+        pop hl
+        xor a
+        sbc hl,de
+        ld hl,$0000
+        jp nc,L0205
+        inc hl
 L0205:
-        push hl                         ; $0205
-        jp (iy)                         ; $0206
+        push hl
+        jp (iy)
 _less:
-        pop de                          ; $0208
+        pop de
 L0209:
-        pop hl                          ; $0209
+        pop hl
 L020A:
-        xor a                           ; $020A
-        sbc hl,de                       ; $020B
-        ld de,$0000                     ; $020D
-        push af                         ; $0210
-        pop hl                          ; $0211
-        ld a,l                          ; $0212
-        and $84                         ; $0213
-        jp pe,L0219                     ; $0215
-        inc de                          ; $0218
+        xor a
+        sbc hl,de
+        ld de,$0000
+        push af
+        pop hl
+        ld a,l
+        and $84
+        jp pe,L0219
+        inc de
 L0219:
-        push de                         ; $0219
-        jp (iy)                         ; $021A
+        push de
+        jp (iy)
 _gt:
-        pop hl                          ; $021C
+        pop hl
 L021D:
-        pop de                          ; $021D
-        jr L020A                        ; $021E
+        pop de
+        jr L020A
 _0less:
-        ld de,$0000                     ; $0220
-        jr L0209                        ; $0223
+        ld de,$0000
+        jr L0209
 _0gt:
-        ld hl,$0000                     ; $0225
-        jr L021D                        ; $0228
+        ld hl,$0000
+        jr L021D
 _gt_equal:
-        pop de                          ; $022A
+        pop de
 L022B:
-        pop hl                          ; $022B
+        pop hl
 L022C:
-        xor a                           ; $022C
-        sbc hl,de                       ; $022D
-        ld de,$0000                     ; $022F
-        push af                         ; $0232
-        pop hl                          ; $0233
-        ld a,l                          ; $0234
-        and $84                         ; $0235
-        jp po,L023B                     ; $0237
-        inc de                          ; $023A
+        xor a
+        sbc hl,de
+        ld de,$0000
+        push af
+        pop hl
+        ld a,l
+        and $84
+        jp po,L023B
+        inc de
 L023B:
-        push de                         ; $023B
-        jp (iy)                         ; $023C
+        push de
+        jp (iy)
 _0gtequal:
-        ld de,$0000                     ; $023E
-        jr L022B                        ; $0241
+        ld de,$0000
+        jr L022B
 _less_equal:
-        pop hl                          ; $0243
+        pop hl
 L0244:
-        pop de                          ; $0244
-        jr L022C                        ; $0245
+        pop de
+        jr L022C
 _0lessequal:
-        ld hl,$0000                     ; $0247
-        jr L0244                        ; $024A
+        ld hl,$0000
+        jr L0244
 _minusDUP:
-        pop hl                          ; $024C
-        push hl                         ; $024D
-        ld a,h                          ; $024E
-        or l                            ; $024F
-        jp z,L0254                      ; $0250
-        push hl                         ; $0253
+        pop hl
+        push hl
+        ld a,h
+        or l
+        jp z,L0254
+        push hl
 L0254:
-        jp (iy)                         ; $0254
+        jp (iy)
 _XOR:
-        pop de                          ; $0256
-        pop hl                          ; $0257
-        ld a,l                          ; $0258
-        xor e                           ; $0259
-        ld l,a                          ; $025A
-        ld a,h                          ; $025B
-        xor d                           ; $025C
-        ld h,a                          ; $025D
-        push hl                         ; $025E
-        jp (iy)                         ; $025F
+        pop de
+        pop hl
+        ld a,l
+        xor e
+        ld l,a
+        ld a,h
+        xor d
+        ld h,a
+        push hl
+        jp (iy)
 _BMOVE:
-        exx                             ; $0261
-        pop bc                          ; $0262
-        pop de                          ; $0263
-        pop hl                          ; $0264
-        ld a,b                          ; $0265
-        or c                            ; $0266
-        jp z,L026C                      ; $0267
-        ldir                            ; $026A
+        exx
+        pop bc
+        pop de
+        pop hl
+        ld a,b
+        or c
+        jp z,L026C
+        ldir
 L026C:
-        exx                             ; $026C
-        jp (iy)                         ; $026D
+        exx
+        jp (iy)
 _DO:
-        ld de,$fffa                     ; $026F
-        add ix,de                       ; $0272
-        pop hl                          ; $0274
-        pop de                          ; $0275
-        ld (ix+0),l                     ; $0276
-        ld (ix+1),h                     ; $0279
-        ld (ix+2),e                     ; $027C
-        ld (ix+3),d                     ; $027F
-        ld (ix+4),c                     ; $0282
-        ld (ix+5),b                     ; $0285
-        jp (iy)                         ; $0288
+        ld de,$fffa
+        add ix,de
+        pop hl
+        pop de
+        ld (ix+0),l
+        ld (ix+1),h
+        ld (ix+2),e
+        ld (ix+3),d
+        ld (ix+4),c
+        ld (ix+5),b
+        jp (iy)
 _LOOP:
-        ld l,(ix+0)                     ; $028A
-        ld h,(ix+1)                     ; $028D
-        inc hl                          ; $0290
-        ld (ix+0),l                     ; $0291
-        ld (ix+1),h                     ; $0294
-        ld e,(ix+2)                     ; $0297
-        ld d,(ix+3)                     ; $029A
-        xor a                           ; $029D
-        sbc hl,de                       ; $029E
-        push af                         ; $02A0
-        pop hl                          ; $02A1
-        ld a,l                          ; $02A2
-        and $84                         ; $02A3
-        jp po,L02B0                     ; $02A5
-        ld de,$0006                     ; $02A8
-        add ix,de                       ; $02AB
-        jp L02B6                        ; $02AD
+        ld l,(ix+0)
+        ld h,(ix+1)
+        inc hl
+        ld (ix+0),l
+        ld (ix+1),h
+        ld e,(ix+2)
+        ld d,(ix+3)
+        xor a
+        sbc hl,de
+        push af
+        pop hl
+        ld a,l
+        and $84
+        jp po,L02B0
+        ld de,$0006
+        add ix,de
+        jp L02B6
 L02B0:
-        ld c,(ix+4)                     ; $02B0
-        ld b,(ix+5)                     ; $02B3
+        ld c,(ix+4)
+        ld b,(ix+5)
 L02B6:
-        jp (iy)                         ; $02B6
+        jp (iy)
 _I:
-        ld l,(ix+0)                     ; $02B8
-        ld h,(ix+1)                     ; $02BB
-        push hl                         ; $02BE
-        jp (iy)                         ; $02BF
+        ld l,(ix+0)
+        ld h,(ix+1)
+        push hl
+        jp (iy)
 _J:
-        ld l,(ix+6)                     ; $02C1
-        ld h,(ix+7)                     ; $02C4
-        push hl                         ; $02C7
-        jp (iy)                         ; $02C8
+        ld l,(ix+6)
+        ld h,(ix+7)
+        push hl
+        jp (iy)
 _OVER:
-        pop hl                          ; $02CA
-        pop de                          ; $02CB
-        push de                         ; $02CC
-        push hl                         ; $02CD
-        push de                         ; $02CE
-        jp (iy)                         ; $02CF
+        pop hl
+        pop de
+        push de
+        push hl
+        push de
+        jp (iy)
 _SWAB:
-        pop hl                          ; $02D1
-        ld e,l                          ; $02D2
-        ld l,h                          ; $02D3
-        ld h,e                          ; $02D4
-        push hl                         ; $02D5
-        jp (iy)                         ; $02D6
+        pop hl
+        ld e,l
+        ld l,h
+        ld h,e
+        push hl
+        jp (iy)
 _OUTP:
-        exx                             ; $02D8
-        pop bc                          ; $02D9
-        pop hl                          ; $02DA
-        out (c),l                       ; $02DB
-        exx                             ; $02DD
-        jp (iy)                         ; $02DE
+        exx
+        pop bc
+        pop hl
+        out (c),l
+        exx
+        jp (iy)
 _INP:
-        exx                             ; $02E0
-        pop bc                          ; $02E1
-        in l,(c)                        ; $02E2
-        ld h,$00                        ; $02E4
-        push hl                         ; $02E6
-        exx                             ; $02E7
-        jp (iy)                         ; $02E8
+        exx
+        pop bc
+        in l,(c)
+        ld h,$00
+        push hl
+        exx
+        jp (iy)
 _ROT:
-        pop de                          ; $02EA
-        pop hl                          ; $02EB
-        ex (sp),hl                      ; $02EC
-        push de                         ; $02ED
-        push hl                         ; $02EE
-        jp (iy)                         ; $02EF
+        pop de
+        pop hl
+        ex (sp),hl
+        push de
+        push hl
+        jp (iy)
 _PICK:
-        pop hl                          ; $02F1
-        dec hl                          ; $02F2
-        add hl,hl                       ; $02F3
-        add hl,sp                       ; $02F4
-        ld e,(hl)                       ; $02F5
-        inc hl                          ; $02F6
-        ld d,(hl)                       ; $02F7
-        push de                         ; $02F8
-        jp (iy)                         ; $02F9
+        pop hl
+        dec hl
+        add hl,hl
+        add hl,sp
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        push de
+        jp (iy)
 _2DROP:
-        pop hl                          ; $02FB
-        pop hl                          ; $02FC
-        jp (iy)                         ; $02FD
+        pop hl
+        pop hl
+        jp (iy)
 _star:
-        exx                             ; $02FF
-        pop de                          ; $0300
-        pop bc                          ; $0301
-        ld hl,$0000                     ; $0302
+        exx
+        pop de
+        pop bc
+        ld hl,$0000
 L0305:
-        srl b                           ; $0305
-        rr c                            ; $0307
-        jp nc,L030D                     ; $0309
-        add hl,de                       ; $030C
+        srl b
+        rr c
+        jp nc,L030D
+        add hl,de
 L030D:
-        ld a,b                          ; $030D
-        or c                            ; $030E
-        jp z,L0319                      ; $030F
-        sla e                           ; $0312
-        rl d                            ; $0314
-        jp L0305                        ; $0316
+        ld a,b
+        or c
+        jp z,L0319
+        sla e
+        rl d
+        jp L0305
 L0319:
-        push hl                         ; $0319
-        exx                             ; $031A
-        jp (iy)                         ; $031B
+        push hl
+        exx
+        jp (iy)
 divmod16:
-        ld a,b                          ; $031D
-        xor h                           ; $031E
-        push af                         ; $031F
-        xor h                           ; $0320
-        bit 7,a                         ; $0321
-        jp z,L032D                      ; $0323
-        ld a,b                          ; $0326
-        cpl                             ; $0327
-        ld b,a                          ; $0328
-        ld a,c                          ; $0329
-        cpl                             ; $032A
-        ld c,a                          ; $032B
-        inc bc                          ; $032C
+        ld a,b
+        xor h
+        push af
+        xor h
+        bit 7,a
+        jp z,L032D
+        ld a,b
+        cpl
+        ld b,a
+        ld a,c
+        cpl
+        ld c,a
+        inc bc
 L032D:
-        bit 7,h                         ; $032D
-        jp z,L0339                      ; $032F
-        ld a,h                          ; $0332
-        cpl                             ; $0333
-        ld h,a                          ; $0334
-        ld a,l                          ; $0335
-        cpl                             ; $0336
-        ld l,a                          ; $0337
-        inc hl                          ; $0338
+        bit 7,h
+        jp z,L0339
+        ld a,h
+        cpl
+        ld h,a
+        ld a,l
+        cpl
+        ld l,a
+        inc hl
 L0339:
-        ld a,$01                        ; $0339
-        ld de,$0000                     ; $033B
+        ld a,$01
+        ld de,$0000
 L033E:
-        bit 7,b                         ; $033E
-        jp nz,L034B                     ; $0340
-        sla c                           ; $0343
-        rl b                            ; $0345
-        inc a                           ; $0347
-        jp L033E                        ; $0348
+        bit 7,b
+        jp nz,L034B
+        sla c
+        rl b
+        inc a
+        jp L033E
 L034B:
-        or a                            ; $034B
-        sbc hl,bc                       ; $034C
-        jp nc,L0353                     ; $034E
-        add hl,bc                       ; $0351
-        dec de                          ; $0352
+        or a
+        sbc hl,bc
+        jp nc,L0353
+        add hl,bc
+        dec de
 L0353:
-        inc de                          ; $0353
-        dec a                           ; $0354
-        jp z,L0363                      ; $0355
-        sla e                           ; $0358
-        rl d                            ; $035A
-        srl b                           ; $035C
-        rr c                            ; $035E
-        jp L034B                        ; $0360
+        inc de
+        dec a
+        jp z,L0363
+        sla e
+        rl d
+        srl b
+        rr c
+        jp L034B
 L0363:
-        pop af                          ; $0363
-        bit 7,a                         ; $0364
-        jp z,L0377                      ; $0366
-        ld a,h                          ; $0369
-        cpl                             ; $036A
-        ld h,a                          ; $036B
-        ld a,l                          ; $036C
-        cpl                             ; $036D
-        ld l,a                          ; $036E
-        inc hl                          ; $036F
-        ld a,d                          ; $0370
-        cpl                             ; $0371
-        ld d,a                          ; $0372
-        ld a,e                          ; $0373
-        cpl                             ; $0374
-        ld e,a                          ; $0375
-        inc de                          ; $0376
+        pop af
+        bit 7,a
+        jp z,L0377
+        ld a,h
+        cpl
+        ld h,a
+        ld a,l
+        cpl
+        ld l,a
+        inc hl
+        ld a,d
+        cpl
+        ld d,a
+        ld a,e
+        cpl
+        ld e,a
+        inc de
 L0377:
-        ret                             ; $0377
+        ret
 _slashMOD:
-        exx                             ; $0378
-        pop bc                          ; $0379
-        pop hl                          ; $037A
-        call divmod16                   ; $037B
-        push hl                         ; $037E
-        push de                         ; $037F
-        exx                             ; $0380
-        jp (iy)                         ; $0381
+        exx
+        pop bc
+        pop hl
+        call divmod16
+        push hl
+        push de
+        exx
+        jp (iy)
 _MOD:
-        exx                             ; $0383
-        pop bc                          ; $0384
-        pop hl                          ; $0385
-        call divmod16                   ; $0386
-        push hl                         ; $0389
-        exx                             ; $038A
-        jp (iy)                         ; $038B
+        exx
+        pop bc
+        pop hl
+        call divmod16
+        push hl
+        exx
+        jp (iy)
 _slash:
-        exx                             ; $038D
-        pop bc                          ; $038E
-        pop hl                          ; $038F
-        call divmod16                   ; $0390
-        push de                         ; $0393
-        exx                             ; $0394
-        jp (iy)                         ; $0395
+        exx
+        pop bc
+        pop hl
+        call divmod16
+        push de
+        exx
+        jp (iy)
 _plusLOOP:
-        pop hl                          ; $0397
-        ld a,h                          ; $0398
-        ld e,(ix+0)                     ; $0399
-        ld d,(ix+1)                     ; $039C
-        add hl,de                       ; $039F
-        ld (ix+0),l                     ; $03A0
-        ld (ix+1),h                     ; $03A3
-        ld e,(ix+2)                     ; $03A6
-        ld d,(ix+3)                     ; $03A9
-        or a                            ; $03AC
-        sbc hl,de                       ; $03AD
-        push af                         ; $03AF
-        pop hl                          ; $03B0
-        bit 7,a                         ; $03B1
-        ld a,l                          ; $03B3
-        jp z,L03CD                      ; $03B4
-        and $84                         ; $03B7
-        jp pe,L03C4                     ; $03B9
-        ld de,$0006                     ; $03BC
-        add ix,de                       ; $03BF
-        jp L03CA                        ; $03C1
+        pop hl
+        ld a,h
+        ld e,(ix+0)
+        ld d,(ix+1)
+        add hl,de
+        ld (ix+0),l
+        ld (ix+1),h
+        ld e,(ix+2)
+        ld d,(ix+3)
+        or a
+        sbc hl,de
+        push af
+        pop hl
+        bit 7,a
+        ld a,l
+        jp z,L03CD
+        and $84
+        jp pe,L03C4
+        ld de,$0006
+        add ix,de
+        jp L03CA
 L03C4:
-        ld c,(ix+4)                     ; $03C4
-        ld b,(ix+5)                     ; $03C7
+        ld c,(ix+4)
+        ld b,(ix+5)
 L03CA:
-        jp L03E0                        ; $03CA
+        jp L03E0
 L03CD:
-        and $84                         ; $03CD
-        jp po,L03DA                     ; $03CF
-        ld de,$0006                     ; $03D2
-        add ix,de                       ; $03D5
-        jp L03E0                        ; $03D7
+        and $84
+        jp po,L03DA
+        ld de,$0006
+        add ix,de
+        jp L03E0
 L03DA:
-        ld c,(ix+4)                     ; $03DA
-        ld b,(ix+5)                     ; $03DD
+        ld c,(ix+4)
+        ld b,(ix+5)
 L03E0:
-        jp (iy)                         ; $03E0
+        jp (iy)
 _BRANCH:
-        ld a,(bc)                       ; $03E2
-        ld e,a                          ; $03E3
-        inc bc                          ; $03E4
-        ld a,(bc)                       ; $03E5
-        ld b,a                          ; $03E6
-        ld c,e                          ; $03E7
-        jp (iy)                         ; $03E8
+        ld a,(bc)
+        ld e,a
+        inc bc
+        ld a,(bc)
+        ld b,a
+        ld c,e
+        jp (iy)
 _0BRANCH:
-        pop hl                          ; $03EA
-        ld a,h                          ; $03EB
-        or l                            ; $03EC
-        jp z,branch_true                ; $03ED
-        inc bc                          ; $03F0
-        inc bc                          ; $03F1
-        jp (iy)                         ; $03F2
+        pop hl
+        ld a,h
+        or l
+        jp z,branch_true
+        inc bc
+        inc bc
+        jp (iy)
 branch_true:
-        jp _BRANCH                      ; $03F4
+        jp _BRANCH
 _LEAVE:
-        ld a,(ix+0)                     ; $03F7
-        ld (ix+2),a                     ; $03FA
-        ld a,(ix+1)                     ; $03FD
-        ld (ix+3),a                     ; $0400
-        jp (iy)                         ; $0403
+        ld a,(ix+0)
+        ld (ix+2),a
+        ld a,(ix+1)
+        ld (ix+3),a
+        jp (iy)
 _Aquote:
-        push bc                         ; $0405
-        ld a,(bc)                       ; $0406
-        inc bc                          ; $0407
-        ld l,a                          ; $0408
-        ld h,$00                        ; $0409
-        add hl,bc                       ; $040B
-        ld b,h                          ; $040C
-        ld c,l                          ; $040D
-        jp (iy)                         ; $040E
+        push bc
+        ld a,(bc)
+        inc bc
+        ld l,a
+        ld h,$00
+        add hl,bc
+        ld b,h
+        ld c,l
+        jp (iy)
 _OF:
-        pop hl                          ; $0410
-        pop de                          ; $0411
-        or a                            ; $0412
-        sbc hl,de                       ; $0413
-        jp nz,of_false                  ; $0415
-        inc bc                          ; $0418
-        inc bc                          ; $0419
-        jp (iy)                         ; $041A
+        pop hl
+        pop de
+        or a
+        sbc hl,de
+        jp nz,of_false
+        inc bc
+        inc bc
+        jp (iy)
 of_false:
-        ld a,(bc)                       ; $041C
-        ld l,a                          ; $041D
-        inc bc                          ; $041E
-        ld a,(bc)                       ; $041F
-        ld b,a                          ; $0420
-        ld c,l                          ; $0421
-        push de                         ; $0422
-        jp (iy)                         ; $0423
+        ld a,(bc)
+        ld l,a
+        inc bc
+        ld a,(bc)
+        ld b,a
+        ld c,l
+        push de
+        jp (iy)
 _MAX:
-        exx                             ; $0425
-        pop bc                          ; $0426
-        pop de                          ; $0427
-        ld l,c                          ; $0428
-        ld h,b                          ; $0429
-        or a                            ; $042A
-        sbc hl,de                       ; $042B
-        jp nc,L0432                     ; $042D
-        ld e,c                          ; $0430
-        ld d,b                          ; $0431
+        exx
+        pop bc
+        pop de
+        ld l,c
+        ld h,b
+        or a
+        sbc hl,de
+        jp nc,L0432
+        ld e,c
+        ld d,b
 L0432:
-        push de                         ; $0432
-        exx                             ; $0433
-        jp (iy)                         ; $0434
+        push de
+        exx
+        jp (iy)
 _CASES:
-        ld a,(bc)                       ; $0436
-        ld e,a                          ; $0437
-        inc bc                          ; $0438
-        ld a,(bc)                       ; $0439
-        ld d,a                          ; $043A
-        inc bc                          ; $043B
-        pop hl                          ; $043C
-        sla l                           ; $043D
-        rl h                            ; $043F
-        add hl,bc                       ; $0441
-        ld b,d                          ; $0442
-        ld c,e                          ; $0443
-        ex de,hl                        ; $0444
-        or a                            ; $0445
-        sbc hl,de                       ; $0446
-        jp c,L0454                      ; $0448
-        jp z,L0454                      ; $044B
-        ld a,(de)                       ; $044E
-        ld l,a                          ; $044F
-        inc de                          ; $0450
-        ld a,(de)                       ; $0451
-        ld h,a                          ; $0452
-        jp (hl)                         ; $0453
+        ld a,(bc)
+        ld e,a
+        inc bc
+        ld a,(bc)
+        ld d,a
+        inc bc
+        pop hl
+        sla l
+        rl h
+        add hl,bc
+        ld b,d
+        ld c,e
+        ex de,hl
+        or a
+        sbc hl,de
+        jp c,L0454
+        jp z,L0454
+        ld a,(de)
+        ld l,a
+        inc de
+        ld a,(de)
+        ld h,a
+        jp (hl)
 L0454:
-        jp (iy)                         ; $0454
+        jp (iy)
 frame_open:
-        ld hl,(TERSE_FRAME_POINTER)     ; $0456
-        push hl                         ; $0459
-        ld (TERSE_FRAME_POINTER),sp     ; $045A
-        ld hl,(TERSE_FRAME_POINTER)     ; $045E
-        add hl,de                       ; $0461
-        ld sp,hl                        ; $0462
-        jp (iy)                         ; $0463
+        ld hl,(TERSE_FRAME_POINTER)
+        push hl
+        ld (TERSE_FRAME_POINTER),sp
+        ld hl,(TERSE_FRAME_POINTER)
+        add hl,de
+        ld sp,hl
+        jp (iy)
 _0lessFRAME:
-        ld hl,(TERSE_FRAME_POINTER)     ; $0465
-        push hl                         ; $0468
-        ld (TERSE_FRAME_POINTER),sp     ; $0469
-        jp (iy)                         ; $046D
+        ld hl,(TERSE_FRAME_POINTER)
+        push hl
+        ld (TERSE_FRAME_POINTER),sp
+        jp (iy)
 _1lessFRAME:
-        ld de,$fffe                     ; $046F
-        jr frame_open                   ; $0472
+        ld de,$fffe
+        jr frame_open
 _2lessFRAME:
-        ld de,$fffc                     ; $0474
-        jr frame_open                   ; $0477
+        ld de,$fffc
+        jr frame_open
 frame_close:
-        ld sp,(TERSE_FRAME_POINTER)     ; $0479
-        pop hl                          ; $047D
-        ld (TERSE_FRAME_POINTER),hl     ; $047E
-        ex de,hl                        ; $0481
-        add hl,sp                       ; $0482
-        ld sp,hl                        ; $0483
-        jp (iy)                         ; $0484
+        ld sp,(TERSE_FRAME_POINTER)
+        pop hl
+        ld (TERSE_FRAME_POINTER),hl
+        ex de,hl
+        add hl,sp
+        ld sp,hl
+        jp (iy)
 _0FRAMEgt:
-        ld de,$0000                     ; $0486
-        jr frame_close                  ; $0489
+        ld de,$0000
+        jr frame_close
 _1FRAMEgt:
-        ld de,$0002                     ; $048B
-        jr frame_close                  ; $048E
+        ld de,$0002
+        jr frame_close
 _2FRAMEgt:
-        ld de,$0004                     ; $0490
-        jr frame_close                  ; $0493
+        ld de,$0004
+        jr frame_close
 frame_addr:
-        ld hl,(TERSE_FRAME_POINTER)     ; $0495
-        add hl,de                       ; $0498
-        push hl                         ; $0499
-        jp (iy)                         ; $049A
+        ld hl,(TERSE_FRAME_POINTER)
+        add hl,de
+        push hl
+        jp (iy)
 _1PARAM:
-        ld de,$0002                     ; $049C
-        jp frame_addr                   ; $049F
+        ld de,$0002
+        jp frame_addr
 _2PARAM:
-        ld de,$0004                     ; $04A2
-        jp frame_addr                   ; $04A5
+        ld de,$0004
+        jp frame_addr
 _3PARAM:
-        ld de,$0006                     ; $04A8
-        jr frame_addr                   ; $04AB
+        ld de,$0006
+        jr frame_addr
 _1LOCAL:
-        ld de,$fffe                     ; $04AD
-        jr frame_addr                   ; $04B0
+        ld de,$fffe
+        jr frame_addr
 _2LOCAL:
-        ld de,$fffc                     ; $04B2
-        jr frame_addr                   ; $04B5
+        ld de,$fffc
+        jr frame_addr
 frame_fetch:
-        ld hl,(TERSE_FRAME_POINTER)     ; $04B7
-        add hl,de                       ; $04BA
-        ld e,(hl)                       ; $04BB
-        inc hl                          ; $04BC
-        ld d,(hl)                       ; $04BD
-        push de                         ; $04BE
-        jp (iy)                         ; $04BF
+        ld hl,(TERSE_FRAME_POINTER)
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        push de
+        jp (iy)
 _1LOCALat:
-        ld de,$fffe                     ; $04C1
-        jr frame_fetch                  ; $04C4
+        ld de,$fffe
+        jr frame_fetch
 _2LOCALat:
-        ld de,$fffc                     ; $04C6
-        jr frame_fetch                  ; $04C9
+        ld de,$fffc
+        jr frame_fetch
 _3PARAMat:
-        ld de,$0006                     ; $04CB
-        jr frame_fetch                  ; $04CE
+        ld de,$0006
+        jr frame_fetch
 _1PARAMat:
-        ld de,$0002                     ; $04D0
-        jp frame_fetch                  ; $04D3
+        ld de,$0002
+        jp frame_fetch
 _2PARAMat:
-        ld de,$0004                     ; $04D6
-        jp frame_fetch                  ; $04D9
+        ld de,$0004
+        jp frame_fetch
 protected_addr:
-        push de                         ; $04DC
-        ex de,hl                        ; $04DD
-        ld hl,$e200                     ; $04DE
-        or a                            ; $04E1
-        sbc hl,de                       ; $04E2
-        ex de,hl                        ; $04E4
-        pop de                          ; $04E5
-        ret                             ; $04E6
+        push de
+        ex de,hl
+        ld hl,$e200
+        or a
+        sbc hl,de
+        ex de,hl
+        pop de
+        ret
 protected_page:
-        push de                         ; $04E7
-        or a                            ; $04E8
-        ld de,$00ff                     ; $04E9
-        sbc hl,de                       ; $04EC
-        pop de                          ; $04EE
-        ret                             ; $04EF
+        push de
+        or a
+        ld de,$00ff
+        sbc hl,de
+        pop de
+        ret
 protected_store:
-        di                              ; $04F0
-        ld a,$a5                        ; $04F1
-        out (PORT_NVRAM_WRITE_CONTROL),a; $04F3
-        ld (hl),e                       ; $04F5
-        inc hl                          ; $04F6
-        out (PORT_NVRAM_WRITE_CONTROL),a; $04F7
-        ld (hl),d                       ; $04F9
-        ret                             ; $04FA
+        di
+        ld a,$a5
+        out (PORT_NVRAM_WRITE_CONTROL),a
+        ld (hl),e
+        inc hl
+        out (PORT_NVRAM_WRITE_CONTROL),a
+        ld (hl),d
+        ret
 protected_bstore:
-        di                              ; $04FB
-        ld a,$a5                        ; $04FC
-        out (PORT_NVRAM_WRITE_CONTROL),a; $04FE
-        ld (hl),e                       ; $0500
-        ret                             ; $0501
+        di
+        ld a,$a5
+        out (PORT_NVRAM_WRITE_CONTROL),a
+        ld (hl),e
+        ret
 store_word:
-        call protected_addr             ; $0502
-        jp c,L0517                      ; $0505
-        push hl                         ; $0508
-        call protected_store            ; $0509
-        dec hl                          ; $050C
-        call protected_page             ; $050D
-        call protected_store            ; $0510
-        pop hl                          ; $0513
-        jp L051B                        ; $0514
+        call protected_addr
+        jp c,L0517
+        push hl
+        call protected_store
+        dec hl
+        call protected_page
+        call protected_store
+        pop hl
+        jp L051B
 L0517:
-        ld (hl),e                       ; $0517
-        inc hl                          ; $0518
-        ld (hl),d                       ; $0519
-        dec hl                          ; $051A
+        ld (hl),e
+        inc hl
+        ld (hl),d
+        dec hl
 L051B:
-        ret                             ; $051B
+        ret
 store_byte:
-        call protected_addr             ; $051C
-        jp c,L0530                      ; $051F
-        push hl                         ; $0522
-        call protected_bstore           ; $0523
-        call protected_page             ; $0526
-        call protected_bstore           ; $0529
-        pop hl                          ; $052C
-        jp L0531                        ; $052D
+        call protected_addr
+        jp c,L0530
+        push hl
+        call protected_bstore
+        call protected_page
+        call protected_bstore
+        pop hl
+        jp L0531
 L0530:
-        ld (hl),e                       ; $0530
+        ld (hl),e
 L0531:
-        ret                             ; $0531
+        ret
 _SBbang:
-        pop hl                          ; $0532
-        pop de                          ; $0533
+        pop hl
+        pop de
 L0534:
-        call store_byte                 ; $0534
-        ei                              ; $0537
-        jp (iy)                         ; $0538
+        call store_byte
+        ei
+        jp (iy)
 _BONE:
-        pop hl                          ; $053A
-        ld e,$01                        ; $053B
-        jr L0534                        ; $053D
+        pop hl
+        ld e,$01
+        jr L0534
 _BZERO:
-        pop hl                          ; $053F
-        ld e,$00                        ; $0540
-        jr L0534                        ; $0542
+        pop hl
+        ld e,$00
+        jr L0534
 _1minusBbang:
-        pop hl                          ; $0544
-        ld e,(hl)                       ; $0545
-        dec e                           ; $0546
-        jr L0534                        ; $0547
+        pop hl
+        ld e,(hl)
+        dec e
+        jr L0534
 _1plusBbang:
-        pop hl                          ; $0549
-        ld e,(hl)                       ; $054A
-        inc e                           ; $054B
-        jr L0534                        ; $054C
+        pop hl
+        ld e,(hl)
+        inc e
+        jr L0534
 _plusBbang:
-        pop hl                          ; $054E
-        ld a,(hl)                       ; $054F
-        pop de                          ; $0550
-        add a,e                         ; $0551
-        ld e,a                          ; $0552
-        jr L0534                        ; $0553
+        pop hl
+        ld a,(hl)
+        pop de
+        add a,e
+        ld e,a
+        jr L0534
 _minusBbang:
-        pop hl                          ; $0555
-        ld a,(hl)                       ; $0556
-        pop de                          ; $0557
-        sub e                           ; $0558
-        ld e,a                          ; $0559
-        jr L0534                        ; $055A
+        pop hl
+        ld a,(hl)
+        pop de
+        sub e
+        ld e,a
+        jr L0534
 _Bbang:
-        pop de                          ; $055C
-        pop hl                          ; $055D
-        jp L0534                        ; $055E
+        pop de
+        pop hl
+        jp L0534
 _bang:
-        pop hl                          ; $0561
-        pop de                          ; $0562
+        pop hl
+        pop de
 L0563:
-        call store_word                 ; $0563
-        ei                              ; $0566
-        jp (iy)                         ; $0567
+        call store_word
+        ei
+        jp (iy)
 _ZERO:
-        pop hl                          ; $0569
-        ld de,$0000                     ; $056A
-        jr L0563                        ; $056D
+        pop hl
+        ld de,$0000
+        jr L0563
 _ONE:
-        pop hl                          ; $056F
-        ld de,$0001                     ; $0570
-        jr L0563                        ; $0573
+        pop hl
+        ld de,$0001
+        jr L0563
 _1minusbang:
-        pop hl                          ; $0575
-        ld e,(hl)                       ; $0576
-        inc hl                          ; $0577
-        ld d,(hl)                       ; $0578
-        dec hl                          ; $0579
-        dec de                          ; $057A
-        jr L0563                        ; $057B
+        pop hl
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        dec hl
+        dec de
+        jr L0563
 _plusbang:
-        pop hl                          ; $057D
-        ld e,(hl)                       ; $057E
-        inc hl                          ; $057F
-        ld d,(hl)                       ; $0580
-        dec hl                          ; $0581
-        ex (sp),hl                      ; $0582
-        add hl,de                       ; $0583
-        ex de,hl                        ; $0584
-        pop hl                          ; $0585
-        jr L0563                        ; $0586
+        pop hl
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        dec hl
+        ex (sp),hl
+        add hl,de
+        ex de,hl
+        pop hl
+        jr L0563
 _1plusbang:
-        pop hl                          ; $0588
-        ld e,(hl)                       ; $0589
-        inc hl                          ; $058A
-        ld d,(hl)                       ; $058B
-        dec hl                          ; $058C
-        inc de                          ; $058D
-        jr L0563                        ; $058E
+        pop hl
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        dec hl
+        inc de
+        jr L0563
 _minusbang:
-        pop hl                          ; $0590
-        ld e,(hl)                       ; $0591
-        inc hl                          ; $0592
-        ld d,(hl)                       ; $0593
-        dec hl                          ; $0594
-        ex (sp),hl                      ; $0595
-        ex de,hl                        ; $0596
-        or a                            ; $0597
-        sbc hl,de                       ; $0598
-        ex de,hl                        ; $059A
-        pop hl                          ; $059B
-        jr L0563                        ; $059C
+        pop hl
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        dec hl
+        ex (sp),hl
+        ex de,hl
+        or a
+        sbc hl,de
+        ex de,hl
+        pop hl
+        jr L0563
 _Sbang:
-        pop de                          ; $059E
-        pop hl                          ; $059F
-        jp L0563                        ; $05A0
+        pop de
+        pop hl
+        jp L0563
 _MOVE:
-        exx                             ; $05A3
-        pop bc                          ; $05A4
-        pop hl                          ; $05A5
-        pop de                          ; $05A6
+        exx
+        pop bc
+        pop hl
+        pop de
 L05A7:
-        ld a,(de)                       ; $05A7
-        inc de                          ; $05A8
-        push de                         ; $05A9
-        ld e,a                          ; $05AA
-        call store_byte                 ; $05AB
-        pop de                          ; $05AE
-        cpi                             ; $05AF
-        jp pe,L05A7                     ; $05B1
-        exx                             ; $05B4
-        ei                              ; $05B5
-        jp (iy)                         ; $05B6
-        db      $10,$27,$E8,$03,$64,$00,$0A,$00,$01,$00                         ; $05B8
+        ld a,(de)
+        inc de
+        push de
+        ld e,a
+        call store_byte
+        pop de
+        cpi
+        jp pe,L05A7
+        exx
+        ei
+        jp (iy)
+        db      $10,$27,$E8,$03,$64,$00,$0A,$00,$01,$00
 nvram_page:
-        push de                         ; $05C2
-        or a                            ; $05C3
-        ld de,$00ff                     ; $05C4
-        sbc hl,de                       ; $05C7
-        pop de                          ; $05C9
-        ret                             ; $05CA
+        push de
+        or a
+        ld de,$00ff
+        sbc hl,de
+        pop de
+        ret
 nvram_store:
-        di                              ; $05CB
-        ld a,$a5                        ; $05CC
-        out (PORT_NVRAM_WRITE_CONTROL),a; $05CE
-        ld (hl),e                       ; $05D0
-        inc hl                          ; $05D1
-        out (PORT_NVRAM_WRITE_CONTROL),a; $05D2
-        ld (hl),d                       ; $05D4
-        ret                             ; $05D5
+        di
+        ld a,$a5
+        out (PORT_NVRAM_WRITE_CONTROL),a
+        ld (hl),e
+        inc hl
+        out (PORT_NVRAM_WRITE_CONTROL),a
+        ld (hl),d
+        ret
 nvram_bstore:
-        di                              ; $05D6
-        ld a,$a5                        ; $05D7
-        out (PORT_NVRAM_WRITE_CONTROL),a; $05D9
-        ld (hl),e                       ; $05DB
-        ret                             ; $05DC
+        di
+        ld a,$a5
+        out (PORT_NVRAM_WRITE_CONTROL),a
+        ld (hl),e
+        ret
 nvram_store_word:
-        push hl                         ; $05DD
-        call nvram_store                ; $05DE
-        dec hl                          ; $05E1
-        call nvram_page                 ; $05E2
-        call nvram_store                ; $05E5
-        pop hl                          ; $05E8
-        ret                             ; $05E9
+        push hl
+        call nvram_store
+        dec hl
+        call nvram_page
+        call nvram_store
+        pop hl
+        ret
 nvram_store_byte:
-        push hl                         ; $05EA
-        call nvram_bstore               ; $05EB
-        call nvram_page                 ; $05EE
-        call nvram_bstore               ; $05F1
-        pop hl                          ; $05F4
-        ret                             ; $05F5
+        push hl
+        call nvram_bstore
+        call nvram_page
+        call nvram_bstore
+        pop hl
+        ret
 READ_DIP_CONFIGURATION:
-        in a,(PORT_INPUT_DIP)           ; $05F6
-        ld e,a                          ; $05F8
-        ld hl,$e1d4                     ; $05F9
-        call nvram_store_byte           ; $05FC
-        ld hl,$e14e                     ; $05FF
-        ld de,$f00f                     ; $0602
-        call nvram_store_word           ; $0605
-        ld hl,$e14c                     ; $0608
-        ld de,$a55a                     ; $060B
-        call nvram_store_word           ; $060E
-        ld hl,$e1f6                     ; $0611
-        ld de,$0100                     ; $0614
-        call nvram_store_word           ; $0617
-        ld hl,$e1f4                     ; $061A
-        ld de,$0100                     ; $061D
-        call nvram_store_word           ; $0620
-        ld hl,$e1fb                     ; $0623
-        ld e,$01                        ; $0626
-        call nvram_store_byte           ; $0628
-        ld hl,$e1fa                     ; $062B
-        ld e,$01                        ; $062E
-        call nvram_store_byte           ; $0630
-        ld hl,$e1f9                     ; $0633
-        ld e,$01                        ; $0636
-        call nvram_store_byte           ; $0638
-        ld hl,$e1f8                     ; $063B
-        ld e,$01                        ; $063E
-        call nvram_store_byte           ; $0640
-        ld hl,$e1f2                     ; $0643
-        ld e,$03                        ; $0646
-        call nvram_store_byte           ; $0648
-        ld hl,$e1f1                     ; $064B
-        ld e,$03                        ; $064E
-        call nvram_store_byte           ; $0650
-        ld hl,$e1f3                     ; $0653
-        ld e,$03                        ; $0656
-        call nvram_store_byte           ; $0658
-        ld hl,$e1f0                     ; $065B
-        ld e,$00                        ; $065E
-        call nvram_store_byte           ; $0660
-        ld hl,$e1ef                     ; $0663
-        ld e,$00                        ; $0666
-        call nvram_store_byte           ; $0668
-        ld hl,$e1ee                     ; $066B
-        ld e,$03                        ; $066E
-        jp nvram_store_byte             ; $0670
+        in a,(PORT_INPUT_DIP)
+        ld e,a
+        ld hl,$e1d4
+        call nvram_store_byte
+        ld hl,$e14e
+        ld de,$f00f
+        call nvram_store_word
+        ld hl,$e14c
+        ld de,$a55a
+        call nvram_store_word
+        ld hl,$e1f6
+        ld de,$0100
+        call nvram_store_word
+        ld hl,$e1f4
+        ld de,$0100
+        call nvram_store_word
+        ld hl,$e1fb
+        ld e,$01
+        call nvram_store_byte
+        ld hl,$e1fa
+        ld e,$01
+        call nvram_store_byte
+        ld hl,$e1f9
+        ld e,$01
+        call nvram_store_byte
+        ld hl,$e1f8
+        ld e,$01
+        call nvram_store_byte
+        ld hl,$e1f2
+        ld e,$03
+        call nvram_store_byte
+        ld hl,$e1f1
+        ld e,$03
+        call nvram_store_byte
+        ld hl,$e1f3
+        ld e,$03
+        call nvram_store_byte
+        ld hl,$e1f0
+        ld e,$00
+        call nvram_store_byte
+        ld hl,$e1ef
+        ld e,$00
+        call nvram_store_byte
+        ld hl,$e1ee
+        ld e,$03
+        jp nvram_store_byte
 ; Battery-backed bookkeeping setup: protected writes E1FF=1, E1EB=0,
 ; E1FD=0. Caller: READ_AND_VALIDATE_CONFIGURATION ($068B).
 RESET_BOOKKEEPING_CONTROL_BYTES:
-        ld hl,$e1ff                     ; $0673
-        ld e,$01                        ; $0676
-        call nvram_store_byte           ; $0678
-        ld hl,$e1eb                     ; $067B
-        ld e,$00                        ; $067E
-        call nvram_store_byte           ; $0680
-        ld hl,$e1fd                     ; $0683
-        ld e,$00                        ; $0686
-        jp nvram_store_byte             ; $0688
+        ld hl,$e1ff
+        ld e,$01
+        call nvram_store_byte
+        ld hl,$e1eb
+        ld e,$00
+        call nvram_store_byte
+        ld hl,$e1fd
+        ld e,$00
+        jp nvram_store_byte
 READ_AND_VALIDATE_CONFIGURATION:
-        call READ_DIP_CONFIGURATION     ; $068B
-        call RESET_BOOKKEEPING_CONTROL_BYTES                ; $068E
-        jp (iy)                         ; $0691
+        call READ_DIP_CONFIGURATION
+        call RESET_BOOKKEEPING_CONTROL_BYTES
+        jp (iy)
 VALIDATE_BATTERY_RAM:
-        di                              ; $0693
-        push bc                         ; $0694
-        in a,(PORT_INPUT_DIP)           ; $0695
-        bit 1,a                         ; $0697
-        jp z,L073B                      ; $0699
+        di
+        push bc
+        in a,(PORT_INPUT_DIP)
+        bit 1,a
+        jp z,L073B
 L069C:
-        in a,(PORT_INPUT_PRIMARY)       ; $069C
-        ld hl,($e14e)                   ; $069E
-        ld de,$f00f                     ; $06A1
-        or a                            ; $06A4
-        sbc hl,de                       ; $06A5
-        jp nz,L073B                     ; $06A7
-        ld hl,($e14c)                   ; $06AA
-        ld de,$a55a                     ; $06AD
-        or a                            ; $06B0
-        sbc hl,de                       ; $06B1
-        jp nz,L073B                     ; $06B3
-        ld a,(CREDIT_COUNT_ADDR)        ; $06B6
-        cp $0a                          ; $06B9
-        jp nc,L073B                     ; $06BB
-        ld hl,$0000                     ; $06BE
-        ld de,$0000                     ; $06C1
-        exx                             ; $06C4
-        ld bc,$00ff                     ; $06C5
-        ld hl,$e101                     ; $06C8
-        ld de,$e002                     ; $06CB
+        in a,(PORT_INPUT_PRIMARY)
+        ld hl,($e14e)
+        ld de,$f00f
+        or a
+        sbc hl,de
+        jp nz,L073B
+        ld hl,($e14c)
+        ld de,$a55a
+        or a
+        sbc hl,de
+        jp nz,L073B
+        ld a,(CREDIT_COUNT_ADDR)
+        cp $0a
+        jp nc,L073B
+        ld hl,$0000
+        ld de,$0000
+        exx
+        ld bc,$00ff
+        ld hl,$e101
+        ld de,$e002
 L06CE:
-        ld a,(de)                       ; $06CE
-        cp (hl)                         ; $06CF
-        jp z,L06E9                      ; $06D0
-        exx                             ; $06D3
-        cp $ff                          ; $06D4
-        jp nz,L06DD                     ; $06D6
-        inc de                          ; $06D9
-        jp L06DE                        ; $06DA
+        ld a,(de)
+        cp (hl)
+        jp z,L06E9
+        exx
+        cp $ff
+        jp nz,L06DD
+        inc de
+        jp L06DE
 L06DD:
-        inc hl                          ; $06DD
+        inc hl
 L06DE:
-        exx                             ; $06DE
-        ld a,$a5                        ; $06DF
-        push hl                         ; $06E1
-        ld l,(hl)                       ; $06E2
-        ex de,hl                        ; $06E3
-        out (PORT_NVRAM_WRITE_CONTROL),a; $06E4
-        ld (hl),e                       ; $06E6
-        ex de,hl                        ; $06E7
-        pop hl                          ; $06E8
+        exx
+        ld a,$a5
+        push hl
+        ld l,(hl)
+        ex de,hl
+        out (PORT_NVRAM_WRITE_CONTROL),a
+        ld (hl),e
+        ex de,hl
+        pop hl
 L06E9:
-        inc de                          ; $06E9
-        cpi                             ; $06EA
-        jp pe,L06CE                     ; $06EC
-        exx                             ; $06EF
-        in a,(PORT_INPUT_PRIMARY)       ; $06F0
-        push hl                         ; $06F2
-        or a                            ; $06F3
-        ex de,hl                        ; $06F4
-        ld de,$0007                     ; $06F5
-        sbc hl,de                       ; $06F8
-        pop hl                          ; $06FA
-        jp nc,L073B                     ; $06FB
-        or a                            ; $06FE
-        ld de,$0002                     ; $06FF
-        sbc hl,de                       ; $0702
-        jp nc,L073B                     ; $0704
-        ld bc,$00fe                     ; $0707
-        ld de,$0000                     ; $070A
-        ld hl,$e001                     ; $070D
-        exx                             ; $0710
-        ld de,$e000                     ; $0711
+        inc de
+        cpi
+        jp pe,L06CE
+        exx
+        in a,(PORT_INPUT_PRIMARY)
+        push hl
+        or a
+        ex de,hl
+        ld de,$0007
+        sbc hl,de
+        pop hl
+        jp nc,L073B
+        or a
+        ld de,$0002
+        sbc hl,de
+        jp nc,L073B
+        ld bc,$00fe
+        ld de,$0000
+        ld hl,$e001
+        exx
+        ld de,$e000
 L0714:
-        exx                             ; $0714
-        push hl                         ; $0715
-        exx                             ; $0716
-        pop hl                          ; $0717
-        push hl                         ; $0718
-        or a                            ; $0719
-        sbc hl,de                       ; $071A
-        ld c,l                          ; $071C
-        ld b,h                          ; $071D
-        pop hl                          ; $071E
-        ld a,(hl)                       ; $071F
-        dec hl                          ; $0720
-        cpdr                            ; $0721
-        jp z,L0729                      ; $0723
-        exx                             ; $0726
-        inc de                          ; $0727
-        exx                             ; $0728
+        exx
+        push hl
+        exx
+        pop hl
+        push hl
+        or a
+        sbc hl,de
+        ld c,l
+        ld b,h
+        pop hl
+        ld a,(hl)
+        dec hl
+        cpdr
+        jp z,L0729
+        exx
+        inc de
+        exx
 L0729:
-        exx                             ; $0729
-        cpi                             ; $072A
-        exx                             ; $072C
-        jp pe,L0714                     ; $072D
-        exx                             ; $0730
-        ex de,hl                        ; $0731
-        ld de,$0004                     ; $0732
-        or a                            ; $0735
-        sbc hl,de                       ; $0736
-        jp nc,L075F                     ; $0738
+        exx
+        cpi
+        exx
+        jp pe,L0714
+        exx
+        ex de,hl
+        ld de,$0004
+        or a
+        sbc hl,de
+        jp nc,L075F
 L073B:
-        in a,(PORT_INPUT_PRIMARY)       ; $073B
-        ld bc,$0200                     ; $073D
-        ld hl,$e000                     ; $0740
-        ld a,$a5                        ; $0743
+        in a,(PORT_INPUT_PRIMARY)
+        ld bc,$0200
+        ld hl,$e000
+        ld a,$a5
 L0745:
-        out (PORT_NVRAM_WRITE_CONTROL),a; $0745
-        ld (hl),$00                     ; $0747
-        cpi                             ; $0749
-        jp pe,L0745                     ; $074B
-        ld hl,$e1fc                     ; $074E
-        ld e,$01                        ; $0751
-        call nvram_store_byte           ; $0753
-        call RESET_BOOKKEEPING_CONTROL_BYTES                ; $0756
-        call READ_DIP_CONFIGURATION     ; $0759
-        jp L069C                        ; $075C
+        out (PORT_NVRAM_WRITE_CONTROL),a
+        ld (hl),$00
+        cpi
+        jp pe,L0745
+        ld hl,$e1fc
+        ld e,$01
+        call nvram_store_byte
+        call RESET_BOOKKEEPING_CONTROL_BYTES
+        call READ_DIP_CONFIGURATION
+        jp L069C
 L075F:
-        in a,(PORT_INPUT_PRIMARY)       ; $075F
-        ld a,($e1ff)                    ; $0761
-        or a                            ; $0764
-        jp nz,L077C                     ; $0765
-        ld hl,$e1fd                     ; $0768
-        ld a,(hl)                       ; $076B
-        inc a                           ; $076C
-        ld e,a                          ; $076D
-        cp $03                          ; $076E
-        jp nz,L0779                     ; $0770
-        call RESET_BOOKKEEPING_CONTROL_BYTES                ; $0773
-        jp L077C                        ; $0776
+        in a,(PORT_INPUT_PRIMARY)
+        ld a,($e1ff)
+        or a
+        jp nz,L077C
+        ld hl,$e1fd
+        ld a,(hl)
+        inc a
+        ld e,a
+        cp $03
+        jp nz,L0779
+        call RESET_BOOKKEEPING_CONTROL_BYTES
+        jp L077C
 L0779:
-        call nvram_store_byte           ; $0779
+        call nvram_store_byte
 L077C:
-        ld a,($e1fc)                    ; $077C
-        or a                            ; $077F
-        jp nz,L078E                     ; $0780
-        ld hl,$e1d5                     ; $0783
-        ld de,($e1d5)                   ; $0786
-        inc de                          ; $078A
-        call nvram_store_word           ; $078B
+        ld a,($e1fc)
+        or a
+        jp nz,L078E
+        ld hl,$e1d5
+        ld de,($e1d5)
+        inc de
+        call nvram_store_word
 L078E:
-        pop bc                          ; $078E
-        jp (iy)                         ; $078F
+        pop bc
+        jp (iy)
 ; Bucket accumulation helper: classify HL against threshold DE using the
 ; stride at FEF6; locate the persistent 16-bit counter through FEF4 and
 ; increment it using the NVRAM word writer. Modifies A/B/C/HL/DE.
 ACCUMULATE_NV_SCORE_BUCKET:
-        ld b,$0a                        ; $0791
-        ld a,b                          ; $0793
-        ld de,($fef6)                   ; $0794
+        ld b,$0a
+        ld a,b
+        ld de,($fef6)
 SCORE_BUCKET_THRESHOLD_LOOP:
-        or a                            ; $0798
-        sbc hl,de                       ; $0799
-        jr c,SCORE_BUCKET_UPDATE_ENTRY                      ; $079B
-        djnz SCORE_BUCKET_THRESHOLD_LOOP                      ; $079D
-        inc b                           ; $079F
+        or a
+        sbc hl,de
+        jr c,SCORE_BUCKET_UPDATE_ENTRY
+        djnz SCORE_BUCKET_THRESHOLD_LOOP
+        inc b
 SCORE_BUCKET_UPDATE_ENTRY:
-        sub b                           ; $07A0
-        rlca                            ; $07A1
-        ld c,a                          ; $07A2
-        ld b,$00                        ; $07A3
-        ld hl,($fef4)                   ; $07A5
-        add hl,bc                       ; $07A8
-        ld e,(hl)                       ; $07A9
-        inc hl                          ; $07AA
-        ld d,(hl)                       ; $07AB
-        dec hl                          ; $07AC
-        inc de                          ; $07AD
-        jp nvram_store_word             ; $07AE
-        push bc                         ; $07B1
-        exx                             ; $07B2
-        pop de                          ; $07B3
-        ld b,a                          ; $07B4
+        sub b
+        rlca
+        ld c,a
+        ld b,$00
+        ld hl,($fef4)
+        add hl,bc
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        dec hl
+        inc de
+        jp nvram_store_word
+        push bc
+        exx
+        pop de
+        ld b,a
 L07B5:
-        add hl,de                       ; $07B5
-        djnz L07B5                      ; $07B6
-        exx                             ; $07B8
-        ret                             ; $07B9
-        ld c,(hl)                       ; $07BA
-        inc hl                          ; $07BB
-        ld b,(hl)                       ; $07BC
-        inc hl                          ; $07BD
-        ret                             ; $07BE
+        add hl,de
+        djnz L07B5
+        exx
+        ret
+        ld c,(hl)
+        inc hl
+        ld b,(hl)
+        inc hl
+        ret
 ; DE holds candidate score; if greater than word at E196, store it
 ; using protected NVRAM word writer. Returns via RET.
 UPDATE_PERSISTENT_MAX_SCORE:
-        xor a                           ; $07BF
-        ld hl,($e196)                   ; $07C0
-        sbc hl,de                       ; $07C3
-        jp nc,PERSISTENT_MAX_SCORE_DONE                     ; $07C5
-        ld hl,$e196                     ; $07C8
-        call nvram_store_word           ; $07CB
+        xor a
+        ld hl,($e196)
+        sbc hl,de
+        jp nc,PERSISTENT_MAX_SCORE_DONE
+        ld hl,$e196
+        call nvram_store_word
 PERSISTENT_MAX_SCORE_DONE:
-        ret                             ; $07CE
+        ret
 ; Process a score for persistent maximum and histogram E198 using
 ; 0x1388 (5000) as the bucket width. Calls common bucket accumulator.
 ACCUMULATE_SCORE_IN_BUCKETS:
-        push bc                         ; $07CF
-        ex de,hl                        ; $07D0
-        call UPDATE_PERSISTENT_MAX_SCORE                ; $07D1
-        ld hl,$1388                     ; $07D4
-        ld ($fef6),hl                   ; $07D7
-        ld hl,$e198                     ; $07DA
-        ld ($fef4),hl                   ; $07DD
-        ex de,hl                        ; $07E0
-        call ACCUMULATE_NV_SCORE_BUCKET                ; $07E1
-        exx                             ; $07E4
-        pop bc                          ; $07E5
-        ret                             ; $07E6
+        push bc
+        ex de,hl
+        call UPDATE_PERSISTENT_MAX_SCORE
+        ld hl,$1388
+        ld ($fef6),hl
+        ld hl,$e198
+        ld ($fef4),hl
+        ex de,hl
+        call ACCUMULATE_NV_SCORE_BUCKET
+        exx
+        pop bc
+        ret
 ; Process player-one score E1E2 and, in two-player mode, E1DE.
 ; Caller stores game statistics through protected NVRAM routines.
 ACCOUNT_ONE_OR_TWO_PLAYER_SCORES:
-        push bc                         ; $07E7
-        ld hl,(PLAYER_ONE_SCORE_ADDR)   ; $07E8
-        call ACCUMULATE_SCORE_IN_BUCKETS                ; $07EB
-        ld a,($e1dd)                    ; $07EE
-        cp $02                          ; $07F1
-        jp nz,PLAYER_SCORE_ACCOUNTING_DONE                     ; $07F3
-        ld hl,(PLAYER_TWO_SCORE_ADDR)   ; $07F6
-        call ACCUMULATE_SCORE_IN_BUCKETS                ; $07F9
+        push bc
+        ld hl,(PLAYER_ONE_SCORE_ADDR)
+        call ACCUMULATE_SCORE_IN_BUCKETS
+        ld a,($e1dd)
+        cp $02
+        jp nz,PLAYER_SCORE_ACCOUNTING_DONE
+        ld hl,(PLAYER_TWO_SCORE_ADDR)
+        call ACCUMULATE_SCORE_IN_BUCKETS
 PLAYER_SCORE_ACCOUNTING_DONE:
-        pop bc                          ; $07FC
-        ret                             ; $07FD
+        pop bc
+        ret
 ; Select persistent histogram E1C0 with stride $005A (90),
 ; using current value in FEF9 and common bucket accumulator.
 ACCOUNT_TIME_IN_90_UNIT_BUCKETS:
-        exx                             ; $07FE
-        ld hl,$005a                     ; $07FF
-        ld ($fef6),hl                   ; $0802
-        ld hl,$e1c0                     ; $0805
-        ld ($fef4),hl                   ; $0808
-        ld hl,($fef9)                   ; $080B
-        call ACCUMULATE_NV_SCORE_BUCKET                ; $080E
-        exx                             ; $0811
-        ret                             ; $0812
+        exx
+        ld hl,$005a
+        ld ($fef6),hl
+        ld hl,$e1c0
+        ld ($fef4),hl
+        ld hl,($fef9)
+        call ACCUMULATE_NV_SCORE_BUCKET
+        exx
+        ret
 ; Select persistent histogram E1AC with stride $00B4 (180),
 ; using current value in FEF9 and common bucket accumulator.
 ACCOUNT_TIME_IN_180_UNIT_BUCKETS:
-        exx                             ; $0813
-        ld hl,$00b4                     ; $0814
-        ld ($fef6),hl                   ; $0817
-        ld hl,$e1ac                     ; $081A
-        ld ($fef4),hl                   ; $081D
-        ld hl,($fef9)                   ; $0820
-        call ACCUMULATE_NV_SCORE_BUCKET                ; $0823
-        exx                             ; $0826
-        ret                             ; $0827
+        exx
+        ld hl,$00b4
+        ld ($fef6),hl
+        ld hl,$e1ac
+        ld ($fef4),hl
+        ld hl,($fef9)
+        call ACCUMULATE_NV_SCORE_BUCKET
+        exx
+        ret
 ; Expand two bitfields from incoming A into a 16-bit table offset in DE.
 ; Caller can use this for indexed lookup.
 CONVERT_PACKED_INDEX_TO_OFFSET:
-        ld e,a                          ; $0828
-        and $03                         ; $0829
-        ld l,a                          ; $082B
-        rla                             ; $082C
-        rla                             ; $082D
-        add a,l                         ; $082E
-        ld l,a                          ; $082F
-        rla                             ; $0830
-        rla                             ; $0831
-        rla                             ; $0832
-        rla                             ; $0833
-        add a,l                         ; $0834
-        ld l,a                          ; $0835
-        ld a,e                          ; $0836
-        and $0c                         ; $0837
-        ld h,a                          ; $0839
-        rra                             ; $083A
-        rra                             ; $083B
-        add a,h                         ; $083C
-        ld h,a                          ; $083D
-        rla                             ; $083E
-        rla                             ; $083F
-        rla                             ; $0840
-        rla                             ; $0841
-        add a,h                         ; $0842
-        ld h,a                          ; $0843
-        ex de,hl                        ; $0844
-        ret                             ; $0845
+        ld e,a
+        and $03
+        ld l,a
+        rla
+        rla
+        add a,l
+        ld l,a
+        rla
+        rla
+        rla
+        rla
+        add a,l
+        ld l,a
+        ld a,e
+        and $0c
+        ld h,a
+        rra
+        rra
+        add a,h
+        ld h,a
+        rla
+        rla
+        rla
+        rla
+        add a,h
+        ld h,a
+        ex de,hl
+        ret
 FETCH_BANKED_WORD:
-        pop hl                          ; $0846
-        pop de                          ; $0847
-        ld a,e                          ; $0848
-        out (PORT_BANK_SELECT),a        ; $0849
-        ld e,(hl)                       ; $084B
-        inc hl                          ; $084C
-        ld d,(hl)                       ; $084D
+        pop hl
+        pop de
+        ld a,e
+        out (PORT_BANK_SELECT),a
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
 L084E:
-        ld a,$20                        ; $084E
-        out (PORT_BANK_SELECT),a        ; $0850
-        push de                         ; $0852
-        jp (iy)                         ; $0853
+        ld a,$20
+        out (PORT_BANK_SELECT),a
+        push de
+        jp (iy)
 FETCH_BANK_ZERO_BYTE:
-        xor a                           ; $0855
-        out (PORT_BANK_SELECT),a        ; $0856
-        pop hl                          ; $0858
-        ld e,(hl)                       ; $0859
-        ld d,$00                        ; $085A
-        jp L084E                        ; $085C
+        xor a
+        out (PORT_BANK_SELECT),a
+        pop hl
+        ld e,(hl)
+        ld d,$00
+        jp L084E
 COMPARE_SCREEN_AND_BANK:
-        xor a                           ; $085F
-        out (PORT_BANK_SELECT),a        ; $0860
-        ld hl,$fee3                     ; $0862
-        exx                             ; $0865
-        pop de                          ; $0866
-        ld a,e                          ; $0867
-        call CONVERT_PACKED_INDEX_TO_OFFSET                ; $0868
-        ld hl,$4000                     ; $086B
-        ld bc,$4000                     ; $086E
-        ld a,$10                        ; $0871
-        out (PORT_SCREEN_WRITE_MODE),a  ; $0873
-        in a,(PORT_INPUT_PRIMARY)       ; $0875
+        xor a
+        out (PORT_BANK_SELECT),a
+        ld hl,$fee3
+        exx
+        pop de
+        ld a,e
+        call CONVERT_PACKED_INDEX_TO_OFFSET
+        ld hl,$4000
+        ld bc,$4000
+        ld a,$10
+        out (PORT_SCREEN_WRITE_MODE),a
+        in a,(PORT_INPUT_PRIMARY)
 L0877:
-        ld a,d                          ; $0877
-        xor (hl)                        ; $0878
-        jp z,L0880                      ; $0879
-        exx                             ; $087C
-        or (hl)                         ; $087D
-        ld (hl),a                       ; $087E
-        exx                             ; $087F
+        ld a,d
+        xor (hl)
+        jp z,L0880
+        exx
+        or (hl)
+        ld (hl),a
+        exx
 L0880:
-        cpi                             ; $0880
-        jp pe,L0877                     ; $0882
-        in a,(PORT_INPUT_PRIMARY)       ; $0885
-        xor a                           ; $0887
-        out (PORT_SCREEN_WRITE_MODE),a  ; $0888
-        dec hl                          ; $088A
-        ld bc,$4000                     ; $088B
-        exx                             ; $088E
-        ld hl,$fee2                     ; $088F
-        exx                             ; $0892
+        cpi
+        jp pe,L0877
+        in a,(PORT_INPUT_PRIMARY)
+        xor a
+        out (PORT_SCREEN_WRITE_MODE),a
+        dec hl
+        ld bc,$4000
+        exx
+        ld hl,$fee2
+        exx
 L0893:
-        ld a,e                          ; $0893
-        xor (hl)                        ; $0894
-        jp z,L089C                      ; $0895
-        exx                             ; $0898
-        or (hl)                         ; $0899
-        ld (hl),a                       ; $089A
-        exx                             ; $089B
+        ld a,e
+        xor (hl)
+        jp z,L089C
+        exx
+        or (hl)
+        ld (hl),a
+        exx
 L089C:
-        cpd                             ; $089C
-        jp pe,L0893                     ; $089E
-        exx                             ; $08A1
-        ld a,$20                        ; $08A2
-        out (PORT_BANK_SELECT),a        ; $08A4
-        jp (iy)                         ; $08A6
+        cpd
+        jp pe,L0893
+        exx
+        ld a,$20
+        out (PORT_BANK_SELECT),a
+        jp (iy)
 READ_SCREEN_WINDOW_BYTE:
-        xor a                           ; $08A8
+        xor a
 L08A9:
-        out (PORT_SCREEN_WRITE_MODE),a  ; $08A9
-        xor a                           ; $08AB
-        out (PORT_BANK_SELECT),a        ; $08AC
-        ld a,($5f68)                    ; $08AE
-        ld l,a                          ; $08B1
-        ld h,$00                        ; $08B2
-        push hl                         ; $08B4
-        ld a,$20                        ; $08B5
-        out (PORT_BANK_SELECT),a        ; $08B7
-        jp (iy)                         ; $08B9
+        out (PORT_SCREEN_WRITE_MODE),a
+        xor a
+        out (PORT_BANK_SELECT),a
+        ld a,($5f68)
+        ld l,a
+        ld h,$00
+        push hl
+        ld a,$20
+        out (PORT_BANK_SELECT),a
+        jp (iy)
 READ_SCREEN_WINDOW_MODE_10:
-        ld a,$10                        ; $08BB
-        jp L08A9                        ; $08BD
+        ld a,$10
+        jp L08A9
 ; 96 little-endian words indexed by character code minus $20; zero entries retained. Consumers $09A0/$09AE and $1FDD.
 GLYPH_POINTER_TABLE:
-        db      $BD,$0B,$45,$34,$66,$34,$07,$0C,$00,$00,$36,$34,$6E,$34,$7D,$34      ; $08C0
-        db      $00,$00,$00,$00,$00,$00,$DB,$0B,$5E,$34,$24,$0C,$CC,$0B,$EA,$0B      ; $08D0
-        db      $9F,$0B,$27,$0B,$36,$0B,$45,$0B,$54,$0B,$63,$0B,$72,$0B,$81,$0B      ; $08E0
-        db      $AE,$0B,$90,$0B,$54,$34,$94,$34,$00,$00,$85,$34,$F9,$0B,$27,$34      ; $08F0
-        db      $00,$00,$A4,$40,$B3,$40,$C2,$40,$D1,$40,$E0,$40,$EF,$40,$26,$33      ; $0900
-        db      $30,$33,$3A,$33,$44,$33,$4E,$33,$58,$33,$62,$33,$6C,$33,$76,$33      ; $0910
-        db      $80,$33,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00      ; $0920
-        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$45,$34,$24,$0C,$CC,$0B      ; $0930
-        db      $BD,$0B,$B7,$09,$C3,$09,$D2,$09,$DE,$09,$ED,$09,$F9,$09,$08,$0A      ; $0940
-        db      $17,$0A,$26,$0A,$35,$0A,$47,$0A,$56,$0A,$65,$0A,$78,$0A,$84,$0A      ; $0950
-        db      $90,$0A,$9F,$0A,$AE,$0A,$BA,$0A,$C6,$0A,$D5,$0A,$E1,$0A,$ED,$0A      ; $0960
-        db      $00,$0B,$0C,$0B,$1B,$0B,$00,$00,$15,$0C,$00,$00,$D3,$0B,$00,$00      ; $0970
+        db      $BD,$0B,$45,$34,$66,$34,$07,$0C,$00,$00,$36,$34,$6E,$34,$7D,$34
+        db      $00,$00,$00,$00,$00,$00,$DB,$0B,$5E,$34,$24,$0C,$CC,$0B,$EA,$0B
+        db      $9F,$0B,$27,$0B,$36,$0B,$45,$0B,$54,$0B,$63,$0B,$72,$0B,$81,$0B
+        db      $AE,$0B,$90,$0B,$54,$34,$94,$34,$00,$00,$85,$34,$F9,$0B,$27,$34
+        db      $00,$00,$A4,$40,$B3,$40,$C2,$40,$D1,$40,$E0,$40,$EF,$40,$26,$33
+        db      $30,$33,$3A,$33,$44,$33,$4E,$33,$58,$33,$62,$33,$6C,$33,$76,$33
+        db      $80,$33,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$45,$34,$24,$0C,$CC,$0B
+        db      $BD,$0B,$B7,$09,$C3,$09,$D2,$09,$DE,$09,$ED,$09,$F9,$09,$08,$0A
+        db      $17,$0A,$26,$0A,$35,$0A,$47,$0A,$56,$0A,$65,$0A,$78,$0A,$84,$0A
+        db      $90,$0A,$9F,$0A,$AE,$0A,$BA,$0A,$C6,$0A,$D5,$0A,$E1,$0A,$ED,$0A
+        db      $00,$0B,$0C,$0B,$1B,$0B,$00,$00,$15,$0C,$00,$00,$D3,$0B,$00,$00
 GLYPH_POINTER_TABLE_END:
 TERSE_COLON_0980:
         rst     $08
@@ -1606,237 +1606,237 @@ L09B4:
         dw      _RETURN
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $61. Consumer $1FC4 and $2034.
 GLYPH_RECORD_09B7:
-        db      $06,$00,$00,$01,$07,$78,$CC,$0C,$FC,$CC,$CC,$7C                      ; $09B6
+        db      $06,$00,$00,$01,$07,$78,$CC,$0C,$FC,$CC,$CC,$7C
 GLYPH_RECORD_09B7_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $62. Consumer $1FC4 and $2034.
 GLYPH_RECORD_09C3:
-        db      $06,$00,$00,$01                                                      ; $09C2
-        db      $0A,$C0,$C0,$C0,$F8,$CC,$CC,$CC,$CC,$CC,$F8                          ; $09C6
+        db      $06,$00,$00,$01
+        db      $0A,$C0,$C0,$C0,$F8,$CC,$CC,$CC,$CC,$CC,$F8
 GLYPH_RECORD_09C3_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $63. Consumer $1FC4 and $2034.
 GLYPH_RECORD_09D2:
-        db      $06,$00,$00,$01,$07                                                  ; $09D1
-        db      $78,$CC,$C0,$C0,$C0,$CC,$78                                          ; $09D6
+        db      $06,$00,$00,$01,$07
+        db      $78,$CC,$C0,$C0,$C0,$CC,$78
 GLYPH_RECORD_09D2_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $64. Consumer $1FC4 and $2034.
 GLYPH_RECORD_09DE:
-        db      $06,$00,$00,$01,$0A,$0C,$0C,$0C,$7C                                  ; $09DD
-        db      $CC,$CC,$CC,$CC,$CC,$7C                                              ; $09E6
+        db      $06,$00,$00,$01,$0A,$0C,$0C,$0C,$7C
+        db      $CC,$CC,$CC,$CC,$CC,$7C
 GLYPH_RECORD_09DE_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $65. Consumer $1FC4 and $2034.
 GLYPH_RECORD_09ED:
-        db      $06,$00,$00,$01,$07,$78,$CC,$CC,$F8,$C0                              ; $09EC
-        db      $CC,$78                                                              ; $09F6
+        db      $06,$00,$00,$01,$07,$78,$CC,$CC,$F8,$C0
+        db      $CC,$78
 GLYPH_RECORD_09ED_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $66. Consumer $1FC4 and $2034.
 GLYPH_RECORD_09F9:
-        db      $05,$00,$00,$01,$0A,$38,$68,$60,$F8,$60,$60,$60,$60,$60              ; $09F8
+        db      $05,$00,$00,$01,$0A,$38,$68,$60,$F8,$60,$60,$60,$60,$60
         db      $60
 GLYPH_RECORD_09F9_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $67. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0A08:
-        db      $06,$00,$FD,$01,$0A,$78,$CC,$CC,$CC,$CC,$CC,$7C,$0C,$CC,$78          ; $0A07
+        db      $06,$00,$FD,$01,$0A,$78,$CC,$CC,$CC,$CC,$CC,$7C,$0C,$CC,$78
 GLYPH_RECORD_0A08_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $68. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0A17:
-        db      $06,$00,$00,$01,$0A,$C0,$C0,$C0,$F8,$CC,$CC,$CC,$CC,$CC,$CC          ; $0A16
+        db      $06,$00,$00,$01,$0A,$C0,$C0,$C0,$F8,$CC,$CC,$CC,$CC,$CC,$CC
 GLYPH_RECORD_0A17_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $69. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0A26:
         db      $02
-        db      $00,$00,$01,$0A,$C0,$C0,$00,$C0,$C0,$C0,$C0,$C0,$C0,$C0              ; $0A26
+        db      $00,$00,$01,$0A,$C0,$C0,$00,$C0,$C0,$C0,$C0,$C0,$C0,$C0
 GLYPH_RECORD_0A26_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $6A. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0A35:
-        db      $04,$00                                                              ; $0A34
-        db      $FD,$01,$0D,$30,$30,$00,$30,$30,$30,$30,$30,$30,$30,$30,$30,$E0      ; $0A36
+        db      $04,$00
+        db      $FD,$01,$0D,$30,$30,$00,$30,$30,$30,$30,$30,$30,$30,$30,$30,$E0
 GLYPH_RECORD_0A35_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $6B. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0A47:
-        db      $06,$00,$00,$01,$0A,$C0,$C0,$C0,$CC,$CC,$D8,$F0,$D8,$CC,$CC          ; $0A46
+        db      $06,$00,$00,$01,$0A,$C0,$C0,$C0,$CC,$CC,$D8,$F0,$D8,$CC,$CC
 GLYPH_RECORD_0A47_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $6C. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0A56:
         db      $02
-        db      $00,$00,$01,$0A,$C0,$C0,$C0,$C0,$C0,$C0,$C0,$C0,$C0,$C0              ; $0A56
+        db      $00,$00,$01,$0A,$C0,$C0,$C0,$C0,$C0,$C0,$C0,$C0,$C0,$C0
 GLYPH_RECORD_0A56_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $6D. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0A65:
-        db      $0A,$00                                                              ; $0A64
-        db      $00,$02,$07,$FB,$80,$CC,$C0,$CC,$C0,$CC,$C0,$CC,$C0,$CC,$C0,$CC      ; $0A66
+        db      $0A,$00
+        db      $00,$02,$07,$FB,$80,$CC,$C0,$CC,$C0,$CC,$C0,$CC,$C0,$CC,$C0,$CC
         db      $C0
 GLYPH_RECORD_0A65_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $6E. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0A78:
-        db      $06,$00,$00,$01,$07,$F8,$CC,$CC,$CC,$CC,$CC,$CC                      ; $0A77
+        db      $06,$00,$00,$01,$07,$F8,$CC,$CC,$CC,$CC,$CC,$CC
 GLYPH_RECORD_0A78_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $6F. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0A84:
-        db      $06,$00,$00                                                          ; $0A83
-        db      $01,$07,$78,$CC,$CC,$CC,$CC,$CC,$78                                  ; $0A86
+        db      $06,$00,$00
+        db      $01,$07,$78,$CC,$CC,$CC,$CC,$CC,$78
 GLYPH_RECORD_0A84_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $70. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0A90:
-        db      $06,$00,$FD,$01,$0A,$F8,$CC                                          ; $0A8F
-        db      $CC,$CC,$CC,$CC,$F8,$C0,$C0,$C0                                      ; $0A96
+        db      $06,$00,$FD,$01,$0A,$F8,$CC
+        db      $CC,$CC,$CC,$CC,$F8,$C0,$C0,$C0
 GLYPH_RECORD_0A90_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $71. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0A9F:
-        db      $06,$00,$FD,$01,$0A,$7C,$CC,$CC                                      ; $0A9E
-        db      $CC,$CC,$CC,$7C,$0C,$0C,$0C                                          ; $0AA6
+        db      $06,$00,$FD,$01,$0A,$7C,$CC,$CC
+        db      $CC,$CC,$CC,$7C,$0C,$0C,$0C
 GLYPH_RECORD_0A9F_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $72. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0AAE:
-        db      $05,$00,$00,$01,$07,$D8,$F8,$C0,$C0                                  ; $0AAD
-        db      $C0,$C0,$C0                                                          ; $0AB6
+        db      $05,$00,$00,$01,$07,$D8,$F8,$C0,$C0
+        db      $C0,$C0,$C0
 GLYPH_RECORD_0AAE_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $73. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0ABA:
-        db      $06,$00,$00,$01,$07,$78,$CC,$C0,$78,$0C,$CC,$F8                      ; $0AB9
+        db      $06,$00,$00,$01,$07,$78,$CC,$C0,$78,$0C,$CC,$F8
 GLYPH_RECORD_0ABA_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $74. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0AC6:
         db      $06
-        db      $00,$00,$01,$0A,$20,$60,$60,$FC,$60,$60,$60,$60,$64,$38              ; $0AC6
+        db      $00,$00,$01,$0A,$20,$60,$60,$FC,$60,$60,$60,$60,$64,$38
 GLYPH_RECORD_0AC6_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $75. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0AD5:
-        db      $06,$00                                                              ; $0AD4
-        db      $00,$01,$07,$CC,$CC,$CC,$CC,$CC,$CC,$7C                              ; $0AD6
+        db      $06,$00
+        db      $00,$01,$07,$CC,$CC,$CC,$CC,$CC,$CC,$7C
 GLYPH_RECORD_0AD5_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $76. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0AE1:
-        db      $06,$00,$00,$01,$07,$CC                                              ; $0AE0
-        db      $CC,$CC,$CC,$CC,$78,$30                                              ; $0AE6
+        db      $06,$00,$00,$01,$07,$CC
+        db      $CC,$CC,$CC,$CC,$78,$30
 GLYPH_RECORD_0AE1_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $77. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0AED:
-        db      $0A,$00,$00,$02,$07,$CC,$C0,$CC,$C0,$CC                              ; $0AEC
-        db      $C0,$CC,$C0,$CC,$C0,$CC,$C0,$73,$80                                  ; $0AF6
+        db      $0A,$00,$00,$02,$07,$CC,$C0,$CC,$C0,$CC
+        db      $C0,$CC,$C0,$CC,$C0,$CC,$C0,$73,$80
 GLYPH_RECORD_0AED_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $78. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0B00:
-        db      $06,$00,$00,$01,$07,$CC,$CC                                          ; $0AFF
-        db      $78,$30,$78,$CC,$CC                                                  ; $0B06
+        db      $06,$00,$00,$01,$07,$CC,$CC
+        db      $78,$30,$78,$CC,$CC
 GLYPH_RECORD_0B00_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $79. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0B0C:
-        db      $06,$00,$FD,$01,$0A,$CC,$CC,$CC,$CC,$CC,$CC                          ; $0B0B
-        db      $7C,$0C,$CC,$78                                                      ; $0B16
+        db      $06,$00,$FD,$01,$0A,$CC,$CC,$CC,$CC,$CC,$CC
+        db      $7C,$0C,$CC,$78
 GLYPH_RECORD_0B0C_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $7A. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0B1B:
-        db      $06,$00,$00,$01,$07,$FC,$0C,$18,$30,$60,$C0,$FC                      ; $0B1A
+        db      $06,$00,$00,$01,$07,$FC,$0C,$18,$30,$60,$C0,$FC
 GLYPH_RECORD_0B1B_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $31. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0B27:
-        db      $03,$00,$00,$01,$0A,$60,$E0,$60,$60,$60,$60,$60,$60,$60,$60          ; $0B26
+        db      $03,$00,$00,$01,$0A,$60,$E0,$60,$60,$60,$60,$60,$60,$60,$60
 GLYPH_RECORD_0B27_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $32. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0B36:
         db      $06
-        db      $00,$00,$01,$0A,$78,$CC,$CC,$0C,$0C,$78,$C0,$C0,$C0,$FC              ; $0B36
+        db      $00,$00,$01,$0A,$78,$CC,$CC,$0C,$0C,$78,$C0,$C0,$C0,$FC
 GLYPH_RECORD_0B36_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $33. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0B45:
-        db      $06,$00                                                              ; $0B44
-        db      $00,$01,$0A,$78,$CC,$CC,$0C,$78,$0C,$0C,$CC,$CC,$78                  ; $0B46
+        db      $06,$00
+        db      $00,$01,$0A,$78,$CC,$CC,$0C,$78,$0C,$0C,$CC,$CC,$78
 GLYPH_RECORD_0B45_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $34. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0B54:
-        db      $06,$00,$00                                                          ; $0B53
-        db      $01,$0A,$CC,$CC,$CC,$CC,$CC,$FC,$0C,$0C,$0C,$0C                      ; $0B56
+        db      $06,$00,$00
+        db      $01,$0A,$CC,$CC,$CC,$CC,$CC,$FC,$0C,$0C,$0C,$0C
 GLYPH_RECORD_0B54_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $35. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0B63:
-        db      $06,$00,$00,$01                                                      ; $0B62
-        db      $0A,$FC,$C0,$C0,$C0,$F8,$0C,$0C,$CC,$CC,$78                          ; $0B66
+        db      $06,$00,$00,$01
+        db      $0A,$FC,$C0,$C0,$C0,$F8,$0C,$0C,$CC,$CC,$78
 GLYPH_RECORD_0B63_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $36. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0B72:
-        db      $06,$00,$00,$01,$0A                                                  ; $0B71
-        db      $78,$CC,$CC,$C0,$F8,$CC,$CC,$CC,$CC,$78                              ; $0B76
+        db      $06,$00,$00,$01,$0A
+        db      $78,$CC,$CC,$C0,$F8,$CC,$CC,$CC,$CC,$78
 GLYPH_RECORD_0B72_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $37. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0B81:
-        db      $06,$00,$00,$01,$0A,$FC                                              ; $0B80
-        db      $0C,$0C,$0C,$18,$30,$60,$60,$60,$60                                  ; $0B86
+        db      $06,$00,$00,$01,$0A,$FC
+        db      $0C,$0C,$0C,$18,$30,$60,$60,$60,$60
 GLYPH_RECORD_0B81_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $39. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0B90:
-        db      $06,$00,$00,$01,$0A,$78,$CC                                          ; $0B8F
-        db      $CC,$CC,$CC,$7C,$0C,$CC,$CC,$78                                      ; $0B96
+        db      $06,$00,$00,$01,$0A,$78,$CC
+        db      $CC,$CC,$CC,$7C,$0C,$CC,$CC,$78
 GLYPH_RECORD_0B90_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $30. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0B9F:
-        db      $06,$00,$00,$01,$0A,$78,$CC,$CC                                      ; $0B9E
-        db      $CC,$CC,$CC,$CC,$CC,$CC,$78                                          ; $0BA6
+        db      $06,$00,$00,$01,$0A,$78,$CC,$CC
+        db      $CC,$CC,$CC,$CC,$CC,$CC,$78
 GLYPH_RECORD_0B9F_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $38. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0BAE:
-        db      $06,$00,$00,$01,$0A,$78,$CC,$CC,$CC                                  ; $0BAD
-        db      $78,$CC,$CC,$CC,$CC,$78                                              ; $0BB6
+        db      $06,$00,$00,$01,$0A,$78,$CC,$CC,$CC
+        db      $78,$CC,$CC,$CC,$CC,$78
 GLYPH_RECORD_0BAE_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $20, $60. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0BBD:
-        db      $03,$00,$00,$01,$0A,$00,$00,$00,$00,$00                              ; $0BBC
-        db      $00,$00,$00,$00,$00                                                  ; $0BC6
+        db      $03,$00,$00,$01,$0A,$00,$00,$00,$00,$00
+        db      $00,$00,$00,$00,$00
 GLYPH_RECORD_0BBD_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $2E, $5F. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0BCC:
-        db      $02,$00,$02,$01,$02,$C0,$C0                                          ; $0BCB
+        db      $02,$00,$02,$01,$02,$C0,$C0
 GLYPH_RECORD_0BCC_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $7E. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0BD3:
-        db      $07,$00,$03,$01                                                      ; $0BD2
-        db      $03,$60,$92,$0C                                                      ; $0BD6
+        db      $07,$00,$03,$01
+        db      $03,$60,$92,$0C
 GLYPH_RECORD_0BD3_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $2B. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0BDB:
-        db      $06,$00,$00,$01,$0A,$00,$00,$00,$00,$30,$30,$FC                      ; $0BDA
-        db      $FC,$30,$30                                                          ; $0BE6
+        db      $06,$00,$00,$01,$0A,$00,$00,$00,$00,$30,$30,$FC
+        db      $FC,$30,$30
 GLYPH_RECORD_0BDB_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $2F. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0BEA:
-        db      $06,$00,$00,$01,$0A,$0C,$0C,$18,$18,$30,$30,$60,$60                  ; $0BE9
-        db      $C0,$C0                                                              ; $0BF6
+        db      $06,$00,$00,$01,$0A,$0C,$0C,$18,$18,$30,$30,$60,$60
+        db      $C0,$C0
 GLYPH_RECORD_0BEA_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $3E. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0BF9:
-        db      $06,$00,$00,$01,$09,$C0,$60,$30,$18,$0C,$18,$30,$60,$C0              ; $0BF8
+        db      $06,$00,$00,$01,$09,$C0,$60,$30,$18,$0C,$18,$30,$60,$C0
 GLYPH_RECORD_0BF9_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $23. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0C07:
-        db      $08,$00,$00,$01,$09,$24,$24,$FF,$24,$24,$24,$FF,$24,$24              ; $0C06
+        db      $08,$00,$00,$01,$09,$24,$24,$FF,$24,$24,$24,$FF,$24,$24
 GLYPH_RECORD_0C07_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $7C. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0C15:
-        db      $06,$00                                                              ; $0C14
-        db      $00,$01,$0A,$00,$00,$20,$10,$08,$FC,$08,$10,$20,$00                  ; $0C16
+        db      $06,$00
+        db      $00,$01,$0A,$00,$00,$20,$10,$08,$FC,$08,$10,$20,$00
 GLYPH_RECORD_0C15_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $2D, $5E. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0C24:
-        db      $06,$00,$04                                                          ; $0C23
-        db      $01,$01,$FC                                                          ; $0C26
+        db      $06,$00,$04
+        db      $01,$01,$FC
 GLYPH_RECORD_0C24_END:
-        db      $04,$00,$04,$01,$01,$FF                                              ; $0C29
+        db      $04,$00,$04,$01,$01,$FF
 TERSE_DISABLE_INTERRUPTS:
-        di                              ; $0C2F
-        jp (iy)                         ; $0C30
+        di
+        jp (iy)
 NATIVE_0C32:
-        ei                              ; $0C32
-        jp (iy)                         ; $0C33
+        ei
+        jp (iy)
 NATIVE_0C35:
-        push af                         ; $0C35
-        ld a,h                          ; $0C36
-        cpl                             ; $0C37
-        ld h,a                          ; $0C38
-        ld a,l                          ; $0C39
-        cpl                             ; $0C3A
-        ld l,a                          ; $0C3B
-        inc hl                          ; $0C3C
-        pop af                          ; $0C3D
-        ret                             ; $0C3E
+        push af
+        ld a,h
+        cpl
+        ld h,a
+        ld a,l
+        cpl
+        ld l,a
+        inc hl
+        pop af
+        ret
 TERSE_COLON_0C3F:
         rst     $08
         dw      _at
@@ -1853,443 +1853,443 @@ TERSE_COLON_0C3F:
         dw      _bang
         dw      _RETURN
 INTERRUPT_DISABLE:
-        di                              ; $0C58
-        push hl                         ; $0C59
-        push bc                         ; $0C5A
-        ld c,a                          ; $0C5B
-        xor a                           ; $0C5C
-        ld ($feac),a                    ; $0C5D
-        ld hl,$feab                     ; $0C60
-        or (hl)                         ; $0C63
-        ld a,c                          ; $0C64
-        pop bc                          ; $0C65
-        pop hl                          ; $0C66
-        jp nz,L0C6C                     ; $0C67
-        ei                              ; $0C6A
-        ret                             ; $0C6B
+        di
+        push hl
+        push bc
+        ld c,a
+        xor a
+        ld ($feac),a
+        ld hl,$feab
+        or (hl)
+        ld a,c
+        pop bc
+        pop hl
+        jp nz,L0C6C
+        ei
+        ret
 L0C6C:
-        push af                         ; $0C6C
-        push bc                         ; $0C6D
-        push de                         ; $0C6E
-        push hl                         ; $0C6F
-        exx                             ; $0C70
-        ex af,af'                       ; $0C71
-        push af                         ; $0C72
-        push bc                         ; $0C73
-        push de                         ; $0C74
-        push hl                         ; $0C75
-        push iy                         ; $0C76
-        push ix                         ; $0C78
-        exx                             ; $0C7A
-        ld hl,($feaa)                   ; $0C7B
-        xor a                           ; $0C7E
-        ld ($feab),a                    ; $0C7F
-        jp (hl)                         ; $0C82
+        push af
+        push bc
+        push de
+        push hl
+        exx
+        ex af,af'
+        push af
+        push bc
+        push de
+        push hl
+        push iy
+        push ix
+        exx
+        ld hl,($feaa)
+        xor a
+        ld ($feab),a
+        jp (hl)
 INTERRUPT_ENABLE:
-        di                              ; $0C83
-        push af                         ; $0C84
-        xor a                           ; $0C85
-        ld ($feab),a                    ; $0C86
-        inc a                           ; $0C89
-        ld ($feac),a                    ; $0C8A
-        pop af                          ; $0C8D
-        ei                              ; $0C8E
-        ret                             ; $0C8F
+        di
+        push af
+        xor a
+        ld ($feab),a
+        inc a
+        ld ($feac),a
+        pop af
+        ei
+        ret
 NATIVE_0C90:
-        call INTERRUPT_DISABLE          ; $0C90
-        jp (iy)                         ; $0C93
+        call INTERRUPT_DISABLE
+        jp (iy)
 NATIVE_0C95:
-        call INTERRUPT_ENABLE           ; $0C95
-        jp (iy)                         ; $0C98
+        call INTERRUPT_ENABLE
+        jp (iy)
 NATIVE_0C9A:
-        call INTERRUPT_ENABLE           ; $0C9A
-        push de                         ; $0C9D
-        ld e,(hl)                       ; $0C9E
-        inc hl                          ; $0C9F
-        ld d,(hl)                       ; $0CA0
-        push de                         ; $0CA1
-        pop iy                          ; $0CA2
-        inc hl                          ; $0CA4
-        ld c,(iy+0)                     ; $0CA5
-        ld e,c                          ; $0CA8
-        ld b,(iy+1)                     ; $0CA9
-        ld d,b                          ; $0CAC
-        ld a,(hl)                       ; $0CAD
-        inc hl                          ; $0CAE
-        cp c                            ; $0CAF
-        jp nz,L0CB5                     ; $0CB0
-        ld a,(hl)                       ; $0CB3
-        cp b                            ; $0CB4
+        call INTERRUPT_ENABLE
+        push de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        push de
+        pop iy
+        inc hl
+        ld c,(iy+0)
+        ld e,c
+        ld b,(iy+1)
+        ld d,b
+        ld a,(hl)
+        inc hl
+        cp c
+        jp nz,L0CB5
+        ld a,(hl)
+        cp b
 L0CB5:
-        jp nz,L0CBD                     ; $0CB5
-        push iy                         ; $0CB8
-        pop bc                          ; $0CBA
-        inc bc                          ; $0CBB
-        inc bc                          ; $0CBC
+        jp nz,L0CBD
+        push iy
+        pop bc
+        inc bc
+        inc bc
 L0CBD:
-        inc bc                          ; $0CBD
-        inc bc                          ; $0CBE
-        ld a,(iy+2)                     ; $0CBF
-        cp c                            ; $0CC2
-        ld a,(iy+3)                     ; $0CC3
-        jp nz,L0CCA                     ; $0CC6
-        cp b                            ; $0CC9
+        inc bc
+        inc bc
+        ld a,(iy+2)
+        cp c
+        ld a,(iy+3)
+        jp nz,L0CCA
+        cp b
 L0CCA:
-        jp nz,L0CD5                     ; $0CCA
-        pop de                          ; $0CCD
-        ld hl,$0001                     ; $0CCE
-        call INTERRUPT_DISABLE          ; $0CD1
-        ret                             ; $0CD4
+        jp nz,L0CD5
+        pop de
+        ld hl,$0001
+        call INTERRUPT_DISABLE
+        ret
 L0CD5:
-        pop hl                          ; $0CD5
-        ld a,l                          ; $0CD6
-        ld (de),a                       ; $0CD7
-        inc de                          ; $0CD8
-        ld a,h                          ; $0CD9
-        ld (de),a                       ; $0CDA
-        ld (iy+0),c                     ; $0CDB
-        ld (iy+1),b                     ; $0CDE
-        ld hl,$0000                     ; $0CE1
-        call INTERRUPT_DISABLE          ; $0CE4
-        ret                             ; $0CE7
+        pop hl
+        ld a,l
+        ld (de),a
+        inc de
+        ld a,h
+        ld (de),a
+        ld (iy+0),c
+        ld (iy+1),b
+        ld hl,$0000
+        call INTERRUPT_DISABLE
+        ret
 NATIVE_0CE8:
-        call INTERRUPT_ENABLE           ; $0CE8
-        ld e,(hl)                       ; $0CEB
-        inc hl                          ; $0CEC
-        ld d,(hl)                       ; $0CED
-        push de                         ; $0CEE
-        pop iy                          ; $0CEF
-        inc hl                          ; $0CF1
-        ld c,(iy+2)                     ; $0CF2
-        ld b,(iy+3)                     ; $0CF5
-        ld a,(iy+0)                     ; $0CF8
-        cp c                            ; $0CFB
-        jp nz,L0D03                     ; $0CFC
-        ld a,(iy+1)                     ; $0CFF
-        cp b                            ; $0D02
+        call INTERRUPT_ENABLE
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        push de
+        pop iy
+        inc hl
+        ld c,(iy+2)
+        ld b,(iy+3)
+        ld a,(iy+0)
+        cp c
+        jp nz,L0D03
+        ld a,(iy+1)
+        cp b
 L0D03:
-        jp nz,L0D0D                     ; $0D03
-        ld hl,$0001                     ; $0D06
-        call INTERRUPT_DISABLE          ; $0D09
-        ret                             ; $0D0C
+        jp nz,L0D0D
+        ld hl,$0001
+        call INTERRUPT_DISABLE
+        ret
 L0D0D:
-        ld a,(bc)                       ; $0D0D
-        ld e,a                          ; $0D0E
-        inc bc                          ; $0D0F
-        ld a,(bc)                       ; $0D10
-        ld d,a                          ; $0D11
-        dec bc                          ; $0D12
-        ld a,(hl)                       ; $0D13
-        inc hl                          ; $0D14
-        cp c                            ; $0D15
-        jp nz,L0D1B                     ; $0D16
-        ld a,(hl)                       ; $0D19
-        cp b                            ; $0D1A
+        ld a,(bc)
+        ld e,a
+        inc bc
+        ld a,(bc)
+        ld d,a
+        dec bc
+        ld a,(hl)
+        inc hl
+        cp c
+        jp nz,L0D1B
+        ld a,(hl)
+        cp b
 L0D1B:
-        jp nz,L0D23                     ; $0D1B
-        push iy                         ; $0D1E
-        pop bc                          ; $0D20
-        inc bc                          ; $0D21
-        inc bc                          ; $0D22
+        jp nz,L0D23
+        push iy
+        pop bc
+        inc bc
+        inc bc
 L0D23:
-        inc bc                          ; $0D23
-        inc bc                          ; $0D24
-        ld (iy+2),c                     ; $0D25
-        ld (iy+3),b                     ; $0D28
-        ld hl,$0000                     ; $0D2B
-        call INTERRUPT_DISABLE          ; $0D2E
-        ret                             ; $0D31
-        db      $F3,$C6,$09,$D3,$00,$C3,$32,$0D,$4E,$FE,$7A,$FE,$20,$FE,$4C,$FE ; $0D32
-        db      $00,$FE,$1E,$FE,$E0,$FD,$FE,$FD                                 ; $0D42
+        inc bc
+        inc bc
+        ld (iy+2),c
+        ld (iy+3),b
+        ld hl,$0000
+        call INTERRUPT_DISABLE
+        ret
+        db      $F3,$C6,$09,$D3,$00,$C3,$32,$0D,$4E,$FE,$7A,$FE,$20,$FE,$4C,$FE
+        db      $00,$FE,$1E,$FE,$E0,$FD,$FE,$FD
 NATIVE_0D4A:
-        ld hl,$0d3a                     ; $0D4A
-        ld a,$01                        ; $0D4D
+        ld hl,$0d3a
+        ld a,$01
 L0D4F:
-        push iy                         ; $0D4F
-        ld ($fe85),a                    ; $0D51
-        push iy                         ; $0D54
-        pop de                          ; $0D56
-        call NATIVE_0C9A                ; $0D57
-        ld a,l                          ; $0D5A
-        or h                            ; $0D5B
-        jp z,L0D63                      ; $0D5C
-        ld hl,($fe83)                   ; $0D5F
-        jp (hl)                         ; $0D62
+        push iy
+        ld ($fe85),a
+        push iy
+        pop de
+        call NATIVE_0C9A
+        ld a,l
+        or h
+        jp z,L0D63
+        ld hl,($fe83)
+        jp (hl)
 L0D63:
-        pop iy                          ; $0D63
-        ret                             ; $0D65
+        pop iy
+        ret
 NATIVE_0D66:
-        ld hl,$fe95                     ; $0D66
-        inc (hl)                        ; $0D69
-        ld hl,$0d3e                     ; $0D6A
-        ld a,$02                        ; $0D6D
-        jp L0D4F                        ; $0D6F
-        db      $21,$93,$FE,$34,$3A,$86,$FE,$B7,$C2,$86,$0D,$3A,$99,$FE,$FD,$BE ; $0D72
-        db      $1C,$C3,$8E,$0D,$3A,$99,$FE,$47,$FD,$7E,$1C,$B8,$D2,$99,$0D,$3E ; $0D82
-        db      $04,$21,$46,$0D,$C3,$9E,$0D,$3E,$03,$21,$42,$0D,$C3,$4F,$0D,$29 ; $0D92
+        ld hl,$fe95
+        inc (hl)
+        ld hl,$0d3e
+        ld a,$02
+        jp L0D4F
+        db      $21,$93,$FE,$34,$3A,$86,$FE,$B7,$C2,$86,$0D,$3A,$99,$FE,$FD,$BE
+        db      $1C,$C3,$8E,$0D,$3A,$99,$FE,$47,$FD,$7E,$1C,$B8,$D2,$99,$0D,$3E
+        db      $04,$21,$46,$0D,$C3,$9E,$0D,$3E,$03,$21,$42,$0D,$C3,$4F,$0D,$29
         db      $29
 NATIVE_0DA3:
-        ld l,h                          ; $0DA3
-        ld h,$00                        ; $0DA4
-        push de                         ; $0DA6
-        add hl,hl                       ; $0DA7
-        add hl,hl                       ; $0DA8
-        add hl,hl                       ; $0DA9
-        add hl,hl                       ; $0DAA
-        ld e,l                          ; $0DAB
-        ld d,h                          ; $0DAC
-        add hl,hl                       ; $0DAD
-        add hl,hl                       ; $0DAE
-        add hl,de                       ; $0DAF
-        ex de,hl                        ; $0DB0
-        pop hl                          ; $0DB1
-        ld a,l                          ; $0DB2
-        rlca                            ; $0DB3
-        rlca                            ; $0DB4
-        and $03                         ; $0DB5
-        ld l,h                          ; $0DB7
-        ld h,$00                        ; $0DB8
-        add hl,de                       ; $0DBA
-        ret                             ; $0DBB
+        ld l,h
+        ld h,$00
+        push de
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        ld e,l
+        ld d,h
+        add hl,hl
+        add hl,hl
+        add hl,de
+        ex de,hl
+        pop hl
+        ld a,l
+        rlca
+        rlca
+        and $03
+        ld l,h
+        ld h,$00
+        add hl,de
+        ret
 NATIVE_0DBC:
-        ld b,(iy+30)                    ; $0DBC
-        ld c,(iy+29)                    ; $0DBF
-        push bc                         ; $0DC2
-        pop ix                          ; $0DC3
-        ld b,(iy+24)                    ; $0DC5
-        ld c,(iy+23)                    ; $0DC8
-        add hl,hl                       ; $0DCB
-        add hl,hl                       ; $0DCC
-        push hl                         ; $0DCD
-        ex de,hl                        ; $0DCE
-        ld d,(ix+0)                     ; $0DCF
-        ld e,$00                        ; $0DD2
-        bit 7,b                         ; $0DD4
-        jp nz,L0DE1                     ; $0DD6
-        sra d                           ; $0DD9
-        rr e                            ; $0DDB
-        sra d                           ; $0DDD
-        rr e                            ; $0DDF
+        ld b,(iy+30)
+        ld c,(iy+29)
+        push bc
+        pop ix
+        ld b,(iy+24)
+        ld c,(iy+23)
+        add hl,hl
+        add hl,hl
+        push hl
+        ex de,hl
+        ld d,(ix+0)
+        ld e,$00
+        bit 7,b
+        jp nz,L0DE1
+        sra d
+        rr e
+        sra d
+        rr e
 L0DE1:
-        bit 6,b                         ; $0DE1
-        jp z,L0DEA                      ; $0DE3
-        sla d                           ; $0DE6
-        rr e                            ; $0DE8
+        bit 6,b
+        jp z,L0DEA
+        sla d
+        rr e
 L0DEA:
-        bit 6,c                         ; $0DEA
-        jp z,L0DF3                      ; $0DEC
-        add hl,de                       ; $0DEF
-        jp L0DF6                        ; $0DF0
+        bit 6,c
+        jp z,L0DF3
+        add hl,de
+        jp L0DF6
 L0DF3:
-        or a                            ; $0DF3
-        sbc hl,de                       ; $0DF4
+        or a
+        sbc hl,de
 L0DF6:
-        ex (sp),hl                      ; $0DF6
-        ld d,(ix+1)                     ; $0DF7
-        ld e,$00                        ; $0DFA
-        bit 6,b                         ; $0DFC
-        jp z,L0E05                      ; $0DFE
-        sla d                           ; $0E01
-        rr e                            ; $0E03
+        ex (sp),hl
+        ld d,(ix+1)
+        ld e,$00
+        bit 6,b
+        jp z,L0E05
+        sla d
+        rr e
 L0E05:
-        bit 7,b                         ; $0E05
-        jp z,L0E12                      ; $0E07
-        sla d                           ; $0E0A
-        rr e                            ; $0E0C
-        sla d                           ; $0E0E
-        rr e                            ; $0E10
+        bit 7,b
+        jp z,L0E12
+        sla d
+        rr e
+        sla d
+        rr e
 L0E12:
-        bit 7,c                         ; $0E12
-        jp z,L0E1C                      ; $0E14
-        add hl,de                       ; $0E17
-        dec hl                          ; $0E18
-        jp L0E1F                        ; $0E19
+        bit 7,c
+        jp z,L0E1C
+        add hl,de
+        dec hl
+        jp L0E1F
 L0E1C:
-        or a                            ; $0E1C
-        sbc hl,de                       ; $0E1D
+        or a
+        sbc hl,de
 L0E1F:
-        pop de                          ; $0E1F
-        ld (iy+51),h                    ; $0E20
-        ld (iy+50),d                    ; $0E23
-        ld (iy+49),e                    ; $0E26
-        call NATIVE_0DA3                ; $0E29
-        bit 6,c                         ; $0E2C
-        jp z,L0E37                      ; $0E2E
-        neg                             ; $0E31
-        jp nz,L0E37                     ; $0E33
-        dec hl                          ; $0E36
+        pop de
+        ld (iy+51),h
+        ld (iy+50),d
+        ld (iy+49),e
+        call NATIVE_0DA3
+        bit 6,c
+        jp z,L0E37
+        neg
+        jp nz,L0E37
+        dec hl
 L0E37:
-        and $03                         ; $0E37
-        ld e,a                          ; $0E39
-        ld a,c                          ; $0E3A
-        and $fc                         ; $0E3B
-        or e                            ; $0E3D
-        ld (iy+23),a                    ; $0E3E
-        ld (iy+46),h                    ; $0E41
-        ld (iy+45),l                    ; $0E44
-        ret                             ; $0E47
+        and $03
+        ld e,a
+        ld a,c
+        and $fc
+        or e
+        ld (iy+23),a
+        ld (iy+46),h
+        ld (iy+45),l
+        ret
 ; Select the first plane write mask and retain the second plane mask
 ; for the following pattern-transfer pass.
 CONFIGURE_INTERCEPT_AND_EXPANSION:
-        ld a,b                          ; $0E48
-        and $0f                         ; $0E49
-        jp z,L0E54                      ; $0E4B
-        add a,$10                       ; $0E4E
-        out (PORT_SCREEN_INTERCEPT),a   ; $0E50
-        ld a,$04                        ; $0E52
+        ld a,b
+        and $0f
+        jp z,L0E54
+        add a,$10
+        out (PORT_SCREEN_INTERCEPT),a
+        ld a,$04
 L0E54:
-        out (PORT_EXPAND_COLOR),a       ; $0E54
-        ld a,(DUAL_PLANE_PENDING_MASK_ADDR)                    ; $0E56
-        bit 4,c                         ; $0E59
-        jp z,L0E89                      ; $0E5B
-        bit 5,c                         ; $0E5E
-        jp z,L0E76                      ; $0E60
-        or a                            ; $0E63
-        jp z,L0E71                      ; $0E64
-        ld a,$3c                        ; $0E67
-        ld (DUAL_PLANE_PENDING_MASK_ADDR),a                    ; $0E69
-        ld a,$33                        ; $0E6C
-        jp L0E73                        ; $0E6E
+        out (PORT_EXPAND_COLOR),a
+        ld a,(DUAL_PLANE_PENDING_MASK_ADDR)
+        bit 4,c
+        jp z,L0E89
+        bit 5,c
+        jp z,L0E76
+        or a
+        jp z,L0E71
+        ld a,$3c
+        ld (DUAL_PLANE_PENDING_MASK_ADDR),a
+        ld a,$33
+        jp L0E73
 L0E71:
-        ld a,$3f                        ; $0E71
+        ld a,$3f
 L0E73:
-        jp L0E86                        ; $0E73
+        jp L0E86
 L0E76:
-        or a                            ; $0E76
-        jp z,L0E84                      ; $0E77
-        ld a,$2c                        ; $0E7A
-        ld (DUAL_PLANE_PENDING_MASK_ADDR),a                    ; $0E7C
-        ld a,$23                        ; $0E7F
-        jp L0E86                        ; $0E81
+        or a
+        jp z,L0E84
+        ld a,$2c
+        ld (DUAL_PLANE_PENDING_MASK_ADDR),a
+        ld a,$23
+        jp L0E86
 L0E84:
-        ld a,$2f                        ; $0E84
+        ld a,$2f
 L0E86:
-        jp L0EB1                        ; $0E86
+        jp L0EB1
 L0E89:
-        bit 5,c                         ; $0E89
-        jp z,L0EA1                      ; $0E8B
-        or a                            ; $0E8E
-        jp z,L0E9C                      ; $0E8F
-        ld a,$1c                        ; $0E92
-        ld (DUAL_PLANE_PENDING_MASK_ADDR),a                    ; $0E94
-        ld a,$13                        ; $0E97
-        jp L0E9E                        ; $0E99
+        bit 5,c
+        jp z,L0EA1
+        or a
+        jp z,L0E9C
+        ld a,$1c
+        ld (DUAL_PLANE_PENDING_MASK_ADDR),a
+        ld a,$13
+        jp L0E9E
 L0E9C:
-        ld a,$1f                        ; $0E9C
+        ld a,$1f
 L0E9E:
-        jp L0EB1                        ; $0E9E
+        jp L0EB1
 L0EA1:
-        or a                            ; $0EA1
-        jp z,L0EAF                      ; $0EA2
-        ld a,$0c                        ; $0EA5
-        ld (DUAL_PLANE_PENDING_MASK_ADDR),a                    ; $0EA7
-        ld a,$03                        ; $0EAA
-        jp L0EB1                        ; $0EAC
+        or a
+        jp z,L0EAF
+        ld a,$0c
+        ld (DUAL_PLANE_PENDING_MASK_ADDR),a
+        ld a,$03
+        jp L0EB1
 L0EAF:
-        ld a,$0f                        ; $0EAF
+        ld a,$0f
 L0EB1:
-        out (PORT_SCREEN_WRITE_MASK),a  ; $0EB1
-        ld a,$cf                        ; $0EB3
-        and c                           ; $0EB5
-        ld c,a                          ; $0EB6
-        res 2,a                         ; $0EB7
-        out (PORT_VIDEO_CONFIG),a       ; $0EB9
-        ld a,$24                        ; $0EBB
-        bit 7,c                         ; $0EBD
-        jp z,L0EC4                      ; $0EBF
-        set 4,a                         ; $0EC2
+        out (PORT_SCREEN_WRITE_MASK),a
+        ld a,$cf
+        and c
+        ld c,a
+        res 2,a
+        out (PORT_VIDEO_CONFIG),a
+        ld a,$24
+        bit 7,c
+        jp z,L0EC4
+        set 4,a
 L0EC4:
-        bit 6,c                         ; $0EC4
-        jp z,L0ECB                      ; $0EC6
-        res 5,a                         ; $0EC9
+        bit 6,c
+        jp z,L0ECB
+        res 5,a
 L0ECB:
-        bit 3,c                         ; $0ECB
-        jp z,L0ED5                      ; $0ECD
-        set 1,a                         ; $0ED0
-        jp L0ED7                        ; $0ED2
+        bit 3,c
+        jp z,L0ED5
+        set 1,a
+        jp L0ED7
 L0ED5:
-        set 3,a                         ; $0ED5
+        set 3,a
 L0ED7:
-        bit 2,c                         ; $0ED7
-        jp z,L0EE1                      ; $0ED9
-        inc e                           ; $0EDC
-        res 2,a                         ; $0EDD
-        set 3,a                         ; $0EDF
+        bit 2,c
+        jp z,L0EE1
+        inc e
+        res 2,a
+        set 3,a
 L0EE1:
-        ld b,a                          ; $0EE1
-        out (PORT_PATTERN_MODE),a       ; $0EE2
-        push hl                         ; $0EE4
-        push ix                         ; $0EE5
-        pop hl                          ; $0EE7
-        ld a,l                          ; $0EE8
-        out (PORT_PATTERN_SOURCE_LO),a  ; $0EE9
-        ld a,h                          ; $0EEB
-        out (PORT_PATTERN_SOURCE_HI),a  ; $0EEC
-        pop hl                          ; $0EEE
-        ld a,l                          ; $0EEF
-        out (PORT_PATTERN_SKIP),a       ; $0EF0
-        ld ($fe80),a                    ; $0EF2
-        ld a,h                          ; $0EF5
-        out (PORT_PATTERN_DEST_LO),a    ; $0EF6
-        ld ($fe7f),a                    ; $0EF8
-        ld h,e                          ; $0EFB
-        bit 3,c                         ; $0EFC
-        jp z,L0F03                      ; $0EFE
-        rlc h                           ; $0F01
+        ld b,a
+        out (PORT_PATTERN_MODE),a
+        push hl
+        push ix
+        pop hl
+        ld a,l
+        out (PORT_PATTERN_SOURCE_LO),a
+        ld a,h
+        out (PORT_PATTERN_SOURCE_HI),a
+        pop hl
+        ld a,l
+        out (PORT_PATTERN_SKIP),a
+        ld ($fe80),a
+        ld a,h
+        out (PORT_PATTERN_DEST_LO),a
+        ld ($fe7f),a
+        ld h,e
+        bit 3,c
+        jp z,L0F03
+        rlc h
 L0F03:
-        bit 3,b                         ; $0F03
-        jp z,L0F09                      ; $0F05
-        inc h                           ; $0F08
+        bit 3,b
+        jp z,L0F09
+        inc h
 L0F09:
-        dec h                           ; $0F09
-        bit 7,c                         ; $0F0A
-        jp z,L0F20                      ; $0F0C
-        bit 6,c                         ; $0F0F
-        jp z,L0F1A                      ; $0F11
-        ld a,$b0                        ; $0F14
-        add a,h                         ; $0F16
-        jp L0F1D                        ; $0F17
+        dec h
+        bit 7,c
+        jp z,L0F20
+        bit 6,c
+        jp z,L0F1A
+        ld a,$b0
+        add a,h
+        jp L0F1D
 L0F1A:
-        ld a,$b0                        ; $0F1A
-        sub h                           ; $0F1C
+        ld a,$b0
+        sub h
 L0F1D:
-        jp L0F2E                        ; $0F1D
+        jp L0F2E
 L0F20:
-        bit 6,c                         ; $0F20
-        jp z,L0F2B                      ; $0F22
-        ld a,$50                        ; $0F25
-        add a,h                         ; $0F27
-        jp L0F2E                        ; $0F28
+        bit 6,c
+        jp z,L0F2B
+        ld a,$50
+        add a,h
+        jp L0F2E
 L0F2B:
-        ld a,$50                        ; $0F2B
-        sub h                           ; $0F2D
+        ld a,$50
+        sub h
 L0F2E:
-        out (PORT_PATTERN_SKIP),a       ; $0F2E
-        ld ($fe81),a                    ; $0F30
-        ld a,h                          ; $0F33
-        out (PORT_PATTERN_DEST_HI),a    ; $0F34
-        ld a,d                          ; $0F36
-        dec a                           ; $0F37
-        out (PORT_PATTERN_LENGTH),a     ; $0F38
-        ld a,(DUAL_PLANE_PENDING_MASK_ADDR)                    ; $0F3A
-        or a                            ; $0F3D
-        jp z,L0F5D                      ; $0F3E
-        out (PORT_SCREEN_WRITE_MASK),a  ; $0F41
-        ld a,b                          ; $0F43
-        out (PORT_PATTERN_MODE),a       ; $0F44
-        ld a,($fe80)                    ; $0F46
-        out (PORT_PATTERN_SKIP),a       ; $0F49
-        ld a,($fe7f)                    ; $0F4B
-        out (PORT_PATTERN_DEST_LO),a    ; $0F4E
-        ld a,($fe81)                    ; $0F50
-        out (PORT_PATTERN_SKIP),a       ; $0F53
-        xor a                           ; $0F55
-        ld (DUAL_PLANE_PENDING_MASK_ADDR),a                    ; $0F56
-        ld a,d                          ; $0F59
-        dec a                           ; $0F5A
-        out (PORT_PATTERN_LENGTH),a     ; $0F5B
+        out (PORT_PATTERN_SKIP),a
+        ld ($fe81),a
+        ld a,h
+        out (PORT_PATTERN_DEST_HI),a
+        ld a,d
+        dec a
+        out (PORT_PATTERN_LENGTH),a
+        ld a,(DUAL_PLANE_PENDING_MASK_ADDR)
+        or a
+        jp z,L0F5D
+        out (PORT_SCREEN_WRITE_MASK),a
+        ld a,b
+        out (PORT_PATTERN_MODE),a
+        ld a,($fe80)
+        out (PORT_PATTERN_SKIP),a
+        ld a,($fe7f)
+        out (PORT_PATTERN_DEST_LO),a
+        ld a,($fe81)
+        out (PORT_PATTERN_SKIP),a
+        xor a
+        ld (DUAL_PLANE_PENDING_MASK_ADDR),a
+        ld a,d
+        dec a
+        out (PORT_PATTERN_LENGTH),a
 L0F5D:
-        ret                             ; $0F5D
+        ret
 ; Expand four source bits into four two-bit pixels.
 EXPAND_NIBBLE_TO_3:
         db      $00,$03,$0C,$0F,$30,$33,$3C,$3F,$C0,$C3,$CC,$CF,$F0,$F3,$FC,$FF
@@ -2297,478 +2297,478 @@ EXPAND_NIBBLE_TO_3:
 DOUBLE_NIBBLE_PIXELS:
         db      $00,$05,$0A,$0F,$50,$55,$5A,$5F,$A0,$A5,$AA,$AF,$F0,$F5,$FA,$FF
 NATIVE_0F7E:
-        push hl                         ; $0F7E
-        push iy                         ; $0F7F
-        pop hl                          ; $0F81
-        push af                         ; $0F82
-        rra                             ; $0F83
-        rra                             ; $0F84
-        rra                             ; $0F85
-        rra                             ; $0F86
-        and $0f                         ; $0F87
-        ld d,$00                        ; $0F89
-        ld e,a                          ; $0F8B
-        push hl                         ; $0F8C
-        add hl,de                       ; $0F8D
-        ld b,(hl)                       ; $0F8E
-        pop hl                          ; $0F8F
-        pop af                          ; $0F90
-        and $0f                         ; $0F91
-        ld e,a                          ; $0F93
-        add hl,de                       ; $0F94
-        ld c,(hl)                       ; $0F95
-        pop hl                          ; $0F96
-        ret                             ; $0F97
+        push hl
+        push iy
+        pop hl
+        push af
+        rra
+        rra
+        rra
+        rra
+        and $0f
+        ld d,$00
+        ld e,a
+        push hl
+        add hl,de
+        ld b,(hl)
+        pop hl
+        pop af
+        and $0f
+        ld e,a
+        add hl,de
+        ld c,(hl)
+        pop hl
+        ret
 NATIVE_0F98:
-        ld a,b                          ; $0F98
-        call NATIVE_0F9D                ; $0F99
-        ld a,c                          ; $0F9C
+        ld a,b
+        call NATIVE_0F9D
+        ld a,c
 NATIVE_0F9D:
-        bit 6,(ix+0)                    ; $0F9D
-        jp z,L0FB2                      ; $0FA1
-        ld (hl),a                       ; $0FA4
-        dec hl                          ; $0FA5
-        bit 3,(ix+0)                    ; $0FA6
-        jp z,L0FAF                      ; $0FAA
-        ld (hl),a                       ; $0FAD
-        dec hl                          ; $0FAE
+        bit 6,(ix+0)
+        jp z,L0FB2
+        ld (hl),a
+        dec hl
+        bit 3,(ix+0)
+        jp z,L0FAF
+        ld (hl),a
+        dec hl
 L0FAF:
-        jp L0FBD                        ; $0FAF
+        jp L0FBD
 L0FB2:
-        ld (hl),a                       ; $0FB2
-        inc hl                          ; $0FB3
-        bit 3,(ix+0)                    ; $0FB4
-        jp z,L0FBD                      ; $0FB8
-        ld (hl),a                       ; $0FBB
-        inc hl                          ; $0FBC
+        ld (hl),a
+        inc hl
+        bit 3,(ix+0)
+        jp z,L0FBD
+        ld (hl),a
+        inc hl
 L0FBD:
-        ret                             ; $0FBD
+        ret
 NATIVE_0FBE:
-        call NATIVE_0F7E                ; $0FBE
-        push bc                         ; $0FC1
-        ld a,b                          ; $0FC2
-        call NATIVE_0F7E                ; $0FC3
-        call NATIVE_0F98                ; $0FC6
-        pop bc                          ; $0FC9
-        ld a,c                          ; $0FCA
-        call NATIVE_0F7E                ; $0FCB
-        call NATIVE_0F98                ; $0FCE
-        ret                             ; $0FD1
+        call NATIVE_0F7E
+        push bc
+        ld a,b
+        call NATIVE_0F7E
+        call NATIVE_0F98
+        pop bc
+        ld a,c
+        call NATIVE_0F7E
+        call NATIVE_0F98
+        ret
 NATIVE_0FD2:
-        bit 4,c                         ; $0FD2
-        jp z,L0FEA                      ; $0FD4
-        bit 5,c                         ; $0FD7
-        jp z,L0FE3                      ; $0FD9
-        ld a,$3f                        ; $0FDC
-        out (PORT_SCREEN_WRITE_MASK),a  ; $0FDE
-        jp L0FE7                        ; $0FE0
+        bit 4,c
+        jp z,L0FEA
+        bit 5,c
+        jp z,L0FE3
+        ld a,$3f
+        out (PORT_SCREEN_WRITE_MASK),a
+        jp L0FE7
 L0FE3:
-        ld a,$2f                        ; $0FE3
-        out (PORT_SCREEN_WRITE_MASK),a  ; $0FE5
+        ld a,$2f
+        out (PORT_SCREEN_WRITE_MASK),a
 L0FE7:
-        jp L0FFA                        ; $0FE7
+        jp L0FFA
 L0FEA:
-        bit 5,c                         ; $0FEA
-        jp z,L0FF6                      ; $0FEC
-        ld a,$1f                        ; $0FEF
-        out (PORT_SCREEN_WRITE_MASK),a  ; $0FF1
-        jp L0FFA                        ; $0FF3
+        bit 5,c
+        jp z,L0FF6
+        ld a,$1f
+        out (PORT_SCREEN_WRITE_MASK),a
+        jp L0FFA
 L0FF6:
-        ld a,$0f                        ; $0FF6
-        out (PORT_SCREEN_WRITE_MASK),a  ; $0FF8
+        ld a,$0f
+        out (PORT_SCREEN_WRITE_MASK),a
 L0FFA:
-        ld a,$cf                        ; $0FFA
-        and c                           ; $0FFC
-        out (PORT_VIDEO_CONFIG),a       ; $0FFD
-        ld a,b                          ; $0FFF
-        and $0f                         ; $1000
-        jp z,L1011                      ; $1002
-        add a,$10                       ; $1005
-        out (PORT_SCREEN_INTERCEPT),a   ; $1007
-        ld a,b                          ; $1009
-        and $f0                         ; $100A
-        add a,$04                       ; $100C
-        jp L1012                        ; $100E
+        ld a,$cf
+        and c
+        out (PORT_VIDEO_CONFIG),a
+        ld a,b
+        and $0f
+        jp z,L1011
+        add a,$10
+        out (PORT_SCREEN_INTERCEPT),a
+        ld a,b
+        and $f0
+        add a,$04
+        jp L1012
 L1011:
-        ld a,b                          ; $1011
+        ld a,b
 L1012:
-        out (PORT_EXPAND_COLOR),a       ; $1012
-        ld b,a                          ; $1014
-        push iy                         ; $1015
-        push bc                         ; $1017
-        ld a,b                          ; $1018
-        push ix                         ; $1019
-        pop bc                          ; $101B
-        ld ix,$0000                     ; $101C
-        add ix,sp                       ; $1020
-        dec sp                          ; $1022
-        dec sp                          ; $1023
-        dec sp                          ; $1024
-        dec sp                          ; $1025
-        bit 3,(ix+0)                    ; $1026
-        jp z,L1034                      ; $102A
-        ld iy,EXPAND_NIBBLE_TO_3                     ; $102D
-        jp L1038                        ; $1031
+        out (PORT_EXPAND_COLOR),a
+        ld b,a
+        push iy
+        push bc
+        ld a,b
+        push ix
+        pop bc
+        ld ix,$0000
+        add ix,sp
+        dec sp
+        dec sp
+        dec sp
+        dec sp
+        bit 3,(ix+0)
+        jp z,L1034
+        ld iy,EXPAND_NIBBLE_TO_3
+        jp L1038
 L1034:
-        ld iy,DOUBLE_NIBBLE_PIXELS                     ; $1034
+        ld iy,DOUBLE_NIBBLE_PIXELS
 L1038:
-        and $c0                         ; $1038
-        rlca                            ; $103A
-        rlca                            ; $103B
-        rlca                            ; $103C
-        cp $06                          ; $103D
-        jp nz,L1044                     ; $103F
-        add a,$02                       ; $1042
+        and $c0
+        rlca
+        rlca
+        rlca
+        cp $06
+        jp nz,L1044
+        add a,$02
 L1044:
-        ld (ix-4),a                     ; $1044
+        ld (ix-4),a
 L1047:
-        ld (ix-2),c                     ; $1047
-        ld (ix-1),b                     ; $104A
-        ld a,(ix-4)                     ; $104D
-        ld (ix-3),a                     ; $1050
+        ld (ix-2),c
+        ld (ix-1),b
+        ld a,(ix-4)
+        ld (ix-3),a
 L1053:
-        ld c,(ix-2)                     ; $1053
-        ld b,(ix-1)                     ; $1056
-        push de                         ; $1059
-        push hl                         ; $105A
+        ld c,(ix-2)
+        ld b,(ix-1)
+        push de
+        push hl
 L105B:
-        push de                         ; $105B
-        ld a,(bc)                       ; $105C
-        inc bc                          ; $105D
-        push bc                         ; $105E
-        push af                         ; $105F
-        ld a,(ix-4)                     ; $1060
-        cp $02                          ; $1063
-        jp nz,L1072                     ; $1065
-        pop af                          ; $1068
-        call NATIVE_0F7E                ; $1069
-        call NATIVE_0F98                ; $106C
-        jp L108C                        ; $106F
+        push de
+        ld a,(bc)
+        inc bc
+        push bc
+        push af
+        ld a,(ix-4)
+        cp $02
+        jp nz,L1072
+        pop af
+        call NATIVE_0F7E
+        call NATIVE_0F98
+        jp L108C
 L1072:
-        cp $04                          ; $1072
-        jp nz,L107E                     ; $1074
-        pop af                          ; $1077
-        call NATIVE_0FBE                ; $1078
-        jp L108C                        ; $107B
+        cp $04
+        jp nz,L107E
+        pop af
+        call NATIVE_0FBE
+        jp L108C
 L107E:
-        pop af                          ; $107E
-        call NATIVE_0F7E                ; $107F
-        push bc                         ; $1082
-        ld a,b                          ; $1083
-        call NATIVE_0FBE                ; $1084
-        pop bc                          ; $1087
-        ld a,c                          ; $1088
-        call NATIVE_0FBE                ; $1089
+        pop af
+        call NATIVE_0F7E
+        push bc
+        ld a,b
+        call NATIVE_0FBE
+        pop bc
+        ld a,c
+        call NATIVE_0FBE
 L108C:
-        pop bc                          ; $108C
-        pop de                          ; $108D
-        dec e                           ; $108E
-        jp nz,L105B                     ; $108F
-        pop hl                          ; $1092
-        ld de,$0050                     ; $1093
-        bit 7,(ix+0)                    ; $1096
-        jp z,L10A3                      ; $109A
-        or a                            ; $109D
-        sbc hl,de                       ; $109E
-        jp L10A4                        ; $10A0
+        pop bc
+        pop de
+        dec e
+        jp nz,L105B
+        pop hl
+        ld de,$0050
+        bit 7,(ix+0)
+        jp z,L10A3
+        or a
+        sbc hl,de
+        jp L10A4
 L10A3:
-        add hl,de                       ; $10A3
+        add hl,de
 L10A4:
-        pop de                          ; $10A4
-        dec (ix-3)                      ; $10A5
-        jp nz,L1053                     ; $10A8
-        dec d                           ; $10AB
-        jp nz,L1047                     ; $10AC
-        pop de                          ; $10AF
-        pop hl                          ; $10B0
-        pop bc                          ; $10B1
-        pop iy                          ; $10B2
-        ret                             ; $10B4
+        pop de
+        dec (ix-3)
+        jp nz,L1053
+        dec d
+        jp nz,L1047
+        pop de
+        pop hl
+        pop bc
+        pop iy
+        ret
 NATIVE_10B5:
-        ld a,b                          ; $10B5
-        and $0f                         ; $10B6
-        add a,$10                       ; $10B8
-        out (PORT_SCREEN_INTERCEPT),a   ; $10BA
-        ld a,$04                        ; $10BC
-        out (PORT_EXPAND_COLOR),a       ; $10BE
-        bit 4,c                         ; $10C0
-        jp z,L10D8                      ; $10C2
-        bit 5,c                         ; $10C5
-        jp z,L10D1                      ; $10C7
-        ld a,$3f                        ; $10CA
-        out (PORT_SCREEN_WRITE_MASK),a  ; $10CC
-        jp L10D5                        ; $10CE
+        ld a,b
+        and $0f
+        add a,$10
+        out (PORT_SCREEN_INTERCEPT),a
+        ld a,$04
+        out (PORT_EXPAND_COLOR),a
+        bit 4,c
+        jp z,L10D8
+        bit 5,c
+        jp z,L10D1
+        ld a,$3f
+        out (PORT_SCREEN_WRITE_MASK),a
+        jp L10D5
 L10D1:
-        ld a,$2f                        ; $10D1
-        out (PORT_SCREEN_WRITE_MASK),a  ; $10D3
+        ld a,$2f
+        out (PORT_SCREEN_WRITE_MASK),a
 L10D5:
-        jp L10E8                        ; $10D5
+        jp L10E8
 L10D8:
-        bit 5,c                         ; $10D8
-        jp z,L10E4                      ; $10DA
-        ld a,$1f                        ; $10DD
-        out (PORT_SCREEN_WRITE_MASK),a  ; $10DF
-        jp L10E8                        ; $10E1
+        bit 5,c
+        jp z,L10E4
+        ld a,$1f
+        out (PORT_SCREEN_WRITE_MASK),a
+        jp L10E8
 L10E4:
-        ld a,$0f                        ; $10E4
-        out (PORT_SCREEN_WRITE_MASK),a  ; $10E6
+        ld a,$0f
+        out (PORT_SCREEN_WRITE_MASK),a
 L10E8:
-        ld a,$cf                        ; $10E8
-        and c                           ; $10EA
-        out (PORT_VIDEO_CONFIG),a       ; $10EB
-        ld a,c                          ; $10ED
-        push ix                         ; $10EE
-        pop bc                          ; $10F0
-        bit 7,a                         ; $10F1
-        jp nz,L1133                     ; $10F3
-        bit 6,a                         ; $10F6
-        jp z,L1117                      ; $10F8
+        ld a,$cf
+        and c
+        out (PORT_VIDEO_CONFIG),a
+        ld a,c
+        push ix
+        pop bc
+        bit 7,a
+        jp nz,L1133
+        bit 6,a
+        jp z,L1117
 L10FB:
-        push de                         ; $10FB
-        push hl                         ; $10FC
+        push de
+        push hl
 L10FD:
-        ld a,(bc)                       ; $10FD
-        ld (hl),a                       ; $10FE
-        dec hl                          ; $10FF
-        ld (hl),a                       ; $1100
-        dec hl                          ; $1101
-        inc bc                          ; $1102
-        dec e                           ; $1103
-        jp nz,L10FD                     ; $1104
-        ld (hl),e                       ; $1107
-        dec hl                          ; $1108
-        ld (hl),e                       ; $1109
-        pop hl                          ; $110A
-        ld de,$0050                     ; $110B
-        add hl,de                       ; $110E
-        pop de                          ; $110F
-        dec d                           ; $1110
-        jp nz,L10FB                     ; $1111
-        jp L1130                        ; $1114
+        ld a,(bc)
+        ld (hl),a
+        dec hl
+        ld (hl),a
+        dec hl
+        inc bc
+        dec e
+        jp nz,L10FD
+        ld (hl),e
+        dec hl
+        ld (hl),e
+        pop hl
+        ld de,$0050
+        add hl,de
+        pop de
+        dec d
+        jp nz,L10FB
+        jp L1130
 L1117:
-        push de                         ; $1117
-        push hl                         ; $1118
+        push de
+        push hl
 L1119:
-        ld a,(bc)                       ; $1119
-        ld (hl),a                       ; $111A
-        inc hl                          ; $111B
-        ld (hl),a                       ; $111C
-        inc hl                          ; $111D
-        inc bc                          ; $111E
-        dec e                           ; $111F
-        jp nz,L1119                     ; $1120
-        ld (hl),e                       ; $1123
-        inc hl                          ; $1124
-        ld (hl),e                       ; $1125
-        pop hl                          ; $1126
-        ld de,$0050                     ; $1127
-        add hl,de                       ; $112A
-        pop de                          ; $112B
-        dec d                           ; $112C
-        jp nz,L1117                     ; $112D
+        ld a,(bc)
+        ld (hl),a
+        inc hl
+        ld (hl),a
+        inc hl
+        inc bc
+        dec e
+        jp nz,L1119
+        ld (hl),e
+        inc hl
+        ld (hl),e
+        pop hl
+        ld de,$0050
+        add hl,de
+        pop de
+        dec d
+        jp nz,L1117
 L1130:
-        jp L1173                        ; $1130
+        jp L1173
 L1133:
-        bit 6,a                         ; $1133
-        jp z,L1157                      ; $1135
+        bit 6,a
+        jp z,L1157
 L1138:
-        push de                         ; $1138
-        push hl                         ; $1139
+        push de
+        push hl
 L113A:
-        ld a,(bc)                       ; $113A
-        ld (hl),a                       ; $113B
-        dec hl                          ; $113C
-        ld (hl),a                       ; $113D
-        dec hl                          ; $113E
-        inc bc                          ; $113F
-        dec e                           ; $1140
-        jp nz,L113A                     ; $1141
-        ld (hl),e                       ; $1144
-        dec hl                          ; $1145
-        ld (hl),e                       ; $1146
-        pop hl                          ; $1147
-        ld de,$0050                     ; $1148
-        scf                             ; $114B
-        ccf                             ; $114C
-        sbc hl,de                       ; $114D
-        pop de                          ; $114F
-        dec d                           ; $1150
-        jp nz,L1138                     ; $1151
-        jp L1173                        ; $1154
+        ld a,(bc)
+        ld (hl),a
+        dec hl
+        ld (hl),a
+        dec hl
+        inc bc
+        dec e
+        jp nz,L113A
+        ld (hl),e
+        dec hl
+        ld (hl),e
+        pop hl
+        ld de,$0050
+        scf
+        ccf
+        sbc hl,de
+        pop de
+        dec d
+        jp nz,L1138
+        jp L1173
 L1157:
-        push de                         ; $1157
-        push hl                         ; $1158
+        push de
+        push hl
 L1159:
-        ld a,(bc)                       ; $1159
-        ld (hl),a                       ; $115A
-        inc hl                          ; $115B
-        ld (hl),a                       ; $115C
-        inc hl                          ; $115D
-        inc bc                          ; $115E
-        dec e                           ; $115F
-        jp nz,L1159                     ; $1160
-        ld (hl),e                       ; $1163
-        inc hl                          ; $1164
-        ld (hl),e                       ; $1165
-        pop hl                          ; $1166
-        ld de,$0050                     ; $1167
-        scf                             ; $116A
-        ccf                             ; $116B
-        sbc hl,de                       ; $116C
-        pop de                          ; $116E
-        dec d                           ; $116F
-        jp nz,L1157                     ; $1170
+        ld a,(bc)
+        ld (hl),a
+        inc hl
+        ld (hl),a
+        inc hl
+        inc bc
+        dec e
+        jp nz,L1159
+        ld (hl),e
+        inc hl
+        ld (hl),e
+        pop hl
+        ld de,$0050
+        scf
+        ccf
+        sbc hl,de
+        pop de
+        dec d
+        jp nz,L1157
 L1173:
-        ret                             ; $1173
+        ret
 ; Select packed-pixel or dual-plane drawing. The $AF record has a
 ; two-byte plane length followed by consecutive packed 2-bpp planes.
 READ_PATTERN_FORMAT_AND_DRAW:
-        push hl                         ; $1174
-        xor a                           ; $1175
-        out (PORT_SCREEN_INTERCEPT),a   ; $1176
-        push ix                         ; $1178
-        pop hl                          ; $117A
-        ld a,(hl)                       ; $117B
-        cp $af                          ; $117C
-        jp nz,L1198                     ; $117E
-        ld a,$15                        ; $1181
-        out (PORT_SCREEN_INTERCEPT),a   ; $1183
-        ld a,$2a                        ; $1185
-        out (PORT_SCREEN_INTERCEPT),a   ; $1187
-        ld a,$3f                        ; $1189
-        out (PORT_SCREEN_INTERCEPT),a   ; $118B
-        ld a,$01                        ; $118D
-        ld (DUAL_PLANE_PENDING_MASK_ADDR),a                    ; $118F
-        inc hl                          ; $1192
-        inc hl                          ; $1193
-        inc hl                          ; $1194
-        jp L11EB                        ; $1195
+        push hl
+        xor a
+        out (PORT_SCREEN_INTERCEPT),a
+        push ix
+        pop hl
+        ld a,(hl)
+        cp $af
+        jp nz,L1198
+        ld a,$15
+        out (PORT_SCREEN_INTERCEPT),a
+        ld a,$2a
+        out (PORT_SCREEN_INTERCEPT),a
+        ld a,$3f
+        out (PORT_SCREEN_INTERCEPT),a
+        ld a,$01
+        ld (DUAL_PLANE_PENDING_MASK_ADDR),a
+        inc hl
+        inc hl
+        inc hl
+        jp L11EB
 L1198:
-        and $f0                         ; $1198
-        cp $10                          ; $119A
-        jp nz,L11DF                     ; $119C
-        inc hl                          ; $119F
-        ld a,(hl)                       ; $11A0
-        and $f0                         ; $11A1
-        cp $20                          ; $11A3
-        jp nz,L11D3                     ; $11A5
-        inc hl                          ; $11A8
-        ld a,(hl)                       ; $11A9
-        and $f0                         ; $11AA
-        cp $30                          ; $11AC
-        jp nz,L11C2                     ; $11AE
-        dec hl                          ; $11B1
-        dec hl                          ; $11B2
-        ld a,(hl)                       ; $11B3
-        out (PORT_SCREEN_INTERCEPT),a   ; $11B4
-        inc hl                          ; $11B6
-        ld a,(hl)                       ; $11B7
-        out (PORT_SCREEN_INTERCEPT),a   ; $11B8
-        inc hl                          ; $11BA
-        ld a,(hl)                       ; $11BB
-        out (PORT_SCREEN_INTERCEPT),a   ; $11BC
-        inc hl                          ; $11BE
-        jp L11D0                        ; $11BF
+        and $f0
+        cp $10
+        jp nz,L11DF
+        inc hl
+        ld a,(hl)
+        and $f0
+        cp $20
+        jp nz,L11D3
+        inc hl
+        ld a,(hl)
+        and $f0
+        cp $30
+        jp nz,L11C2
+        dec hl
+        dec hl
+        ld a,(hl)
+        out (PORT_SCREEN_INTERCEPT),a
+        inc hl
+        ld a,(hl)
+        out (PORT_SCREEN_INTERCEPT),a
+        inc hl
+        ld a,(hl)
+        out (PORT_SCREEN_INTERCEPT),a
+        inc hl
+        jp L11D0
 L11C2:
-        ld a,$11                        ; $11C2
-        out (PORT_SCREEN_INTERCEPT),a   ; $11C4
-        ld a,$22                        ; $11C6
-        out (PORT_SCREEN_INTERCEPT),a   ; $11C8
-        ld a,$33                        ; $11CA
-        out (PORT_SCREEN_INTERCEPT),a   ; $11CC
-        dec hl                          ; $11CE
-        dec hl                          ; $11CF
+        ld a,$11
+        out (PORT_SCREEN_INTERCEPT),a
+        ld a,$22
+        out (PORT_SCREEN_INTERCEPT),a
+        ld a,$33
+        out (PORT_SCREEN_INTERCEPT),a
+        dec hl
+        dec hl
 L11D0:
-        jp L11DC                        ; $11D0
+        jp L11DC
 L11D3:
-        ld a,$11                        ; $11D3
-        out (PORT_SCREEN_INTERCEPT),a   ; $11D5
-        ld a,$22                        ; $11D7
-        out (PORT_SCREEN_INTERCEPT),a   ; $11D9
-        dec hl                          ; $11DB
+        ld a,$11
+        out (PORT_SCREEN_INTERCEPT),a
+        ld a,$22
+        out (PORT_SCREEN_INTERCEPT),a
+        dec hl
 L11DC:
-        jp L11EB                        ; $11DC
+        jp L11EB
 L11DF:
-        ld a,$11                        ; $11DF
-        out (PORT_SCREEN_INTERCEPT),a   ; $11E1
-        ld a,$22                        ; $11E3
-        out (PORT_SCREEN_INTERCEPT),a   ; $11E5
-        ld a,$33                        ; $11E7
-        out (PORT_SCREEN_INTERCEPT),a   ; $11E9
+        ld a,$11
+        out (PORT_SCREEN_INTERCEPT),a
+        ld a,$22
+        out (PORT_SCREEN_INTERCEPT),a
+        ld a,$33
+        out (PORT_SCREEN_INTERCEPT),a
 L11EB:
-        push hl                         ; $11EB
-        pop ix                          ; $11EC
-        pop hl                          ; $11EE
-        ld a,b                          ; $11EF
-        and $c0                         ; $11F0
-        jp nz,NATIVE_0FD2               ; $11F2
-        jp CONFIGURE_INTERCEPT_AND_EXPANSION                  ; $11F5
+        push hl
+        pop ix
+        pop hl
+        ld a,b
+        and $c0
+        jp nz,NATIVE_0FD2
+        jp CONFIGURE_INTERCEPT_AND_EXPANSION
 L11F8:
-        ld e,(ix+0)                     ; $11F8
-        inc ix                          ; $11FB
-        ld d,(ix+0)                     ; $11FD
-        inc ix                          ; $1200
-        jp READ_PATTERN_FORMAT_AND_DRAW                        ; $1202
+        ld e,(ix+0)
+        inc ix
+        ld d,(ix+0)
+        inc ix
+        jp READ_PATTERN_FORMAT_AND_DRAW
 NATIVE_1205:
-        ld b,(iy+24)                    ; $1205
-        ld (iy+32),b                    ; $1208
-        ld c,(iy+23)                    ; $120B
-        ld (iy+31),c                    ; $120E
-        ld h,(iy+30)                    ; $1211
-        ld l,(iy+29)                    ; $1214
-        ld (iy+44),h                    ; $1217
-        ld (iy+43),l                    ; $121A
-        inc hl                          ; $121D
-        inc hl                          ; $121E
-        push hl                         ; $121F
-        pop ix                          ; $1220
-        ld h,(iy+46)                    ; $1222
-        ld l,(iy+45)                    ; $1225
-        ld (iy+48),h                    ; $1228
-        ld (iy+47),l                    ; $122B
-        set 4,(iy+33)                   ; $122E
-        jp L11F8                        ; $1232
+        ld b,(iy+24)
+        ld (iy+32),b
+        ld c,(iy+23)
+        ld (iy+31),c
+        ld h,(iy+30)
+        ld l,(iy+29)
+        ld (iy+44),h
+        ld (iy+43),l
+        inc hl
+        inc hl
+        push hl
+        pop ix
+        ld h,(iy+46)
+        ld l,(iy+45)
+        ld (iy+48),h
+        ld (iy+47),l
+        set 4,(iy+33)
+        jp L11F8
 NATIVE_1235:
-        ld b,(iy+32)                    ; $1235
-        ld c,(iy+31)                    ; $1238
-        ld h,(iy+44)                    ; $123B
-        ld l,(iy+43)                    ; $123E
-        inc hl                          ; $1241
-        inc hl                          ; $1242
-        push hl                         ; $1243
-        pop ix                          ; $1244
-        ld h,(iy+48)                    ; $1246
-        ld l,(iy+47)                    ; $1249
-        res 4,(iy+33)                   ; $124C
-        jp L11F8                        ; $1250
+        ld b,(iy+32)
+        ld c,(iy+31)
+        ld h,(iy+44)
+        ld l,(iy+43)
+        inc hl
+        inc hl
+        push hl
+        pop ix
+        ld h,(iy+48)
+        ld l,(iy+47)
+        res 4,(iy+33)
+        jp L11F8
 NATIVE_1253:
-        bit 2,(iy+33)                   ; $1253
-        jp nz,L1269                     ; $1257
-        ld a,(iy+44)                    ; $125A
-        or (iy+43)                      ; $125D
-        jp z,L1266                      ; $1260
-        call NATIVE_1235                ; $1263
+        bit 2,(iy+33)
+        jp nz,L1269
+        ld a,(iy+44)
+        or (iy+43)
+        jp z,L1266
+        call NATIVE_1235
 L1266:
-        jp L126D                        ; $1266
+        jp L126D
 L1269:
-        res 2,(iy+33)                   ; $1269
+        res 2,(iy+33)
 L126D:
-        bit 1,(iy+33)                   ; $126D
-        jp nz,L1290                     ; $1271
-        call NATIVE_1205                ; $1274
-        bit 0,(iy+15)                   ; $1277
-        jp z,L128D                      ; $127B
-        in a,(PORT_SCREEN_INTERCEPT)    ; $127E
-        and $07                         ; $1280
-        jp z,L128D                      ; $1282
-        set 1,(iy+17)                   ; $1285
-        set 5,(iy+15)                   ; $1289
+        bit 1,(iy+33)
+        jp nz,L1290
+        call NATIVE_1205
+        bit 0,(iy+15)
+        jp z,L128D
+        in a,(PORT_SCREEN_INTERCEPT)
+        and $07
+        jp z,L128D
+        set 1,(iy+17)
+        set 5,(iy+15)
 L128D:
-        jp L1294                        ; $128D
+        jp L1294
 L1290:
-        res 1,(iy+33)                   ; $1290
+        res 1,(iy+33)
 L1294:
-        ret                             ; $1294
+        ret
 ; Refresh an object, then dispatch its active-state or completion path.
 REFRESH_OBJECT_AND_DISPATCH:
         call    NATIVE_1253
@@ -2784,492 +2784,622 @@ OBJECT_REFRESH_COMPLETE:
         res     2,(iy+4)
         jp      NATIVE_0D4A
 NATIVE_12B6:
-        ei                              ; $12B6
-        push af                         ; $12B7
-        push bc                         ; $12B8
-        push de                         ; $12B9
-        push hl                         ; $12BA
-        exx                             ; $12BB
-        ex af,af'                       ; $12BC
-        push af                         ; $12BD
-        push bc                         ; $12BE
-        push de                         ; $12BF
-        push hl                         ; $12C0
-        push iy                         ; $12C1
-        push ix                         ; $12C3
-        di                              ; $12C5
-        ld a,($fea3)                    ; $12C6
-        out (PORT_INTERRUPT_ENABLE),a   ; $12C9
-        ld a,$fe                        ; $12CB
-        ld i,a                          ; $12CD
-        ld a,$a8                        ; $12CF
-        out (PORT_VIDEO_HORIZON),a      ; $12D1
-        ei                              ; $12D3
-        ld a,($feac)                    ; $12D4
-        or a                            ; $12D7
-        jp z,L12E7                      ; $12D8
-        ld de,$12e7                     ; $12DB
-        ld hl,$feaa                     ; $12DE
-        ld (hl),e                       ; $12E1
-        inc hl                          ; $12E2
-        ld (hl),d                       ; $12E3
-        jp L13CA                        ; $12E4
+        ei
+        push af
+        push bc
+        push de
+        push hl
+        exx
+        ex af,af'
+        push af
+        push bc
+        push de
+        push hl
+        push iy
+        push ix
+        di
+        ld a,($fea3)
+        out (PORT_INTERRUPT_ENABLE),a
+        ld a,$fe
+        ld i,a
+        ld a,$a8
+        out (PORT_VIDEO_HORIZON),a
+        ei
+        ld a,($feac)
+        or a
+        jp z,L12E7
+        ld de,$12e7
+        ld hl,$feaa
+        ld (hl),e
+        inc hl
+        ld (hl),d
+        jp L13CA
 L12E7:
-        di                              ; $12E7
-        ld hl,$fea0                     ; $12E8
-        inc (hl)                        ; $12EB
-        ld a,($fe97)                    ; $12EC
-        cp $00                          ; $12EF
-        jp nz,L13CA                     ; $12F1
-        ld a,$01                        ; $12F4
-        ld ($fe97),a                    ; $12F6
-        ei                              ; $12F9
-        xor a                           ; $12FA
-        ld ($fe92),a                    ; $12FB
-        ld a,($fe97)                    ; $12FE
-        cp $01                          ; $1301
-        jp nz,L1315                     ; $1303
-        ld a,($fe92)                    ; $1306
-        or a                            ; $1309
-        jp nz,L1315                     ; $130A
-        ld hl,$0d42                     ; $130D
-        call NATIVE_0CE8                ; $1310
-        ld a,l                          ; $1313
-        or h                            ; $1314
+        di
+        ld hl,$fea0
+        inc (hl)
+        ld a,($fe97)
+        cp $00
+        jp nz,L13CA
+        ld a,$01
+        ld ($fe97),a
+        ei
+        xor a
+        ld ($fe92),a
+        ld a,($fe97)
+        cp $01
+        jp nz,L1315
+        ld a,($fe92)
+        or a
+        jp nz,L1315
+        ld hl,$0d42
+        call NATIVE_0CE8
+        ld a,l
+        or h
 L1315:
-        jp nz,L133D                     ; $1315
-        ld hl,$fe93                     ; $1318
-        dec (hl)                        ; $131B
-        push de                         ; $131C
-        pop iy                          ; $131D
-        ld hl,$1332                     ; $131F
-        push hl                         ; $1322
-        ld h,(iy+9)                     ; $1323
-        ld l,(iy+8)                     ; $1326
-        ld a,($fe9f)                    ; $1329
-        out (PORT_COLOR_REGISTER_0),a   ; $132C
-        call INTERRUPT_ENABLE           ; $132E
-        jp (hl)                         ; $1331
-        db      $CD,$58,$0C,$3A,$9B,$FE,$D3,$00,$C3,$FE,$12                     ; $1332
+        jp nz,L133D
+        ld hl,$fe93
+        dec (hl)
+        push de
+        pop iy
+        ld hl,$1332
+        push hl
+        ld h,(iy+9)
+        ld l,(iy+8)
+        ld a,($fe9f)
+        out (PORT_COLOR_REGISTER_0),a
+        call INTERRUPT_ENABLE
+        jp (hl)
+        db      $CD,$58,$0C,$3A,$9B,$FE,$D3,$00,$C3,$FE,$12
 L133D:
-        di                              ; $133D
-        ld a,($fe98)                    ; $133E
-        cp $00                          ; $1341
-        jp nz,L13C5                     ; $1343
-        ld a,$01                        ; $1346
-        ld ($fe98),a                    ; $1348
-        ei                              ; $134B
-        ld a,($fe95)                    ; $134C
-        ld ($fe94),a                    ; $134F
+        di
+        ld a,($fe98)
+        cp $00
+        jp nz,L13C5
+        ld a,$01
+        ld ($fe98),a
+        ei
+        ld a,($fe95)
+        ld ($fe94),a
 L1352:
-        ld a,($fe98)                    ; $1352
-        cp $01                          ; $1355
-        jp nz,L136F                     ; $1357
-        ld a,($fe94)                    ; $135A
-        or a                            ; $135D
-        jp z,L136C                      ; $135E
-        ld hl,$0d3e                     ; $1361
-        call NATIVE_0CE8                ; $1364
-        ld a,l                          ; $1367
-        or h                            ; $1368
-        jp L136F                        ; $1369
+        ld a,($fe98)
+        cp $01
+        jp nz,L136F
+        ld a,($fe94)
+        or a
+        jp z,L136C
+        ld hl,$0d3e
+        call NATIVE_0CE8
+        ld a,l
+        or h
+        jp L136F
 L136C:
-        ld a,$01                        ; $136C
-        or a                            ; $136E
+        ld a,$01
+        or a
 L136F:
-        jp nz,L13C0                     ; $136F
-        push de                         ; $1372
-        pop iy                          ; $1373
-        ld hl,$fe95                     ; $1375
-        dec (hl)                        ; $1378
-        ld hl,$fe94                     ; $1379
-        dec (hl)                        ; $137C
-        bit 0,(iy+4)                    ; $137D
-        jp z,L138A                      ; $1381
-        call NATIVE_0D4A                ; $1384
-        jp L13BD                        ; $1387
+        jp nz,L13C0
+        push de
+        pop iy
+        ld hl,$fe95
+        dec (hl)
+        ld hl,$fe94
+        dec (hl)
+        bit 0,(iy+4)
+        jp z,L138A
+        call NATIVE_0D4A
+        jp L13BD
 L138A:
-        ld a,($fe9d)                    ; $138A
-        out (PORT_COLOR_REGISTER_0),a   ; $138D
-        ld a,($fea0)                    ; $138F
-        sub (iy+10)                     ; $1392
-        ld b,(iy+12)                    ; $1395
-        cp b                            ; $1398
-        jp c,L139D                      ; $1399
-        ld a,b                          ; $139C
+        ld a,($fe9d)
+        out (PORT_COLOR_REGISTER_0),a
+        ld a,($fea0)
+        sub (iy+10)
+        ld b,(iy+12)
+        cp b
+        jp c,L139D
+        ld a,b
 L139D:
-        or a                            ; $139D
-        jp z,L13B2                      ; $139E
-        ld hl,$13b5                     ; $13A1
-        push hl                         ; $13A4
-        ld h,(iy+7)                     ; $13A5
-        ld l,(iy+6)                     ; $13A8
-        call INTERRUPT_ENABLE           ; $13AB
-        jp (hl)                         ; $13AE
-        db      $C3,$B5,$13                                                     ; $13AF
+        or a
+        jp z,L13B2
+        ld hl,$13b5
+        push hl
+        ld h,(iy+7)
+        ld l,(iy+6)
+        call INTERRUPT_ENABLE
+        jp (hl)
+        db      $C3,$B5,$13
 L13B2:
-        call NATIVE_0D66                ; $13B2
-        call INTERRUPT_DISABLE          ; $13B5
-        ld a,($fe9b)                    ; $13B8
-        out (PORT_COLOR_REGISTER_0),a   ; $13BB
+        call NATIVE_0D66
+        call INTERRUPT_DISABLE
+        ld a,($fe9b)
+        out (PORT_COLOR_REGISTER_0),a
 L13BD:
-        jp L1352                        ; $13BD
+        jp L1352
 L13C0:
-        ld a,$00                        ; $13C0
-        ld ($fe98),a                    ; $13C2
+        ld a,$00
+        ld ($fe98),a
 L13C5:
-        ld a,$00                        ; $13C5
-        ld ($fe97),a                    ; $13C7
+        ld a,$00
+        ld ($fe97),a
 L13CA:
-        pop ix                          ; $13CA
-        pop iy                          ; $13CC
-        pop hl                          ; $13CE
-        pop de                          ; $13CF
-        pop bc                          ; $13D0
-        pop af                          ; $13D1
-        ex af,af'                       ; $13D2
-        exx                             ; $13D3
-        pop hl                          ; $13D4
-        pop de                          ; $13D5
-        pop bc                          ; $13D6
-        pop af                          ; $13D7
-        ei                              ; $13D8
-        ret                             ; $13D9
+        pop ix
+        pop iy
+        pop hl
+        pop de
+        pop bc
+        pop af
+        ex af,af'
+        exx
+        pop hl
+        pop de
+        pop bc
+        pop af
+        ei
+        ret
 INSTALL_INTERRUPT_HANDLER:
-        call INTERRUPT_ENABLE           ; $13DA
-        ld a,$08                        ; $13DD
-        out (PORT_INTERRUPT_VECTOR),a   ; $13DF
-        im 2                            ; $13E1
-        call NATIVE_12B6                ; $13E3
-        jp (iy)                         ; $13E6
-        db      $21,$B0,$FD,$AF,$4F,$06,$10,$7E,$B1,$D3,$C0,$23,$7E,$B1,$D3,$C1 ; $13E8
-        db      $23,$7E,$B1,$D3,$C2,$23,$3E,$10,$81,$4F,$10,$EB,$C9,$FB,$F5,$C5 ; $13F8
-        db      $D5,$E5,$D9,$08,$F5,$C5,$D5,$E5,$FD,$E5,$DD,$E5,$3A,$AF,$FD,$B7 ; $1408
-        db      $CA,$22,$14,$CD,$E8,$13,$AF,$32,$AF,$FD,$F3,$3A,$A2,$FE,$D3,$0F ; $1418
-        db      $3E,$FE,$ED,$47,$3E,$A6,$D3,$0D,$FB,$3A,$97,$FE,$FE,$01,$C2,$3E ; $1428
-        db      $14,$3E,$02,$32,$97,$FE,$3A,$AC,$FE,$B7,$CA,$51,$14,$11,$51,$14 ; $1438
-        db      $21,$AA,$FE,$73,$23,$72,$C3,$CA,$13,$F3,$3A,$96,$FE,$FE,$00,$C2 ; $1448
-        db      $A8,$14,$3E,$01,$32,$96,$FE,$FB,$AF,$32,$92,$FE,$3A,$96,$FE,$FE ; $1458
-        db      $01,$C2,$7B,$14,$3A,$92,$FE,$B7,$C2,$7B,$14,$21,$46,$0D,$CD,$E8 ; $1468
-        db      $0C,$7D,$B4,$C2,$A3,$14,$21,$93,$FE,$35,$D5,$FD,$E1,$21,$98,$14 ; $1478
-        db      $E5,$FD,$66,$09,$FD,$6E,$08,$3A,$9E,$FE,$D3,$00,$CD,$83,$0C,$E9 ; $1488
-        db      $CD,$58,$0C,$3A,$9B,$FE,$D3,$00,$C3,$64,$14,$3E,$00,$32,$96,$FE ; $1498
-        db      $C3,$CA,$13,$F5,$3A,$A1,$FE,$D3,$0F,$3E,$FE,$ED,$47,$3E,$A4,$D3 ; $14A8
-        db      $0D,$FB,$3A,$96,$FE,$FE,$01,$C2,$C7,$14,$3E,$02,$32,$96,$FE,$3A ; $14B8
-        db      $98,$FE,$FE,$01,$C2,$D4,$14,$3E,$02,$32,$98,$FE,$F1,$C9,$ED,$43 ; $14C8
-        db      $8B,$FE                                                         ; $14D8
+        call INTERRUPT_ENABLE
+        ld a,$08
+        out (PORT_INTERRUPT_VECTOR),a
+        im 2
+        call NATIVE_12B6
+        jp (iy)
+; Transfer the sixteen screen-control triples to the indexed hardware ports.
+UPDATE_SCREEN_CONTROL_TABLE:
+        ld      hl,$FDB0
+        xor     a
+        ld      c,a
+        ld      b,$10
+UPDATE_SCREEN_CONTROL_ENTRY:
+        ld      a,(hl)
+        or      c
+        out     (PORT_SCREEN_CONTROL_0),a
+        inc     hl
+        ld      a,(hl)
+        or      c
+        out     (PORT_SCREEN_CONTROL_1),a
+        inc     hl
+        ld      a,(hl)
+        or      c
+        out     (PORT_SCREEN_CONTROL_2),a
+        inc     hl
+        ld      a,$10
+        add     a,c
+        ld      c,a
+        djnz    UPDATE_SCREEN_CONTROL_ENTRY
+        ret
+
+; Alternate video interrupt entry. Preserve both register sets, refresh
+; pending screen controls, and coordinate the interrupt phases.
+ALTERNATE_VIDEO_INTERRUPT:
+        ei
+        push    af
+        push    bc
+        push    de
+        push    hl
+        exx
+        ex      af,af'
+        push    af
+        push    bc
+        push    de
+        push    hl
+        push    iy
+        push    ix
+        ld      a,($FDAF)
+        or      a
+        jp      z,ALT_IRQ_CONFIGURE
+        call    UPDATE_SCREEN_CONTROL_TABLE
+        xor     a
+        ld      ($FDAF),a
+ALT_IRQ_CONFIGURE:
+        di
+        ld      a,($FEA2)
+        out     (PORT_INTERRUPT_ENABLE),a
+        ld      a,$FE
+        ld      i,a
+        ld      a,$A6
+        out     (PORT_VIDEO_HORIZON),a
+        ei
+        ld      a,($FE97)
+        cp      $01
+        jp      nz,ALT_IRQ_CHECK_DEFERRED
+        ld      a,$02
+        ld      ($FE97),a
+ALT_IRQ_CHECK_DEFERRED:
+        ld      a,($FEAC)
+        or      a
+        jp      z,ALT_IRQ_ENTER_PHASE
+        ld      de,ALT_IRQ_ENTER_PHASE
+        ld      hl,$FEAA
+        ld      (hl),e
+        inc     hl
+        ld      (hl),d
+        jp      L13CA
+ALT_IRQ_ENTER_PHASE:
+        di
+        ld      a,($FE96)
+        cp      $00
+        jp      nz,ALT_IRQ_EXIT
+        ld      a,$01
+        ld      ($FE96),a
+        ei
+        xor     a
+        ld      ($FE92),a
+ALT_IRQ_WAIT_PHASE:
+        ld      a,($FE96)
+        cp      $01
+        jp      nz,ALT_IRQ_BRANCH_ON_STATUS
+        ld      a,($FE92)
+        or      a
+        jp      nz,ALT_IRQ_BRANCH_ON_STATUS
+        ld      hl,$0D46
+        call    NATIVE_0CE8
+        ld      a,l
+        or      h
+ALT_IRQ_BRANCH_ON_STATUS:
+        jp      nz,ALT_IRQ_RESET_PHASE
+ALT_IRQ_CHECK_TASK:
+        ld      hl,$FE93
+        dec     (hl)
+        push    de
+        pop     iy
+        ld      hl,ALT_IRQ_RESUME
+        push    hl
+        ld      h,(iy+9)
+        ld      l,(iy+8)
+        ld      a,($FE9E)
+        out     (PORT_COLOR_REGISTER_0),a
+        call    INTERRUPT_ENABLE
+        jp      (hl)
+ALT_IRQ_RESUME:
+        call    INTERRUPT_DISABLE
+        ld      a,($FE9B)
+        out     (PORT_COLOR_REGISTER_0),a
+        jp      ALT_IRQ_WAIT_PHASE
+ALT_IRQ_RESET_PHASE:
+        ld      a,$00
+        ld      ($FE96),a
+ALT_IRQ_EXIT:
+        jp      L13CA
+
+; Follow-up interrupt changes the horizon and advances the pending phases.
+ALT_IRQ_SECOND_PHASE:
+        push    af
+        ld      a,($FEA1)
+        out     (PORT_INTERRUPT_ENABLE),a
+        ld      a,$FE
+        ld      i,a
+        ld      a,$A4
+        out     (PORT_VIDEO_HORIZON),a
+        ei
+        ld      a,($FE96)
+        cp      $01
+        jp      nz,ALT_IRQ_CHECK_NEXT_PHASE
+        ld      a,$02
+        ld      ($FE96),a
+ALT_IRQ_CHECK_NEXT_PHASE:
+        ld      a,($FE98)
+        cp      $01
+        jp      nz,ALT_IRQ_RETURN
+        ld      a,$02
+        ld      ($FE98),a
+ALT_IRQ_RETURN:
+        pop     af
+        ret
+
+; Save the current threaded instruction pointer before scheduler dispatch.
+SAVE_TERSE_THREAD_AND_DISPATCH:
+        ld      ($FE8B),bc
 L14DA:
-        ld a,($fe9b)                    ; $14DA
-        out (PORT_COLOR_REGISTER_0),a   ; $14DD
-        ei                              ; $14DF
-        call INTERRUPT_DISABLE          ; $14E0
-        ld a,($fe91)                    ; $14E3
-        or a                            ; $14E6
-        jp z,NATIVE_1501                ; $14E7
-        call INTERRUPT_ENABLE           ; $14EA
-        xor a                           ; $14ED
-        ld ($fe91),a                    ; $14EE
-        ld bc,($fe8b)                   ; $14F1
-        ld iy,($fe8d)                   ; $14F5
-        ld hl,$0000                     ; $14F9
-        ld (CURRENT_OBJECT_PTR_ADDR),hl ; $14FC
-        jp (iy)                         ; $14FF
+        ld a,($fe9b)
+        out (PORT_COLOR_REGISTER_0),a
+        ei
+        call INTERRUPT_DISABLE
+        ld a,($fe91)
+        or a
+        jp z,NATIVE_1501
+        call INTERRUPT_ENABLE
+        xor a
+        ld ($fe91),a
+        ld bc,($fe8b)
+        ld iy,($fe8d)
+        ld hl,$0000
+        ld (CURRENT_OBJECT_PTR_ADDR),hl
+        jp (iy)
 NATIVE_1501:
-        ld (SCHEDULER_SAVED_SP_ADDR),sp ; $1501
-        ld (SCHEDULER_SAVED_IX_ADDR),ix ; $1505
-        ld hl,$0d3a                     ; $1509
-        call NATIVE_0CE8                ; $150C
-        ld a,l                          ; $150F
-        or h                            ; $1510
-        jp nz,L156C                     ; $1511
-        ld (CURRENT_OBJECT_PTR_ADDR),de ; $1514
-        push de                         ; $1518
-        pop iy                          ; $1519
-        bit 4,(iy+4)                    ; $151B
-        jp z,L1532                      ; $151F
-        ld l,(iy+21)                    ; $1522
-        ld h,(iy+22)                    ; $1525
-        push hl                         ; $1528
-        pop ix                          ; $1529
-        bit 0,(iy+4)                    ; $152B
-        jp L1534                        ; $152F
+        ld (SCHEDULER_SAVED_SP_ADDR),sp
+        ld (SCHEDULER_SAVED_IX_ADDR),ix
+        ld hl,$0d3a
+        call NATIVE_0CE8
+        ld a,l
+        or h
+        jp nz,L156C
+        ld (CURRENT_OBJECT_PTR_ADDR),de
+        push de
+        pop iy
+        bit 4,(iy+4)
+        jp z,L1532
+        ld l,(iy+21)
+        ld h,(iy+22)
+        push hl
+        pop ix
+        bit 0,(iy+4)
+        jp L1534
 L1532:
-        xor a                           ; $1532
-        inc a                           ; $1533
+        xor a
+        inc a
 L1534:
-        jp z,L1544                      ; $1534
-        ld bc,$1574                     ; $1537
-        dec ix                          ; $153A
-        ld (ix+0),b                     ; $153C
-        dec ix                          ; $153F
-        ld (ix+0),c                     ; $1541
+        jp z,L1544
+        ld bc,$1574
+        dec ix
+        ld (ix+0),b
+        dec ix
+        ld (ix+0),c
 L1544:
-        ld a,($fe9c)                    ; $1544
-        out (PORT_COLOR_REGISTER_0),a   ; $1547
-        bit 0,(iy+4)                    ; $1549
-        jp z,L155D                      ; $154D
-        ld c,(iy+0)                     ; $1550
-        ld b,(iy+1)                     ; $1553
-        res 0,(iy+4)                    ; $1556
-        jp L1563                        ; $155A
+        ld a,($fe9c)
+        out (PORT_COLOR_REGISTER_0),a
+        bit 0,(iy+4)
+        jp z,L155D
+        ld c,(iy+0)
+        ld b,(iy+1)
+        res 0,(iy+4)
+        jp L1563
 L155D:
-        ld c,(iy+2)                     ; $155D
-        ld b,(iy+3)                     ; $1560
+        ld c,(iy+2)
+        ld b,(iy+3)
 L1563:
-        ld iy,($fe8d)                   ; $1563
-        jp (iy)                         ; $1567
+        ld iy,($fe8d)
+        jp (iy)
 NATIVE_1569:
-        jp L1571                        ; $1569
+        jp L1571
 L156C:
-        ld a,($fe9a)                    ; $156C
-        out (PORT_COLOR_REGISTER_0),a   ; $156F
+        ld a,($fe9a)
+        out (PORT_COLOR_REGISTER_0),a
 L1571:
-        jp L158E                        ; $1571
-        db      $76,$15,$FD,$2A,$8F,$FE,$FD,$CB,$04,$8E                         ; $1574
+        jp L158E
+        db      $76,$15,$FD,$2A,$8F,$FE,$FD,$CB,$04,$8E
 L157E:
-        bit 4,(iy+4)                    ; $157E
-        jp z,L158E                      ; $1582
-        push ix                         ; $1585
-        pop hl                          ; $1587
-        ld (iy+21),l                    ; $1588
-        ld (iy+22),h                    ; $158B
+        bit 4,(iy+4)
+        jp z,L158E
+        push ix
+        pop hl
+        ld (iy+21),l
+        ld (iy+22),h
 L158E:
-        ld sp,(SCHEDULER_SAVED_SP_ADDR) ; $158E
-        ld ix,(SCHEDULER_SAVED_IX_ADDR) ; $1592
-        jp L14DA                        ; $1596
+        ld sp,(SCHEDULER_SAVED_SP_ADDR)
+        ld ix,(SCHEDULER_SAVED_IX_ADDR)
+        jp L14DA
 ; Task continuation dispatcher: NOT a conventional stack-balanced TERSE primitive.
 ; Entry $1599 exchanges IY with the top-of-data-stack task context,
 ; stores BC threaded IP to task +0/+1 and may switch scheduler context.
 ; Return either resumes IX threaded control stack or jumps to $157E.
 ACTION_TASK_SCHEDULER_ENTRY:
-        ex (sp),iy                     ; $1599
-        ld (iy+1),b                     ; $159B
-        ld (iy+0),c                     ; $159E
-        ld a,(iy+4)                     ; $15A1
-        bit 1,a                         ; $15A4
-        jp z,L15AC                      ; $15A6
-        cpl                             ; $15A9
-        bit 3,a                         ; $15AA
+        ex (sp),iy
+        ld (iy+1),b
+        ld (iy+0),c
+        ld a,(iy+4)
+        bit 1,a
+        jp z,L15AC
+        cpl
+        bit 3,a
 L15AC:
-        jp nz,L15B9                     ; $15AC
-        call NATIVE_0D4A                ; $15AF
-        ld a,($fea0)                    ; $15B2
-        dec a                            ; $15B5
-        ld (iy+10),a                    ; $15B6
+        jp nz,L15B9
+        call NATIVE_0D4A
+        ld a,($fea0)
+        dec a
+        ld (iy+10),a
 L15B9:
-        res 3,(iy+4)                    ; $15B9
-        set 1,(iy+4)                    ; $15BD
-        set 0,(iy+4)                    ; $15C1
-        push iy                         ; $15C5
-        pop hl                          ; $15C7
-        ld de,(CURRENT_OBJECT_PTR_ADDR) ; $15C8
-        or a                            ; $15CC
-        sbc hl,de                       ; $15CD
-        jp nz,L15D9                     ; $15CF
-        call NATIVE_0D4A                ; $15D2
-        pop hl                          ; $15D5
-        jp L157E                        ; $15D6
+        res 3,(iy+4)
+        set 1,(iy+4)
+        set 0,(iy+4)
+        push iy
+        pop hl
+        ld de,(CURRENT_OBJECT_PTR_ADDR)
+        or a
+        sbc hl,de
+        jp nz,L15D9
+        call NATIVE_0D4A
+        pop hl
+        jp L157E
 L15D9:
-        pop iy                          ; $15D9
-        ld c,(ix+0)                     ; $15DB
-        inc ix                          ; $15DE
-        ld b,(ix+0)                     ; $15E0
-        inc ix                          ; $15E3
-        jp (iy)                         ; $15E5
+        pop iy
+        ld c,(ix+0)
+        inc ix
+        ld b,(ix+0)
+        inc ix
+        jp (iy)
 RESCHEDULE_CURRENT_OBJECT:
-        ld iy,(CURRENT_OBJECT_PTR_ADDR) ; $15E7
-        ld (iy+2),c                     ; $15EB
-        ld (iy+3),b                     ; $15EE
-        call NATIVE_0D4A                ; $15F1
-        jp L157E                        ; $15F4
+        ld iy,(CURRENT_OBJECT_PTR_ADDR)
+        ld (iy+2),c
+        ld (iy+3),b
+        call NATIVE_0D4A
+        jp L157E
 ; Yield saves the current threaded continuation, marks object flag bit 3
 ; and rejoins the scheduler. BC is the threaded IP; IY becomes the object.
 YIELD_ACTION_TASK:
-        ld iy,(CURRENT_OBJECT_PTR_ADDR) ; $15F7
-        ld (iy+2),c                      ; $15FB
-        ld (iy+3),b                      ; $15FE
-        set 3,(iy+4)                     ; $1601
-        jp L157E                         ; $1605
+        ld iy,(CURRENT_OBJECT_PTR_ADDR)
+        ld (iy+2),c
+        ld (iy+3),b
+        set 3,(iy+4)
+        jp L157E
 ; ( task -- ) Exchange task pointer for dispatcher IY; preserve BC.
 ; If flag bit 3 is set, refresh the delay at +$0A from $FEA0 minus one,
 ; clear the flag, restore the dispatcher, and resume the caller's thread.
 REFRESH_TASK_DELAY:
-        ex (sp),iy                       ; $1608
-        push bc                          ; $160A
-        bit 3,(iy+4)                     ; $160B
-        jp z,REFRESH_TASK_DELAY_DONE     ; $160F
-        call NATIVE_0D4A                 ; $1612
-        ld a,($fea0)                     ; $1615
-        dec a                            ; $1618
-        ld (iy+10),a                     ; $1619
-        res 3,(iy+4)                     ; $161C
+        ex (sp),iy
+        push bc
+        bit 3,(iy+4)
+        jp z,REFRESH_TASK_DELAY_DONE
+        call NATIVE_0D4A
+        ld a,($fea0)
+        dec a
+        ld (iy+10),a
+        res 3,(iy+4)
 REFRESH_TASK_DELAY_DONE:
-        pop bc                           ; $1620
-        pop iy                           ; $1621
-        jp (iy)                          ; $1623
-        db      $08,$C5                  ; $1625
-        db      $78,$FD,$66,$1A,$FD,$6E,$19,$FD,$56,$24,$FD,$5E,$23,$FD,$46,$26 ; $1627
-        db      $FD,$4E,$25,$D9,$FD,$66,$1C,$FD,$6E,$1B,$FD,$56,$28,$FD,$5E,$27 ; $1637
-        db      $FD,$46,$2A,$FD,$4E,$29,$EB,$09,$EB,$19,$D9,$EB,$09,$EB,$19,$D9 ; $1647
-        db      $3D,$C2,$4D,$16,$FD,$72,$28,$FD,$73,$27,$E5,$D9,$FD,$72,$24,$FD ; $1657
-        db      $73,$23,$D1,$EB,$C1,$08,$C9,$AF,$E5,$ED,$52,$08,$E1,$ED,$42,$D2 ; $1667
-        db      $7F,$16,$08,$30,$09,$C3,$84,$16,$08,$38,$03,$28,$01,$C9,$3C,$FD ; $1677
-        db      $CB,$11,$D6,$C9,$08,$E5,$D5,$D9,$D1,$FD,$CB,$10,$5E,$CA,$AE,$16 ; $1687
-        db      $FD,$66,$35,$FD,$6E,$34,$FD,$46,$1A,$FD,$4E,$19,$CD,$6E,$16,$A7 ; $1697
-        db      $CA,$AE,$16,$FD,$CB,$12,$E6,$D1,$FD,$CB,$10,$66,$CA,$CD,$16,$FD ; $16A7
-        db      $66,$37,$FD,$6E,$36,$FD,$46,$1C,$FD,$4E,$1B,$CD,$6E,$16,$A7,$CA ; $16B7
-        db      $CD,$16,$FD,$CB,$12,$EE,$08,$D9,$C9,$08,$0E,$00,$51,$FD,$66,$0E ; $16C7
-        db      $FD,$6E,$0D,$7D,$58,$B7,$ED,$52,$D2,$EB,$16,$4D,$47,$FD,$CB,$11 ; $16D7
-        db      $DE,$C3,$F2,$16,$C2,$F2,$16,$FD,$CB,$11,$DE,$08,$C9,$08,$FD,$6E ; $16E7
-        db      $13,$FD,$66,$14,$7E,$B7,$CA,$06,$17,$36,$00,$FD,$CB,$11,$E6,$08 ; $16F7
+        pop bc
+        pop iy
+        jp (iy)
+        db      $08,$C5
+        db      $78,$FD,$66,$1A,$FD,$6E,$19,$FD,$56,$24,$FD,$5E,$23,$FD,$46,$26
+        db      $FD,$4E,$25,$D9,$FD,$66,$1C,$FD,$6E,$1B,$FD,$56,$28,$FD,$5E,$27
+        db      $FD,$46,$2A,$FD,$4E,$29,$EB,$09,$EB,$19,$D9,$EB,$09,$EB,$19,$D9
+        db      $3D,$C2,$4D,$16,$FD,$72,$28,$FD,$73,$27,$E5,$D9,$FD,$72,$24,$FD
+        db      $73,$23,$D1,$EB,$C1,$08,$C9,$AF,$E5,$ED,$52,$08,$E1,$ED,$42,$D2
+        db      $7F,$16,$08,$30,$09,$C3,$84,$16,$08,$38,$03,$28,$01,$C9,$3C,$FD
+        db      $CB,$11,$D6,$C9,$08,$E5,$D5,$D9,$D1,$FD,$CB,$10,$5E,$CA,$AE,$16
+        db      $FD,$66,$35,$FD,$6E,$34,$FD,$46,$1A,$FD,$4E,$19,$CD,$6E,$16,$A7
+        db      $CA,$AE,$16,$FD,$CB,$12,$E6,$D1,$FD,$CB,$10,$66,$CA,$CD,$16,$FD
+        db      $66,$37,$FD,$6E,$36,$FD,$46,$1C,$FD,$4E,$1B,$CD,$6E,$16,$A7,$CA
+        db      $CD,$16,$FD,$CB,$12,$EE,$08,$D9,$C9,$08,$0E,$00,$51,$FD,$66,$0E
+        db      $FD,$6E,$0D,$7D,$58,$B7,$ED,$52,$D2,$EB,$16,$4D,$47,$FD,$CB,$11
+        db      $DE,$C3,$F2,$16,$C2,$F2,$16,$FD,$CB,$11,$DE,$08,$C9,$08,$FD,$6E
+        db      $13,$FD,$66,$14,$7E,$B7,$CA,$06,$17,$36,$00,$FD,$CB,$11,$E6,$08
         db      $C9
 ; Native object animation selector. IY addresses the active object.
 ; Descriptor payload pointer +$38/+39; frame remainder +$3A, index +$3B.
 ; Bit 2 selects an indirect list; bit 1 selects the angle/mode table;
 ; bit 0 selects timed animation, bit 3 adds per-frame control bytes.
 ANIMATION_SELECT_FRAME:
-        ex af,af'                       ; $1708
-        exx                             ; $1709
-        ld l,(iy+56)                    ; $170A
-        ld h,(iy+57)                    ; $170D
-        bit 2,(iy+34)                   ; $1710
-        jp z,ANIMATION_CHECK_ANGLE      ; $1714
-        ld e,(iy+61)                    ; $1717
-        ld d,$00                        ; $171A
-        sla e                           ; $171C
-        rl d                            ; $171E
-        add hl,de                       ; $1720
-        ld e,(hl)                       ; $1721
-        inc hl                          ; $1722
-        ld d,(hl)                       ; $1723
-        ex de,hl                        ; $1724
+        ex af,af'
+        exx
+        ld l,(iy+56)
+        ld h,(iy+57)
+        bit 2,(iy+34)
+        jp z,ANIMATION_CHECK_ANGLE
+        ld e,(iy+61)
+        ld d,$00
+        sla e
+        rl d
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        ex de,hl
 ANIMATION_CHECK_ANGLE:
-        bit 1,(iy+34)                   ; $1725
-        jp z,ANIMATION_CHECK_TIMED      ; $1729
-        ld a,(iy+66)                    ; $172C
-        ld b,(iy+60)                    ; $172F
-        ld d,$ff                        ; $1732
+        bit 1,(iy+34)
+        jp z,ANIMATION_CHECK_TIMED
+        ld a,(iy+66)
+        ld b,(iy+60)
+        ld d,$ff
 ANIMATION_ANGLE_SHIFT:
-        srl d                           ; $1734
-        rra                             ; $1736
-        djnz ANIMATION_ANGLE_SHIFT       ; $1737
-        adc a,$00                       ; $1739
-        and d                           ; $173B
-        ld e,a                          ; $173C
-        ld d,$00                        ; $173D
-        add hl,de                       ; $173F
-        add hl,de                       ; $1740
-        add hl,de                       ; $1741
-        ld a,(iy+23)                    ; $1742
-        and $3f                         ; $1745
-        or (hl)                         ; $1747
-        ld (iy+23),a                    ; $1748
-        inc hl                          ; $174B
-        ld e,(hl)                       ; $174C
-        inc hl                          ; $174D
-        ld d,(hl)                       ; $174E
-        ex de,hl                        ; $174F
+        srl d
+        rra
+        djnz ANIMATION_ANGLE_SHIFT
+        adc a,$00
+        and d
+        ld e,a
+        ld d,$00
+        add hl,de
+        add hl,de
+        add hl,de
+        ld a,(iy+23)
+        and $3f
+        or (hl)
+        ld (iy+23),a
+        inc hl
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        ex de,hl
 ANIMATION_CHECK_TIMED:
-        bit 0,(iy+34)                   ; $1750
-        jp z,ANIMATION_PUBLISH_FRAME    ; $1754
-        exx                             ; $1757
-        ld a,b                          ; $1758
-        exx                             ; $1759
-        ld b,a                          ; $175A
-        ld a,(iy+58)                    ; $175B
-        ld e,(iy+59)                    ; $175E
-        ld c,e                          ; $1761
-        ld d,$00                        ; $1762
-        add hl,de                       ; $1764
-        add hl,de                       ; $1765
-        add hl,de                       ; $1766
-        bit 3,(iy+34)                   ; $1767
-        jp z,ANIMATION_SUB_DURATION     ; $176B
-        add hl,de                       ; $176E
-        inc hl                          ; $176F
+        bit 0,(iy+34)
+        jp z,ANIMATION_PUBLISH_FRAME
+        exx
+        ld a,b
+        exx
+        ld b,a
+        ld a,(iy+58)
+        ld e,(iy+59)
+        ld c,e
+        ld d,$00
+        add hl,de
+        add hl,de
+        add hl,de
+        bit 3,(iy+34)
+        jp z,ANIMATION_SUB_DURATION
+        add hl,de
+        inc hl
 ANIMATION_SUB_CONTROL_DURATION:
-        sub b                           ; $1770
-        jp nc,ANIMATION_CONTROL_REMAINDER ; $1771
-        cp a                            ; $1774
+        sub b
+        jp nc,ANIMATION_CONTROL_REMAINDER
+        cp a
 ANIMATION_CONTROL_REMAINDER:
-        jp nz,ANIMATION_CONTROL_POINTER ; $1775
-        neg                             ; $1778
-        ld b,a                          ; $177A
-        inc hl                          ; $177B
-        inc hl                          ; $177C
-        inc hl                          ; $177D
-        inc c                           ; $177E
+        jp nz,ANIMATION_CONTROL_POINTER
+        neg
+        ld b,a
+        inc hl
+        inc hl
+        inc hl
+        inc c
 ANIMATION_CONTROL_NEXT:
-        ld a,(iy+23)                    ; $177F
-        and $3f                         ; $1782
-        or (hl)                         ; $1784
-        ld (iy+23),a                    ; $1785
-        inc hl                          ; $1788
-        ld a,(hl)                       ; $1789
-        or a                            ; $178A
-        jp nz,ANIMATION_CONTROL_REPEAT  ; $178B
-        inc hl                          ; $178E
-        ld e,(hl)                       ; $178F
-        inc hl                          ; $1790
-        ld d,(hl)                       ; $1791
-        ex de,hl                        ; $1792
-        ld c,$00                        ; $1793
-        jr ANIMATION_CONTROL_NEXT       ; $1795
+        ld a,(iy+23)
+        and $3f
+        or (hl)
+        ld (iy+23),a
+        inc hl
+        ld a,(hl)
+        or a
+        jp nz,ANIMATION_CONTROL_REPEAT
+        inc hl
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        ex de,hl
+        ld c,$00
+        jr ANIMATION_CONTROL_NEXT
 ANIMATION_CONTROL_REPEAT:
-        jp ANIMATION_SUB_CONTROL_DURATION ; $1797
+        jp ANIMATION_SUB_CONTROL_DURATION
 ANIMATION_CONTROL_POINTER:
-        jp ANIMATION_READ_FRAME         ; $179A
+        jp ANIMATION_READ_FRAME
 ; $179D path: three-byte duration / frame-pointer records.
 ANIMATION_SUB_DURATION:
-        sub b                           ; $179D
-        jp nc,ANIMATION_DURATION_REMAINDER ; $179E
-        cp a                            ; $17A1
+        sub b
+        jp nc,ANIMATION_DURATION_REMAINDER
+        cp a
 ANIMATION_DURATION_REMAINDER:
-        jp nz,ANIMATION_READ_FRAME      ; $17A2
-        neg                             ; $17A5
-        ld b,a                          ; $17A7
-        inc hl                          ; $17A8
-        inc hl                          ; $17A9
-        inc hl                          ; $17AA
-        inc c                           ; $17AB
-        ld a,(hl)                       ; $17AC
-        or a                            ; $17AD
-        jp nz,ANIMATION_LIST_CONTINUE   ; $17AE
-        inc hl                          ; $17B1
-        ld e,(hl)                       ; $17B2
-        inc hl                          ; $17B3
-        ld d,(hl)                       ; $17B4
-        ex de,hl                        ; $17B5
-        ld a,(hl)                       ; $17B6
-        ld c,$00                        ; $17B7
+        jp nz,ANIMATION_READ_FRAME
+        neg
+        ld b,a
+        inc hl
+        inc hl
+        inc hl
+        inc c
+        ld a,(hl)
+        or a
+        jp nz,ANIMATION_LIST_CONTINUE
+        inc hl
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        ex de,hl
+        ld a,(hl)
+        ld c,$00
 ANIMATION_LIST_CONTINUE:
-        jp ANIMATION_SUB_DURATION       ; $17B9
+        jp ANIMATION_SUB_DURATION
 ANIMATION_READ_FRAME:
-        inc hl                          ; $17BC
-        ld e,(hl)                       ; $17BD
-        inc hl                          ; $17BE
-        ld d,(hl)                       ; $17BF
-        ex de,hl                        ; $17C0
-        ld (iy+58),a                    ; $17C1
-        ld (iy+59),c                    ; $17C4
+        inc hl
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        ex de,hl
+        ld (iy+58),a
+        ld (iy+59),c
 ANIMATION_PUBLISH_FRAME:
-        ld (iy+30),h                    ; $17C7
-        ld (iy+29),l                    ; $17CA
-        exx                             ; $17CD
-        ex af,af'                       ; $17CE
-        ret                             ; $17CF
+        ld (iy+30),h
+        ld (iy+29),l
+        exx
+        ex af,af'
+        ret
 ; Quarter-wave magnitude table, indexed by the reflected 8-bit phase.
 ; $01 selects the original full-magnitude path; $00 represents zero.
 MOTION_QUARTER_WAVE_TABLE:
-        db      $01,$01,$01,$FF,$FF,$FE,$FD ; $17D0
-        db      $FC,$FB,$FA,$F8,$F7,$F5,$F3,$F1,$EF,$ED,$EA,$E7,$E5,$E2,$DF,$DC ; $17D7
-        db      $D8,$D5,$D1,$CE,$CA,$C6,$C2,$BE,$B9,$B5,$B1,$AC,$A7,$A2,$9D,$98 ; $17E7
-        db      $93,$8E,$89,$84,$7E,$79,$73,$6D,$68,$62,$5C,$56,$50,$4A,$44,$3E ; $17F7
-        db      $38,$32,$2C,$26,$1F,$19,$13,$0D,$06,$00 ; $1807
+        db      $01,$01,$01,$FF,$FF,$FE,$FD
+        db      $FC,$FB,$FA,$F8,$F7,$F5,$F3,$F1,$EF,$ED,$EA,$E7,$E5,$E2,$DF,$DC
+        db      $D8,$D5,$D1,$CE,$CA,$C6,$C2,$BE,$B9,$B5,$B1,$AC,$A7,$A2,$9D,$98
+        db      $93,$8E,$89,$84,$7E,$79,$73,$6D,$68,$62,$5C,$56,$50,$4A,$44,$3E
+        db      $38,$32,$2C,$26,$1F,$19,$13,$0D,$06,$00
 ; Project unsigned magnitude BC onto phase A (256 phase units per turn).
 ; Return signed component in HL. DE serves as coefficient/sign and scratch.
 MOTION_PROJECT_COMPONENT:
-        ld hl,MOTION_QUARTER_WAVE_TABLE ; $1811
+        ld hl,MOTION_QUARTER_WAVE_TABLE
         ld d,$00
         cp $40
         jp nc,MOTION_QUADRANT_2
@@ -3348,7 +3478,7 @@ MOTION_COMPONENT_RETURN:
 ; Magnitudes +$3E and +$40; components at +$23/+25/+27/+29.
 ; Set bit 4 in object byte +$0F once the component fields are populated.
 MOTION_REFRESH_COMPONENTS:
-        ld a,(iy+66)                    ; $187A
+        ld a,(iy+66)
         ld c,(iy+62)
         ld b,(iy+63)
         push af
@@ -3395,7 +3525,7 @@ MOTION_MARK_COMPONENTS:
 ; component-refresh countdown. Entry B is the elapsed count; alternate register
 ; exchanges preserve the caller's live registers across component refresh.
 MOTION_ADVANCE_MAGNITUDE:
-        ex af,af'                       ; $18D6
+        ex af,af'
         ld a,b
         exx
         ld b,a
@@ -3426,124 +3556,124 @@ MOTION_ADVANCE_RETURN:
         exx
         ex af,af'
         ret
-        db      $FD,$7E,$0D,$90,$FD,$77,$0D,$FD,$7E,$0E,$DE ; $190C
-        db      $00,$FD,$77,$0E,$FD,$46,$0B,$AF,$91,$10,$FD,$FD,$86,$0A,$FD,$77 ; $1917
-        db      $0A,$FD,$CB,$21,$5E,$C2,$98,$12,$FD,$CB,$0F,$6E,$C2,$98,$12,$FD ; $1927
-        db      $CB,$21,$46,$C2,$82,$19,$FD,$7E,$1F,$FD,$AE,$17,$C2,$82,$19,$FD ; $1937
-        db      $7E,$2B,$FD,$AE,$1D,$C2,$82,$19,$FD,$7E,$2C,$FD,$AE,$1E,$C2,$82 ; $1947
-        db      $19,$E5,$FD,$66,$1A,$FD,$6E,$19,$3E,$C0,$A5,$6F,$3E,$C0,$A3,$4F ; $1957
-        db      $42,$AF,$ED,$42,$E1,$C2,$82,$19,$E5,$FD,$46,$1C,$FD,$4E,$1B,$3E ; $1967
-        db      $C0,$A5,$6F,$3E,$C0,$A1,$4F,$AF,$ED,$42,$E1,$FD,$74,$1C,$FD,$75 ; $1977
-        db      $1B,$FD,$72,$1A,$FD,$73,$19,$CA,$98,$12,$FD,$CB,$21,$86,$CD,$BC ; $1987
-        db      $0D,$FD,$CB,$04,$56,$CA,$72,$0D,$FD,$CB,$21,$EE,$C9,$06,$00,$FD ; $1997
-        db      $4E,$0B,$B9,$DA,$66,$0D,$91,$04,$B9,$D2,$AD,$19,$4F,$3A,$A0,$FE ; $19A7
-        db      $91,$FD,$77,$0A,$0E,$00,$FD,$7E,$0F,$CB,$4F,$C4,$F4,$16,$CB,$7F ; $19B7
-        db      $C4,$D0,$16,$CB,$6F,$C2,$E6,$19,$CD,$25,$16,$CB,$67,$CA,$DA,$19 ; $19C7
-        db      $CD,$D6,$18,$CB,$5F,$C4,$8B,$16,$FD,$CB,$22,$66,$C4,$08,$17,$C3 ; $19D7
-        db      $0C,$19                 ; $19E7 tail of preceding JP
+        db      $FD,$7E,$0D,$90,$FD,$77,$0D,$FD,$7E,$0E,$DE
+        db      $00,$FD,$77,$0E,$FD,$46,$0B,$AF,$91,$10,$FD,$FD,$86,$0A,$FD,$77
+        db      $0A,$FD,$CB,$21,$5E,$C2,$98,$12,$FD,$CB,$0F,$6E,$C2,$98,$12,$FD
+        db      $CB,$21,$46,$C2,$82,$19,$FD,$7E,$1F,$FD,$AE,$17,$C2,$82,$19,$FD
+        db      $7E,$2B,$FD,$AE,$1D,$C2,$82,$19,$FD,$7E,$2C,$FD,$AE,$1E,$C2,$82
+        db      $19,$E5,$FD,$66,$1A,$FD,$6E,$19,$3E,$C0,$A5,$6F,$3E,$C0,$A3,$4F
+        db      $42,$AF,$ED,$42,$E1,$C2,$82,$19,$E5,$FD,$46,$1C,$FD,$4E,$1B,$3E
+        db      $C0,$A5,$6F,$3E,$C0,$A1,$4F,$AF,$ED,$42,$E1,$FD,$74,$1C,$FD,$75
+        db      $1B,$FD,$72,$1A,$FD,$73,$19,$CA,$98,$12,$FD,$CB,$21,$86,$CD,$BC
+        db      $0D,$FD,$CB,$04,$56,$CA,$72,$0D,$FD,$CB,$21,$EE,$C9,$06,$00,$FD
+        db      $4E,$0B,$B9,$DA,$66,$0D,$91,$04,$B9,$D2,$AD,$19,$4F,$3A,$A0,$FE
+        db      $91,$FD,$77,$0A,$0E,$00,$FD,$7E,$0F,$CB,$4F,$C4,$F4,$16,$CB,$7F
+        db      $C4,$D0,$16,$CB,$6F,$C2,$E6,$19,$CD,$25,$16,$CB,$67,$CA,$DA,$19
+        db      $CD,$D6,$18,$CB,$5F,$C4,$8B,$16,$FD,$CB,$22,$66,$C4,$08,$17,$C3
+        db      $0C,$19    ; tail of preceding JP
 ; Current-object update setup: clear flag bit 5 in object byte +$0F.
 INSTALL_OBJECT_UPDATE_CLEAR_FLAG5:
-        ld iy,(CURRENT_OBJECT_PTR_ADDR) ; $19E9
-        res 5,(iy+15)                   ; $19ED
+        ld iy,(CURRENT_OBJECT_PTR_ADDR)
+        res 5,(iy+15)
 ; Install update and continuation pointers, initialize object fields,
 ; save threaded BC and enter the scheduler continuation.
 INSTALL_OBJECT_UPDATE_CALLBACKS:
-        ld hl,$19a4                     ; $19F1
-        ld (iy+7),h                     ; $19F4
-        ld (iy+6),l                     ; $19F7
-        ld hl,REFRESH_OBJECT_AND_DISPATCH                     ; $19FA
-        ld (iy+9),h                     ; $19FD
-        ld (iy+8),l                     ; $1A00
-        ld (iy+17),$00                  ; $1A03
-        ld (iy+18),$00                  ; $1A07
-        xor a                           ; $1A0B
-        cp (iy+11)                      ; $1A0C
-        jp nz,OBJECT_UPDATE_CHECK_LIMIT ; $1A0F
-        ld (iy+11),$01                  ; $1A12
+        ld hl,$19a4
+        ld (iy+7),h
+        ld (iy+6),l
+        ld hl,REFRESH_OBJECT_AND_DISPATCH
+        ld (iy+9),h
+        ld (iy+8),l
+        ld (iy+17),$00
+        ld (iy+18),$00
+        xor a
+        cp (iy+11)
+        jp nz,OBJECT_UPDATE_CHECK_LIMIT
+        ld (iy+11),$01
 OBJECT_UPDATE_CHECK_LIMIT:
-        cp (iy+12)                      ; $1A16
-        jp nz,OBJECT_UPDATE_SAVE_CONTEXT; $1A19
-        ld (iy+12),$ff                  ; $1A1C
+        cp (iy+12)
+        jp nz,OBJECT_UPDATE_SAVE_CONTEXT
+        ld (iy+12),$ff
 OBJECT_UPDATE_SAVE_CONTEXT:
-        ld (iy+2),c                     ; $1A20
-        ld (iy+3),b                     ; $1A23
-        call NATIVE_0D66                ; $1A26
-        jp L157E                        ; $1A29
+        ld (iy+2),c
+        ld (iy+3),b
+        call NATIVE_0D66
+        jp L157E
 ; Alternate update entry: set flag bit 5 and share callback setup.
 INSTALL_OBJECT_UPDATE_SET_FLAG5:
-        ld iy,(CURRENT_OBJECT_PTR_ADDR) ; $1A2C
-        set 5,(iy+15)                   ; $1A30
-        jp INSTALL_OBJECT_UPDATE_CALLBACKS; $1A34
+        ld iy,(CURRENT_OBJECT_PTR_ADDR)
+        set 5,(iy+15)
+        jp INSTALL_OBJECT_UPDATE_CALLBACKS
 L1A37:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1A37
-        add hl,de                       ; $1A3A
-        pop de                          ; $1A3B
-        ld (hl),e                       ; $1A3C
-        inc hl                          ; $1A3D
-        ld (hl),d                       ; $1A3E
-        jp (iy)                         ; $1A3F
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        add hl,de
+        pop de
+        ld (hl),e
+        inc hl
+        ld (hl),d
+        jp (iy)
 NATIVE_1A41:
-        pop hl                          ; $1A41
-        add hl,de                       ; $1A42
-        ld e,(hl)                       ; $1A43
-        inc hl                          ; $1A44
-        ld d,(hl)                       ; $1A45
-        push de                         ; $1A46
-        jp (iy)                         ; $1A47
+        pop hl
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        push de
+        jp (iy)
 NATIVE_1A49:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1A49
-        add hl,de                       ; $1A4C
-        pop de                          ; $1A4D
-        ld (hl),e                       ; $1A4E
-        jp (iy)                         ; $1A4F
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        add hl,de
+        pop de
+        ld (hl),e
+        jp (iy)
 NATIVE_1A51:
-        pop hl                          ; $1A51
-        add hl,de                       ; $1A52
-        ld e,(hl)                       ; $1A53
-        ld d,$00                        ; $1A54
-        push de                         ; $1A56
-        jp (iy)                         ; $1A57
+        pop hl
+        add hl,de
+        ld e,(hl)
+        ld d,$00
+        push de
+        jp (iy)
 NATIVE_1A59:
-        ld de,$0048                     ; $1A59
-        jp L1A37                        ; $1A5C
-        db      $11,$4A,$00,$C3,$37,$1A,$11,$4A,$00,$C3,$41,$1A,$11,$4F,$00,$C3 ; $1A5F
-        db      $49,$1A,$11,$4F,$00,$C3,$51,$1A                                 ; $1A6F
+        ld de,$0048
+        jp L1A37
+        db      $11,$4A,$00,$C3,$37,$1A,$11,$4A,$00,$C3,$41,$1A,$11,$4F,$00,$C3
+        db      $49,$1A,$11,$4F,$00,$C3,$51,$1A
 MAKE_BIT_MASK_FROM_INDEX:
-        inc e                           ; $1A77
-        xor a                           ; $1A78
-        scf                             ; $1A79
+        inc e
+        xor a
+        scf
 L1A7A:
-        rla                             ; $1A7A
-        dec e                           ; $1A7B
-        jp nz,L1A7A                     ; $1A7C
-        ret                             ; $1A7F
+        rla
+        dec e
+        jp nz,L1A7A
+        ret
 ; ( bit-index address -- flag ) Test the indexed bit and push 0 or 1.
 TEST_INDEXED_BIT:
-        pop hl                          ; $1A80
-        pop de                          ; $1A81
-        call MAKE_BIT_MASK_FROM_INDEX    ; $1A82
-        ld de,$0000                     ; $1A85
-        and (hl)                        ; $1A88
-        jp z,TEST_INDEXED_BIT_RESULT    ; $1A89
-        inc e                           ; $1A8C
+        pop hl
+        pop de
+        call MAKE_BIT_MASK_FROM_INDEX
+        ld de,$0000
+        and (hl)
+        jp z,TEST_INDEXED_BIT_RESULT
+        inc e
 TEST_INDEXED_BIT_RESULT:
-        push de                         ; $1A8D
-        jp (iy)                         ; $1A8E
+        push de
+        jp (iy)
 NATIVE_1A90:
-        pop hl                          ; $1A90
-        pop de                          ; $1A91
-        call MAKE_BIT_MASK_FROM_INDEX                ; $1A92
-        or (hl)                         ; $1A95
-        ld (hl),a                       ; $1A96
-        jp (iy)                         ; $1A97
+        pop hl
+        pop de
+        call MAKE_BIT_MASK_FROM_INDEX
+        or (hl)
+        ld (hl),a
+        jp (iy)
 NATIVE_1A99:
-        pop hl                          ; $1A99
-        pop de                          ; $1A9A
-        call MAKE_BIT_MASK_FROM_INDEX                ; $1A9B
-        xor $ff                         ; $1A9E
-        and (hl)                        ; $1AA0
-        ld (hl),a                       ; $1AA1
-        jp (iy)                         ; $1AA2
+        pop hl
+        pop de
+        call MAKE_BIT_MASK_FROM_INDEX
+        xor $ff
+        and (hl)
+        ld (hl),a
+        jp (iy)
 TERSE_COLON_1AA4:
         rst     $08
         dw      _0
@@ -3564,416 +3694,416 @@ TERSE_COLON_1AA4:
         dw      _OUTP
         dw      _RETURN
 NATIVE_1AC3:
-        push bc                         ; $1AC3
-        ld bc,($fdab)                   ; $1AC4
-        ld hl,$1321                     ; $1AC8
-        add hl,bc                       ; $1ACB
-        push hl                         ; $1ACC
-        ld hl,$2776                     ; $1ACD
-        adc hl,bc                       ; $1AD0
-        ld de,($fdad)                   ; $1AD2
-        add hl,de                       ; $1AD6
-        ex (sp),hl                      ; $1AD7
-        add hl,bc                       ; $1AD8
-        ex (sp),hl                      ; $1AD9
-        adc hl,de                       ; $1ADA
-        ex (sp),hl                      ; $1ADC
-        add hl,bc                       ; $1ADD
-        ex (sp),hl                      ; $1ADE
-        adc hl,de                       ; $1ADF
-        ex (sp),hl                      ; $1AE1
-        ld d,e                          ; $1AE2
-        ld e,b                          ; $1AE3
-        ld b,c                          ; $1AE4
-        ld c,$00                        ; $1AE5
-        add hl,bc                       ; $1AE7
-        ld ($fdab),hl                   ; $1AE8
-        ex (sp),hl                      ; $1AEB
-        adc hl,de                       ; $1AEC
-        ld ($fdad),hl                   ; $1AEE
-        pop de                          ; $1AF1
-        pop bc                          ; $1AF2
-        ret                             ; $1AF3
+        push bc
+        ld bc,($fdab)
+        ld hl,$1321
+        add hl,bc
+        push hl
+        ld hl,$2776
+        adc hl,bc
+        ld de,($fdad)
+        add hl,de
+        ex (sp),hl
+        add hl,bc
+        ex (sp),hl
+        adc hl,de
+        ex (sp),hl
+        add hl,bc
+        ex (sp),hl
+        adc hl,de
+        ex (sp),hl
+        ld d,e
+        ld e,b
+        ld b,c
+        ld c,$00
+        add hl,bc
+        ld ($fdab),hl
+        ex (sp),hl
+        adc hl,de
+        ld ($fdad),hl
+        pop de
+        pop bc
+        ret
 NATIVE_1AF4:
-        push bc                         ; $1AF4
-        exx                             ; $1AF5
-        ld hl,$0000                     ; $1AF6
-        ld d,h                          ; $1AF9
-        ld e,l                          ; $1AFA
-        exx                             ; $1AFB
-        push de                         ; $1AFC
-        pop bc                          ; $1AFD
-        ex de,hl                        ; $1AFE
-        ld hl,$0000                     ; $1AFF
+        push bc
+        exx
+        ld hl,$0000
+        ld d,h
+        ld e,l
+        exx
+        push de
+        pop bc
+        ex de,hl
+        ld hl,$0000
 L1B02:
-        srl b                           ; $1B02
-        rr c                            ; $1B04
-        jp nc,L1B0E                     ; $1B06
-        add hl,de                       ; $1B09
-        exx                             ; $1B0A
-        adc hl,de                       ; $1B0B
-        exx                             ; $1B0D
+        srl b
+        rr c
+        jp nc,L1B0E
+        add hl,de
+        exx
+        adc hl,de
+        exx
 L1B0E:
-        ld a,b                          ; $1B0E
-        or c                            ; $1B0F
-        jp z,L1B20                      ; $1B10
-        sla e                           ; $1B13
-        rl d                            ; $1B15
-        exx                             ; $1B17
-        rl e                            ; $1B18
-        rl d                            ; $1B1A
-        exx                             ; $1B1C
-        jp L1B02                        ; $1B1D
+        ld a,b
+        or c
+        jp z,L1B20
+        sla e
+        rl d
+        exx
+        rl e
+        rl d
+        exx
+        jp L1B02
 L1B20:
-        exx                             ; $1B20
-        pop bc                          ; $1B21
-        ret                             ; $1B22
+        exx
+        pop bc
+        ret
 ; Native calculation helper at $1B23 (register-only subroutine).
-        push de                         ; $1B23
-        call NATIVE_1AC3                ; $1B24
-        pop de                          ; $1B27
-        call NATIVE_1AF4                ; $1B28
-        ret                             ; $1B2B
+        push de
+        call NATIVE_1AC3
+        pop de
+        call NATIVE_1AF4
+        ret
 ; TERSE native drawing source producer. $1AC3 works on register state,
 ; then PUSH HL places its result on the TERSE parameter stack.
 ; ( -- computed-object-value ), before subsequent DROP/drawing operations.
 NATIVE_OBJECT_DRAW_SOURCE_1B2C:
-        call NATIVE_1AC3                ; $1B2C
-        push hl                         ; $1B2F
-        jp (iy)                         ; $1B30
+        call NATIVE_1AC3
+        push hl
+        jp (iy)
 NATIVE_1B32:
-        call NATIVE_1AC3                ; $1B32
-        pop de                          ; $1B35
-        call NATIVE_1AF4                ; $1B36
-        push hl                         ; $1B39
-        jp (iy)                         ; $1B3A
+        call NATIVE_1AC3
+        pop de
+        call NATIVE_1AF4
+        push hl
+        jp (iy)
 NATIVE_1B3C:
-        ld de,$00a0                     ; $1B3C
-        add hl,de                       ; $1B3F
-        xor a                           ; $1B40
-        sra h                           ; $1B41
-        rr l                            ; $1B43
-        rra                             ; $1B45
-        sra h                           ; $1B46
-        rr l                            ; $1B48
-        rra                             ; $1B4A
-        ld h,l                          ; $1B4B
-        ld l,a                          ; $1B4C
-        ret                             ; $1B4D
+        ld de,$00a0
+        add hl,de
+        xor a
+        sra h
+        rr l
+        rra
+        sra h
+        rr l
+        rra
+        ld h,l
+        ld l,a
+        ret
 NATIVE_1B4E:
-        sra d                           ; $1B4E
-        rr e                            ; $1B50
-        sra d                           ; $1B52
-        rr e                            ; $1B54
-        ret                             ; $1B56
+        sra d
+        rr e
+        sra d
+        rr e
+        ret
 NATIVE_1B57:
-        sla e                           ; $1B57
-        rl d                            ; $1B59
-        sla e                           ; $1B5B
-        rl d                            ; $1B5D
-        ret                             ; $1B5F
+        sla e
+        rl d
+        sla e
+        rl d
+        ret
 NATIVE_1B60:
-        bit 7,h                         ; $1B60
-        jp z,L1B6A                      ; $1B62
-        ld a,$ff                        ; $1B65
-        jp L1B6B                        ; $1B67
+        bit 7,h
+        jp z,L1B6A
+        ld a,$ff
+        jp L1B6B
 L1B6A:
-        xor a                           ; $1B6A
+        xor a
 L1B6B:
-        sla l                           ; $1B6B
-        rl h                            ; $1B6D
-        rla                             ; $1B6F
-        sla l                           ; $1B70
-        rl h                            ; $1B72
-        rla                             ; $1B74
-        ld l,h                          ; $1B75
-        ld h,a                          ; $1B76
-        or a                            ; $1B77
-        ld de,$00a0                     ; $1B78
-        sbc hl,de                       ; $1B7B
-        ret                             ; $1B7D
+        sla l
+        rl h
+        rla
+        sla l
+        rl h
+        rla
+        ld l,h
+        ld h,a
+        or a
+        ld de,$00a0
+        sbc hl,de
+        ret
 NATIVE_1B7E:
-        sra d                           ; $1B7E
-        rr e                            ; $1B80
-        sra d                           ; $1B82
-        rr e                            ; $1B84
-        ld a,d                          ; $1B86
-        cpl                             ; $1B87
-        ld d,a                          ; $1B88
-        ld a,e                          ; $1B89
-        cpl                             ; $1B8A
-        ld e,a                          ; $1B8B
-        inc de                          ; $1B8C
-        ret                             ; $1B8D
+        sra d
+        rr e
+        sra d
+        rr e
+        ld a,d
+        cpl
+        ld d,a
+        ld a,e
+        cpl
+        ld e,a
+        inc de
+        ret
 NATIVE_1B8E:
-        ld a,d                          ; $1B8E
-        cpl                             ; $1B8F
-        ld d,a                          ; $1B90
-        ld a,e                          ; $1B91
-        cpl                             ; $1B92
-        ld e,a                          ; $1B93
-        inc de                          ; $1B94
-        sla e                           ; $1B95
-        rl d                            ; $1B97
-        sla e                           ; $1B99
-        rl d                            ; $1B9B
-        ret                             ; $1B9D
+        ld a,d
+        cpl
+        ld d,a
+        ld a,e
+        cpl
+        ld e,a
+        inc de
+        sla e
+        rl d
+        sla e
+        rl d
+        ret
 NATIVE_1B9E:
-        call NATIVE_0C35                ; $1B9E
-        ld de,$0063                     ; $1BA1
-        add hl,de                       ; $1BA4
-        xor a                           ; $1BA5
-        sra h                           ; $1BA6
-        rr l                            ; $1BA8
-        rra                             ; $1BAA
-        sra h                           ; $1BAB
-        rr l                            ; $1BAD
-        rra                             ; $1BAF
-        ld h,l                          ; $1BB0
-        ld l,a                          ; $1BB1
-        ret                             ; $1BB2
+        call NATIVE_0C35
+        ld de,$0063
+        add hl,de
+        xor a
+        sra h
+        rr l
+        rra
+        sra h
+        rr l
+        rra
+        ld h,l
+        ld l,a
+        ret
 NATIVE_1BB3:
-        bit 7,h                         ; $1BB3
-        jp z,L1BBD                      ; $1BB5
-        ld a,$ff                        ; $1BB8
-        jp L1BBE                        ; $1BBA
+        bit 7,h
+        jp z,L1BBD
+        ld a,$ff
+        jp L1BBE
 L1BBD:
-        xor a                           ; $1BBD
+        xor a
 L1BBE:
-        sla l                           ; $1BBE
-        rl h                            ; $1BC0
-        rla                             ; $1BC2
-        sla l                           ; $1BC3
-        rl h                            ; $1BC5
-        rla                             ; $1BC7
-        ld l,h                          ; $1BC8
-        ld h,a                          ; $1BC9
-        or a                            ; $1BCA
-        ld de,$0063                     ; $1BCB
-        sbc hl,de                       ; $1BCE
-        call NATIVE_0C35                ; $1BD0
-        ret                             ; $1BD3
-        db      $2A,$8F,$FE,$11,$42,$00,$19,$D1,$73,$FD,$E9                     ; $1BD4
+        sla l
+        rl h
+        rla
+        sla l
+        rl h
+        rla
+        ld l,h
+        ld h,a
+        or a
+        ld de,$0063
+        sbc hl,de
+        call NATIVE_0C35
+        ret
+        db      $2A,$8F,$FE,$11,$42,$00,$19,$D1,$73,$FD,$E9
 NATIVE_1BDF:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1BDF
-        ld de,$000f                     ; $1BE2
-        add hl,de                       ; $1BE5
-        set 7,(hl)                      ; $1BE6
-        ld de,$fffe                     ; $1BE8
-        add hl,de                       ; $1BEB
-        pop de                          ; $1BEC
-        ld (hl),e                       ; $1BED
-        inc hl                          ; $1BEE
-        ld (hl),d                       ; $1BEF
-        jp (iy)                         ; $1BF0
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$000f
+        add hl,de
+        set 7,(hl)
+        ld de,$fffe
+        add hl,de
+        pop de
+        ld (hl),e
+        inc hl
+        ld (hl),d
+        jp (iy)
 NATIVE_1BF2:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1BF2
-        ld de,$000f                     ; $1BF5
-        add hl,de                       ; $1BF8
-        set 7,(hl)                      ; $1BF9
-        jp (iy)                         ; $1BFB
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$000f
+        add hl,de
+        set 7,(hl)
+        jp (iy)
 NATIVE_1BFD:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1BFD
-        ld de,$000d                     ; $1C00
-        add hl,de                       ; $1C03
-        pop de                          ; $1C04
-        ld (hl),e                       ; $1C05
-        inc hl                          ; $1C06
-        ld (hl),d                       ; $1C07
-        jp (iy)                         ; $1C08
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$000d
+        add hl,de
+        pop de
+        ld (hl),e
+        inc hl
+        ld (hl),d
+        jp (iy)
 NATIVE_1C0A:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1C0A
-        ld de,$0011                     ; $1C0D
-        add hl,de                       ; $1C10
-        ld de,$0000                     ; $1C11
-        bit 3,(hl)                      ; $1C14
-        jp z,L1C1A                      ; $1C16
-        inc e                           ; $1C19
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$0011
+        add hl,de
+        ld de,$0000
+        bit 3,(hl)
+        jp z,L1C1A
+        inc e
 L1C1A:
-        push de                         ; $1C1A
-        jp (iy)                         ; $1C1B
+        push de
+        jp (iy)
 SET_OBJ_WORD_13_AND_FLAG1:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1C1D
-        ld de,$000f                     ; $1C20
-        add hl,de                       ; $1C23
-        set 1,(hl)                      ; $1C24
-        ld de,$0004                     ; $1C26
-        add hl,de                       ; $1C29
-        pop de                          ; $1C2A
-        ld (hl),e                       ; $1C2B
-        inc hl                          ; $1C2C
-        ld (hl),d                       ; $1C2D
-        jp (iy)                         ; $1C2E
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$000f
+        add hl,de
+        set 1,(hl)
+        ld de,$0004
+        add hl,de
+        pop de
+        ld (hl),e
+        inc hl
+        ld (hl),d
+        jp (iy)
 TEST_CURRENT_OBJ_FLAG11_BIT4:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1C30
-        ld de,$0011                     ; $1C33
-        add hl,de                       ; $1C36
-        ld de,$0000                     ; $1C37
-        bit 4,(hl)                      ; $1C3A
-        jp z,L1C40                      ; $1C3C
-        inc e                           ; $1C3F
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$0011
+        add hl,de
+        ld de,$0000
+        bit 4,(hl)
+        jp z,L1C40
+        inc e
 L1C40:
-        push de                         ; $1C40
-        jp (iy)                         ; $1C41
+        push de
+        jp (iy)
 SET_OBJECT_FLAGS_0F_10_BIT3:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1C43
-        ld de,$000f                     ; $1C46
-        add hl,de                       ; $1C49
-        set 3,(hl)                      ; $1C4A
-        inc hl                          ; $1C4C
-        set 3,(hl)                      ; $1C4D
-        jp (iy)                         ; $1C4F
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$000f
+        add hl,de
+        set 3,(hl)
+        inc hl
+        set 3,(hl)
+        jp (iy)
 NATIVE_1C51:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1C51
-        ld de,$000f                     ; $1C54
-        add hl,de                       ; $1C57
-        set 3,(hl)                      ; $1C58
-        inc hl                          ; $1C5A
-        set 4,(hl)                      ; $1C5B
-        jp (iy)                         ; $1C5D
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$000f
+        add hl,de
+        set 3,(hl)
+        inc hl
+        set 4,(hl)
+        jp (iy)
 ; Object axis A setter ( value -- ): normalize by $1B3C; write current-object record +$34/+$35.
 SET_CURRENT_OBJECT_AXIS_A:
-        pop hl                          ; $1C5F
-        call NATIVE_1B3C                ; $1C60
-        push hl                         ; $1C63
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1C64
-        ld de,$0034                     ; $1C67
-        add hl,de                       ; $1C6A
-        pop de                          ; $1C6B
-        ld (hl),e                       ; $1C6C
-        inc hl                          ; $1C6D
-        ld (hl),d                       ; $1C6E
-        jp (iy)                         ; $1C6F
+        pop hl
+        call NATIVE_1B3C
+        push hl
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$0034
+        add hl,de
+        pop de
+        ld (hl),e
+        inc hl
+        ld (hl),d
+        jp (iy)
 ; Object axis B setter ( value -- ): normalize by $1B9E; write current-object record +$36/+$37.
 SET_CURRENT_OBJECT_AXIS_B:
-        pop hl                          ; $1C71
-        call NATIVE_1B9E                ; $1C72
-        push hl                         ; $1C75
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1C76
-        ld de,$0036                     ; $1C79
-        add hl,de                       ; $1C7C
-        pop de                          ; $1C7D
-        ld (hl),e                       ; $1C7E
-        inc hl                          ; $1C7F
-        ld (hl),d                       ; $1C80
-        jp (iy)                         ; $1C81
+        pop hl
+        call NATIVE_1B9E
+        push hl
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$0036
+        add hl,de
+        pop de
+        ld (hl),e
+        inc hl
+        ld (hl),d
+        jp (iy)
 TEST_CURRENT_OBJ_FLAG11_BIT2:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1C83
-        ld de,$0011                     ; $1C86
-        add hl,de                       ; $1C89
-        ld de,$0000                     ; $1C8A
-        bit 2,(hl)                      ; $1C8D
-        jp z,L1C93                      ; $1C8F
-        inc e                           ; $1C92
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$0011
+        add hl,de
+        ld de,$0000
+        bit 2,(hl)
+        jp z,L1C93
+        inc e
 L1C93:
-        push de                         ; $1C93
-        jp (iy)                         ; $1C94
+        push de
+        jp (iy)
 ; Object axis A getter ( object-record -- value ): read +$34/+$35, transform by $1B60.
 GET_OBJECT_AXIS_A:
-        pop hl                          ; $1C96
-        ld de,$0034                     ; $1C97
-        add hl,de                       ; $1C9A
-        ld e,(hl)                       ; $1C9B
-        inc hl                          ; $1C9C
-        ld d,(hl)                       ; $1C9D
-        ex de,hl                        ; $1C9E
-        call NATIVE_1B60                ; $1C9F
-        push hl                         ; $1CA2
-        jp (iy)                         ; $1CA3
+        pop hl
+        ld de,$0034
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        ex de,hl
+        call NATIVE_1B60
+        push hl
+        jp (iy)
 ; Object axis B getter ( object-record -- value ): read +$36/+$37, transform by $1BB3.
 GET_OBJECT_AXIS_B:
-        pop hl                          ; $1CA5
-        ld de,$0036                     ; $1CA6
-        add hl,de                       ; $1CA9
-        ld e,(hl)                       ; $1CAA
-        inc hl                          ; $1CAB
-        ld d,(hl)                       ; $1CAC
-        ex de,hl                        ; $1CAD
-        call NATIVE_1BB3                ; $1CAE
-        push hl                         ; $1CB1
-        jp (iy)                         ; $1CB2
+        pop hl
+        ld de,$0036
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        ex de,hl
+        call NATIVE_1BB3
+        push hl
+        jp (iy)
 NATIVE_1CB4:
-        pop hl                          ; $1CB4
-        push iy                         ; $1CB5
-        ld iy,(CURRENT_OBJECT_PTR_ADDR) ; $1CB7
-        ld e,(hl)                       ; $1CBB
-        inc hl                          ; $1CBC
-        inc hl                          ; $1CBD
-        ld a,(hl)                       ; $1CBE
-        and $0f                         ; $1CBF
-        ld d,a                          ; $1CC1
-        ld a,(iy+34)                    ; $1CC2
-        and $e0                         ; $1CC5
-        bit 7,(hl)                      ; $1CC7
-        jp z,L1D0A                      ; $1CC9
-        set 4,a                         ; $1CCC
-        or d                            ; $1CCE
-        ld (iy+34),a                    ; $1CCF
-        ld d,(hl)                       ; $1CD2
-        inc hl                          ; $1CD3
-        bit 0,d                         ; $1CD4
-        jp z,L1CF5                      ; $1CD6
-        ld (iy+59),$00                  ; $1CD9
-        bit 3,d                         ; $1CDD
-        jp z,L1CF1                      ; $1CDF
-        ld a,(iy+23)                    ; $1CE2
-        and $3f                         ; $1CE5
-        or (hl)                         ; $1CE7
-        ld (iy+23),a                    ; $1CE8
-        inc hl                          ; $1CEB
-        ld a,(hl)                       ; $1CEC
-        dec hl                          ; $1CED
-        jp L1CF2                        ; $1CEE
+        pop hl
+        push iy
+        ld iy,(CURRENT_OBJECT_PTR_ADDR)
+        ld e,(hl)
+        inc hl
+        inc hl
+        ld a,(hl)
+        and $0f
+        ld d,a
+        ld a,(iy+34)
+        and $e0
+        bit 7,(hl)
+        jp z,L1D0A
+        set 4,a
+        or d
+        ld (iy+34),a
+        ld d,(hl)
+        inc hl
+        bit 0,d
+        jp z,L1CF5
+        ld (iy+59),$00
+        bit 3,d
+        jp z,L1CF1
+        ld a,(iy+23)
+        and $3f
+        or (hl)
+        ld (iy+23),a
+        inc hl
+        ld a,(hl)
+        dec hl
+        jp L1CF2
 L1CF1:
-        ld a,(hl)                       ; $1CF1
+        ld a,(hl)
 L1CF2:
-        ld (iy+58),a                    ; $1CF2
+        ld (iy+58),a
 L1CF5:
-        bit 1,d                         ; $1CF5
-        jp z,L1D01                      ; $1CF7
-        ld (iy+60),e                    ; $1CFA
-        ld (iy+58),$01                  ; $1CFD
+        bit 1,d
+        jp z,L1D01
+        ld (iy+60),e
+        ld (iy+58),$01
 L1D01:
-        ld (iy+57),h                    ; $1D01
-        ld (iy+56),l                    ; $1D04
-        jp L1D15                        ; $1D07
+        ld (iy+57),h
+        ld (iy+56),l
+        jp L1D15
 L1D0A:
-        dec hl                          ; $1D0A
-        dec hl                          ; $1D0B
-        ld (iy+30),h                    ; $1D0C
-        ld (iy+29),l                    ; $1D0F
-        ld (iy+34),a                    ; $1D12
+        dec hl
+        dec hl
+        ld (iy+30),h
+        ld (iy+29),l
+        ld (iy+34),a
 L1D15:
-        pop iy                          ; $1D15
-        jp (iy)                         ; $1D17
+        pop iy
+        jp (iy)
 NATIVE_1D19:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1D19
-        ld de,$0022                     ; $1D1C
-        add hl,de                       ; $1D1F
-        res 4,(hl)                      ; $1D20
-        jp (iy)                         ; $1D22
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$0022
+        add hl,de
+        res 4,(hl)
+        jp (iy)
 ; Native object value-1 setter ( value1 -- ). Convert by $1B3C; store current-object offsets +25/+26; mark update.
 SET_OBJECT_VALUE1_NATIVE:
-        pop hl                          ; $1D24
-        call NATIVE_1B3C                ; $1D25
-        push iy                         ; $1D28
-        ld iy,(CURRENT_OBJECT_PTR_ADDR) ; $1D2A
-        ld (iy+25),l                    ; $1D2E
-        ld (iy+26),h                    ; $1D31
-        set 0,(iy+33)                   ; $1D34
-        pop iy                          ; $1D38
-        jp (iy)                         ; $1D3A
+        pop hl
+        call NATIVE_1B3C
+        push iy
+        ld iy,(CURRENT_OBJECT_PTR_ADDR)
+        ld (iy+25),l
+        ld (iy+26),h
+        set 0,(iy+33)
+        pop iy
+        jp (iy)
 ; Native object value-2 setter ( value2 -- ). Convert by $1B9E; store current-object offsets +27/+28; mark update.
 SET_OBJECT_VALUE2_NATIVE:
-        pop hl                          ; $1D3C
-        call NATIVE_1B9E                ; $1D3D
-        push iy                         ; $1D40
-        ld iy,(CURRENT_OBJECT_PTR_ADDR) ; $1D42
-        ld (iy+27),l                    ; $1D46
-        ld (iy+28),h                    ; $1D49
-        set 0,(iy+33)                   ; $1D4C
-        pop iy                          ; $1D50
-        jp (iy)                         ; $1D52
+        pop hl
+        call NATIVE_1B9E
+        push iy
+        ld iy,(CURRENT_OBJECT_PTR_ADDR)
+        ld (iy+27),l
+        ld (iy+28),h
+        set 0,(iy+33)
+        pop iy
+        jp (iy)
 ; Pair object value setter ( value1 value2 -- ); invokes SET_OBJECT_VALUE2_NATIVE then SET_OBJECT_VALUE1_NATIVE.
 TERSE_COLON_1D54:
         rst     $08
@@ -3981,89 +4111,89 @@ TERSE_COLON_1D54:
         dw      SET_OBJECT_VALUE1_NATIVE
         dw      _RETURN
 STORE_CONVERTED_OBJ_WORD_23:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1D5B
-        ld de,$0023                     ; $1D5E
-        add hl,de                       ; $1D61
-        pop de                          ; $1D62
-        call NATIVE_1B4E                ; $1D63
-        ld (hl),e                       ; $1D66
-        inc hl                          ; $1D67
-        ld (hl),d                       ; $1D68
-        jp (iy)                         ; $1D69
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$0023
+        add hl,de
+        pop de
+        call NATIVE_1B4E
+        ld (hl),e
+        inc hl
+        ld (hl),d
+        jp (iy)
 NATIVE_1D6B:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1D6B
-        ld de,$0027                     ; $1D6E
-        add hl,de                       ; $1D71
-        pop de                          ; $1D72
-        call NATIVE_1B7E                ; $1D73
-        ld (hl),e                       ; $1D76
-        inc hl                          ; $1D77
-        ld (hl),d                       ; $1D78
-        jp (iy)                         ; $1D79
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$0027
+        add hl,de
+        pop de
+        call NATIVE_1B7E
+        ld (hl),e
+        inc hl
+        ld (hl),d
+        jp (iy)
 NATIVE_1D7B:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1D7B
-        ld de,$0025                     ; $1D7E
-        add hl,de                       ; $1D81
-        pop de                          ; $1D82
-        call NATIVE_1B4E                ; $1D83
-        ld (hl),e                       ; $1D86
-        inc hl                          ; $1D87
-        ld (hl),d                       ; $1D88
-        jp (iy)                         ; $1D89
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$0025
+        add hl,de
+        pop de
+        call NATIVE_1B4E
+        ld (hl),e
+        inc hl
+        ld (hl),d
+        jp (iy)
 NATIVE_1D8B:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1D8B
-        ld de,$0029                     ; $1D8E
-        add hl,de                       ; $1D91
-        pop de                          ; $1D92
-        call NATIVE_1B7E                ; $1D93
-        ld (hl),e                       ; $1D96
-        inc hl                          ; $1D97
-        ld (hl),d                       ; $1D98
-        jp (iy)                         ; $1D99
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$0029
+        add hl,de
+        pop de
+        call NATIVE_1B7E
+        ld (hl),e
+        inc hl
+        ld (hl),d
+        jp (iy)
 ; Native object value-1 fetch ( object-record -- value1 ). Read +25/+26 and inverse-convert.
 FETCH_OBJECT_VALUE1_NATIVE:
-        pop hl                          ; $1D9B
-        ld de,$0019                     ; $1D9C
-        add hl,de                       ; $1D9F
-        ld e,(hl)                       ; $1DA0
-        inc hl                          ; $1DA1
-        ld d,(hl)                       ; $1DA2
-        ex de,hl                        ; $1DA3
-        call NATIVE_1B60                ; $1DA4
-        push hl                         ; $1DA7
-        jp (iy)                         ; $1DA8
+        pop hl
+        ld de,$0019
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        ex de,hl
+        call NATIVE_1B60
+        push hl
+        jp (iy)
 ; Native object value-2 fetch ( object-record -- value2 ). Read +27/+28 and inverse-convert.
 FETCH_OBJECT_VALUE2_NATIVE:
-        pop hl                          ; $1DAA
-        ld de,$001b                     ; $1DAB
-        add hl,de                       ; $1DAE
-        ld e,(hl)                       ; $1DAF
-        inc hl                          ; $1DB0
-        ld d,(hl)                       ; $1DB1
-        ex de,hl                        ; $1DB2
-        call NATIVE_1BB3                ; $1DB3
-        push hl                         ; $1DB6
-        jp (iy)                         ; $1DB7
+        pop hl
+        ld de,$001b
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        ex de,hl
+        call NATIVE_1BB3
+        push hl
+        jp (iy)
 NATIVE_1DB9:
-        pop hl                          ; $1DB9
-        ld de,$0023                     ; $1DBA
-        add hl,de                       ; $1DBD
-        ld e,(hl)                       ; $1DBE
-        inc hl                          ; $1DBF
-        ld d,(hl)                       ; $1DC0
-        call NATIVE_1B57                ; $1DC1
-        push de                         ; $1DC4
-        jp (iy)                         ; $1DC5
+        pop hl
+        ld de,$0023
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        call NATIVE_1B57
+        push de
+        jp (iy)
 NATIVE_1DC7:
-        pop hl                          ; $1DC7
-        ld de,$0027                     ; $1DC8
-        add hl,de                       ; $1DCB
-        ld e,(hl)                       ; $1DCC
-        inc hl                          ; $1DCD
-        ld d,(hl)                       ; $1DCE
-        call NATIVE_1B8E                ; $1DCF
-        push de                         ; $1DD2
-        jp (iy)                         ; $1DD3
+        pop hl
+        ld de,$0027
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        call NATIVE_1B8E
+        push de
+        jp (iy)
 TERSE_COLON_1DD5:
         rst     $08
         dw      _0
@@ -4083,197 +4213,197 @@ CLEAR_OBJ_WORDS_23_25_27_29:
         dw      STORE_CONVERTED_OBJ_WORD_23
         dw      _RETURN
 NATIVE_1DF3:
-        push iy                         ; $1DF3
-        push bc                         ; $1DF5
-        push ix                         ; $1DF6
-        ld iy,(CURRENT_OBJECT_PTR_ADDR) ; $1DF8
-        call INTERRUPT_ENABLE           ; $1DFC
-        call NATIVE_1235                ; $1DFF
-        call INTERRUPT_DISABLE          ; $1E02
-        pop ix                          ; $1E05
-        pop bc                          ; $1E07
-        pop iy                          ; $1E08
-        jp (iy)                         ; $1E0A
+        push iy
+        push bc
+        push ix
+        ld iy,(CURRENT_OBJECT_PTR_ADDR)
+        call INTERRUPT_ENABLE
+        call NATIVE_1235
+        call INTERRUPT_DISABLE
+        pop ix
+        pop bc
+        pop iy
+        jp (iy)
 NATIVE_1E0C:
-        push iy                         ; $1E0C
-        push bc                         ; $1E0E
-        push ix                         ; $1E0F
-        ld iy,(CURRENT_OBJECT_PTR_ADDR) ; $1E11
-        ld d,(iy+26)                    ; $1E15
-        ld e,(iy+25)                    ; $1E18
-        ld h,(iy+28)                    ; $1E1B
-        ld l,(iy+27)                    ; $1E1E
-        call NATIVE_0DBC                ; $1E21
-        call INTERRUPT_ENABLE           ; $1E24
-        call NATIVE_1205                ; $1E27
-        call INTERRUPT_DISABLE          ; $1E2A
-        pop ix                          ; $1E2D
-        pop bc                          ; $1E2F
-        pop iy                          ; $1E30
-        jp (iy)                         ; $1E32
+        push iy
+        push bc
+        push ix
+        ld iy,(CURRENT_OBJECT_PTR_ADDR)
+        ld d,(iy+26)
+        ld e,(iy+25)
+        ld h,(iy+28)
+        ld l,(iy+27)
+        call NATIVE_0DBC
+        call INTERRUPT_ENABLE
+        call NATIVE_1205
+        call INTERRUPT_DISABLE
+        pop ix
+        pop bc
+        pop iy
+        jp (iy)
 UPDATE_OBJECT_POSITION_DRAW:
-        push iy                         ; $1E34
-        push bc                         ; $1E36
-        push ix                         ; $1E37
-        ld iy,(CURRENT_OBJECT_PTR_ADDR) ; $1E39
-        ld d,(iy+26)                    ; $1E3D
-        ld e,(iy+25)                    ; $1E40
-        ld h,(iy+28)                    ; $1E43
-        ld l,(iy+27)                    ; $1E46
-        call NATIVE_0DBC                ; $1E49
-        call INTERRUPT_ENABLE           ; $1E4C
-        call NATIVE_1253                ; $1E4F
-        call INTERRUPT_DISABLE          ; $1E52
-        pop ix                          ; $1E55
-        pop bc                          ; $1E57
-        pop iy                          ; $1E58
-        jp (iy)                         ; $1E5A
+        push iy
+        push bc
+        push ix
+        ld iy,(CURRENT_OBJECT_PTR_ADDR)
+        ld d,(iy+26)
+        ld e,(iy+25)
+        ld h,(iy+28)
+        ld l,(iy+27)
+        call NATIVE_0DBC
+        call INTERRUPT_ENABLE
+        call NATIVE_1253
+        call INTERRUPT_DISABLE
+        pop ix
+        pop bc
+        pop iy
+        jp (iy)
 STORE_CURRENT_OBJECT_BYTE_18:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1E5C
-        ld de,$0018                     ; $1E5F
-        add hl,de                       ; $1E62
-        pop de                          ; $1E63
-        ld (hl),e                       ; $1E64
-        jp (iy)                         ; $1E65
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$0018
+        add hl,de
+        pop de
+        ld (hl),e
+        jp (iy)
 NATIVE_1E67:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1E67
-        ld de,$0017                     ; $1E6A
-        add hl,de                       ; $1E6D
-        set 3,(hl)                      ; $1E6E
-        jp (iy)                         ; $1E70
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$0017
+        add hl,de
+        set 3,(hl)
+        jp (iy)
 NATIVE_1E72:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1E72
-        ld de,$0017                     ; $1E75
-        add hl,de                       ; $1E78
-        res 3,(hl)                      ; $1E79
-        jp (iy)                         ; $1E7B
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$0017
+        add hl,de
+        res 3,(hl)
+        jp (iy)
 ; Native object metadata setter ( byte -- ). Write low byte to current-object +24.
 SET_OBJECT_BYTE18_NATIVE:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1E7D
-        ld de,$0018                     ; $1E80
-        add hl,de                       ; $1E83
-        pop de                          ; $1E84
-        ld (hl),e                       ; $1E85
-        ld de,$ffff                     ; $1E86
-        add hl,de                       ; $1E89
-        set 3,(hl)                      ; $1E8A
-        jp (iy)                         ; $1E8C
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$0018
+        add hl,de
+        pop de
+        ld (hl),e
+        ld de,$ffff
+        add hl,de
+        set 3,(hl)
+        jp (iy)
 ; Native object metadata setter ( word -- ). Write to current-object +29/+30.
 SET_OBJECT_WORD1D_NATIVE:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1E8E
-        ld de,$001d                     ; $1E91
-        add hl,de                       ; $1E94
-        pop de                          ; $1E95
-        ld (hl),e                       ; $1E96
-        inc hl                          ; $1E97
-        ld (hl),d                       ; $1E98
-        jp (iy)                         ; $1E99
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$001d
+        add hl,de
+        pop de
+        ld (hl),e
+        inc hl
+        ld (hl),d
+        jp (iy)
 SET_CURRENT_OBJECT_MODE_1:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1E9B
-        ld de,$0017                     ; $1E9E
-        add hl,de                       ; $1EA1
-        set 4,(hl)                      ; $1EA2
-        res 5,(hl)                      ; $1EA4
-        jp (iy)                         ; $1EA6
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$0017
+        add hl,de
+        set 4,(hl)
+        res 5,(hl)
+        jp (iy)
 NATIVE_1EA8:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1EA8
-        ld de,$0017                     ; $1EAB
-        add hl,de                       ; $1EAE
-        res 4,(hl)                      ; $1EAF
-        set 5,(hl)                      ; $1EB1
-        jp (iy)                         ; $1EB3
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$0017
+        add hl,de
+        res 4,(hl)
+        set 5,(hl)
+        jp (iy)
 NATIVE_1EB5:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1EB5
-        ld de,$0017                     ; $1EB8
-        add hl,de                       ; $1EBB
-        set 4,(hl)                      ; $1EBC
-        set 5,(hl)                      ; $1EBE
-        jp (iy)                         ; $1EC0
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$0017
+        add hl,de
+        set 4,(hl)
+        set 5,(hl)
+        jp (iy)
 SET_OBJ_FLAG7_CLEAR_FLAG6:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1EC2
-        ld de,$0017                     ; $1EC5
-        add hl,de                       ; $1EC8
-        res 6,(hl)                      ; $1EC9
-        set 7,(hl)                      ; $1ECB
-        jp (iy)                         ; $1ECD
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$0017
+        add hl,de
+        res 6,(hl)
+        set 7,(hl)
+        jp (iy)
 NATIVE_1ECF:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1ECF
-        ld de,$0017                     ; $1ED2
-        add hl,de                       ; $1ED5
-        res 7,(hl)                      ; $1ED6
-        set 6,(hl)                      ; $1ED8
-        jp (iy)                         ; $1EDA
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$0017
+        add hl,de
+        res 7,(hl)
+        set 6,(hl)
+        jp (iy)
 CLEAR_CURRENT_OBJECT_MODE_BITS:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1EDC
-        ld de,$0017                     ; $1EDF
-        add hl,de                       ; $1EE2
-        res 4,(hl)                      ; $1EE3
-        res 5,(hl)                      ; $1EE5
-        jp (iy)                         ; $1EE7
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$0017
+        add hl,de
+        res 4,(hl)
+        res 5,(hl)
+        jp (iy)
 SET_CURRENT_OBJECT_FLAGS_6_7:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1EE9
-        ld de,$0017                     ; $1EEC
-        add hl,de                       ; $1EEF
-        set 6,(hl)                      ; $1EF0
-        set 7,(hl)                      ; $1EF2
-        jp (iy)                         ; $1EF4
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$0017
+        add hl,de
+        set 6,(hl)
+        set 7,(hl)
+        jp (iy)
 CLEAR_CURRENT_OBJECT_FLAGS_6_7:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1EF6
-        ld de,$0017                     ; $1EF9
-        add hl,de                       ; $1EFC
-        res 7,(hl)                      ; $1EFD
-        res 6,(hl)                      ; $1EFF
-        jp (iy)                         ; $1F01
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$0017
+        add hl,de
+        res 7,(hl)
+        res 6,(hl)
+        jp (iy)
 STORE_CURRENT_OBJECT_FLAGS_17:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1F03
-        ld de,$0017                     ; $1F06
-        add hl,de                       ; $1F09
-        pop de                          ; $1F0A
-        ld (hl),e                       ; $1F0B
-        jp (iy)                         ; $1F0C
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$0017
+        add hl,de
+        pop de
+        ld (hl),e
+        jp (iy)
 NATIVE_1F0E:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1F0E
-        push hl                         ; $1F11
-        jp (iy)                         ; $1F12
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        push hl
+        jp (iy)
 NATIVE_1F14:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1F14
-        ld de,$0021                     ; $1F17
-        add hl,de                       ; $1F1A
-        set 0,(hl)                      ; $1F1B
-        set 2,(hl)                      ; $1F1D
-        jp (iy)                         ; $1F1F
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$0021
+        add hl,de
+        set 0,(hl)
+        set 2,(hl)
+        jp (iy)
 SET_OBJ_DELAY_FROM_FEA0:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1F21
-        ld de,$000a                     ; $1F24
-        add hl,de                       ; $1F27
-        ld a,($fea0)                    ; $1F28
-        dec a                           ; $1F2B
-        ld (hl),a                       ; $1F2C
-        jp (iy)                         ; $1F2D
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$000a
+        add hl,de
+        ld a,($fea0)
+        dec a
+        ld (hl),a
+        jp (iy)
 STORE_CURRENT_OBJECT_BYTE_0B:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1F2F
-        ld de,$000b                     ; $1F32
-        add hl,de                       ; $1F35
-        pop de                          ; $1F36
-        ld (hl),e                       ; $1F37
-        jp (iy)                         ; $1F38
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$000b
+        add hl,de
+        pop de
+        ld (hl),e
+        jp (iy)
 NATIVE_1F3A:
-        pop hl                          ; $1F3A
-        ld (CURRENT_OBJECT_PTR_ADDR),hl ; $1F3B
-        jp (iy)                         ; $1F3E
+        pop hl
+        ld (CURRENT_OBJECT_PTR_ADDR),hl
+        jp (iy)
 NATIVE_1F40:
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1F40
-        ld de,$000c                     ; $1F43
-        add hl,de                       ; $1F46
-        pop de                          ; $1F47
-        ld (hl),e                       ; $1F48
-        jp (iy)                         ; $1F49
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$000c
+        add hl,de
+        pop de
+        ld (hl),e
+        jp (iy)
 READ_PORT_AND_DISCARD:
-        exx                             ; $1F4B
-        pop bc                          ; $1F4C
-        in a,(c)                        ; $1F4D
-        exx                             ; $1F4F
-        jp (iy)                         ; $1F50
+        exx
+        pop bc
+        in a,(c)
+        exx
+        jp (iy)
 TERSE_COLON_1F52:
         rst     $08
         dw      _LIT
@@ -4310,70 +4440,70 @@ TERSE_COLON_1F7E:
         dw      _SBbang
         dw      _RETURN
 DRAW_POSITIONED_GLYPH_ROW:
-        ld d,(iy+26)                    ; $1F8A
-        ld e,(iy+25)                    ; $1F8D
-        call NATIVE_0DBC                ; $1F90
-        ld b,(iy+24)                    ; $1F93
-        ld c,(iy+23)                    ; $1F96
-        ld h,(iy+30)                    ; $1F99
-        ld l,(iy+29)                    ; $1F9C
-        inc hl                          ; $1F9F
-        inc hl                          ; $1FA0
-        ld e,(hl)                       ; $1FA1
-        inc hl                          ; $1FA2
-        ld d,(hl)                       ; $1FA3
-        inc hl                          ; $1FA4
-        push hl                         ; $1FA5
-        pop ix                          ; $1FA6
-        ld h,(iy+46)                    ; $1FA8
-        ld l,(iy+45)                    ; $1FAB
-        call INTERRUPT_ENABLE           ; $1FAE
-        ld a,b                          ; $1FB1
-        and $c0                         ; $1FB2
-        jp z,L1FBD                      ; $1FB4
-        call NATIVE_0FD2                ; $1FB7
-        jp L1FC3                        ; $1FBA
+        ld d,(iy+26)
+        ld e,(iy+25)
+        call NATIVE_0DBC
+        ld b,(iy+24)
+        ld c,(iy+23)
+        ld h,(iy+30)
+        ld l,(iy+29)
+        inc hl
+        inc hl
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        inc hl
+        push hl
+        pop ix
+        ld h,(iy+46)
+        ld l,(iy+45)
+        call INTERRUPT_ENABLE
+        ld a,b
+        and $c0
+        jp z,L1FBD
+        call NATIVE_0FD2
+        jp L1FC3
 L1FBD:
-        call NATIVE_10B5                ; $1FBD
-        call INTERRUPT_DISABLE          ; $1FC0
+        call NATIVE_10B5
+        call INTERRUPT_DISABLE
 L1FC3:
-        ret                             ; $1FC3
+        ret
 RENDER_CURRENT_GLYPH_STRING:
-        push iy                         ; $1FC4
-        push bc                         ; $1FC6
-        push ix                         ; $1FC7
-        ld iy,(CURRENT_OBJECT_PTR_ADDR) ; $1FC9
-        ld h,(iy+30)                    ; $1FCD
-        ld l,(iy+29)                    ; $1FD0
-        push hl                         ; $1FD3
-        ld a,(hl)                       ; $1FD4
+        push iy
+        push bc
+        push ix
+        ld iy,(CURRENT_OBJECT_PTR_ADDR)
+        ld h,(iy+30)
+        ld l,(iy+29)
+        push hl
+        ld a,(hl)
 GLYPH_NEXT_CHARACTER:
-        ex af,af'                       ; $1FD5
-        inc hl                          ; $1FD6
-        ld a,(hl)                       ; $1FD7
-        push hl                         ; $1FD8
-        sub $20                         ; $1FD9
-        sla a                           ; $1FDB
-        ld hl,GLYPH_POINTER_TABLE                     ; $1FDD
-        ld e,a                          ; $1FE0
-        ld d,$00                        ; $1FE1
-        add hl,de                       ; $1FE3
-        ld e,(hl)                       ; $1FE4
-        inc hl                          ; $1FE5
-        ld d,(hl)                       ; $1FE6
-        push de                         ; $1FE7
-        push de                         ; $1FE8
-        ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1FE9
-        ld de,$001d                     ; $1FEC
-        add hl,de                       ; $1FEF
-        pop de                          ; $1FF0
-        ld (hl),e                       ; $1FF1
-        inc hl                          ; $1FF2
-        ld (hl),d                       ; $1FF3
-        inc de                          ; $1FF4
-        inc de                          ; $1FF5
-        inc de                          ; $1FF6
-        ld a,(de)                       ; $1FF7
-        bit 7,(iy+24)                   ; $1FF8
-        jp z,FIXED_GLYPH_HORIZONTAL_SCALE ; $1FFC
+        ex af,af'
+        inc hl
+        ld a,(hl)
+        push hl
+        sub $20
+        sla a
+        ld hl,GLYPH_POINTER_TABLE
+        ld e,a
+        ld d,$00
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        push de
+        push de
+        ld hl,(CURRENT_OBJECT_PTR_ADDR)
+        ld de,$001d
+        add hl,de
+        pop de
+        ld (hl),e
+        inc hl
+        ld (hl),d
+        inc de
+        inc de
+        inc de
+        ld a,(de)
+        bit 7,(iy+24)
+        jp z,FIXED_GLYPH_HORIZONTAL_SCALE
         db      $CB

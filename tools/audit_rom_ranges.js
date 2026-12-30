@@ -23,12 +23,15 @@ const columns = ['ROM','Configuration','Selector','Start','End inclusive','Bytes
 // Preserve the already reviewed TERSE cell ranges independently of the
 // old mechanical inline comments. The native listing remains the byte authority.
 const reviewedCells = new Map();
+const reviewedImages = new Map();
 for(const file of ['program-rom-ranges.tsv','question-rom-ranges-1-5.tsv','question-rom-ranges-6-10.tsv','question-rom-ranges-11-14.tsv']) {
     for(const row of read('docs/reference/'+file).toString().split(/\r?\n/).slice(1)) {
         const [rom,,,start,end,,type] = row.split('\t');
-        if(type !== 'TERSE encoding or address word')continue;
-        if(!reviewedCells.has(rom))reviewedCells.set(rom,new Set());
-        for(let a=parseInt(start.slice(1),16);a<=parseInt(end.slice(1),16);a++)reviewedCells.get(rom).add(a);
+        const map = type === 'TERSE encoding or address word' ? reviewedCells :
+            type === 'Native 2-bpp image record' ? reviewedImages : null;
+        if(!map)continue;
+        if(!map.has(rom))map.set(rom,new Set());
+        for(let a=parseInt(start.slice(1),16);a<=parseInt(end.slice(1),16);a++)map.get(rom).add(a);
     }
 }
 // End-exclusive recorded descriptor boundaries, established from bank-local pointers.
@@ -75,7 +78,8 @@ function classify(layout, address, statement, label, bytes) {
     if (/^PROGRAM_DESCRIPTOR_HEADER_[0-9A-F]{4}$/.test(label)) return 'Extended descriptor prefix';
     if (/^(PROGRAM|QUESTION)_ROM_CHECKSUM_TABLE$/.test(label)) return 'ROM checksum table';
     if (/^PROGRAM_FF_TAIL_[0-9A-F]{4}$/.test(label)) return 'Uniform FF tail (review)';
-    if (/X reference, Y reference, source-byte width, height|\brow\s+\d+:\s*[.123]/i.test(comment)) return 'Native 2-bpp image record';
+    if (/X reference, Y reference, source-byte width, height/i.test(comment) ||
+        bytes.every((_,i)=>reviewedImages.get(layout.rom)?.has(address+i))) return 'Native 2-bpp image record';
     if (/counted string|counted ASCII/i.test(comment)) return 'Counted text';
     if (/execution token/i.test(comment)) return 'TERSE execution token';
     if (/inline (?:word|byte)|branch target|case(?:s)? (?:target|table)|loop target/i.test(comment)) return 'TERSE inline operand';
@@ -94,6 +98,13 @@ for (const layout of layouts) {
     const size=layout.end-layout.start+1;
     assert.equal(rom.length,size,layout.rom);
     const source=read('src/'+layout.rom+'.asm').toString().split(/\r?\n/);
+    for (const line of source) {
+        if (/^\s*;/.test(line)) continue;
+        assert.ok(!/;\s*\$[0-9A-F]{4}(?:\s|$)/i.test(line),
+            layout.rom + ': address listing comment');
+        assert.ok(!/;\s*(?:(?:TERSE |native )?execution token|preserved (?:bytes|data)|row \d+:)/i.test(line),
+            layout.rom + ': mechanical inline comment');
+    }
     const listing=read('build/professor_pacman_'+layout.rom+'.lst').toString().split(/\r?\n/);
     const marker='**** src/'+layout.rom+'.asm ****';
     let active=false,label='',pending=null,cursor=layout.start;

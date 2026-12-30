@@ -5,3 +5,5 @@ READ [ENGINEERING-RULES.md](ENGINEERING-RULES.md) before editing. Original sourc
 Normal disassembly builds use native Linux shell and native Windows batch with bundled zmac 1.3 and operating-system ZIP, SHA-1 and byte-comparison utilities. Node.js, Python, Git Bash, third-party packages and RE analyzers are separate from the build. Verify every original ROM member; package verified payloads into the MAME ZIP. Preserve the original reference archive unchanged.
 
 Use the Wizard of Wor build console format on Linux and Windows: ROM build header with source and output paths, four numbered preparation/assembly/ROM verification or splitting/packaging stages, compact ROM address and size rows, and final ROM and MAME ZIP paths. Preserve existing README structure and technical content during docs-folder cleanup; update only affected links and facts.
+
+Assembly source uses meaningful routine and data-structure headers and concise semantic comments. Addresses and emitted bytes belong in the native assembler listing. Omit address-only comments, repeated token-type comments, raw-byte status tags and generated pixel-row comments.

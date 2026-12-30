@@ -18,7 +18,7 @@ Reference review based on the native ROM listing. Numeric native direct calls an
 | ppq12 | 0 | 6932 |
 | ppq13 | 0 | 5952 |
 | ppq14 | 0 | 6387 |
-| pps1 | 0 | 859 |
+| pps1 | 0 | 617 |
 | pps2 | 16 | 3768 |
 | pps3 | 22 | 2486 |
 | pps4 | 3 | 438 |
@@ -27,7 +27,7 @@ Reference review based on the native ROM listing. Numeric native direct calls an
 | pps7 | 0 | 3747 |
 | pps8 | 40 | 729 |
 | pps9 | 108 | 916 |
-| **Total** | **272** | **127129** |
+| **Total** | **272** | **126887** |
 
 The source uses named bank-local animation records, the presentation slot service, the interrupt installation word and the PPQ11 outer-loop index routine.
 

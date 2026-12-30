@@ -7,250 +7,250 @@
 
         org     $4000
 
-        db      $40,$22,$44,$88,$00,$26,$66,$00,$0B,$20,$20,$71,$75,$65,$73,$74 ; $4000
-        db      $69,$6F,$6E,$73,$07,$20,$20,$20,$78,$31,$30,$30,$03,$20,$2F,$20 ; $4010
-        db      $03,$6F,$6E,$20,$03,$6F,$66,$66,$04,$65,$78,$69,$74,$06,$72,$65 ; $4020
-        db      $70,$65,$61,$74,$05,$04,$04,$03,$04,$09,$0A,$03,$02,$03,$02,$02 ; $4030
-        db      $00,$00,$00,$14,$14,$14,$2A,$2A,$2A,$3F,$3F,$3F,$4F,$40,$40,$50 ; $4040
-        db      $5F,$50,$60,$60,$6F,$7F,$7C,$70,$80,$8A,$8F,$9F,$9C,$99,$AF,$A7 ; $4050
-        db      $A0,$B0,$BF,$BC,$C3,$C3,$C9,$DF,$DF,$D4,$EF,$E8,$E8,$F8,$FD,$F5 ; $4060
+        db      $40,$22,$44,$88,$00,$26,$66,$00,$0B,$20,$20,$71,$75,$65,$73,$74
+        db      $69,$6F,$6E,$73,$07,$20,$20,$20,$78,$31,$30,$30,$03,$20,$2F,$20
+        db      $03,$6F,$6E,$20,$03,$6F,$66,$66,$04,$65,$78,$69,$74,$06,$72,$65
+        db      $70,$65,$61,$74,$05,$04,$04,$03,$04,$09,$0A,$03,$02,$03,$02,$02
+        db      $00,$00,$00,$14,$14,$14,$2A,$2A,$2A,$3F,$3F,$3F,$4F,$40,$40,$50
+        db      $5F,$50,$60,$60,$6F,$7F,$7C,$70,$80,$8A,$8F,$9F,$9C,$99,$AF,$A7
+        db      $A0,$B0,$BF,$BC,$C3,$C3,$C9,$DF,$DF,$D4,$EF,$E8,$E8,$F8,$FD,$F5
 ALIAS_SBbang:
-        jp XT_SBbang                    ; $4070
+        jp XT_SBbang
 ALIAS_BONE:
-        jp XT_BONE                      ; $4073
+        jp XT_BONE
 ALIAS_BZERO:
-        jp XT_BZERO                     ; $4076
+        jp XT_BZERO
 ALIAS_1minusBbang:
-        jp XT_1minusBbang               ; $4079
+        jp XT_1minusBbang
 ALIAS_1plusBbang:
-        jp XT_1plusBbang                ; $407C
+        jp XT_1plusBbang
 ALIAS_plusBbang:
-        jp XT_plusBbang                 ; $407F
+        jp XT_plusBbang
 ALIAS_minusBbang:
-        jp XT_minusBbang                ; $4082
+        jp XT_minusBbang
 ALIAS_MOVE:
-        jp XT_MOVE                      ; $4085
+        jp XT_MOVE
 ALIAS_Bbang:
-        jp XT_Bbang                     ; $4088
+        jp XT_Bbang
 ALIAS_bang:
-        jp XT_bang                      ; $408B
+        jp XT_bang
 ALIAS_ONE:
-        jp XT_ONE                       ; $408E
+        jp XT_ONE
 ALIAS_ZERO:
-        jp XT_ZERO                      ; $4091
+        jp XT_ZERO
 ALIAS_1minusbang:
-        jp XT_1minusbang                ; $4094
+        jp XT_1minusbang
 ALIAS_1plusbang:
-        jp XT_1plusbang                 ; $4097
+        jp XT_1plusbang
 ALIAS_plusbang:
-        jp XT_plusbang                  ; $409A
+        jp XT_plusbang
 ALIAS_minusbang:
-        jp XT_minusbang                 ; $409D
+        jp XT_minusbang
 ALIAS_Sbang:
-        jp XT_Sbang                     ; $40A0
+        jp XT_Sbang
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $41. Consumer $1FC4 and $2034.
 GLYPH_RECORD_40A4:
-        db      $06,$00,$00,$01,$0A,$78,$CC,$CC,$CC,$CC,$FC,$CC,$CC,$CC,$CC          ; $40A3
+        db      $06,$00,$00,$01,$0A,$78,$CC,$CC,$CC,$CC,$FC,$CC,$CC,$CC,$CC
 GLYPH_RECORD_40A4_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $42. Consumer $1FC4 and $2034.
 GLYPH_RECORD_40B3:
         db      $06
-        db      $00,$00,$01,$0A,$F8,$CC,$CC,$CC,$F8,$CC,$CC,$CC,$CC,$F8              ; $40B3
+        db      $00,$00,$01,$0A,$F8,$CC,$CC,$CC,$F8,$CC,$CC,$CC,$CC,$F8
 GLYPH_RECORD_40B3_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $43. Consumer $1FC4 and $2034.
 GLYPH_RECORD_40C2:
-        db      $06,$00                                                              ; $40C1
-        db      $00,$01,$0A,$78,$CC,$CC,$C0,$C0,$C0,$C0,$CC,$CC,$78                  ; $40C3
+        db      $06,$00
+        db      $00,$01,$0A,$78,$CC,$CC,$C0,$C0,$C0,$C0,$CC,$CC,$78
 GLYPH_RECORD_40C2_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $44. Consumer $1FC4 and $2034.
 GLYPH_RECORD_40D1:
-        db      $06,$00,$00                                                          ; $40D0
-        db      $01,$0A,$F8,$CC,$CC,$CC,$CC,$CC,$CC,$CC,$CC,$F8                      ; $40D3
+        db      $06,$00,$00
+        db      $01,$0A,$F8,$CC,$CC,$CC,$CC,$CC,$CC,$CC,$CC,$F8
 GLYPH_RECORD_40D1_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $45. Consumer $1FC4 and $2034.
 GLYPH_RECORD_40E0:
-        db      $06,$00,$00,$01                                                      ; $40DF
-        db      $0A,$FC,$C0,$C0,$C0,$FC,$C0,$C0,$C0,$C0,$FC                          ; $40E3
+        db      $06,$00,$00,$01
+        db      $0A,$FC,$C0,$C0,$C0,$FC,$C0,$C0,$C0,$C0,$FC
 GLYPH_RECORD_40E0_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $46. Consumer $1FC4 and $2034.
 GLYPH_RECORD_40EF:
-        db      $06,$00,$00,$01,$0A                                                  ; $40EE
-        db      $FC,$C0,$C0,$C0,$FC,$C0,$C0,$C0,$C0,$C0                              ; $40F3
+        db      $06,$00,$00,$01,$0A
+        db      $FC,$C0,$C0,$C0,$FC,$C0,$C0,$C0,$C0,$C0
 GLYPH_RECORD_40EF_END:
 ; Native pattern-mover setup and transfer. B/C select mode, IX supplies
 ; source, HL destination, D/E size/stride. Drives $19, $C3, $C5,
 ; $0C, and pattern ports $7A-$7E. Returns through RET.
 PROGRAM_PATTERN_MOVER_TRANSFER:
-        ld a,b                          ; $40FD
-        and $0f                         ; $40FE
-        jr z,L4108                      ; $4100
-        add a,$10                       ; $4102
-        out (PORT_SCREEN_INTERCEPT),a   ; $4104
-        ld a,$04                        ; $4106
+        ld a,b
+        and $0f
+        jr z,L4108
+        add a,$10
+        out (PORT_SCREEN_INTERCEPT),a
+        ld a,$04
 L4108:
-        out (PORT_EXPAND_COLOR),a       ; $4108
-        ld a,($fea7)                    ; $410A
-        bit 4,c                         ; $410D
-        jr z,L4135                      ; $410F
-        bit 5,c                         ; $4111
-        jr z,L4125                      ; $4113
-        or a                            ; $4115
-        jr z,L4121                      ; $4116
-        ld a,$3c                        ; $4118
-        ld ($fea7),a                    ; $411A
-        ld a,$33                        ; $411D
-        jr L4123                        ; $411F
+        out (PORT_EXPAND_COLOR),a
+        ld a,($fea7)
+        bit 4,c
+        jr z,L4135
+        bit 5,c
+        jr z,L4125
+        or a
+        jr z,L4121
+        ld a,$3c
+        ld ($fea7),a
+        ld a,$33
+        jr L4123
 L4121:
-        ld a,$3f                        ; $4121
+        ld a,$3f
 L4123:
-        jr L4133                        ; $4123
+        jr L4133
 L4125:
-        or a                            ; $4125
-        jr z,L4131                      ; $4126
-        ld a,$2c                        ; $4128
-        ld ($fea7),a                    ; $412A
-        ld a,$23                        ; $412D
-        jr L4133                        ; $412F
+        or a
+        jr z,L4131
+        ld a,$2c
+        ld ($fea7),a
+        ld a,$23
+        jr L4133
 L4131:
-        ld a,$2f                        ; $4131
+        ld a,$2f
 L4133:
-        jr L4157                        ; $4133
+        jr L4157
 L4135:
-        bit 5,c                         ; $4135
-        jr z,L4149                      ; $4137
-        or a                            ; $4139
-        jr z,L4145                      ; $413A
-        ld a,$1c                        ; $413C
-        ld ($fea7),a                    ; $413E
-        ld a,$13                        ; $4141
-        jr L4147                        ; $4143
+        bit 5,c
+        jr z,L4149
+        or a
+        jr z,L4145
+        ld a,$1c
+        ld ($fea7),a
+        ld a,$13
+        jr L4147
 L4145:
-        ld a,$1f                        ; $4145
+        ld a,$1f
 L4147:
-        jr L4157                        ; $4147
+        jr L4157
 L4149:
-        or a                            ; $4149
-        jr z,L4155                      ; $414A
-        ld a,$0c                        ; $414C
-        ld ($fea7),a                    ; $414E
-        ld a,$03                        ; $4151
-        jr L4157                        ; $4153
+        or a
+        jr z,L4155
+        ld a,$0c
+        ld ($fea7),a
+        ld a,$03
+        jr L4157
 L4155:
-        ld a,$0f                        ; $4155
+        ld a,$0f
 L4157:
-        out (PORT_SCREEN_WRITE_MASK),a  ; $4157
-        ld a,$cf                        ; $4159
-        and c                           ; $415B
-        ld c,a                          ; $415C
-        res 2,a                         ; $415D
-        out (PORT_VIDEO_CONFIG),a       ; $415F
-        ld a,$24                        ; $4161
-        bit 7,c                         ; $4163
-        jr z,L4169                      ; $4165
-        set 4,a                         ; $4167
+        out (PORT_SCREEN_WRITE_MASK),a
+        ld a,$cf
+        and c
+        ld c,a
+        res 2,a
+        out (PORT_VIDEO_CONFIG),a
+        ld a,$24
+        bit 7,c
+        jr z,L4169
+        set 4,a
 L4169:
-        bit 6,c                         ; $4169
-        jr z,L416F                      ; $416B
-        res 5,a                         ; $416D
+        bit 6,c
+        jr z,L416F
+        res 5,a
 L416F:
-        bit 3,c                         ; $416F
-        jr z,L4177                      ; $4171
-        set 1,a                         ; $4173
-        jr L4179                        ; $4175
+        bit 3,c
+        jr z,L4177
+        set 1,a
+        jr L4179
 L4177:
-        set 3,a                         ; $4177
+        set 3,a
 L4179:
-        bit 2,c                         ; $4179
-        jr z,L4182                      ; $417B
-        inc e                           ; $417D
-        res 2,a                         ; $417E
-        set 3,a                         ; $4180
+        bit 2,c
+        jr z,L4182
+        inc e
+        res 2,a
+        set 3,a
 L4182:
-        ld b,a                          ; $4182
-        out (PORT_PATTERN_MODE),a       ; $4183
-        push hl                         ; $4185
-        push ix                         ; $4186
-        pop hl                          ; $4188
-        ld a,l                          ; $4189
-        out (PORT_PATTERN_SOURCE_LO),a  ; $418A
-        ld a,h                          ; $418C
-        out (PORT_PATTERN_SOURCE_HI),a  ; $418D
-        pop hl                          ; $418F
-        ld a,l                          ; $4190
-        out (PORT_PATTERN_SKIP),a       ; $4191
-        ld ($fea5),a                    ; $4193
-        ld a,h                          ; $4196
-        out (PORT_PATTERN_DEST_LO),a    ; $4197
-        ld ($fea4),a                    ; $4199
-        ld h,e                          ; $419C
-        bit 3,c                         ; $419D
-        jr z,L41A3                      ; $419F
-        rlc h                           ; $41A1
+        ld b,a
+        out (PORT_PATTERN_MODE),a
+        push hl
+        push ix
+        pop hl
+        ld a,l
+        out (PORT_PATTERN_SOURCE_LO),a
+        ld a,h
+        out (PORT_PATTERN_SOURCE_HI),a
+        pop hl
+        ld a,l
+        out (PORT_PATTERN_SKIP),a
+        ld ($fea5),a
+        ld a,h
+        out (PORT_PATTERN_DEST_LO),a
+        ld ($fea4),a
+        ld h,e
+        bit 3,c
+        jr z,L41A3
+        rlc h
 L41A3:
-        bit 3,b                         ; $41A3
-        jr z,L41A8                      ; $41A5
-        inc h                           ; $41A7
+        bit 3,b
+        jr z,L41A8
+        inc h
 L41A8:
-        dec h                           ; $41A8
-        bit 7,c                         ; $41A9
-        jr z,L41BB                      ; $41AB
-        bit 6,c                         ; $41AD
-        jr z,L41B6                      ; $41AF
-        ld a,$b0                        ; $41B1
-        add a,h                         ; $41B3
-        jr L41B9                        ; $41B4
+        dec h
+        bit 7,c
+        jr z,L41BB
+        bit 6,c
+        jr z,L41B6
+        ld a,$b0
+        add a,h
+        jr L41B9
 L41B6:
-        ld a,$b0                        ; $41B6
-        sub h                           ; $41B8
+        ld a,$b0
+        sub h
 L41B9:
-        jr L41C7                        ; $41B9
+        jr L41C7
 L41BB:
-        bit 6,c                         ; $41BB
-        jr z,L41C4                      ; $41BD
-        ld a,$50                        ; $41BF
-        add a,h                         ; $41C1
-        jr L41C7                        ; $41C2
+        bit 6,c
+        jr z,L41C4
+        ld a,$50
+        add a,h
+        jr L41C7
 L41C4:
-        ld a,$50                        ; $41C4
-        sub h                           ; $41C6
+        ld a,$50
+        sub h
 L41C7:
-        out (PORT_PATTERN_SKIP),a       ; $41C7
-        ld ($fea6),a                    ; $41C9
-        ld a,h                          ; $41CC
-        out (PORT_PATTERN_DEST_HI),a    ; $41CD
-        ld a,d                          ; $41CF
-        dec a                           ; $41D0
-        out (PORT_PATTERN_LENGTH),a     ; $41D1
-        ld a,($fea7)                    ; $41D3
-        or a                            ; $41D6
-        jr z,L41F5                      ; $41D7
-        out (PORT_SCREEN_WRITE_MASK),a  ; $41D9
-        ld a,b                          ; $41DB
-        out (PORT_PATTERN_MODE),a       ; $41DC
-        ld a,($fea5)                    ; $41DE
-        out (PORT_PATTERN_SKIP),a       ; $41E1
-        ld a,($fea4)                    ; $41E3
-        out (PORT_PATTERN_DEST_LO),a    ; $41E6
-        ld a,($fea6)                    ; $41E8
-        out (PORT_PATTERN_SKIP),a       ; $41EB
-        xor a                           ; $41ED
-        ld ($fea7),a                    ; $41EE
-        ld a,d                          ; $41F1
-        dec a                           ; $41F2
-        out (PORT_PATTERN_LENGTH),a     ; $41F3
+        out (PORT_PATTERN_SKIP),a
+        ld ($fea6),a
+        ld a,h
+        out (PORT_PATTERN_DEST_HI),a
+        ld a,d
+        dec a
+        out (PORT_PATTERN_LENGTH),a
+        ld a,($fea7)
+        or a
+        jr z,L41F5
+        out (PORT_SCREEN_WRITE_MASK),a
+        ld a,b
+        out (PORT_PATTERN_MODE),a
+        ld a,($fea5)
+        out (PORT_PATTERN_SKIP),a
+        ld a,($fea4)
+        out (PORT_PATTERN_DEST_LO),a
+        ld a,($fea6)
+        out (PORT_PATTERN_SKIP),a
+        xor a
+        ld ($fea7),a
+        ld a,d
+        dec a
+        out (PORT_PATTERN_LENGTH),a
 L41F5:
-        ret                             ; $41F5
+        ret
 _BFILL:
-        exx                             ; $41F6
-        pop bc                          ; $41F7
-        pop hl                          ; $41F8
-        pop de                          ; $41F9
+        exx
+        pop bc
+        pop hl
+        pop de
 L41FA:
-        ld (hl),e                       ; $41FA
-        cpi                             ; $41FB
-        jp pe,L41FA                     ; $41FD
-        exx                             ; $4200
-        jp (iy)                         ; $4201
+        ld (hl),e
+        cpi
+        jp pe,L41FA
+        exx
+        jp (iy)
 TERSE_COLON_4203:
         rst     $08
         dw      XT_LITbyte
@@ -276,39 +276,39 @@ TERSE_COLON_4203:
 ; TERSE primitive: rotate low byte of top stack word by 4 bits;
 ; high byte preserved. Returns to TERSE NEXT through IY.
 ROTATE_NIBBLES_IN_WORD_LOW_BYTE:
-        pop hl                          ; $422A
-        ld a,l                          ; $422B
-        rrca                            ; $422C
-        rrca                            ; $422D
-        rrca                            ; $422E
-        rrca                            ; $422F
-        ld l,a                          ; $4230
-        push hl                         ; $4231
-        jp (iy)                         ; $4232
+        pop hl
+        ld a,l
+        rrca
+        rrca
+        rrca
+        rrca
+        ld l,a
+        push hl
+        jp (iy)
 ; Native TERSE drawing entry: set video intercept, pop draw operands,
 ; preserve interpreter BC/IX, and call pattern mover at $40FD.
 DRAW_PATTERN_WORD_SET_MODE:
-        ld d,l                          ; $4234
+        ld d,l
 DRAW_PATTERN_WORD:
-        pop hl                          ; $4235
-        ld a,$10                        ; $4236
-        or l                            ; $4238
-        out (PORT_SCREEN_INTERCEPT),a   ; $4239
-        pop hl                          ; $423B
-        ld d,l                          ; $423C
-        pop hl                          ; $423D
-        ld e,l                          ; $423E
-        pop hl                          ; $423F
-        push bc                         ; $4240
-        push ix                         ; $4241
-        ld ix,$4234                     ; $4243
-        ld bc,$0006                     ; $4247
-        ld a,$0f                        ; $424A
-        out (PORT_SCREEN_WRITE_MASK),a  ; $424C
-        call PROGRAM_PATTERN_MOVER_TRANSFER                ; $424E
-        pop ix                          ; $4251
-        pop bc                          ; $4253
-        jp (iy)                         ; $4254
+        pop hl
+        ld a,$10
+        or l
+        out (PORT_SCREEN_INTERCEPT),a
+        pop hl
+        ld d,l
+        pop hl
+        ld e,l
+        pop hl
+        push bc
+        push ix
+        ld ix,$4234
+        ld bc,$0006
+        ld a,$0f
+        out (PORT_SCREEN_WRITE_MASK),a
+        call PROGRAM_PATTERN_MOVER_TRANSFER
+        pop ix
+        pop bc
+        jp (iy)
 TERSE_COLON_4256:
         rst     $08
         dw      XT_0
@@ -350,189 +350,189 @@ TERSE_COLON_4266:
 ; Native helper converting coordinate inputs into packed raster
 ; destination address for text drawing. Returns result in HL.
 COMPUTE_TEXT_RASTER_ADDRESS:
-        add hl,hl                       ; $4296
-        add hl,hl                       ; $4297
-        ld l,h                          ; $4298
-        ld h,$00                        ; $4299
-        push de                         ; $429B
-        add hl,hl                       ; $429C
-        add hl,hl                       ; $429D
-        add hl,hl                       ; $429E
-        add hl,hl                       ; $429F
-        ld e,l                          ; $42A0
-        ld d,h                          ; $42A1
-        add hl,hl                       ; $42A2
-        add hl,hl                       ; $42A3
-        add hl,de                       ; $42A4
-        ex de,hl                        ; $42A5
-        pop hl                          ; $42A6
-        ld a,l                          ; $42A7
-        rlca                            ; $42A8
-        rlca                            ; $42A9
-        and $03                         ; $42AA
-        ld l,h                          ; $42AC
-        ld h,$00                        ; $42AD
-        add hl,de                       ; $42AF
-        ret                             ; $42B0
+        add hl,hl
+        add hl,hl
+        ld l,h
+        ld h,$00
+        push de
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        ld e,l
+        ld d,h
+        add hl,hl
+        add hl,hl
+        add hl,de
+        ex de,hl
+        pop hl
+        ld a,l
+        rlca
+        rlca
+        and $03
+        ld l,h
+        ld h,$00
+        add hl,de
+        ret
 ; Native text raster copy: duplicate each source byte horizontally,
 ; advance output rows by $50, using E column and D row counts.
 COPY_EXPANDED_TEXT_RASTER:
-        ld a,b                          ; $42B1
-        and $0f                         ; $42B2
-        add a,$10                       ; $42B4
-        out (PORT_SCREEN_INTERCEPT),a   ; $42B6
-        ld a,$04                        ; $42B8
-        out (PORT_EXPAND_COLOR),a       ; $42BA
-        ld a,($fea3)                    ; $42BC
-        out (PORT_SCREEN_WRITE_MASK),a  ; $42BF
-        ld a,$cf                        ; $42C1
-        and c                           ; $42C3
-        out (PORT_VIDEO_CONFIG),a       ; $42C4
-        push ix                         ; $42C6
-        pop bc                          ; $42C8
+        ld a,b
+        and $0f
+        add a,$10
+        out (PORT_SCREEN_INTERCEPT),a
+        ld a,$04
+        out (PORT_EXPAND_COLOR),a
+        ld a,($fea3)
+        out (PORT_SCREEN_WRITE_MASK),a
+        ld a,$cf
+        and c
+        out (PORT_VIDEO_CONFIG),a
+        push ix
+        pop bc
 TEXT_RASTER_ROW_LOOP:
-        push de                         ; $42C9
-        push hl                         ; $42CA
+        push de
+        push hl
 TEXT_RASTER_PIXEL_PAIR_LOOP:
-        ld a,(bc)                       ; $42CB
-        ld (hl),a                       ; $42CC
-        inc hl                          ; $42CD
-        ld (hl),a                       ; $42CE
-        inc hl                          ; $42CF
-        inc bc                          ; $42D0
-        dec e                           ; $42D1
-        jr nz,TEXT_RASTER_PIXEL_PAIR_LOOP                     ; $42D2
-        ld (hl),e                       ; $42D4
-        inc hl                          ; $42D5
-        ld (hl),e                       ; $42D6
-        pop hl                          ; $42D7
-        ld de,$0050                     ; $42D8
-        add hl,de                       ; $42DB
-        pop de                          ; $42DC
-        dec d                           ; $42DD
-        jr nz,TEXT_RASTER_ROW_LOOP                     ; $42DE
-        ld e,$01                        ; $42E0
-        ret                             ; $42E2
+        ld a,(bc)
+        ld (hl),a
+        inc hl
+        ld (hl),a
+        inc hl
+        inc bc
+        dec e
+        jr nz,TEXT_RASTER_PIXEL_PAIR_LOOP
+        ld (hl),e
+        inc hl
+        ld (hl),e
+        pop hl
+        ld de,$0050
+        add hl,de
+        pop de
+        dec d
+        jr nz,TEXT_RASTER_ROW_LOOP
+        ld e,$01
+        ret
 DRAW_TEXT_WORD:
-        pop hl                          ; $42E3
-        push bc                         ; $42E4
-        ld c,(hl)                       ; $42E5
-        inc hl                          ; $42E6
-        ld b,(hl)                       ; $42E7
-        inc hl                          ; $42E8
-        ld e,(hl)                       ; $42E9
-        inc hl                          ; $42EA
-        ld d,(hl)                       ; $42EB
-        inc hl                          ; $42EC
-        push hl                         ; $42ED
-        ex (sp),ix                      ; $42EE
-        push de                         ; $42F0
-        push bc                         ; $42F1
-        push af                         ; $42F2
-        ld a,b                          ; $42F3
-        neg                             ; $42F4
-        add a,$0a                       ; $42F6
-        sub d                           ; $42F8
-        ld b,a                          ; $42F9
-        ld c,$00                        ; $42FA
-        srl b                           ; $42FC
-        rr c                            ; $42FE
-        srl b                           ; $4300
-        rr c                            ; $4302
-        ld hl,($fe9f)                   ; $4304
-        add hl,bc                       ; $4307
-        ex de,hl                        ; $4308
-        pop af                          ; $4309
-        pop bc                          ; $430A
-        ld b,c                          ; $430B
-        ld c,$00                        ; $430C
-        srl b                           ; $430E
-        rr c                            ; $4310
-        srl b                           ; $4312
-        rr c                            ; $4314
-        ld hl,($fea1)                   ; $4316
-        add hl,bc                       ; $4319
-        ex de,hl                        ; $431A
-        call COMPUTE_TEXT_RASTER_ADDRESS                ; $431B
-        pop de                          ; $431E
-        or $08                          ; $431F
-        ld c,a                          ; $4321
-        ld a,($fea8)                    ; $4322
-        ld b,a                          ; $4325
-        call COPY_EXPANDED_TEXT_RASTER                ; $4326
-        pop ix                          ; $4329
-        pop bc                          ; $432B
-        jp (iy)                         ; $432C
+        pop hl
+        push bc
+        ld c,(hl)
+        inc hl
+        ld b,(hl)
+        inc hl
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        inc hl
+        push hl
+        ex (sp),ix
+        push de
+        push bc
+        push af
+        ld a,b
+        neg
+        add a,$0a
+        sub d
+        ld b,a
+        ld c,$00
+        srl b
+        rr c
+        srl b
+        rr c
+        ld hl,($fe9f)
+        add hl,bc
+        ex de,hl
+        pop af
+        pop bc
+        ld b,c
+        ld c,$00
+        srl b
+        rr c
+        srl b
+        rr c
+        ld hl,($fea1)
+        add hl,bc
+        ex de,hl
+        call COMPUTE_TEXT_RASTER_ADDRESS
+        pop de
+        or $08
+        ld c,a
+        ld a,($fea8)
+        ld b,a
+        call COPY_EXPANDED_TEXT_RASTER
+        pop ix
+        pop bc
+        jp (iy)
 ; TERSE primitive: poll active-low primary and button ports ($10/$11),
 ; fold controls into bit mask 08/04/02/01/10, push HL result.
 READ_SERVICE_INPUT_BITS:
-        ld de,$0000                     ; $432E
-        ld hl,$0000                     ; $4331
-        in a,(PORT_INPUT_PRIMARY)       ; $4334
-        in a,(PORT_INPUT_PRIMARY)       ; $4336
-        bit 4,a                         ; $4338
-        jr nz,SERVICE_CHECK_SECOND_PRIMARY_BIT                     ; $433A
-        ld d,$08                        ; $433C
-        jr SERVICE_READ_BUTTON_PORT                        ; $433E
+        ld de,$0000
+        ld hl,$0000
+        in a,(PORT_INPUT_PRIMARY)
+        in a,(PORT_INPUT_PRIMARY)
+        bit 4,a
+        jr nz,SERVICE_CHECK_SECOND_PRIMARY_BIT
+        ld d,$08
+        jr SERVICE_READ_BUTTON_PORT
 SERVICE_CHECK_SECOND_PRIMARY_BIT:
-        bit 5,a                         ; $4340
-        jr nz,SERVICE_READ_BUTTON_PORT                     ; $4342
-        ld d,$04                        ; $4344
+        bit 5,a
+        jr nz,SERVICE_READ_BUTTON_PORT
+        ld d,$04
 SERVICE_READ_BUTTON_PORT:
-        in a,(PORT_INPUT_BUTTONS)       ; $4346
-        bit 6,a                         ; $4348
-        jr nz,SERVICE_CHECK_SECOND_BUTTON_BIT                     ; $434A
-        ld e,$02                        ; $434C
-        jr SERVICE_CHECK_LOCKOUT_STATE                        ; $434E
+        in a,(PORT_INPUT_BUTTONS)
+        bit 6,a
+        jr nz,SERVICE_CHECK_SECOND_BUTTON_BIT
+        ld e,$02
+        jr SERVICE_CHECK_LOCKOUT_STATE
 SERVICE_CHECK_SECOND_BUTTON_BIT:
-        bit 4,a                         ; $4350
-        jr nz,SERVICE_CHECK_LOCKOUT_STATE                     ; $4352
-        ld e,$01                        ; $4354
+        bit 4,a
+        jr nz,SERVICE_CHECK_LOCKOUT_STATE
+        ld e,$01
 SERVICE_CHECK_LOCKOUT_STATE:
-        bit 5,a                         ; $4356
-        jr nz,SERVICE_READ_CONTROL_OVERRIDE                     ; $4358
-        ld l,$10                        ; $435A
+        bit 5,a
+        jr nz,SERVICE_READ_CONTROL_OVERRIDE
+        ld l,$10
 SERVICE_READ_CONTROL_OVERRIDE:
-        ld a,($e1d9)                    ; $435C
-        or a                            ; $435F
-        jr z,SERVICE_COMBINE_INPUT_BITS                      ; $4360
-        ld l,$10                        ; $4362
+        ld a,($e1d9)
+        or a
+        jr z,SERVICE_COMBINE_INPUT_BITS
+        ld l,$10
 SERVICE_COMBINE_INPUT_BITS:
-        ld a,d                          ; $4364
-        or e                            ; $4365
-        or l                            ; $4366
-        ld l,a                          ; $4367
-        push hl                         ; $4368
-        jp (iy)                         ; $4369
+        ld a,d
+        or e
+        or l
+        ld l,a
+        push hl
+        jp (iy)
 ; TERSE primitive (mask -- ): output low byte to screen mask port $C5.
 SET_SCREEN_WRITE_MASK_WORD:
-        pop hl                          ; $436B
-        ld a,l                          ; $436C
-        out (PORT_SCREEN_WRITE_MASK),a  ; $436D
-        jp (iy)                         ; $436F
+        pop hl
+        ld a,l
+        out (PORT_SCREEN_WRITE_MASK),a
+        jp (iy)
 ; TERSE primitive (value -- ): output low byte to intercept port $C3.
 SET_SCREEN_INTERCEPT_WORD:
-        pop hl                          ; $4371
-        ld a,l                          ; $4372
-        out (PORT_SCREEN_INTERCEPT),a   ; $4373
-        jp (iy)                         ; $4375
+        pop hl
+        ld a,l
+        out (PORT_SCREEN_INTERCEPT),a
+        jp (iy)
 ; TERSE primitive (page -- ): output low byte to page select port $BF.
 SET_SCREEN_PAGE_WORD:
-        pop hl                          ; $4377
-        ld a,l                          ; $4378
-        out (PORT_SCREEN_PAGE),a        ; $4379
-        jp (iy)                         ; $437B
+        pop hl
+        ld a,l
+        out (PORT_SCREEN_PAGE),a
+        jp (iy)
 NATIVE_437D:
-        nop                             ; $437D
-        ld d,l                          ; $437E
-        xor d                           ; $437F
+        nop
+        ld d,l
+        xor d
         rst $38
-        pop de                          ; $4381
-        ld hl,$437d                     ; $4382
-        add hl,de                       ; $4385
-        ld a,(hl)                       ; $4386
-        out (PORT_SCREEN_PAGE),a        ; $4387
-        jp (iy)                         ; $4389
+        pop de
+        ld hl,$437d
+        add hl,de
+        ld a,(hl)
+        out (PORT_SCREEN_PAGE),a
+        jp (iy)
 TERSE_COLON_438B:
         rst     $08
         dw      XT_LIT
@@ -559,23 +559,23 @@ TERSE_COLON_43A4:
         dw      XT_SBbang
         dw      XT_RETURN
 NATIVE_43B7:
-        in a,(PORT_INPUT_PRIMARY)       ; $43B7
-        jp (iy)                         ; $43B9
+        in a,(PORT_INPUT_PRIMARY)
+        jp (iy)
 NATIVE_43BB:
-        exx                             ; $43BB
-        pop bc                          ; $43BC
+        exx
+        pop bc
 L43BD:
-        ld l,$7b                        ; $43BD
+        ld l,$7b
 L43BF:
-        dec l                           ; $43BF
-        jp nz,L43BF                     ; $43C0
-        jp L43C6                        ; $43C3
+        dec l
+        jp nz,L43BF
+        jp L43C6
 L43C6:
-        in a,(PORT_INPUT_PRIMARY)       ; $43C6
-        cpi                             ; $43C8
-        jp pe,L43BD                     ; $43CA
-        exx                             ; $43CD
-        jp (iy)                         ; $43CE
+        in a,(PORT_INPUT_PRIMARY)
+        cpi
+        jp pe,L43BD
+        exx
+        jp (iy)
 TERSE_COLON_43D0:
         rst     $08
         dw      NATIVE_43B7
@@ -942,77 +942,77 @@ L4608:
         dw      L4608
         dw      XT_RETURN
 SELFTEST_HARDWARE_RESET:
-        in a,(PORT_INPUT_PRIMARY)       ; $4610
-        exx                             ; $4612
-        xor a                           ; $4613
-        out (PORT_COLOR_REGISTER_4),a   ; $4614
-        out (PORT_VIDEO_CONFIG),a       ; $4616
-        out (PORT_SCREEN_INTERCEPT),a   ; $4618
-        out (PORT_SCREEN_WRITE_MODE),a  ; $461A
-        out (PORT_SCREEN_WRITE_MASK),a  ; $461C
-        out (PORT_SCREEN_PAGE),a        ; $461E
-        ld hl,$4040                     ; $4620
-        ld bc,$30bf                     ; $4623
+        in a,(PORT_INPUT_PRIMARY)
+        exx
+        xor a
+        out (PORT_COLOR_REGISTER_4),a
+        out (PORT_VIDEO_CONFIG),a
+        out (PORT_SCREEN_INTERCEPT),a
+        out (PORT_SCREEN_WRITE_MODE),a
+        out (PORT_SCREEN_WRITE_MASK),a
+        out (PORT_SCREEN_PAGE),a
+        ld hl,$4040
+        ld bc,$30bf
 L4626:
-        inc c                           ; $4626
-        outi                            ; $4627
-        inc c                           ; $4629
-        outi                            ; $462A
-        inc c                           ; $462C
-        outi                            ; $462D
-        ld c,$bf                        ; $462F
-        jp nz,L4626                     ; $4631
-        ld bc,$0818                     ; $4634
+        inc c
+        outi
+        inc c
+        outi
+        inc c
+        outi
+        ld c,$bf
+        jp nz,L4626
+        ld bc,$0818
 L4637:
-        out (c),a                       ; $4637
-        djnz L4637                      ; $4639
-        ld bc,$0858                     ; $463B
+        out (c),a
+        djnz L4637
+        ld bc,$0858
 L463E:
-        out (c),a                       ; $463E
-        djnz L463E                      ; $4640
-        ld a,$07                        ; $4642
-        out (PORT_COLOR_REGISTER_4),a   ; $4644
-        ld a,$28                        ; $4646
-        out (PORT_VIDEO_COLOR),a        ; $4648
-        ld a,$cd                        ; $464A
-        out (PORT_VIDEO_VERTICAL),a     ; $464C
-        ld a,$0f                        ; $464E
-        out (PORT_SCREEN_WRITE_MASK),a  ; $4650
-        ld ($fea3),a                    ; $4652
-        exx                             ; $4655
-        jp (iy)                         ; $4656
+        out (c),a
+        djnz L463E
+        ld a,$07
+        out (PORT_COLOR_REGISTER_4),a
+        ld a,$28
+        out (PORT_VIDEO_COLOR),a
+        ld a,$cd
+        out (PORT_VIDEO_VERTICAL),a
+        ld a,$0f
+        out (PORT_SCREEN_WRITE_MASK),a
+        ld ($fea3),a
+        exx
+        jp (iy)
 ; TERSE primitive: push inverse of low bit of option byte E1D4.
 READ_INVERTED_GAME_OPTION_BIT:
-        ld a,($e1d4)                    ; $4658
-        and $01                         ; $465B
-        xor $01                         ; $465D
-        ld l,a                          ; $465F
-        ld h,$00                        ; $4660
-        push hl                         ; $4662
-        jp (iy)                         ; $4663
+        ld a,($e1d4)
+        and $01
+        xor $01
+        ld l,a
+        ld h,$00
+        push hl
+        jp (iy)
 ; TERSE primitive: pop 4 stack words; rotate low byte of first by
 ; four bits and OR into other three, output to ports $C2/$C1/$C0.
 WRITE_THREE_SCREEN_CONTROL_REGS:
-        pop hl                          ; $4665
-        ld a,l                          ; $4666
-        rlca                            ; $4667
-        rlca                            ; $4668
-        rlca                            ; $4669
-        rlca                            ; $466A
-        ld l,a                          ; $466B
-        pop de                          ; $466C
-        ld a,e                          ; $466D
-        or l                            ; $466E
-        out (PORT_SCREEN_CONTROL_2),a   ; $466F
-        pop de                          ; $4671
-        ld a,e                          ; $4672
-        or l                            ; $4673
-        out (PORT_SCREEN_CONTROL_1),a   ; $4674
-        pop de                          ; $4676
-        ld a,e                          ; $4677
-        or l                            ; $4678
-        out (PORT_SCREEN_CONTROL_0),a   ; $4679
-        jp (iy)                         ; $467B
+        pop hl
+        ld a,l
+        rlca
+        rlca
+        rlca
+        rlca
+        ld l,a
+        pop de
+        ld a,e
+        or l
+        out (PORT_SCREEN_CONTROL_2),a
+        pop de
+        ld a,e
+        or l
+        out (PORT_SCREEN_CONTROL_1),a
+        pop de
+        ld a,e
+        or l
+        out (PORT_SCREEN_CONTROL_0),a
+        jp (iy)
 DIAG_TEXT_POSITION_0B40:
         rst     $08
         dw      XT_LIT
@@ -1057,7 +1057,7 @@ TERSE_COLON_46A8:
         dw      $FE9F
         dw      XT_bang
         dw      XT_Aquote
-        db      $06,$6C,$65,$76,$65,$6C,$20                                     ; $46C3 counted string
+        db      $06,$6C,$65,$76,$65,$6C,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      XT_LIT
         dw      $FEAA
@@ -1173,7 +1173,7 @@ TERSE_COLON_4782:
         dw      DIAG_TEXT_POSITION_0B40
         dw      DIAG_STORE_FEA8_08
         dw      XT_Aquote
-        db      $02,$60,$7C                                                     ; $4789 counted string
+        db      $02,$60,$7C    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      DIAG_STORE_FEA8_0A
         dw      XT_RETURN
@@ -1254,7 +1254,7 @@ L4806:
 DIAG_DRAW_THREE_SPACES:
         rst     $08
         dw      XT_Aquote
-        db      $03,$20,$20,$20                                                 ; $480B counted string
+        db      $03,$20,$20,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      XT_RETURN
 DIAG_CLEAR_FIELD_AND_ADVANCE:
@@ -1281,7 +1281,7 @@ TERSE_COLON_4828:
         dw      $FE9F
         dw      XT_bang
         dw      XT_Aquote
-        db      $15,$63,$6F,$6D,$70,$6C,$65,$74,$65,$64,$20,$70,$61,$73,$73,$20,$20,$20,$20,$20,$20,$20 ; $483D counted string
+        db      $15,$63,$6F,$6D,$70,$6C,$65,$74,$65,$64,$20,$70,$61,$73,$73,$20,$20,$20,$20,$20,$20,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      XT_LIT
         dw      $FEA1
@@ -1296,7 +1296,7 @@ TERSE_COLON_4828:
         dw      DIAG_ADVANCE_TEXT_ROW
         dw      DIAG_ADVANCE_TEXT_ROW
         dw      XT_Aquote
-        db      $07,$23,$65,$72,$72,$6F,$72,$73                                 ; $486F counted string
+        db      $07,$23,$65,$72,$72,$6F,$72,$73    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      XT_DUP
         dw      TERSE_COLON_4413
@@ -1310,7 +1310,7 @@ TERSE_COLON_4828:
         dw      DIAG_ADVANCE_TEXT_ROW
         dw      DIAG_ADVANCE_TEXT_ROW
         dw      XT_Aquote
-        db      $09,$23,$72,$65,$73,$74,$61,$72,$74,$73                         ; $4891 counted string
+        db      $09,$23,$72,$65,$73,$74,$61,$72,$74,$73    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4413
         dw      DIAG_STORE_FEA8_09
@@ -1412,45 +1412,45 @@ L4941:
 L4943:
         dw      XT_RETURN
 NATIVE_4945:
-        exx                             ; $4945
-        ld hl,($fe9f)                   ; $4946
-        ld de,($fea1)                   ; $4949
-        call COMPUTE_TEXT_RASTER_ADDRESS                ; $494D
-        ld a,$cf                        ; $4950
-        out (PORT_VIDEO_CONFIG),a       ; $4952
-        xor a                           ; $4954
-        out (PORT_SCREEN_INTERCEPT),a   ; $4955
-        out (PORT_EXPAND_COLOR),a       ; $4957
-        ld a,($fea3)                    ; $4959
-        out (PORT_SCREEN_WRITE_MASK),a  ; $495C
-        ld a,$0a                        ; $495E
-        pop bc                          ; $4960
-        inc bc                          ; $4961
+        exx
+        ld hl,($fe9f)
+        ld de,($fea1)
+        call COMPUTE_TEXT_RASTER_ADDRESS
+        ld a,$cf
+        out (PORT_VIDEO_CONFIG),a
+        xor a
+        out (PORT_SCREEN_INTERCEPT),a
+        out (PORT_EXPAND_COLOR),a
+        ld a,($fea3)
+        out (PORT_SCREEN_WRITE_MASK),a
+        ld a,$0a
+        pop bc
+        inc bc
 L4962:
-        push bc                         ; $4962
-        push hl                         ; $4963
-        ex de,hl                        ; $4964
-        ldir                            ; $4965
-        pop hl                          ; $4967
-        ld de,$0050                     ; $4968
-        add hl,de                       ; $496B
-        pop bc                          ; $496C
-        dec a                           ; $496D
-        jp nz,L4962                     ; $496E
-        exx                             ; $4971
-        jp (iy)                         ; $4972
+        push bc
+        push hl
+        ex de,hl
+        ldir
+        pop hl
+        ld de,$0050
+        add hl,de
+        pop bc
+        dec a
+        jp nz,L4962
+        exx
+        jp (iy)
 NATIVE_4974:
-        exx                             ; $4974
-        ld hl,($fea1)                   ; $4975
-        ld de,$0243                     ; $4978
-        pop bc                          ; $497B
-        ld b,c                          ; $497C
+        exx
+        ld hl,($fea1)
+        ld de,$0243
+        pop bc
+        ld b,c
 L497D:
-        add hl,de                       ; $497D
-        djnz L497D                      ; $497E
-        ld ($fea1),hl                   ; $4980
-        exx                             ; $4983
-        jp (iy)                         ; $4984
+        add hl,de
+        djnz L497D
+        ld ($fea1),hl
+        exx
+        jp (iy)
 TERSE_COLON_4986:
         rst     $08
         dw      XT_DUP
@@ -1463,57 +1463,57 @@ TERSE_COLON_4986:
         dw      NATIVE_4974
         dw      XT_RETURN
 CHECKSUM_SELECTED_QUESTION_BANK:
-        in a,(PORT_INPUT_PRIMARY)       ; $4998
-        pop hl                          ; $499A
-        ex (sp),hl                      ; $499B
-        ex de,hl                        ; $499C
-        ld hl,$df00                     ; $499D
-        add hl,de                       ; $49A0
-        add hl,de                       ; $49A1
-        add hl,de                       ; $49A2
-        ld a,(hl)                       ; $49A3
-        inc hl                          ; $49A4
-        ld e,(hl)                       ; $49A5
-        inc hl                          ; $49A6
-        ld d,(hl)                       ; $49A7
-        pop hl                          ; $49A8
-        push bc                         ; $49A9
-        jp FIXED_SELECT_8K_CHECKSUM_LENGTH                        ; $49AA
+        in a,(PORT_INPUT_PRIMARY)
+        pop hl
+        ex (sp),hl
+        ex de,hl
+        ld hl,$df00
+        add hl,de
+        add hl,de
+        add hl,de
+        ld a,(hl)
+        inc hl
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        pop hl
+        push bc
+        jp FIXED_SELECT_8K_CHECKSUM_LENGTH
 CHECKSUM_SELECTED_PROGRAM_BANK:
-        in a,(PORT_INPUT_PRIMARY)       ; $49AD
-        pop hl                          ; $49AF
-        ex (sp),hl                      ; $49B0
-        ex de,hl                        ; $49B1
-        ld a,e                          ; $49B2
-        or $80                          ; $49B3
-        ld hl,$df38                     ; $49B5
-        ld d,$00                        ; $49B8
-        add hl,de                       ; $49BA
-        add hl,de                       ; $49BB
-        ld e,(hl)                       ; $49BC
-        inc hl                          ; $49BD
-        ld d,(hl)                       ; $49BE
-        pop hl                          ; $49BF
-        push bc                         ; $49C0
-        jp FIXED_CHECK_BANKED_ROM       ; $49C1
+        in a,(PORT_INPUT_PRIMARY)
+        pop hl
+        ex (sp),hl
+        ex de,hl
+        ld a,e
+        or $80
+        ld hl,$df38
+        ld d,$00
+        add hl,de
+        add hl,de
+        ld e,(hl)
+        inc hl
+        ld d,(hl)
+        pop hl
+        push bc
+        jp FIXED_CHECK_BANKED_ROM
 COUNT_BYTE_MISMATCHES:
-        exx                             ; $49C4
-        in a,(PORT_INPUT_PRIMARY)       ; $49C5
-        pop de                          ; $49C7
-        ld a,e                          ; $49C8
-        pop hl                          ; $49C9
-        pop bc                          ; $49CA
-        ld de,$0000                     ; $49CB
+        exx
+        in a,(PORT_INPUT_PRIMARY)
+        pop de
+        ld a,e
+        pop hl
+        pop bc
+        ld de,$0000
 L49CE:
-        ld (hl),a                       ; $49CE
-        cpi                             ; $49CF
-        jr z,L49D4                      ; $49D1
-        inc de                          ; $49D3
+        ld (hl),a
+        cpi
+        jr z,L49D4
+        inc de
 L49D4:
-        jp pe,L49CE                     ; $49D4
-        push de                         ; $49D7
-        exx                             ; $49D8
-        jp (iy)                         ; $49D9
+        jp pe,L49CE
+        push de
+        exx
+        jp (iy)
 TERSE_COLON_49DB:
         rst     $08
         dw      XT_1
@@ -1773,34 +1773,34 @@ L4B96:
 L4B98:
         dw      XT_RETURN
 NATIVE_4B9A:
-        exx                             ; $4B9A
-        ld a,$ff                        ; $4B9B
-        pop hl                          ; $4B9D
-        ld bc,$0050                     ; $4B9E
+        exx
+        ld a,$ff
+        pop hl
+        ld bc,$0050
 L4BA1:
-        ld (hl),a                       ; $4BA1
-        cpi                             ; $4BA2
-        jp pe,L4BA1                     ; $4BA4
-        push hl                         ; $4BA7
-        exx                             ; $4BA8
-        jp (iy)                         ; $4BA9
+        ld (hl),a
+        cpi
+        jp pe,L4BA1
+        push hl
+        exx
+        jp (iy)
 NATIVE_4BAB:
-        exx                             ; $4BAB
-        pop hl                          ; $4BAC
-        ld a,$c0                        ; $4BAD
-        ld b,$10                        ; $4BAF
+        exx
+        pop hl
+        ld a,$c0
+        ld b,$10
 L4BB1:
-        ld (hl),a                       ; $4BB1
-        ld de,$0005                     ; $4BB2
-        add hl,de                       ; $4BB5
-        djnz L4BB1                      ; $4BB6
-        dec hl                          ; $4BB8
-        ld a,$03                        ; $4BB9
-        ld (hl),a                       ; $4BBB
-        inc hl                          ; $4BBC
-        push hl                         ; $4BBD
-        exx                             ; $4BBE
-        jp (iy)                         ; $4BBF
+        ld (hl),a
+        ld de,$0005
+        add hl,de
+        djnz L4BB1
+        dec hl
+        ld a,$03
+        ld (hl),a
+        inc hl
+        push hl
+        exx
+        jp (iy)
 TERSE_COLON_4BC1:
         rst     $08
         dw      TERSE_COLON_47DC
@@ -1920,14 +1920,14 @@ TERSE_COLON_4C15:
         dw      TERSE_COLON_43A4
         dw      XT_RETURN
 SELFTEST_SCREEN_CONTROL:
-        ld a,$ff                        ; $4C93
+        ld a,$ff
 L4C95:
-        out (PORT_SCREEN_CONTROL_0),a   ; $4C95
-        out (PORT_SCREEN_CONTROL_1),a   ; $4C97
-        out (PORT_SCREEN_CONTROL_2),a   ; $4C99
-        sub $11                         ; $4C9B
-        jp nc,L4C95                     ; $4C9D
-        jp (iy)                         ; $4CA0
+        out (PORT_SCREEN_CONTROL_0),a
+        out (PORT_SCREEN_CONTROL_1),a
+        out (PORT_SCREEN_CONTROL_2),a
+        sub $11
+        jp nc,L4C95
+        jp (iy)
 TERSE_COLON_4CA2:
         rst     $08
         dw      XT_0
@@ -1959,106 +1959,106 @@ TERSE_COLON_4CBC:
         dw      SELFTEST_HARDWARE_RESET
         dw      XT_RETURN
 NATIVE_4CD4:
-        ld a,($fee3)                    ; $4CD4
-        ld de,$fed2                     ; $4CD7
-        rla                             ; $4CDA
-        jp nc,L4CE4                     ; $4CDB
-        ld hl,$000f                     ; $4CDE
-        add hl,de                       ; $4CE1
-        ld (hl),$01                     ; $4CE2
+        ld a,($fee3)
+        ld de,$fed2
+        rla
+        jp nc,L4CE4
+        ld hl,$000f
+        add hl,de
+        ld (hl),$01
 L4CE4:
-        rla                             ; $4CE4
-        jp nc,L4CEE                     ; $4CE5
-        ld hl,$000e                     ; $4CE8
-        add hl,de                       ; $4CEB
-        ld (hl),$01                     ; $4CEC
+        rla
+        jp nc,L4CEE
+        ld hl,$000e
+        add hl,de
+        ld (hl),$01
 L4CEE:
-        rla                             ; $4CEE
-        jp nc,L4CF8                     ; $4CEF
-        ld hl,$000b                     ; $4CF2
-        add hl,de                       ; $4CF5
-        ld (hl),$01                     ; $4CF6
+        rla
+        jp nc,L4CF8
+        ld hl,$000b
+        add hl,de
+        ld (hl),$01
 L4CF8:
-        rla                             ; $4CF8
-        jp nc,L4D02                     ; $4CF9
-        ld hl,$000a                     ; $4CFC
-        add hl,de                       ; $4CFF
-        ld (hl),$01                     ; $4D00
+        rla
+        jp nc,L4D02
+        ld hl,$000a
+        add hl,de
+        ld (hl),$01
 L4D02:
-        rla                             ; $4D02
-        jp nc,L4D0C                     ; $4D03
-        ld hl,$0007                     ; $4D06
-        add hl,de                       ; $4D09
-        ld (hl),$01                     ; $4D0A
+        rla
+        jp nc,L4D0C
+        ld hl,$0007
+        add hl,de
+        ld (hl),$01
 L4D0C:
-        rla                             ; $4D0C
-        jp nc,L4D16                     ; $4D0D
-        ld hl,$0006                     ; $4D10
-        add hl,de                       ; $4D13
-        ld (hl),$01                     ; $4D14
+        rla
+        jp nc,L4D16
+        ld hl,$0006
+        add hl,de
+        ld (hl),$01
 L4D16:
-        rla                             ; $4D16
-        jp nc,L4D20                     ; $4D17
-        ld hl,$0003                     ; $4D1A
-        add hl,de                       ; $4D1D
-        ld (hl),$01                     ; $4D1E
+        rla
+        jp nc,L4D20
+        ld hl,$0003
+        add hl,de
+        ld (hl),$01
 L4D20:
-        rla                             ; $4D20
-        jp nc,L4D2A                     ; $4D21
-        ld hl,$0002                     ; $4D24
-        add hl,de                       ; $4D27
-        ld (hl),$01                     ; $4D28
+        rla
+        jp nc,L4D2A
+        ld hl,$0002
+        add hl,de
+        ld (hl),$01
 L4D2A:
-        ld a,($fee2)                    ; $4D2A
-        rla                             ; $4D2D
-        jp nc,L4D37                     ; $4D2E
-        ld hl,$000d                     ; $4D31
-        add hl,de                       ; $4D34
-        ld (hl),$01                     ; $4D35
+        ld a,($fee2)
+        rla
+        jp nc,L4D37
+        ld hl,$000d
+        add hl,de
+        ld (hl),$01
 L4D37:
-        rla                             ; $4D37
-        jp nc,L4D41                     ; $4D38
-        ld hl,$000c                     ; $4D3B
-        add hl,de                       ; $4D3E
-        ld (hl),$01                     ; $4D3F
+        rla
+        jp nc,L4D41
+        ld hl,$000c
+        add hl,de
+        ld (hl),$01
 L4D41:
-        rla                             ; $4D41
-        jp nc,L4D4B                     ; $4D42
-        ld hl,$0009                     ; $4D45
-        add hl,de                       ; $4D48
-        ld (hl),$01                     ; $4D49
+        rla
+        jp nc,L4D4B
+        ld hl,$0009
+        add hl,de
+        ld (hl),$01
 L4D4B:
-        rla                             ; $4D4B
-        jp nc,L4D55                     ; $4D4C
-        ld hl,$0008                     ; $4D4F
-        add hl,de                       ; $4D52
-        ld (hl),$01                     ; $4D53
+        rla
+        jp nc,L4D55
+        ld hl,$0008
+        add hl,de
+        ld (hl),$01
 L4D55:
-        rla                             ; $4D55
-        jp nc,L4D5F                     ; $4D56
-        ld hl,$0005                     ; $4D59
-        add hl,de                       ; $4D5C
-        ld (hl),$01                     ; $4D5D
+        rla
+        jp nc,L4D5F
+        ld hl,$0005
+        add hl,de
+        ld (hl),$01
 L4D5F:
-        rla                             ; $4D5F
-        jp nc,L4D69                     ; $4D60
-        ld hl,$0004                     ; $4D63
-        add hl,de                       ; $4D66
-        ld (hl),$01                     ; $4D67
+        rla
+        jp nc,L4D69
+        ld hl,$0004
+        add hl,de
+        ld (hl),$01
 L4D69:
-        rla                             ; $4D69
-        jp nc,L4D73                     ; $4D6A
-        ld hl,$0001                     ; $4D6D
-        add hl,de                       ; $4D70
-        ld (hl),$01                     ; $4D71
+        rla
+        jp nc,L4D73
+        ld hl,$0001
+        add hl,de
+        ld (hl),$01
 L4D73:
-        rla                             ; $4D73
-        jp nc,L4D7D                     ; $4D74
-        ld hl,$0000                     ; $4D77
-        add hl,de                       ; $4D7A
-        ld (hl),$01                     ; $4D7B
+        rla
+        jp nc,L4D7D
+        ld hl,$0000
+        add hl,de
+        ld (hl),$01
 L4D7D:
-        jp (iy)                         ; $4D7D
+        jp (iy)
 TERSE_COLON_4D7F:
         rst     $08
         dw      SET_SCREEN_INTERCEPT_WORD
@@ -2090,7 +2090,7 @@ L4DA9:
 TERSE_COLON_4DAB:
         rst     $08
         dw      XT_Aquote
-        db      $06,$70,$69,$78,$65,$6C,$20                                     ; $4DAE counted string
+        db      $06,$70,$69,$78,$65,$6C,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4553
         dw      XT_LIT
@@ -2132,14 +2132,14 @@ TERSE_COLON_4DED:
         db      $05
         dw      TERSE_COLON_4D7F
         dw      XT_Aquote
-        db      $05,$67,$6F,$6F,$64,$20                                         ; $4DF9 counted string
+        db      $05,$67,$6F,$6F,$64,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4DCC
         dw      XT_LITbyte
         db      $04
         dw      TERSE_COLON_4D7F
         dw      XT_Aquote
-        db      $04,$62,$61,$64,$20                                             ; $4E0A counted string
+        db      $04,$62,$61,$64,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      DIAG_NEXT_ROW_POSITION_0200
         dw      XT_RETURN
@@ -2226,7 +2226,7 @@ TERSE_COLON_4E47:
         dw      DIAG_STORE_FEA8_07
         dw      DIAG_TEXT_POSITION_13B0
         dw      XT_Aquote
-        db      $0B,$73,$63,$72,$65,$65,$6E,$20,$72,$61,$6D,$20                 ; $4EA7 counted string
+        db      $0B,$73,$63,$72,$65,$65,$6E,$20,$72,$61,$6D,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4DED
         dw      DIAG_STORE_FEA8_0A
@@ -2235,7 +2235,7 @@ TERSE_COLON_4E47:
         db      $06
         dw      TERSE_COLON_4986
         dw      XT_Aquote
-        db      $0A,$62,$69,$74,$20,$70,$6C,$61,$6E,$65,$73                     ; $4EC2 counted string
+        db      $0A,$62,$69,$74,$20,$70,$6C,$61,$6E,$65,$73    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4DCC
         dw      XT_LITbyte
@@ -2264,19 +2264,19 @@ TERSE_COLON_4E47:
         dw      TERSE_COLON_492C
         dw      XT_RETURN
 READ_PRIMARY_INPUT:
-        in a,(PORT_INPUT_PRIMARY)       ; $4EFF
-        pop de                          ; $4F01
-        ld hl,$5f68                     ; $4F02
-        ld (hl),e                       ; $4F05
-        jp (iy)                         ; $4F06
+        in a,(PORT_INPUT_PRIMARY)
+        pop de
+        ld hl,$5f68
+        ld (hl),e
+        jp (iy)
 NATIVE_4F08:
-        pop hl                          ; $4F08
-        ld a,l                          ; $4F09
-        out (PORT_SCREEN_INTERCEPT),a   ; $4F0A
-        pop hl                          ; $4F0C
-        ld a,l                          ; $4F0D
-        out (PORT_SCREEN_WRITE_MASK),a  ; $4F0E
-        jp READ_PRIMARY_INPUT           ; $4F10
+        pop hl
+        ld a,l
+        out (PORT_SCREEN_INTERCEPT),a
+        pop hl
+        ld a,l
+        out (PORT_SCREEN_WRITE_MASK),a
+        jp READ_PRIMARY_INPUT
 TERSE_COLON_4F13:
         rst     $08
         dw      XT_LITbyte
@@ -2287,42 +2287,42 @@ TERSE_COLON_4F13:
         dw      NATIVE_4F08
         dw      XT_RETURN
 NATIVE_4F20:
-        pop hl                          ; $4F20
-        pop de                          ; $4F21
-        ld a,l                          ; $4F22
-        xor e                           ; $4F23
-        jp z,L4F4D                      ; $4F24
-        ld e,a                          ; $4F27
-        ld hl,$feca                     ; $4F28
-        and $03                         ; $4F2B
-        jp z,L4F32                      ; $4F2D
-        ld (hl),$01                     ; $4F30
+        pop hl
+        pop de
+        ld a,l
+        xor e
+        jp z,L4F4D
+        ld e,a
+        ld hl,$feca
+        and $03
+        jp z,L4F32
+        ld (hl),$01
 L4F32:
-        inc hl                          ; $4F32
-        ld a,e                          ; $4F33
-        and $0c                         ; $4F34
-        jp z,L4F3B                      ; $4F36
-        ld (hl),$01                     ; $4F39
+        inc hl
+        ld a,e
+        and $0c
+        jp z,L4F3B
+        ld (hl),$01
 L4F3B:
-        inc hl                          ; $4F3B
-        ld a,e                          ; $4F3C
-        and $30                         ; $4F3D
-        jp z,L4F44                      ; $4F3F
-        ld (hl),$01                     ; $4F42
+        inc hl
+        ld a,e
+        and $30
+        jp z,L4F44
+        ld (hl),$01
 L4F44:
-        inc hl                          ; $4F44
-        ld a,e                          ; $4F45
-        and $c0                         ; $4F46
-        jp z,L4F4D                      ; $4F48
-        ld (hl),$01                     ; $4F4B
+        inc hl
+        ld a,e
+        and $c0
+        jp z,L4F4D
+        ld (hl),$01
 L4F4D:
-        jp (iy)                         ; $4F4D
-        db      $00,$01,$02,$04,$08,$0F                                         ; $4F4F
+        jp (iy)
+        db      $00,$01,$02,$04,$08,$0F
 TERSE_COLON_4F55:
         rst     $08
         dw      DIAG_STORE_FEA8_08
         dw      XT_Aquote
-        db      $04,$2D,$6F,$6B,$20                                             ; $4F5A counted string
+        db      $04,$2D,$6F,$6B,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      XT_RETURN
 TERSE_COLON_4F63:
@@ -2333,7 +2333,7 @@ TERSE_COLON_4F63:
         dw      XT_0BRANCH
         dw      L4F7D
         dw      XT_Aquote
-        db      $05,$2D,$62,$61,$64,$20                                         ; $4F6F counted string
+        db      $05,$2D,$62,$61,$64,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4744
         dw      XT_BRANCH
@@ -2348,7 +2348,7 @@ TERSE_COLON_4F81:
         dw      DIAG_TEXT_POSITION_13B0
         dw      DIAG_STORE_FEA8_0A
         dw      XT_Aquote
-        db      $03,$78,$20,$20                                                 ; $4F8A counted string
+        db      $03,$78,$20,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      XT_OVER
         dw      TERSE_COLON_4596
@@ -2367,14 +2367,14 @@ TERSE_COLON_4F9A:
         dw      L4FB8
         dw      DIAG_STORE_FEA8_05
         dw      XT_Aquote
-        db      $02,$6F,$6B                                                     ; $4FAF counted string
+        db      $02,$6F,$6B    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      XT_BRANCH
         dw      L4FC4
 L4FB8:
         dw      TERSE_COLON_4512
         dw      XT_Aquote
-        db      $03,$62,$61,$64                                                 ; $4FBC counted string
+        db      $03,$62,$61,$64    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4744
 L4FC4:
@@ -2397,18 +2397,18 @@ TERSE_COLON_4FD6:
         dw      TERSE_COLON_4413
         dw      XT_RETURN
 NATIVE_4FE1:
-        pop hl                          ; $4FE1
+        pop hl
 L4FE2:
-        ld e,l                          ; $4FE2
-        ld d,h                          ; $4FE3
-        add hl,hl                       ; $4FE4
-        add hl,de                       ; $4FE5
-        push hl                         ; $4FE6
-        jp (iy)                         ; $4FE7
+        ld e,l
+        ld d,h
+        add hl,hl
+        add hl,de
+        push hl
+        jp (iy)
 NATIVE_4FE9:
-        pop hl                          ; $4FE9
-        add hl,hl                       ; $4FEA
-        jp L4FE2                        ; $4FEB
+        pop hl
+        add hl,hl
+        jp L4FE2
 TERSE_COLON_4FEE:
         rst     $08
         dw      TERSE_COLON_47DC
@@ -2417,7 +2417,7 @@ TERSE_COLON_4FEE:
         dw      XT_LITbyte
         db      $12
         dw      XT_Aquote
-        db      $0C,$73,$74,$61,$74,$69,$63,$20,$72,$61,$6D,$73,$20             ; $4FFA counted string
+        db      $0C,$73,$74,$61,$74,$69,$63,$20,$72,$61,$6D,$73,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      DIAG_ADVANCE_TEXT_ROW
         dw      XT_LIT
@@ -2448,12 +2448,12 @@ TERSE_COLON_4FEE:
         dw      TERSE_COLON_492C
         dw      XT_RETURN
 NATIVE_5041:
-        pop hl                          ; $5041
-        pop de                          ; $5042
-        ld (hl),e                       ; $5043
-        inc hl                          ; $5044
-        ld (hl),d                       ; $5045
-        jp (iy)                         ; $5046
+        pop hl
+        pop de
+        ld (hl),e
+        inc hl
+        ld (hl),d
+        jp (iy)
 TERSE_COLON_5048:
         rst     $08
         dw      XT_at
@@ -2478,7 +2478,7 @@ TERSE_COLON_5068:
         dw      XT_0BRANCH
         dw      L5077
         dw      XT_Aquote
-        db      $01,$7E                                                         ; $506F counted string
+        db      $01,$7E    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      XT_BRANCH
         dw      L5079
@@ -2495,7 +2495,7 @@ TERSE_COLON_507F:
         dw      DIAG_STORE_FEA8
         dw      TERSE_COLON_46A1
         dw      XT_Aquote
-        db      $02,$77,$70                                                     ; $5089 counted string
+        db      $02,$77,$70    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_5068
         dw      XT_RETURN
@@ -2525,7 +2525,7 @@ TERSE_COLON_50B0:
         dw      $3340
         dw      TERSE_COLON_4413
         dw      XT_Aquote
-        db      $02,$68,$69                                                     ; $50BB counted string
+        db      $02,$68,$69    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4F9A
         dw      XT_RETURN
@@ -2536,7 +2536,7 @@ TERSE_COLON_50C4:
         dw      $3340
         dw      TERSE_COLON_4413
         dw      XT_Aquote
-        db      $02,$6C,$6F                                                     ; $50CF counted string
+        db      $02,$6C,$6F    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4F9A
         dw      XT_RETURN
@@ -2547,7 +2547,7 @@ TERSE_COLON_50D8:
         dw      $3100
         dw      TERSE_COLON_4413
         dw      XT_Aquote
-        db      $04,$70,$61,$73,$74                                             ; $50E3 counted string
+        db      $04,$70,$61,$73,$74    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4F9A
         dw      XT_RETURN
@@ -2557,31 +2557,31 @@ TERSE_COLON_50EE:
         dw      DIAG_STORE_FEA8_07
         dw      DIAG_TEXT_POSITION_13B0
         dw      XT_Aquote
-        db      $0E,$77,$72,$69,$74,$65,$20,$70,$72,$6F,$74,$65,$63,$74,$20     ; $50F7 counted string
+        db      $0E,$77,$72,$69,$74,$65,$20,$70,$72,$6F,$74,$65,$63,$74,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      DIAG_NEXT_ROW_POSITION_0200
         dw      DIAG_STORE_FEA8_08
         dw      TERSE_COLON_46A1
         dw      XT_Aquote
-        db      $05,$77,$72,$6F,$74,$65                                         ; $5110 counted string
+        db      $05,$77,$72,$6F,$74,$65    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      XT_LIT
         dw      $1F40
         dw      TERSE_COLON_4413
         dw      XT_Aquote
-        db      $04,$72,$65,$61,$64                                             ; $5120 counted string
+        db      $04,$72,$65,$61,$64    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      XT_LIT
         dw      $3100
         dw      TERSE_COLON_4413
         dw      XT_Aquote
-        db      $04,$62,$79,$74,$65                                             ; $512F counted string
+        db      $04,$62,$79,$74,$65    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      XT_LIT
         dw      $40C0
         dw      TERSE_COLON_4413
         dw      XT_Aquote
-        db      $04,$70,$61,$73,$73                                             ; $513E counted string
+        db      $04,$70,$61,$73,$73    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      DIAG_ADVANCE_TEXT_ROW
         dw      XT_LIT
@@ -2676,13 +2676,13 @@ TERSE_COLON_50EE:
         dw      TERSE_COLON_492C
         dw      XT_RETURN
 NATIVE_51FD:
-        ld a,($e1d4)                    ; $51FD
-        cpl                             ; $5200
-        and $10                         ; $5201
-        ld l,a                          ; $5203
-        ld h,$00                        ; $5204
-        push hl                         ; $5206
-        jp (iy)                         ; $5207
+        ld a,($e1d4)
+        cpl
+        and $10
+        ld l,a
+        ld h,$00
+        push hl
+        jp (iy)
 TERSE_COLON_5209:
         rst     $08
         dw      XT_DUP
@@ -2752,7 +2752,7 @@ TERSE_COLON_5266:
         dw      XT_0BRANCH
         dw      L5294
         dw      XT_Aquote
-        db      $06,$2D,$65,$6D,$70,$74,$79                                     ; $5283 counted string
+        db      $06,$2D,$65,$6D,$70,$74,$79    ; counted string
         dw      TERSE_COLON_451A
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      XT_DROP
@@ -2828,7 +2828,7 @@ TERSE_COLON_52FD:
         db      $0D
         dw      DIAG_STORE_FEA8
         dw      XT_Aquote
-        db      $05,$64,$6F,$6E,$65,$20                                         ; $5307 counted string
+        db      $05,$64,$6F,$6E,$65,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      XT_RETURN
 TERSE_COLON_5311:
@@ -2838,11 +2838,11 @@ TERSE_COLON_5311:
         db      $0D
         dw      DIAG_STORE_FEA8
         dw      XT_Aquote
-        db      $11,$70,$72,$65,$73,$73,$20,$62,$20,$66,$6F,$72,$20,$6D,$6F,$72,$65,$20 ; $531B counted string
+        db      $11,$70,$72,$65,$73,$73,$20,$62,$20,$66,$6F,$72,$20,$6D,$6F,$72,$65,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      DIAG_STORE_FEA8_05
         dw      XT_Aquote
-        db      $0C,$2D,$20,$63,$20,$74,$6F,$20,$65,$78,$69,$74,$20             ; $5333 counted string
+        db      $0C,$2D,$20,$63,$20,$74,$6F,$20,$65,$78,$69,$74,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
 L5342:
         dw      READ_SERVICE_INPUT_BITS
@@ -2878,12 +2878,12 @@ L5355:
         dw      L5391
         dw      DIAG_TEXT_POSITION_13B0
         dw      XT_Aquote
-        db      $0D,$33,$32,$6B,$20,$72,$6F,$6D,$20,$63,$61,$72,$64,$20         ; $537F counted string
+        db      $0D,$33,$32,$6B,$20,$72,$6F,$6D,$20,$63,$61,$72,$64,$20    ; counted string
         dw      XT_BRANCH
         dw      L53B1
 L5391:
         dw      XT_Aquote
-        db      $1D,$36,$34,$30,$6B,$20,$6D,$65,$6D,$6F,$72,$79,$20,$63,$61,$72,$64,$20,$2D,$31,$36,$6B,$20,$65,$70,$72,$6F,$6D,$73,$20 ; $5393 counted string
+        db      $1D,$36,$34,$30,$6B,$20,$6D,$65,$6D,$6F,$72,$79,$20,$63,$61,$72,$64,$20,$2D,$31,$36,$6B,$20,$65,$70,$72,$6F,$6D,$73,$20    ; counted string
 L53B1:
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      DIAG_ADVANCE_TEXT_ROW
@@ -2925,7 +2925,7 @@ L53E9:
         db      $0A
         dw      DIAG_STORE_FEA8
         dw      XT_Aquote
-        db      $0B,$2D,$6E,$6F,$74,$20,$72,$65,$61,$64,$79,$20                 ; $53F6 counted string
+        db      $0B,$2D,$6E,$6F,$74,$20,$72,$65,$61,$64,$79,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_522F
         dw      DIAG_TEXT_POSITION_3640
@@ -2973,7 +2973,7 @@ TERSE_COLON_5433:
         dw      L5456
         dw      TERSE_COLON_4512
         dw      XT_Aquote
-        db      $08,$2D,$63,$6F,$70,$79,$63,$61,$74                             ; $5449 counted string
+        db      $08,$2D,$63,$6F,$70,$79,$63,$61,$74    ; counted string
         dw      XT_BRANCH
         dw      L5465
 L5456:
@@ -2981,7 +2981,7 @@ L5456:
         db      $0E
         dw      DIAG_STORE_FEA8
         dw      XT_Aquote
-        db      $07,$2D,$65,$6D,$70,$74,$79,$20                                 ; $545D counted string
+        db      $07,$2D,$65,$6D,$70,$74,$79,$20    ; counted string
 L5465:
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      XT_RETURN
@@ -2998,7 +2998,7 @@ TERSE_COLON_5469:
         dw      XT_BONE
         dw      DIAG_STORE_FEA8_07
         dw      XT_Aquote
-        db      $22,$73,$75,$70,$65,$72,$20,$67,$61,$6D,$65,$20,$6D,$65,$6D,$6F,$72,$79,$20,$63,$61,$72,$64,$20,$2D,$38,$6B,$20,$65,$70,$72,$6F,$6D,$73,$20 ; $547F counted string
+        db      $22,$73,$75,$70,$65,$72,$20,$67,$61,$6D,$65,$20,$6D,$65,$6D,$6F,$72,$79,$20,$63,$61,$72,$64,$20,$2D,$38,$6B,$20,$65,$70,$72,$6F,$6D,$73,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4DCC
         dw      XT_0
@@ -3130,7 +3130,7 @@ TERSE_COLON_5576:
         dw      DIAG_INCREMENT_FEAA
         dw      DIAG_STORE_FEA8_07
         dw      XT_Aquote
-        db      $1D,$36,$34,$30,$6B,$20,$6D,$65,$6D,$6F,$72,$79,$20,$63,$61,$72,$64,$20,$2D,$31,$36,$6B,$20,$65,$70,$72,$6F,$6D,$73,$20 ; $5594 counted string
+        db      $1D,$36,$34,$30,$6B,$20,$6D,$65,$6D,$6F,$72,$79,$20,$63,$61,$72,$64,$20,$2D,$31,$36,$6B,$20,$65,$70,$72,$6F,$6D,$73,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      XT_LIT
         dw      $DF35
@@ -3237,7 +3237,7 @@ TERSE_COLON_5650:
         dw      DIAG_STORE_FEA8_07
         dw      DIAG_TEXT_POSITION_13B0
         dw      XT_Aquote
-        db      $0D,$33,$32,$6B,$20,$72,$6F,$6D,$20,$63,$61,$72,$64,$20         ; $566E counted string
+        db      $0D,$33,$32,$6B,$20,$72,$6F,$6D,$20,$63,$61,$72,$64,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      DIAG_ADVANCE_TEXT_ROW
         dw      TERSE_COLON_4DCC
@@ -3293,7 +3293,7 @@ TERSE_COLON_5650:
         db      $0A
         dw      DIAG_STORE_FEA8
         dw      XT_Aquote
-        db      $09,$38,$6B,$20,$65,$70,$72,$6F,$6D,$20                         ; $56E1 counted string
+        db      $09,$38,$6B,$20,$65,$70,$72,$6F,$6D,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4DCC
         dw      XT_LITbyte
@@ -3379,7 +3379,7 @@ L5781:
         dw      TERSE_COLON_5214
         dw      DIAG_STORE_FEA8_0A
         dw      XT_Aquote
-        db      $0B,$2D,$6E,$6F,$74,$20,$72,$65,$61,$64,$79,$20                 ; $5789 counted string
+        db      $0B,$2D,$6E,$6F,$74,$20,$72,$65,$61,$64,$79,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      DIAG_TEXT_POSITION_3640
         dw      TERSE_COLON_522F
@@ -3449,20 +3449,20 @@ L5805:
 L580B:
         dw      XT_RETURN
 NATIVE_580D:
-        ld bc,$1004                     ; $580D
-        ld b,b                          ; $5810
-        nop                             ; $5811
-        ld bc,$0302                     ; $5812
-        inc b                           ; $5815
-        ex af,af'                       ; $5816
-        rrca                            ; $5817
+        ld bc,$1004
+        ld b,b
+        nop
+        ld bc,$0302
+        inc b
+        ex af,af'
+        rrca
 SET_BIT_4:
-        pop hl                          ; $5818
-        ld a,$10                        ; $5819
-        or l                            ; $581B
-        ld l,a                          ; $581C
-        push hl                         ; $581D
-        jp (iy)                         ; $581E
+        pop hl
+        ld a,$10
+        or l
+        ld l,a
+        push hl
+        jp (iy)
 TERSE_COLON_5820:
         rst     $08
         dw      XT_BARRAY
@@ -3480,91 +3480,91 @@ TERSE_COLON_5820:
         dw      NATIVE_4F08
         dw      XT_RETURN
 SELFTEST_INTERCEPT:
-        nop                             ; $583C
-        nop                             ; $583D
-        nop                             ; $583E
-        nop                             ; $583F
-        nop                             ; $5840
-        nop                             ; $5841
-        nop                             ; $5842
-        nop                             ; $5843
-        nop                             ; $5844
-        nop                             ; $5845
-        nop                             ; $5846
-        nop                             ; $5847
-        nop                             ; $5848
-        nop                             ; $5849
-        nop                             ; $584A
-        nop                             ; $584B
-        ld bc,$0001                     ; $584C
-        nop                             ; $584F
-        nop                             ; $5850
-        ld bc,$0000                     ; $5851
-        nop                             ; $5854
-        ld (bc),a                       ; $5855
-        ld (bc),a                       ; $5856
-        ld (bc),a                       ; $5857
-        ld (bc),a                       ; $5858
-        ld (bc),a                       ; $5859
-        nop                             ; $585A
-        inc b                           ; $585B
-        inc b                           ; $585C
-        inc b                           ; $585D
-        inc b                           ; $585E
-        inc b                           ; $585F
-        nop                             ; $5860
-        inc b                           ; $5861
-        inc b                           ; $5862
-        inc b                           ; $5863
-        inc b                           ; $5864
-        inc b                           ; $5865
-        in a,(PORT_SCREEN_INTERCEPT)    ; $5866
-        and $07                         ; $5868
-        ld l,a                          ; $586A
-        ld h,$00                        ; $586B
-        push hl                         ; $586D
-        jp (iy)                         ; $586E
-        db      $CF,$66,$58,$2A,$01,$71,$43,$56,$02,$FD,$00                     ; $5870
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        ld bc,$0001
+        nop
+        nop
+        ld bc,$0000
+        nop
+        ld (bc),a
+        ld (bc),a
+        ld (bc),a
+        ld (bc),a
+        ld (bc),a
+        nop
+        inc b
+        inc b
+        inc b
+        inc b
+        inc b
+        nop
+        inc b
+        inc b
+        inc b
+        inc b
+        inc b
+        in a,(PORT_SCREEN_INTERCEPT)
+        and $07
+        ld l,a
+        ld h,$00
+        push hl
+        jp (iy)
+        db      $CF,$66,$58,$2A,$01,$71,$43,$56,$02,$FD,$00
 NATIVE_587B:
-        pop hl                          ; $587B
-        ld de,$fead                     ; $587C
-        add hl,de                       ; $587F
-        pop de                          ; $5880
-        bit 0,e                         ; $5881
-        jp z,L5888                      ; $5883
-        ld (hl),$01                     ; $5886
+        pop hl
+        ld de,$fead
+        add hl,de
+        pop de
+        bit 0,e
+        jp z,L5888
+        ld (hl),$01
 L5888:
-        inc hl                          ; $5888
-        bit 1,e                         ; $5889
-        jp z,L5890                      ; $588B
-        ld (hl),$01                     ; $588E
+        inc hl
+        bit 1,e
+        jp z,L5890
+        ld (hl),$01
 L5890:
-        inc hl                          ; $5890
-        bit 2,e                         ; $5891
-        jp z,L5898                      ; $5893
-        ld (hl),$01                     ; $5896
+        inc hl
+        bit 2,e
+        jp z,L5898
+        ld (hl),$01
 L5898:
-        jp (iy)                         ; $5898
+        jp (iy)
 NATIVE_589A:
-        exx                             ; $589A
-        ld hl,$1324                     ; $589B
-        ld e,$38                        ; $589E
+        exx
+        ld hl,$1324
+        ld e,$38
 L58A0:
-        ld c,$c3                        ; $58A0
-        out (c),e                       ; $58A2
-        out (c),h                       ; $58A4
-        out (c),l                       ; $58A6
-        exx                             ; $58A8
-        jp (iy)                         ; $58A9
+        ld c,$c3
+        out (c),e
+        out (c),h
+        out (c),l
+        exx
+        jp (iy)
 NATIVE_58AB:
-        exx                             ; $58AB
-        ld hl,$142f                     ; $58AC
-        ld e,$37                        ; $58AF
-        jr L58A0                        ; $58B1
-        db      $CF,$12,$01,$0F,$6B,$43,$2A,$01,$12,$01,$02,$2A,$01,$6F,$02,$12 ; $58B3
-        db      $01,$40,$2A,$01,$6F,$02,$9A,$58,$12,$01,$1B,$FF,$4E,$2A,$01,$71 ; $58C3
-        db      $43,$AB,$58,$12,$01,$1B,$FF,$4E,$B8,$02,$71,$43,$66,$58,$EA,$03 ; $58D3
-        db      $E7,$58,$95,$01,$8A,$02,$8A,$02,$FD,$00                         ; $58E3
+        exx
+        ld hl,$142f
+        ld e,$37
+        jr L58A0
+        db      $CF,$12,$01,$0F,$6B,$43,$2A,$01,$12,$01,$02,$2A,$01,$6F,$02,$12
+        db      $01,$40,$2A,$01,$6F,$02,$9A,$58,$12,$01,$1B,$FF,$4E,$2A,$01,$71
+        db      $43,$AB,$58,$12,$01,$1B,$FF,$4E,$B8,$02,$71,$43,$66,$58,$EA,$03
+        db      $E7,$58,$95,$01,$8A,$02,$8A,$02,$FD,$00
 TERSE_COLON_58ED:
         rst     $08
         dw      XT_0
@@ -3641,13 +3641,13 @@ L5954:
         dw      DIAG_STORE_FEA8_07
         dw      DIAG_TEXT_POSITION_13B0
         dw      XT_Aquote
-        db      $09,$69,$6E,$74,$65,$72,$63,$65,$70,$74                         ; $5979 counted string
+        db      $09,$69,$6E,$74,$65,$72,$63,$65,$70,$74    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4DED
         dw      DIAG_STORE_FEA8_0A
         dw      TERSE_COLON_4DCC
         dw      XT_Aquote
-        db      $04,$62,$69,$74,$23                                             ; $598D counted string
+        db      $04,$62,$69,$74,$23    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      XT_LITbyte
         db      $0B
@@ -3659,7 +3659,7 @@ L5954:
         dw      $0080
         dw      TERSE_COLON_4408
         dw      XT_Aquote
-        db      $09,$70,$69,$78,$65,$6C,$2F,$70,$6C,$61                         ; $59A6 counted string
+        db      $09,$70,$69,$78,$65,$6C,$2F,$70,$6C,$61    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4DCC
         dw      XT_LITbyte
@@ -3713,11 +3713,11 @@ L5954:
         dw      XT_0BRANCH
         dw      L5A1B
         dw      XT_Aquote
-        db      $04,$6E,$6F,$74,$20                                             ; $5A14 counted string
+        db      $04,$6E,$6F,$74,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
 L5A1B:
         dw      XT_Aquote
-        db      $16,$61,$6C,$6C,$20,$76,$61,$6C,$75,$65,$73,$20,$63,$6C,$65,$61,$72,$20,$66,$6C,$61,$67,$73 ; $5A1D counted string
+        db      $16,$61,$6C,$6C,$20,$76,$61,$6C,$75,$65,$73,$20,$63,$6C,$65,$61,$72,$20,$66,$6C,$61,$67,$73    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_492C
         dw      XT_RETURN
@@ -4153,7 +4153,7 @@ TERSE_COLON_5CDC:
         dw      DIAG_STORE_FEA8_07
         dw      DIAG_TEXT_POSITION_13B0
         dw      XT_Aquote
-        db      $10,$77,$72,$69,$74,$65,$20,$66,$75,$6E,$63,$74,$69,$6F,$6E,$73,$20 ; $5D23 counted string
+        db      $10,$77,$72,$69,$74,$65,$20,$66,$75,$6E,$63,$74,$69,$6F,$6E,$73,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4DED
         dw      DIAG_STORE_FEA8_0A
@@ -4162,7 +4162,7 @@ TERSE_COLON_5CDC:
         db      $07
         dw      TERSE_COLON_4986
         dw      XT_Aquote
-        db      $09,$70,$69,$78,$65,$6C,$2F,$70,$6C,$61                         ; $5D43 counted string
+        db      $09,$70,$69,$78,$65,$6C,$2F,$70,$6C,$61    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4DCC
         dw      XT_LITbyte
@@ -4182,7 +4182,7 @@ TERSE_COLON_5CDC:
         dw      DIAG_STORE_FEA8_08
         dw      TERSE_COLON_4DCC
         dw      XT_Aquote
-        db      $05,$70,$6C,$6F,$70,$20                                         ; $5D71 counted string
+        db      $05,$70,$6C,$6F,$70,$20    ; counted string
         dw      TERSE_COLON_4FD6
         dw      XT_LITbyte
         db      $04
@@ -4197,7 +4197,7 @@ TERSE_COLON_5CDC:
         dw      XT_LOOP
         dw      TERSE_COLON_4DCC
         dw      XT_Aquote
-        db      $05,$78,$6F,$72,$20,$20                                         ; $5D92 counted string
+        db      $05,$78,$6F,$72,$20,$20    ; counted string
         dw      TERSE_COLON_4FD6
         dw      XT_LITbyte
         db      $04
@@ -4212,7 +4212,7 @@ TERSE_COLON_5CDC:
         dw      XT_LOOP
         dw      TERSE_COLON_4DCC
         dw      XT_Aquote
-        db      $05,$74,$72,$61,$6E,$73                                         ; $5DB3 counted string
+        db      $05,$74,$72,$61,$6E,$73    ; counted string
         dw      TERSE_COLON_4FD6
         dw      XT_LITbyte
         db      $04
@@ -4227,7 +4227,7 @@ TERSE_COLON_5CDC:
         dw      XT_LOOP
         dw      TERSE_COLON_4DCC
         dw      XT_Aquote
-        db      $05,$72,$65,$76,$65,$72                                         ; $5DD4 counted string
+        db      $05,$72,$65,$76,$65,$72    ; counted string
         dw      TERSE_COLON_4FD6
         dw      XT_LITbyte
         db      $04
@@ -4263,7 +4263,7 @@ TERSE_COLON_5DF7:
         dw      TERSE_COLON_4698
         dw      DIAG_STORE_FEA8_05
         dw      XT_Aquote
-        db      $06,$74,$6F,$74,$61,$6C,$20                                     ; $5E1A counted string
+        db      $06,$74,$6F,$74,$61,$6C,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      XT_LITbyte
         db      $06
@@ -4294,7 +4294,7 @@ TERSE_COLON_5E3A:
         dw      XT_minussign
         dw      TERSE_COLON_4413
         dw      XT_Aquote
-        db      $13,$73,$65,$63,$6F,$6E,$64,$73,$20,$20,$20,$20,$20,$20,$20,$67,$61,$6D,$65,$73 ; $5E55 counted string
+        db      $13,$73,$65,$63,$6F,$6E,$64,$73,$20,$20,$20,$20,$20,$20,$20,$67,$61,$6D,$65,$73    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      DIAG_ADVANCE_TEXT_ROW
         dw      DIAG_ADVANCE_TEXT_ROW
@@ -4310,7 +4310,7 @@ TERSE_COLON_5E3A:
         dw      XT_star
         dw      TERSE_COLON_4596
         dw      XT_Aquote
-        db      $06,$20,$2D,$20,$20,$20,$20                                     ; $5E85 counted string
+        db      $06,$20,$2D,$20,$20,$20,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      XT_I
         dw      XT_1plus
@@ -4337,7 +4337,7 @@ TERSE_COLON_5E3A:
         dw      TERSE_COLON_4512
         dw      TERSE_COLON_4596
         dw      XT_Aquote
-        db      $02,$20,$2B                                                     ; $5EBD counted string
+        db      $02,$20,$2B    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      DIAG_TEXT_POSITION_3640
         dw      XT_LITbyte
@@ -4382,7 +4382,7 @@ TERSE_COLON_5EF3:
         dw      XT_minussign
         dw      TERSE_COLON_4413
         dw      XT_Aquote
-        db      $13,$73,$65,$63,$6F,$6E,$64,$73,$20,$20,$20,$20,$20,$20,$20,$67,$61,$6D,$65,$73 ; $5F0E counted string
+        db      $13,$73,$65,$63,$6F,$6E,$64,$73,$20,$20,$20,$20,$20,$20,$20,$67,$61,$6D,$65,$73    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      DIAG_ADVANCE_TEXT_ROW
         dw      DIAG_ADVANCE_TEXT_ROW
@@ -4399,7 +4399,7 @@ TERSE_COLON_5EF3:
         dw      XT_star
         dw      TERSE_COLON_4596
         dw      XT_Aquote
-        db      $06,$20,$2D,$20,$20,$20,$20                                     ; $5F40 counted string
+        db      $06,$20,$2D,$20,$20,$20,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      XT_I
         dw      XT_1plus
@@ -4428,7 +4428,7 @@ TERSE_COLON_5EF3:
         dw      XT_star
         dw      TERSE_COLON_4596
         dw      XT_Aquote
-        db      $02,$20,$2B                                                     ; $5F7C counted string
+        db      $02,$20,$2B    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      DIAG_TEXT_POSITION_3640
         dw      DIAG_STORE_FEA8_0A
@@ -4465,7 +4465,7 @@ TERSE_COLON_5FB2:
         dw      DIAG_STORE_FEA8
         dw      DIAG_TEXT_POSITION_13B0
         dw      XT_Aquote
-        db      $10,$73,$63,$6F,$72,$65,$73,$20,$20,$20,$20,$20,$67,$61,$6D,$65,$73 ; $5FBE counted string
+        db      $10,$73,$63,$6F,$72,$65,$73,$20,$20,$20,$20,$20,$67,$61,$6D,$65,$73    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      DIAG_ADVANCE_TEXT_ROW
         dw      DIAG_ADVANCE_TEXT_ROW
@@ -4484,7 +4484,7 @@ TERSE_COLON_5FB2:
         dw      XT_star
         dw      TERSE_COLON_4596
         dw      XT_Aquote
-        db      $06,$20,$6B,$2D,$20,$20,$20                                     ; $5FF2 counted string
+        db      $06,$20,$6B,$2D,$20,$20,$20    ; counted string
         dw      DIAG_DRAW_COUNTED_TEXT
         dw      XT_I
         dw      XT_1plus
