@@ -7,7 +7,9 @@
 
         org     $2000
 
-        db      $27,$CB,$27                                                     ; $2000
+        db      $27                     ; $2000 final byte of PPS1 $1FFF SLA A
+        sla a                           ; $2001
+GLYPH_HORIZONTAL_SCALE:
         bit 6,(iy+24)                   ; $2003
         jp z,L200C                      ; $2007
         sla a                           ; $200A
@@ -23,7 +25,7 @@ L200C:
         push hl                         ; $201D
         or a                            ; $201E
         sbc hl,bc                       ; $201F
-        call $1f8a                      ; $2021
+        call FIXED_DRAW_POSITIONED_GLYPH_ROW     ; $2021
         pop hl                          ; $2024
         ld (iy+28),h                    ; $2025
         ld (iy+27),l                    ; $2028
@@ -63,7 +65,7 @@ L2049:
         pop hl                          ; $206B
         ex af,af'                       ; $206C
         dec a                           ; $206D
-        jp nz,$1fd5                     ; $206E
+        jp nz,FIXED_GLYPH_NEXT_CHARACTER         ; $206E
         pop hl                          ; $2071
         ld (iy+29),l                    ; $2072
         ld (iy+30),h                    ; $2075
@@ -71,7 +73,10 @@ L2049:
         pop bc                          ; $207A
         pop iy                          ; $207B
         ret                             ; $207D
-        db      $CD,$C4,$1F,$FD,$E9                                             ; $207E
+; Render the current glyph string, then resume the threaded interpreter.
+DRAW_CURRENT_GLYPH_STRING:
+        call FIXED_RENDER_CURRENT_GLYPH_STRING ; $207E
+        jp (iy)                         ; $2081
 ; Refresh glyph/render state for the current object ( -- ); calls fixed-ROM $1FC4 and restores its object value-1 field.
 REFRESH_CURRENT_OBJECT_GLYPH:
         push iy                         ; $2083
@@ -79,7 +84,7 @@ REFRESH_CURRENT_OBJECT_GLYPH:
         ld h,(iy+26)                    ; $2089
         ld l,(iy+25)                    ; $208C
         push hl                         ; $208F
-        call $1fc4                      ; $2090
+        call FIXED_RENDER_CURRENT_GLYPH_STRING   ; $2090
         ld iy,($fe8f)                   ; $2093
         pop hl                          ; $2097
         ld (iy+26),h                    ; $2098
@@ -160,7 +165,7 @@ NATIVE_20CF:
         db      $FC,$FF,$DD,$19,$0D,$C2,$39,$21,$C9,$D9,$C1,$D1,$E1,$D9,$E1,$C5 ; $2164
         db      $DD,$E5,$FD,$E5,$D9,$D5,$FD,$E1,$CD,$0C,$21,$FD,$E1,$DD,$E1,$C1 ; $2174
         db      $FD,$E9                                                         ; $2184
-NATIVE_2186:
+BLANK_LEADING_ASCII_ZEROES:
         pop hl                          ; $2186
         ld e,(hl)                       ; $2187
         inc hl                          ; $2188
@@ -230,13 +235,13 @@ NATIVE_2233:
         jp m,L2249                      ; $223C
         ld e,a                          ; $223F
         ld hl,$fd87                     ; $2240
-        call $1a77                      ; $2243
+        call FIXED_MAKE_BIT_MASK_FROM_INDEX      ; $2243
         jp L2253                        ; $2246
 L2249:
         call NATIVE_21BD                ; $2249
         ld e,a                          ; $224C
         ld hl,$fd88                     ; $224D
-        call $1a77                      ; $2250
+        call FIXED_MAKE_BIT_MASK_FROM_INDEX      ; $2250
 L2253:
         ret                             ; $2253
         db      $CD,$33,$22,$EE,$FF,$A6,$77,$FD,$E9                             ; $2254
@@ -296,7 +301,7 @@ TERSE_COLON_22BB:
         rst     $08                             ; $22BB colon entry
         dw      XT_DUP                  ; $22BC _DUP
         dw      XT_Bat                  ; $22BE _Bat
-        dw      $1F0E                ; $22C0 execution token $1F0E
+        dw      XT_GET_CURRENT_TASK     ; $22C0 execution token
         dw      XT_LITbyte              ; $22C2 _LITbyte
         db      $47                  ; $22C4 inline byte
         dw      XT_plus                 ; $22C5 _plus
@@ -337,7 +342,7 @@ TERSE_COLON_22BB:
         db      $03,$27,$23,$43,$01,$FD,$00                                     ; $2322
 TERSE_COLON_2329:
         rst     $08                             ; $2329 colon entry
-        dw      $1F0E                ; $232A execution token $1F0E
+        dw      XT_GET_CURRENT_TASK     ; $232A execution token
         dw      XT_LITbyte              ; $232C _LITbyte
         db      $47                  ; $232E inline byte
         dw      XT_plus                 ; $232F _plus
@@ -370,7 +375,7 @@ TERSE_COLON_2355:
         rst     $08                             ; $2355 colon entry
         dw      XT_LITbyte              ; $2356 _LITbyte
         db      $03                  ; $2358 inline byte
-        dw      $1F0E                ; $2359 execution token $1F0E
+        dw      XT_GET_CURRENT_TASK     ; $2359 execution token
         dw      XT_LITbyte              ; $235B _LITbyte
         db      $11                  ; $235D inline byte
         dw      XT_plus                 ; $235E _plus
@@ -380,7 +385,7 @@ TERSE_COLON_2364:
         rst     $08                             ; $2364 colon entry
         dw      XT_LITbyte              ; $2365 _LITbyte
         db      $03                  ; $2367 inline byte
-        dw      $1F0E                ; $2368 execution token $1F0E
+        dw      XT_GET_CURRENT_TASK     ; $2368 execution token
         dw      XT_LITbyte              ; $236A _LITbyte
         db      $11                  ; $236C inline byte
         dw      XT_plus                 ; $236D _plus
@@ -388,12 +393,12 @@ TERSE_COLON_2364:
         dw      XT_RETURN               ; $2371 _RETURN
 TERSE_COLON_2373:
         rst     $08                             ; $2373 colon entry
-        dw      $1F0E                ; $2374 execution token $1F0E
+        dw      XT_GET_CURRENT_TASK     ; $2374 execution token
         dw      XT_LITbyte              ; $2376 _LITbyte
         db      $11                  ; $2378 inline byte
         dw      XT_plus                 ; $2379 _plus
         dw      XT_BZERO                ; $237B _BZERO
-        dw      $1F0E                ; $237D execution token $1F0E
+        dw      XT_GET_CURRENT_TASK     ; $237D execution token
         dw      XT_LITbyte              ; $237F _LITbyte
         db      $12                  ; $2381 inline byte
         dw      XT_plus                 ; $2382 _plus
@@ -698,10 +703,39 @@ TERSE_COLON_2789:
         db      $0F,$0F,$B0,$FD,$77,$08,$2C,$20,$09,$FD,$7E,$09,$E6,$F0,$B0,$FD ; $28D2
         db      $77,$09,$AF,$FD,$BE,$EB,$28,$0D,$FD,$46,$0A,$11,$EB,$FF,$CD,$92 ; $28E2
         db      $27,$FD,$70,$0A,$AF,$AF,$FD,$77,$12,$FD,$4E,$00,$FD,$E5,$E1,$11 ; $28F2
-        db      $07,$00,$19,$06,$08,$ED,$B3,$C9,$D5,$21,$00,$00,$19,$4E,$06,$08 ; $2902
-        db      $C5,$21,$06,$00,$19,$01,$0C,$00,$E5,$E5,$D1,$36,$00,$13,$ED,$B0 ; $2912
-        db      $E1,$C1,$ED,$B3,$E1,$2B,$E5,$D1,$1B,$01,$1B,$00,$36,$00,$ED,$B8 ; $2922
-        db      $D9,$C9,$21,$00,$00,$19,$77,$21,$04,$00,$19,$AF,$77,$23,$77,$C3 ; $2932
+        db      $07,$00,$19,$06,$08,$ED,$B3,$C9 ; $2902
+; Reset channel state and output eight cleared sound registers. DE points
+; to channel state in the alternate register set; EXX restores caller context.
+SOUND_RESET_CHANNEL_STATE_AND_REGISTERS:
+        push de                         ; $290A
+        ld hl,$0000                     ; $290B
+        add hl,de                       ; $290E
+        ld c,(hl)                       ; $290F
+        ld b,$08                        ; $2910
+        push bc                         ; $2912
+        ld hl,$0006                     ; $2913
+        add hl,de                       ; $2916
+        ld bc,$000c                     ; $2917
+        push hl                         ; $291A
+        push hl                         ; $291B
+        pop de                          ; $291C
+        ld (hl),$00                     ; $291D
+        inc de                          ; $291F
+        ldir                            ; $2920
+        pop hl                          ; $2922
+        pop bc                          ; $2923
+        otir                            ; $2924
+        pop hl                          ; $2926
+        dec hl                          ; $2927
+        push hl                         ; $2928
+        pop de                          ; $2929
+        dec de                          ; $292A
+        ld bc,$001b                     ; $292B
+        ld (hl),$00                     ; $292E
+        lddr                            ; $2930
+        exx                             ; $2932
+        ret                             ; $2933
+        db      $21,$00,$00,$19,$77,$21,$04,$00,$19,$AF,$77,$23,$77,$C3 ; $2934
         db      $0A,$29,$3E,$18,$D9,$11,$6D,$FD,$18,$E8,$3E,$58,$D9,$11,$3D,$FD ; $2942
         db      $18,$E0,$CD,$44,$29,$CD,$4C,$29,$FD,$E9,$3A,$FF,$E1,$B7,$28,$0A ; $2952
         db      $E5,$21,$E7,$E1,$5E,$1C,$CD,$EA,$05,$E1,$EB,$2A,$EB,$E1,$19,$08 ; $2962
@@ -855,7 +889,7 @@ NATIVE_2B7A:
 ; when the saved word is nonzero; return through the TERSE dispatcher.
 SOUND_REFRESH_CHANNEL_STATE:
         call NATIVE_2B7A                ; $2B8C
-        call $290a                      ; $2B8F
+        call SOUND_RESET_CHANNEL_STATE_AND_REGISTERS ; $2B8F
         ld de,$0004                     ; $2B92
         ld hl,($fd81)                   ; $2B95
         add hl,de                       ; $2B98
@@ -872,7 +906,7 @@ SOUND_REFRESH_CHANNEL_DONE:
         jp (iy)                         ; $2BA6
 ; Sound-channel state setup: save BC at offset +$10,
 ; call common state initialization and resume TERSE.
-NATIVE_2BA8:
+SOUND_SET_CHANNEL_WORD_10:
         exx                             ; $2BA8
         pop bc                          ; $2BA9
         ld hl,($fd81)                   ; $2BAA
@@ -887,7 +921,7 @@ NATIVE_2BA8:
         jp (iy)                         ; $2BB9
 ; Load six consecutive stack-provided bytes into the sound-channel
 ; state buffer (backwards from state offset +5).
-NATIVE_2BBB:
+SOUND_LOAD_SIX_STATE_BYTES:
         pop de                          ; $2BBB
         ld hl,($fd81)                   ; $2BBC
         add hl,de                       ; $2BBF
@@ -914,7 +948,7 @@ SOUND_UPDATE_CHANNEL_BOUNDS:
         push de                         ; $2BD9
         exx                             ; $2BDA
         pop de                          ; $2BDB
-        call $290a                      ; $2BDC
+        call SOUND_RESET_CHANNEL_STATE_AND_REGISTERS ; $2BDC
         ld (iy+19),$01                  ; $2BDF
         ld (iy+6),l                     ; $2BE3
         ld (iy+2),c                     ; $2BE6
@@ -997,7 +1031,7 @@ TERSE_COLON_2C93:
         dw      XT_LIT                  ; $2C9A _LIT
         dw      $00C3                ; $2C9C inline word
         dw      XT_OUTP                 ; $2C9E _OUTP
-        dw      $1E5C                ; $2CA0 execution token $1E5C
+        dw      XT_STORE_CURRENT_OBJECT_BYTE_18; $2CA0 execution token
         dw      XT_RETURN               ; $2CA2 _RETURN
 TERSE_COLON_2CA4:
         rst     $08                             ; $2CA4 colon entry
@@ -1007,11 +1041,11 @@ TERSE_COLON_2CA4:
         dw      XT_Bat                  ; $2CAB _Bat
         dw      XT_SWAP                 ; $2CAD _SWAP
         dw      XT_BONE                 ; $2CAF _BONE
-        dw      $1EA8                ; $2CB1 execution token $1EA8
+        dw      XT_SET_OBJECT_MODE_2    ; $2CB1 execution token
         dw      REFRESH_CURRENT_OBJECT_GLYPH          ; $2CB3 REFRESH_CURRENT_OBJECT_GLYPH
         dw      TERSE_COLON_2C8A     ; $2CB5 TERSE_COLON_2C8A
         dw      XT_RETURN               ; $2CB7 _RETURN
-NATIVE_2CB9:
+SWAP_LOW_BYTE_NIBBLES:
         pop hl                          ; $2CB9
         ld a,l                          ; $2CBA
         rrca                            ; $2CBB
@@ -1031,16 +1065,16 @@ TERSE_COLON_2CC3:
         dw      XT_Bat                  ; $2CCE _Bat
         dw      XT_equal                ; $2CD0 _equal
         dw      XT_RETURN               ; $2CD2 _RETURN
-TERSE_COLON_2CD4:
+FETCH_BYTE_F727:
         rst     $08                             ; $2CD4 colon entry
         dw      XT_LIT                  ; $2CD5 _LIT
         dw      $F727                ; $2CD7 inline word
         dw      XT_Bat                  ; $2CD9 _Bat
         dw      XT_RETURN               ; $2CDB _RETURN
-TERSE_COLON_2CDD:
+SET_OBJ_WORD_48_INCREMENTED:
         rst     $08                             ; $2CDD colon entry
         dw      XT_1plus                ; $2CDE _1plus
-        dw      $1F0E                ; $2CE0 execution token $1F0E
+        dw      XT_GET_CURRENT_TASK     ; $2CE0 execution token
         dw      XT_LITbyte              ; $2CE2 _LITbyte
         db      $48                  ; $2CE4 inline byte
         dw      XT_plus                 ; $2CE5 _plus
@@ -1048,8 +1082,8 @@ TERSE_COLON_2CDD:
         dw      XT_RETURN               ; $2CE9 _RETURN
 TERSE_COLON_2CEB:
         rst     $08                             ; $2CEB colon entry
-        dw      $1CB4                ; $2CEC execution token $1CB4
-        dw      $1E0C                ; $2CEE execution token $1E0C
+        dw      XT_APPLY_OBJECT_DESCRIPTOR; $2CEC execution token
+        dw      XT_DRAW_CURRENT_OBJECT  ; $2CEE execution token
         dw      XT_RETURN               ; $2CF0 _RETURN
 TERSE_COLON_2CF2:
         rst     $08                             ; $2CF2 colon entry
@@ -1061,9 +1095,9 @@ TERSE_COLON_2CF7:
         dw      $F6E9                ; $2CFA inline word
         dw      XT_Bat                  ; $2CFC _Bat
         dw      XT_RETURN               ; $2CFE _RETURN
-TERSE_COLON_2D00:
+SET_OBJ_WORD_1D_INIT_DRAW:
         rst     $08                             ; $2D00 colon entry
-        dw      $1E8E                ; $2D01 execution token $1E8E
+        dw      XT_SET_CURRENT_OBJECT_WORD_1D; $2D01 execution token
         dw      TERSE_COLON_2CA4     ; $2D03 TERSE_COLON_2CA4
         dw      XT_RETURN               ; $2D05 _RETURN
 NATIVE_2D07:
@@ -1086,7 +1120,7 @@ SCREEN_INTERCEPT_DRAW_NATIVE_2D08:
         ld bc,$0006                     ; $2D1B
         ld a,$0f                        ; $2D1E
         out (PORT_SCREEN_WRITE_MASK),a  ; $2D20
-        call $0e48                      ; $2D22
+        call FIXED_CONFIGURE_INTERCEPT_AND_EXPANSION ; $2D22
         pop ix                          ; $2D25
         pop bc                          ; $2D27
         ei                              ; $2D28
@@ -1130,7 +1164,7 @@ TERSE_COLON_2D6B:
         dw      $FDAF                ; $2D76 inline word
         dw      XT_BONE                 ; $2D78 _BONE
         dw      XT_RETURN               ; $2D7A _RETURN
-TERSE_COLON_2D7C:
+LOAD_PRESENTATION_30_AND_SET_FDAF:
         rst     $08                             ; $2D7C colon entry
         dw      XT_LITbyte              ; $2D7D _LITbyte
         db      $30                  ; $2D7F inline byte
@@ -1241,22 +1275,22 @@ TERSE_COLON_2D7C:
         db      $47,$01,$47,$01,$2E                                             ; $33AC
 TERSE_COLON_33B1:
         rst     $08                             ; $33B1 colon entry
-        dw      $1F0E                ; $33B2 execution token $1F0E
-        dw      $1D9B                ; $33B4 execution token $1D9B
+        dw      XT_GET_CURRENT_TASK     ; $33B2 execution token
+        dw      XT_GET_CURRENT_OBJECT_VALUE_1; $33B4 execution token
         dw      XT_plus                 ; $33B6 _plus
-        dw      $1D24                ; $33B8 execution token $1D24
+        dw      XT_SET_CURRENT_OBJECT_VALUE_1; $33B8 execution token
         dw      XT_RETURN               ; $33BA _RETURN
 TERSE_COLON_33BC:
         rst     $08                             ; $33BC colon entry
         dw      XT_LITbyte              ; $33BD _LITbyte
         db      $0F                  ; $33BF inline byte
-        dw      $1E7D                ; $33C0 execution token $1E7D
-        dw      $1E9B                ; $33C2 execution token $1E9B
+        dw      XT_SET_CURRENT_OBJECT_BYTE_18; $33C0 execution token
+        dw      XT_SET_CURRENT_OBJECT_MODE_1; $33C2 execution token
         dw      XT_LIT                  ; $33C4 _LIT
         dw      $FF70                ; $33C6 inline word
         dw      XT_LITbyte              ; $33C8 _LITbyte
         db      $32                  ; $33CA inline byte
-        dw      $1D54                ; $33CB execution token $1D54
+        dw      XT_SET_CURRENT_OBJECT_VALUE_PAIR; $33CB execution token
         dw      XT_LIT                  ; $33CD _LIT
         dw      $F6EA                ; $33CF inline word
         dw      XT_BZERO                ; $33D1 _BZERO
@@ -1268,7 +1302,7 @@ L33D3:
         dw      XT_LIT                  ; $33DB _LIT
         dw      $3389                ; $33DD inline word
         dw      XT_plus                 ; $33DF _plus
-        dw      $1E8E                ; $33E1 execution token $1E8E
+        dw      XT_SET_CURRENT_OBJECT_WORD_1D; $33E1 execution token
         dw      REFRESH_CURRENT_OBJECT_GLYPH          ; $33E3 REFRESH_CURRENT_OBJECT_GLYPH
         dw      XT_LITbyte              ; $33E5 _LITbyte
         db      $0A                  ; $33E7 inline byte
@@ -1283,7 +1317,7 @@ L33D3:
         dw      TERSE_COLON_33B1     ; $33F6 TERSE_COLON_33B1
         dw      XT_LIT                  ; $33F8 _LIT
         dw      $33AF                ; $33FA inline word
-        dw      $1E8E                ; $33FC execution token $1E8E
+        dw      XT_SET_CURRENT_OBJECT_WORD_1D; $33FC execution token
         dw      REFRESH_CURRENT_OBJECT_GLYPH          ; $33FE REFRESH_CURRENT_OBJECT_GLYPH
         dw      XT_LITbyte              ; $3400 _LITbyte
         db      $08                  ; $3402 inline byte
@@ -1327,10 +1361,10 @@ TERSE_COLON_34B1:
         dw      TERSE_COLON_2645     ; $34B2 TERSE_COLON_2645
         dw      XT_LITbyte              ; $34B4 _LITbyte
         db      $15                  ; $34B6 inline byte
-        dw      $1F4B                ; $34B7 execution token $1F4B
+        dw      XT_READ_PORT_AND_DISCARD; $34B7 execution token
         dw      XT_LIT                  ; $34B9 _LIT
         dw      $2D95                ; $34BB inline word
-        dw      TERSE_COLON_2D7C     ; $34BD TERSE_COLON_2D7C
+        dw      LOAD_PRESENTATION_30_AND_SET_FDAF     ; $34BD LOAD_PRESENTATION_30_AND_SET_FDAF
         dw      $2C64                ; $34BF execution token $2C64
         dw      XT_RETURN               ; $34C1 _RETURN
 TERSE_COLON_34C3:
@@ -1411,51 +1445,51 @@ TERSE_COLON_36C8:
         dw      XT_RETURN               ; $36D3 _RETURN
 TERSE_COLON_36D5:
         rst     $08                             ; $36D5 colon entry
-        dw      $1EA8                ; $36D6 execution token $1EA8
+        dw      XT_SET_OBJECT_MODE_2    ; $36D6 execution token
         dw      XT_LITbyte              ; $36D8 _LITbyte
         db      $0D                  ; $36DA inline byte
-        dw      $1E5C                ; $36DB execution token $1E5C
+        dw      XT_STORE_CURRENT_OBJECT_BYTE_18; $36DB execution token
         dw      XT_LIT                  ; $36DD _LIT
         dw      $FF64                ; $36DF inline word
-        dw      $1D24                ; $36E1 execution token $1D24
+        dw      XT_SET_CURRENT_OBJECT_VALUE_1; $36E1 execution token
         dw      XT_LIT                  ; $36E3 _LIT
         dw      $FF9C                ; $36E5 inline word
-        dw      $1D3C                ; $36E7 execution token $1D3C
+        dw      XT_SET_CURRENT_OBJECT_VALUE_2; $36E7 execution token
         dw      XT_LIT                  ; $36E9 _LIT
         dw      $009C                ; $36EB inline word
-        dw      $1C5F                ; $36ED execution token $1C5F
+        dw      XT_SET_CURRENT_OBJECT_AXIS_A; $36ED execution token
         dw      XT_LIT                  ; $36EF _LIT
         dw      $FF9C                ; $36F1 inline word
-        dw      $1C71                ; $36F3 execution token $1C71
+        dw      XT_SET_CURRENT_OBJECT_AXIS_B; $36F3 execution token
         dw      $2630                ; $36F5 execution token $2630
         dw      XT_LIT                  ; $36F7 _LIT
         dw      $009C                ; $36F9 inline word
         dw      XT_DUP                  ; $36FB _DUP
-        dw      $1D24                ; $36FD execution token $1D24
-        dw      $1C5F                ; $36FF execution token $1C5F
+        dw      XT_SET_CURRENT_OBJECT_VALUE_1; $36FD execution token
+        dw      XT_SET_CURRENT_OBJECT_AXIS_A; $36FF execution token
         dw      XT_LITbyte              ; $3701 _LITbyte
         db      $2D                  ; $3703 inline byte
-        dw      $1C71                ; $3704 execution token $1C71
+        dw      XT_SET_CURRENT_OBJECT_AXIS_B; $3704 execution token
         dw      $2630                ; $3706 execution token $2630
         dw      XT_LITbyte              ; $3708 _LITbyte
         db      $2E                  ; $370A inline byte
-        dw      $1D3C                ; $370B execution token $1D3C
+        dw      XT_SET_CURRENT_OBJECT_VALUE_2; $370B execution token
         dw      XT_LITbyte              ; $370D _LITbyte
         db      $2E                  ; $370F inline byte
-        dw      $1C71                ; $3710 execution token $1C71
+        dw      XT_SET_CURRENT_OBJECT_AXIS_B; $3710 execution token
         dw      XT_LIT                  ; $3712 _LIT
         dw      $FF64                ; $3714 inline word
-        dw      $1C5F                ; $3716 execution token $1C5F
+        dw      XT_SET_CURRENT_OBJECT_AXIS_A; $3716 execution token
         dw      $2630                ; $3718 execution token $2630
         dw      XT_LIT                  ; $371A _LIT
         dw      $FF63                ; $371C inline word
-        dw      $1D24                ; $371E execution token $1D24
+        dw      XT_SET_CURRENT_OBJECT_VALUE_1; $371E execution token
         dw      XT_LIT                  ; $3720 _LIT
         dw      $FF63                ; $3722 inline word
-        dw      $1C5F                ; $3724 execution token $1C5F
+        dw      XT_SET_CURRENT_OBJECT_AXIS_A; $3724 execution token
         dw      XT_LIT                  ; $3726 _LIT
         dw      $FF9C                ; $3728 inline word
-        dw      $1C71                ; $372A execution token $1C71
+        dw      XT_SET_CURRENT_OBJECT_AXIS_B; $372A execution token
         dw      $2630                ; $372C execution token $2630
         dw      TERSE_COLON_2C93     ; $372E TERSE_COLON_2C93
         dw      XT_RETURN               ; $3730 _RETURN
@@ -1554,18 +1588,18 @@ TERSE_COLON_3CDE:
         rst     $08                             ; $3CDE colon entry
         dw      XT_LIT                  ; $3CDF _LIT
         dw      $37A7                ; $3CE1 inline word
-        dw      $1CB4                ; $3CE3 execution token $1CB4
-        dw      $1E0C                ; $3CE5 execution token $1E0C
-        dw      $1ECF                ; $3CE7 execution token $1ECF
-        dw      $1E0C                ; $3CE9 execution token $1E0C
-        dw      $1EF6                ; $3CEB execution token $1EF6
+        dw      XT_APPLY_OBJECT_DESCRIPTOR; $3CE3 execution token
+        dw      XT_DRAW_CURRENT_OBJECT  ; $3CE5 execution token
+        dw      XT_SET_OBJECT_MODE_1    ; $3CE7 execution token
+        dw      XT_DRAW_CURRENT_OBJECT  ; $3CE9 execution token
+        dw      XT_CLEAR_CURRENT_OBJECT_FLAGS_6_7; $3CEB execution token
         dw      XT_RETURN               ; $3CED _RETURN
 TERSE_COLON_3CEF:
         rst     $08                             ; $3CEF colon entry
-        dw      $1F4B                ; $3CF0 execution token $1F4B
+        dw      XT_READ_PORT_AND_DISCARD; $3CF0 execution token
         dw      XT_LITbyte              ; $3CF2 _LITbyte
         db      $0B                  ; $3CF4 inline byte
-        dw      $1BDF                ; $3CF5 execution token $1BDF
+        dw      XT_SET_TASK_VECTOR_0D   ; $3CF5 execution token
         dw      XT_RETURN               ; $3CF7 _RETURN
 TERSE_COLON_3CF9:
         rst     $08                             ; $3CF9 colon entry
@@ -1676,7 +1710,7 @@ SOUND_UPDATE_STATE_F6E2_BRANCH_2:
         dw      $3D1C                         ; $3DAB execution token
         dw      XT_LITbyte                    ; $3DAD execution token
         db      $04                           ; $3DAF inline byte
-        dw      NATIVE_2BA8                   ; $3DB0 execution token
+        dw      SOUND_SET_CHANNEL_WORD_10                   ; $3DB0 execution token
         dw      XT_LIT                        ; $3DB2 execution token
         dw      $F6E5                         ; $3DB4 inline word / branch target
         dw      XT_DUP                        ; $3DB6 execution token
@@ -1726,7 +1760,7 @@ SOUND_UPDATE_STATE_F6E0:
         db      $00                           ; $3E01 inline byte
         dw      SOUND_WRITE_REGISTER_PAIR_02_03 ; $3E02 execution token
         dw      XT_1                          ; $3E04 execution token
-        dw      NATIVE_2BA8                   ; $3E06 execution token
+        dw      SOUND_SET_CHANNEL_WORD_10                   ; $3E06 execution token
         dw      XT_LIT                        ; $3E08 execution token
         dw      $F6E0                         ; $3E0A inline word / branch target
         dw      XT_at                         ; $3E0C execution token
@@ -1756,7 +1790,7 @@ SOUND_UPDATE_STATE_F6E0_BRANCH_2:
         dw      $3D53                         ; $3E37 execution token
         dw      XT_LITbyte                    ; $3E39 execution token
         db      $04                           ; $3E3B inline byte
-        dw      NATIVE_2BA8                   ; $3E3C execution token
+        dw      SOUND_SET_CHANNEL_WORD_10                   ; $3E3C execution token
         dw      XT_LIT                        ; $3E3E execution token
         dw      $F6E4                         ; $3E40 inline word / branch target
         dw      XT_DUP                        ; $3E42 execution token
@@ -1796,7 +1830,7 @@ TERSE_COLON_3E73:
         dw      $00FF                ; $3E81 inline word
         dw      XT_LIT                  ; $3E83 _LIT
         dw      $FFF9                ; $3E85 inline word
-        dw      NATIVE_2BBB          ; $3E87 NATIVE_2BBB
+        dw      SOUND_LOAD_SIX_STATE_BYTES          ; $3E87 SOUND_LOAD_SIX_STATE_BYTES
         dw      XT_RETURN               ; $3E89 _RETURN
         db      $CF,$12,$01,$4A,$F2,$2A,$09,$01,$FE,$00,$01,$2B,$09,$01,$88,$00 ; $3E8B
         db      $35,$2B,$09,$01,$87,$00,$09,$01,$88,$00,$09,$01,$89,$00,$71,$2B ; $3E9B
@@ -1820,7 +1854,7 @@ TERSE_COLON_3F20:
         dw      $00FF                ; $3F2E inline word
         dw      XT_LIT                  ; $3F30 _LIT
         dw      $FFEB                ; $3F32 inline word
-        dw      NATIVE_2BBB          ; $3F34 NATIVE_2BBB
+        dw      SOUND_LOAD_SIX_STATE_BYTES          ; $3F34 SOUND_LOAD_SIX_STATE_BYTES
         dw      XT_RETURN               ; $3F36 _RETURN
         db      $CF,$12,$01,$00,$12,$01,$0F,$2E,$2B,$12,$01,$30,$F2,$2A,$09,$01 ; $3F38
         db      $80,$00,$09,$01,$80,$00,$09,$01,$80,$00,$71,$2B,$FD,$00,$CF,$09 ; $3F48
@@ -1839,7 +1873,7 @@ TERSE_COLON_3F78:
         dw      XT_RETURN               ; $3F87 _RETURN
         db      $CF,$12,$01,$30,$F2,$2A,$09,$01,$80,$00,$12,$01,$60,$12,$01,$40 ; $3F89
         db      $71,$2B,$12,$01,$0F,$09,$01,$FF,$00,$2E,$2B,$FD,$00             ; $3F99
-TERSE_COLON_3FA6:
+SOUND_PAIR_17_DD:
         rst     $08                             ; $3FA6 colon entry
         dw      XT_LITbyte              ; $3FA7 _LITbyte
         db      $17                  ; $3FA9 inline byte
@@ -1847,7 +1881,7 @@ TERSE_COLON_3FA6:
         dw      $00DD                ; $3FAC inline word
         dw      SOUND_WRITE_REGISTER_PAIR_02_03     ; $3FAE SOUND_WRITE_REGISTER_PAIR_02_03
         dw      XT_RETURN               ; $3FB0 _RETURN
-TERSE_COLON_3FB2:
+SOUND_PAIR_0F_0F:
         rst     $08                             ; $3FB2 colon entry
         dw      XT_LITbyte              ; $3FB3 _LITbyte
         db      $0F                  ; $3FB5 inline byte
@@ -1862,7 +1896,7 @@ TERSE_COLON_3FBC:
         dw      $00F0                ; $3FC2 inline word
         dw      SOUND_WRITE_REGISTER_PAIR_02_03     ; $3FC4 SOUND_WRITE_REGISTER_PAIR_02_03
         dw      XT_RETURN               ; $3FC6 _RETURN
-TERSE_COLON_3FC8:
+SOUND_PAIR_0F_F0:
         rst     $08                             ; $3FC8 colon entry
         dw      XT_LITbyte              ; $3FC9 _LITbyte
         db      $0F                  ; $3FCB inline byte
@@ -1878,7 +1912,7 @@ TERSE_COLON_3FD4:
         db      $0F                  ; $3FDA inline byte
         dw      SOUND_WRITE_REGISTER_PAIR_02_03     ; $3FDB SOUND_WRITE_REGISTER_PAIR_02_03
         dw      XT_RETURN               ; $3FDD _RETURN
-TERSE_COLON_3FDF:
+SOUND_PAIR_0F_00:
         rst     $08                             ; $3FDF colon entry
         dw      XT_LITbyte              ; $3FE0 _LITbyte
         db      $0F                  ; $3FE2 inline byte
@@ -1886,7 +1920,7 @@ TERSE_COLON_3FDF:
         db      $00                  ; $3FE5 inline byte
         dw      SOUND_WRITE_REGISTER_PAIR_02_03     ; $3FE6 SOUND_WRITE_REGISTER_PAIR_02_03
         dw      XT_RETURN               ; $3FE8 _RETURN
-TERSE_COLON_3FEA:
+SOUND_PAIR_00_00:
         rst     $08                             ; $3FEA colon entry
         dw      XT_LITbyte              ; $3FEB _LITbyte
         db      $00                  ; $3FED inline byte

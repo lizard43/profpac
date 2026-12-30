@@ -491,7 +491,7 @@ ROUND_TERSE_BD98:
         dw     XT_LITbyte                   ; $BDA0 execution token
         db     $15                          ; $BDA2 inline byte
         dw     XT_0                         ; $BDA3 execution token
-        dw     $2D08                        ; $BDA5 execution token
+        dw     XT_SCREEN_INTERCEPT_DRAW_NATIVE_2D08; $BDA5 execution token
         dw     XT_RETURN                    ; $BDA7 execution token
 ; Reachable question-round TERSE word; decoded from original ROM bytes.
 ROUND_TERSE_BDA9:
@@ -516,8 +516,8 @@ ROUND_TERSE_BDA9:
         dw     XT_APPLY_OBJECT_DESCRIPTOR   ; $BDCB execution token
         dw     XT_LIT                       ; $BDCD execution token
         dw     $F6E7                        ; $BDCF inline word
-        dw     $1C1D                        ; $BDD1 execution token
-        dw     $19E9                        ; $BDD3 execution token
+        dw     XT_SET_OBJ_WORD_13_AND_FLAG1 ; $BDD1 execution token
+        dw     XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5; $BDD3 execution token
 ROUND_TERSE_BDA9_BR1:
         dw     XT_LIT                       ; $BDD5 execution token
         dw     $F705                        ; $BDD7 inline word
@@ -562,8 +562,8 @@ ROUND_TERSE_BDA9_BR6:
         dw     XT_APPLY_OBJECT_DESCRIPTOR   ; $BE1B execution token
         dw     XT_LIT                       ; $BE1D execution token
         dw     $F6E7                        ; $BE1F inline word
-        dw     $1C1D                        ; $BE21 execution token
-        dw     $19E9                        ; $BE23 execution token
+        dw     XT_SET_OBJ_WORD_13_AND_FLAG1 ; $BE21 execution token
+        dw     XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5; $BE23 execution token
 ROUND_TERSE_BDA9_BR7:
         dw     XT_CLEAR_TASK_ACTIVE_BIT     ; $BE25 execution token
         dw     XT_RETURN                    ; $BE27 execution token
@@ -589,13 +589,13 @@ ROUND_TERSE_BE47:
         dw     XT_SET_CURRENT_OBJECT_VALUE_PAIR ; $BE5F execution token
         dw     XT_LIT                       ; $BE61 execution token
         dw     $BE29                        ; $BE63 inline word
-        dw     $2D00                        ; $BE65 execution token
+        dw     XT_SET_OBJ_WORD_1D_INIT_DRAW ; $BE65 execution token
         dw     XT_LITbyte                   ; $BE67 execution token
         db     $09                          ; $BE69 inline byte
         dw     XT_LITbyte                   ; $BE6A execution token
         db     $40                          ; $BE6C inline byte
         dw     XT_OR                        ; $BE6D execution token
-        dw     $1E5C                        ; $BE6F execution token
+        dw     XT_STORE_CURRENT_OBJECT_BYTE_18; $BE6F execution token
         dw     XT_LIT                       ; $BE71 execution token
         dw     $FFF3                        ; $BE73 inline word
         dw     XT_LIT                       ; $BE75 execution token
@@ -603,13 +603,13 @@ ROUND_TERSE_BE47:
         dw     XT_SET_CURRENT_OBJECT_VALUE_PAIR ; $BE79 execution token
         dw     XT_LIT                       ; $BE7B execution token
         dw     $BE33                        ; $BE7D inline word
-        dw     $2D00                        ; $BE7F execution token
+        dw     XT_SET_OBJ_WORD_1D_INIT_DRAW ; $BE7F execution token
         dw     XT_LITbyte                   ; $BE81 execution token
         db     $0D                          ; $BE83 inline byte
         dw     XT_LITbyte                   ; $BE84 execution token
         db     $40                          ; $BE86 inline byte
         dw     XT_OR                        ; $BE87 execution token
-        dw     $1E5C                        ; $BE89 execution token
+        dw     XT_STORE_CURRENT_OBJECT_BYTE_18; $BE89 execution token
         dw     XT_LIT                       ; $BE8B execution token
         dw     $FF9E                        ; $BE8D inline word
         dw     XT_LIT                       ; $BE8F execution token
@@ -617,11 +617,11 @@ ROUND_TERSE_BE47:
         dw     XT_SET_CURRENT_OBJECT_VALUE_PAIR ; $BE93 execution token
         dw     XT_LIT                       ; $BE95 execution token
         dw     $BE36                        ; $BE97 inline word
-        dw     $2D00                        ; $BE99 execution token
+        dw     XT_SET_OBJ_WORD_1D_INIT_DRAW ; $BE99 execution token
         dw     XT_LIT                       ; $BE9B execution token
         dw     $F5F0                        ; $BE9D inline word
-        dw     $1C1D                        ; $BE9F execution token
-        dw     $1A2C                        ; $BEA1 execution token
+        dw     XT_SET_OBJ_WORD_13_AND_FLAG1 ; $BE9F execution token
+        dw     XT_INSTALL_OBJECT_UPDATE_SET_FLAG5; $BEA1 execution token
         dw     $2D40                        ; $BEA3 execution token
         dw     XT_WAIT_FOR_CHILD_ACTIONS    ; $BEA5 execution token
         dw     XT_CLEAR_TASK_ACTIVE_BIT     ; $BEA7 execution token
@@ -640,8 +640,8 @@ ROUND_TERSE_BEDE:
         dw     XT_LIT                       ; $BEE1 execution token
         dw     $00E1                        ; $BEE3 inline word
         dw     XT_SET_TASK_VECTOR_0D        ; $BEE5 execution token
-        dw     $1A2C                        ; $BEE7 execution token
-        dw     $1F21                        ; $BEE9 execution token
+        dw     XT_INSTALL_OBJECT_UPDATE_SET_FLAG5; $BEE7 execution token
+        dw     XT_SET_OBJ_DELAY_FROM_FEA0   ; $BEE9 execution token
         dw     XT_LITbyte                   ; $BEEB execution token
         db     $0F                          ; $BEED inline byte
         dw     XT_LIT                       ; $BEEE execution token
@@ -663,7 +663,7 @@ ROUND_TERSE_BEDE_BR1:
         dw     XT_LITbyte                   ; $BF0B execution token
         db     $10                          ; $BF0D inline byte
         dw     XT_SET_TASK_VECTOR_0D        ; $BF0E execution token
-        dw     $1A2C                        ; $BF10 execution token
+        dw     XT_INSTALL_OBJECT_UPDATE_SET_FLAG5; $BF10 execution token
         dw     XT_LIT                       ; $BF12 execution token
         dw     $F6EA                        ; $BF14 inline word
         dw     XT_DUP                       ; $BF16 execution token
@@ -701,14 +701,14 @@ ROUND_TERSE_BF5C:
         dw     $1D6B                        ; $BF78 execution token
         dw     XT_LIT                       ; $BF7A execution token
         dw     $FFBC                        ; $BF7C inline word
-        dw     $1D5B                        ; $BF7E execution token
+        dw     XT_STORE_CONVERTED_OBJ_WORD_23; $BF7E execution token
         dw     XT_LIT                       ; $BF80 execution token
         dw     $FFE2                        ; $BF82 inline word
-        dw     $1C71                        ; $BF84 execution token
+        dw     XT_SET_CURRENT_OBJECT_AXIS_B ; $BF84 execution token
         dw     XT_0                         ; $BF86 execution token
         dw     $1C51                        ; $BF88 execution token
-        dw     $19E9                        ; $BF8A execution token
-        dw     $1DE0                        ; $BF8C execution token
+        dw     XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5; $BF8A execution token
+        dw     XT_CLEAR_OBJ_WORDS_23_25_27_29; $BF8C execution token
         dw     XT_WAIT_FOR_CHILD_ACTIONS    ; $BF8E execution token
         dw     XT_CLEAR_TASK_ACTIVE_BIT     ; $BF90 execution token
         dw     XT_RETURN                    ; $BF92 execution token
@@ -727,13 +727,13 @@ ROUND_TERSE_BF94:
         dw     XT_APPLY_OBJECT_DESCRIPTOR   ; $BFA6 execution token
         dw     XT_LIT                       ; $BFA8 execution token
         dw     $00BE                        ; $BFAA inline word
-        dw     $1D5B                        ; $BFAC execution token
+        dw     XT_STORE_CONVERTED_OBJ_WORD_23; $BFAC execution token
         dw     XT_LIT                       ; $BFAE execution token
         dw     $0090                        ; $BFB0 inline word
-        dw     $1C5F                        ; $BFB2 execution token
+        dw     XT_SET_CURRENT_OBJECT_AXIS_A ; $BFB2 execution token
         dw     XT_0                         ; $BFB4 execution token
-        dw     $1C43                        ; $BFB6 execution token
-        dw     $19E9                        ; $BFB8 execution token
+        dw     XT_SET_OBJECT_FLAGS_0F_10_BIT3; $BFB6 execution token
+        dw     XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5; $BFB8 execution token
         dw     XT_RENDER_CURRENT_OBJECT     ; $BFBA execution token
         dw     XT_WAIT_FOR_CHILD_ACTIONS    ; $BFBC execution token
         dw     XT_CLEAR_TASK_ACTIVE_BIT     ; $BFBE execution token

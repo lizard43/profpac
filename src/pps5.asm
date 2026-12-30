@@ -600,7 +600,7 @@ TERSE_COLON_4413:
         dw      $FEA1                ; $4418 inline word
         dw      XT_bang                 ; $441A _bang
         dw      XT_RETURN               ; $441C _RETURN
-TERSE_COLON_441E:
+DIAG_ADVANCE_TEXT_ROW:
         rst     $08                             ; $441E colon entry
         dw      XT_LIT                  ; $441F _LIT
         dw      $0340                ; $4421 inline word
@@ -617,7 +617,7 @@ TERSE_COLON_442B:
 TERSE_COLON_4434:
         rst     $08                             ; $4434 colon entry
         dw      TERSE_COLON_442B     ; $4435 TERSE_COLON_442B
-        dw      TERSE_COLON_441E     ; $4437 TERSE_COLON_441E
+        dw      DIAG_ADVANCE_TEXT_ROW     ; $4437 DIAG_ADVANCE_TEXT_ROW
         dw      XT_RETURN               ; $4439 _RETURN
 TERSE_COLON_443B:
         rst     $08                             ; $443B colon entry
@@ -637,7 +637,7 @@ TERSE_COLON_444C:
         dw      L445D                ; $4453 branch target
         dw      XT_0                    ; $4455 _0
         dw      XT_DO                   ; $4457 _DO
-        dw      TERSE_COLON_441E     ; $4459 TERSE_COLON_441E
+        dw      DIAG_ADVANCE_TEXT_ROW     ; $4459 DIAG_ADVANCE_TEXT_ROW
         dw      XT_LOOP                 ; $445B _LOOP
 L445D:
         dw      XT_RETURN               ; $445D _RETURN
@@ -724,7 +724,7 @@ TERSE_COLON_44D7:
         dw      TERSE_COLON_447F     ; $44E4 TERSE_COLON_447F
         dw      XT_LOOP                 ; $44E6 _LOOP
         dw      XT_RETURN               ; $44E8 _RETURN
-TERSE_COLON_44EA:
+DIAG_DRAW_COUNTED_TEXT:
         rst     $08                             ; $44EA colon entry
         dw      XT_Bat_inc7             ; $44EB _Bat_inc7
         dw      TERSE_COLON_44D7     ; $44ED TERSE_COLON_44D7
@@ -741,7 +741,7 @@ TERSE_COLON_44FA:
         db      $07                  ; $44FD inline byte
         dw      TERSE_COLON_44F1     ; $44FE TERSE_COLON_44F1
         dw      XT_RETURN               ; $4500 _RETURN
-TERSE_COLON_4502:
+DIAG_SET_FEA8_MASK_08:
         rst     $08                             ; $4502 colon entry
         dw      XT_LITbyte              ; $4503 _LITbyte
         db      $08                  ; $4505 inline byte
@@ -990,19 +990,19 @@ WRITE_THREE_SCREEN_CONTROL_REGS:
         or l                            ; $4678
         out (PORT_SCREEN_CONTROL_0),a   ; $4679
         jp (iy)                         ; $467B
-TERSE_COLON_467D:
+DIAG_TEXT_POSITION_0B40:
         rst     $08                             ; $467D colon entry
         dw      XT_LIT                  ; $467E _LIT
         dw      $0B40                ; $4680 inline word
         dw      TERSE_COLON_4413     ; $4682 TERSE_COLON_4413
         dw      XT_RETURN               ; $4684 _RETURN
-TERSE_COLON_4686:
+DIAG_TEXT_POSITION_13B0:
         rst     $08                             ; $4686 colon entry
         dw      XT_LIT                  ; $4687 _LIT
         dw      $13B0                ; $4689 inline word
         dw      TERSE_COLON_4413     ; $468B TERSE_COLON_4413
         dw      XT_RETURN               ; $468D _RETURN
-TERSE_COLON_468F:
+DIAG_TEXT_POSITION_3640:
         rst     $08                             ; $468F colon entry
         dw      XT_LIT                  ; $4690 _LIT
         dw      $3640                ; $4692 inline word
@@ -1016,8 +1016,8 @@ TERSE_COLON_4698:
         dw      XT_RETURN               ; $469F _RETURN
 TERSE_COLON_46A1:
         rst     $08                             ; $46A1 colon entry
-        dw      TERSE_COLON_441E     ; $46A2 TERSE_COLON_441E
-        dw      TERSE_COLON_467D     ; $46A4 TERSE_COLON_467D
+        dw      DIAG_ADVANCE_TEXT_ROW     ; $46A2 DIAG_ADVANCE_TEXT_ROW
+        dw      DIAG_TEXT_POSITION_0B40     ; $46A4 DIAG_TEXT_POSITION_0B40
         dw      XT_RETURN               ; $46A6 _RETURN
 TERSE_COLON_46A8:
         rst     $08                             ; $46A8 colon entry
@@ -1027,7 +1027,7 @@ TERSE_COLON_46A8:
         dw      XT_LIT                  ; $46AF _LIT
         dw      $FEA1                ; $46B1 inline word
         dw      XT_at                   ; $46B3 _at
-        dw      TERSE_COLON_4686     ; $46B5 TERSE_COLON_4686
+        dw      DIAG_TEXT_POSITION_13B0     ; $46B5 DIAG_TEXT_POSITION_13B0
         dw      XT_LIT                  ; $46B7 _LIT
         dw      $2F00                ; $46B9 inline word
         dw      XT_LIT                  ; $46BB _LIT
@@ -1035,7 +1035,7 @@ TERSE_COLON_46A8:
         dw      XT_bang                 ; $46BF _bang
         dw      XT_Aquote               ; $46C1 _Aquote
         db      $06,$6C,$65,$76,$65,$6C,$20                                     ; $46C3 counted string
-        dw      TERSE_COLON_44EA     ; $46CA TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $46CA DIAG_DRAW_COUNTED_TEXT
         dw      XT_LIT                  ; $46CC _LIT
         dw      $FEAA                ; $46CE inline word
         dw      XT_Bat                  ; $46D0 _Bat
@@ -1147,11 +1147,11 @@ TERSE_COLON_4779:
         dw      XT_RETURN               ; $4780 _RETURN
 TERSE_COLON_4782:
         rst     $08                             ; $4782 colon entry
-        dw      TERSE_COLON_467D     ; $4783 TERSE_COLON_467D
-        dw      TERSE_COLON_4502     ; $4785 TERSE_COLON_4502
+        dw      DIAG_TEXT_POSITION_0B40     ; $4783 DIAG_TEXT_POSITION_0B40
+        dw      DIAG_SET_FEA8_MASK_08     ; $4785 DIAG_SET_FEA8_MASK_08
         dw      XT_Aquote               ; $4787 _Aquote
         db      $02,$60,$7C                                                     ; $4789 counted string
-        dw      TERSE_COLON_44EA     ; $478C TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $478C DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_452A     ; $478E TERSE_COLON_452A
         dw      XT_RETURN               ; $4790 _RETURN
 TERSE_COLON_4792:
@@ -1195,7 +1195,7 @@ TERSE_COLON_47C5:
         dw      $E1D4                ; $47CD inline word
         dw      ALIAS_SBbang         ; $47CF ALIAS_SBbang
         dw      XT_RETURN               ; $47D1 _RETURN
-TERSE_COLON_47D3:
+DIAG_INCREMENT_FEAA:
         rst     $08                             ; $47D3 colon entry
         dw      XT_LIT                  ; $47D4 _LIT
         dw      $FEAA                ; $47D6 inline word
@@ -1232,13 +1232,13 @@ TERSE_COLON_4808:
         rst     $08                             ; $4808 colon entry
         dw      XT_Aquote               ; $4809 _Aquote
         db      $03,$20,$20,$20                                                 ; $480B counted string
-        dw      TERSE_COLON_44EA     ; $480F TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $480F DIAG_DRAW_COUNTED_TEXT
         dw      XT_RETURN               ; $4811 _RETURN
-TERSE_COLON_4813:
+DIAG_CLEAR_FIELD_AND_ADVANCE:
         rst     $08                             ; $4813 colon entry
         dw      XT_DROP                 ; $4814 _DROP
         dw      TERSE_COLON_4792     ; $4816 TERSE_COLON_4792
-        dw      TERSE_COLON_467D     ; $4818 TERSE_COLON_467D
+        dw      DIAG_TEXT_POSITION_0B40     ; $4818 DIAG_TEXT_POSITION_0B40
         dw      TERSE_COLON_4808     ; $481A TERSE_COLON_4808
         dw      XT_LIT                  ; $481C _LIT
         dw      $FEAC                ; $481E inline word
@@ -1251,7 +1251,7 @@ TERSE_COLON_4828:
         dw      TERSE_COLON_44FA     ; $4829 TERSE_COLON_44FA
         dw      SELFTEST_HARDWARE_RESET ; $482B SELFTEST_HARDWARE_RESET
         dw      TERSE_COLON_446A     ; $482D TERSE_COLON_446A
-        dw      TERSE_COLON_4686     ; $482F TERSE_COLON_4686
+        dw      DIAG_TEXT_POSITION_13B0     ; $482F DIAG_TEXT_POSITION_13B0
         dw      XT_LIT                  ; $4831 _LIT
         dw      $1000                ; $4833 inline word
         dw      XT_LIT                  ; $4835 _LIT
@@ -1259,7 +1259,7 @@ TERSE_COLON_4828:
         dw      XT_bang                 ; $4839 _bang
         dw      XT_Aquote               ; $483B _Aquote
         db      $15,$63,$6F,$6D,$70,$6C,$65,$74,$65,$64,$20,$70,$61,$73,$73,$20,$20,$20,$20,$20,$20,$20 ; $483D counted string
-        dw      TERSE_COLON_44EA     ; $4853 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $4853 DIAG_DRAW_COUNTED_TEXT
         dw      XT_LIT                  ; $4855 _LIT
         dw      $FEA1                ; $4857 inline word
         dw      XT_at                   ; $4859 _at
@@ -1269,12 +1269,12 @@ TERSE_COLON_4828:
         dw      TERSE_COLON_4522     ; $4861 TERSE_COLON_4522
         dw      TERSE_COLON_4596     ; $4863 TERSE_COLON_4596
         dw      TERSE_COLON_44FA     ; $4865 TERSE_COLON_44FA
-        dw      TERSE_COLON_4686     ; $4867 TERSE_COLON_4686
-        dw      TERSE_COLON_441E     ; $4869 TERSE_COLON_441E
-        dw      TERSE_COLON_441E     ; $486B TERSE_COLON_441E
+        dw      DIAG_TEXT_POSITION_13B0     ; $4867 DIAG_TEXT_POSITION_13B0
+        dw      DIAG_ADVANCE_TEXT_ROW     ; $4869 DIAG_ADVANCE_TEXT_ROW
+        dw      DIAG_ADVANCE_TEXT_ROW     ; $486B DIAG_ADVANCE_TEXT_ROW
         dw      XT_Aquote               ; $486D _Aquote
         db      $07,$23,$65,$72,$72,$6F,$72,$73                                 ; $486F counted string
-        dw      TERSE_COLON_44EA     ; $4877 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $4877 DIAG_DRAW_COUNTED_TEXT
         dw      XT_DUP                  ; $4879 _DUP
         dw      TERSE_COLON_4413     ; $487B TERSE_COLON_4413
         dw      TERSE_COLON_4522     ; $487D TERSE_COLON_4522
@@ -1283,12 +1283,12 @@ TERSE_COLON_4828:
         dw      XT_at                   ; $4883 _at
         dw      TERSE_COLON_4596     ; $4885 TERSE_COLON_4596
         dw      TERSE_COLON_44FA     ; $4887 TERSE_COLON_44FA
-        dw      TERSE_COLON_4686     ; $4889 TERSE_COLON_4686
-        dw      TERSE_COLON_441E     ; $488B TERSE_COLON_441E
-        dw      TERSE_COLON_441E     ; $488D TERSE_COLON_441E
+        dw      DIAG_TEXT_POSITION_13B0     ; $4889 DIAG_TEXT_POSITION_13B0
+        dw      DIAG_ADVANCE_TEXT_ROW     ; $488B DIAG_ADVANCE_TEXT_ROW
+        dw      DIAG_ADVANCE_TEXT_ROW     ; $488D DIAG_ADVANCE_TEXT_ROW
         dw      XT_Aquote               ; $488F _Aquote
         db      $09,$23,$72,$65,$73,$74,$61,$72,$74,$73                         ; $4891 counted string
-        dw      TERSE_COLON_44EA     ; $489B TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $489B DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4413     ; $489D TERSE_COLON_4413
         dw      TERSE_COLON_4522     ; $489F TERSE_COLON_4522
         dw      XT_LIT                  ; $48A1 _LIT
@@ -1455,7 +1455,7 @@ CHECKSUM_SELECTED_QUESTION_BANK:
         ld d,(hl)                       ; $49A7
         pop hl                          ; $49A8
         push bc                         ; $49A9
-        jp $00a2                        ; $49AA
+        jp FIXED_SELECT_8K_CHECKSUM_LENGTH                        ; $49AA
 CHECKSUM_SELECTED_PROGRAM_BANK:
         in a,(PORT_INPUT_PRIMARY)       ; $49AD
         pop hl                          ; $49AF
@@ -1689,7 +1689,7 @@ TERSE_COLON_4B19:
         dw      TERSE_COLON_4A45     ; $4B2E TERSE_COLON_4A45
         dw      XT_LIT                  ; $4B30 _LIT
         dw      $401C                ; $4B32 inline word
-        dw      TERSE_COLON_44EA     ; $4B34 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $4B34 DIAG_DRAW_COUNTED_TEXT
         dw      XT_LIT                  ; $4B36 _LIT
         dw      $FEA1                ; $4B38 inline word
         dw      XT_at                   ; $4B3A _at
@@ -1923,7 +1923,7 @@ TERSE_COLON_4CA2:
         dw      XT_RETURN               ; $4CBA _RETURN
 TERSE_COLON_4CBC:
         rst     $08                             ; $4CBC colon entry
-        dw      TERSE_COLON_47D3     ; $4CBD TERSE_COLON_47D3
+        dw      DIAG_INCREMENT_FEAA     ; $4CBD DIAG_INCREMENT_FEAA
         dw      TERSE_COLON_46A8     ; $4CBF TERSE_COLON_46A8
         dw      XT_LITbyte              ; $4CC1 _LITbyte
         db      $0F                  ; $4CC3 inline byte
@@ -2045,7 +2045,7 @@ TERSE_COLON_4D7F:
         dw      TERSE_COLON_4408     ; $4D88 TERSE_COLON_4408
         dw      XT_0                    ; $4D8A _0
         dw      SET_SCREEN_INTERCEPT_WORD          ; $4D8C SET_SCREEN_INTERCEPT_WORD
-        dw      TERSE_COLON_4502     ; $4D8E TERSE_COLON_4502
+        dw      DIAG_SET_FEA8_MASK_08     ; $4D8E DIAG_SET_FEA8_MASK_08
         dw      XT_RETURN               ; $4D90 _RETURN
 TERSE_COLON_4D92:
         rst     $08                             ; $4D92 colon entry
@@ -2068,7 +2068,7 @@ TERSE_COLON_4DAB:
         rst     $08                             ; $4DAB colon entry
         dw      XT_Aquote               ; $4DAC _Aquote
         db      $06,$70,$69,$78,$65,$6C,$20                                     ; $4DAE counted string
-        dw      TERSE_COLON_44EA     ; $4DB5 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $4DB5 DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4553     ; $4DB7 TERSE_COLON_4553
         dw      XT_LIT                  ; $4DB9 _LIT
         dw      $0080                ; $4DBB inline word
@@ -2110,14 +2110,14 @@ TERSE_COLON_4DED:
         dw      TERSE_COLON_4D7F     ; $4DF5 TERSE_COLON_4D7F
         dw      XT_Aquote               ; $4DF7 _Aquote
         db      $05,$67,$6F,$6F,$64,$20                                         ; $4DF9 counted string
-        dw      TERSE_COLON_44EA     ; $4DFF TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $4DFF DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4DCC     ; $4E01 TERSE_COLON_4DCC
         dw      XT_LITbyte              ; $4E03 _LITbyte
         db      $04                  ; $4E05 inline byte
         dw      TERSE_COLON_4D7F     ; $4E06 TERSE_COLON_4D7F
         dw      XT_Aquote               ; $4E08 _Aquote
         db      $04,$62,$61,$64,$20                                             ; $4E0A counted string
-        dw      TERSE_COLON_44EA     ; $4E0F TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $4E0F DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4434     ; $4E11 TERSE_COLON_4434
         dw      XT_RETURN               ; $4E13 _RETURN
 TERSE_COLON_4E15:
@@ -2128,7 +2128,7 @@ TERSE_COLON_4E15:
         dw      XT_RETURN               ; $4E1C _RETURN
 TERSE_COLON_4E1E:
         rst     $08                             ; $4E1E colon entry
-        dw      TERSE_COLON_4502     ; $4E1F TERSE_COLON_4502
+        dw      DIAG_SET_FEA8_MASK_08     ; $4E1F DIAG_SET_FEA8_MASK_08
         dw      TERSE_COLON_4DCC     ; $4E21 TERSE_COLON_4DCC
         dw      XT_DUP                  ; $4E23 _DUP
         dw      TERSE_COLON_4DAB     ; $4E25 TERSE_COLON_4DAB
@@ -2201,10 +2201,10 @@ TERSE_COLON_4E47:
         dw      NATIVE_4CD4          ; $4E9D NATIVE_4CD4
         dw      TERSE_COLON_47DC     ; $4E9F TERSE_COLON_47DC
         dw      TERSE_COLON_44FA     ; $4EA1 TERSE_COLON_44FA
-        dw      TERSE_COLON_4686     ; $4EA3 TERSE_COLON_4686
+        dw      DIAG_TEXT_POSITION_13B0     ; $4EA3 DIAG_TEXT_POSITION_13B0
         dw      XT_Aquote               ; $4EA5 _Aquote
         db      $0B,$73,$63,$72,$65,$65,$6E,$20,$72,$61,$6D,$20                 ; $4EA7 counted string
-        dw      TERSE_COLON_44EA     ; $4EB3 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $4EB3 DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4DED     ; $4EB5 TERSE_COLON_4DED
         dw      TERSE_COLON_452A     ; $4EB7 TERSE_COLON_452A
         dw      TERSE_COLON_4DCC     ; $4EB9 TERSE_COLON_4DCC
@@ -2213,7 +2213,7 @@ TERSE_COLON_4E47:
         dw      TERSE_COLON_4986     ; $4EBE TERSE_COLON_4986
         dw      XT_Aquote               ; $4EC0 _Aquote
         db      $0A,$62,$69,$74,$20,$70,$6C,$61,$6E,$65,$73                     ; $4EC2 counted string
-        dw      TERSE_COLON_44EA     ; $4ECD TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $4ECD DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4DCC     ; $4ECF TERSE_COLON_4DCC
         dw      XT_LITbyte              ; $4ED1 _LITbyte
         db      $07                  ; $4ED3 inline byte
@@ -2297,10 +2297,10 @@ L4F4D:
         db      $00,$01,$02,$04,$08,$0F                                         ; $4F4F
 TERSE_COLON_4F55:
         rst     $08                             ; $4F55 colon entry
-        dw      TERSE_COLON_4502     ; $4F56 TERSE_COLON_4502
+        dw      DIAG_SET_FEA8_MASK_08     ; $4F56 DIAG_SET_FEA8_MASK_08
         dw      XT_Aquote               ; $4F58 _Aquote
         db      $04,$2D,$6F,$6B,$20                                             ; $4F5A counted string
-        dw      TERSE_COLON_44EA     ; $4F5F TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $4F5F DIAG_DRAW_COUNTED_TEXT
         dw      XT_RETURN               ; $4F61 _RETURN
 TERSE_COLON_4F63:
         rst     $08                             ; $4F63 colon entry
@@ -2311,7 +2311,7 @@ TERSE_COLON_4F63:
         dw      L4F7D                ; $4F6B branch target
         dw      XT_Aquote               ; $4F6D _Aquote
         db      $05,$2D,$62,$61,$64,$20                                         ; $4F6F counted string
-        dw      TERSE_COLON_44EA     ; $4F75 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $4F75 DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4744     ; $4F77 TERSE_COLON_4744
         dw      XT_BRANCH               ; $4F79 _BRANCH
         dw      L4F7F                ; $4F7B branch target
@@ -2321,12 +2321,12 @@ L4F7F:
         dw      XT_RETURN               ; $4F7F _RETURN
 TERSE_COLON_4F81:
         rst     $08                             ; $4F81 colon entry
-        dw      TERSE_COLON_441E     ; $4F82 TERSE_COLON_441E
-        dw      TERSE_COLON_4686     ; $4F84 TERSE_COLON_4686
+        dw      DIAG_ADVANCE_TEXT_ROW     ; $4F82 DIAG_ADVANCE_TEXT_ROW
+        dw      DIAG_TEXT_POSITION_13B0     ; $4F84 DIAG_TEXT_POSITION_13B0
         dw      TERSE_COLON_452A     ; $4F86 TERSE_COLON_452A
         dw      XT_Aquote               ; $4F88 _Aquote
         db      $03,$78,$20,$20                                                 ; $4F8A counted string
-        dw      TERSE_COLON_44EA     ; $4F8E TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $4F8E DIAG_DRAW_COUNTED_TEXT
         dw      XT_OVER                 ; $4F90 _OVER
         dw      TERSE_COLON_4596     ; $4F92 TERSE_COLON_4596
         dw      TERSE_COLON_4F63     ; $4F94 TERSE_COLON_4F63
@@ -2345,14 +2345,14 @@ TERSE_COLON_4F9A:
         dw      TERSE_COLON_450A     ; $4FAB TERSE_COLON_450A
         dw      XT_Aquote               ; $4FAD _Aquote
         db      $02,$6F,$6B                                                     ; $4FAF counted string
-        dw      TERSE_COLON_44EA     ; $4FB2 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $4FB2 DIAG_DRAW_COUNTED_TEXT
         dw      XT_BRANCH               ; $4FB4 _BRANCH
         dw      L4FC4                ; $4FB6 branch target
 L4FB8:
         dw      TERSE_COLON_4512     ; $4FB8 TERSE_COLON_4512
         dw      XT_Aquote               ; $4FBA _Aquote
         db      $03,$62,$61,$64                                                 ; $4FBC counted string
-        dw      TERSE_COLON_44EA     ; $4FC0 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $4FC0 DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4744     ; $4FC2 TERSE_COLON_4744
 L4FC4:
         dw      XT_RETURN               ; $4FC4 _RETURN
@@ -2368,7 +2368,7 @@ TERSE_COLON_4FC6:
         dw      XT_RETURN               ; $4FD4 _RETURN
 TERSE_COLON_4FD6:
         rst     $08                             ; $4FD6 colon entry
-        dw      TERSE_COLON_44EA     ; $4FD7 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $4FD7 DIAG_DRAW_COUNTED_TEXT
         dw      XT_LIT                  ; $4FD9 _LIT
         dw      $1900                ; $4FDB inline word
         dw      TERSE_COLON_4413     ; $4FDD TERSE_COLON_4413
@@ -2389,14 +2389,14 @@ NATIVE_4FE9:
 TERSE_COLON_4FEE:
         rst     $08                             ; $4FEE colon entry
         dw      TERSE_COLON_47DC     ; $4FEF TERSE_COLON_47DC
-        dw      TERSE_COLON_4686     ; $4FF1 TERSE_COLON_4686
+        dw      DIAG_TEXT_POSITION_13B0     ; $4FF1 DIAG_TEXT_POSITION_13B0
         dw      TERSE_COLON_44FA     ; $4FF3 TERSE_COLON_44FA
         dw      XT_LITbyte              ; $4FF5 _LITbyte
         db      $12                  ; $4FF7 inline byte
         dw      XT_Aquote               ; $4FF8 _Aquote
         db      $0C,$73,$74,$61,$74,$69,$63,$20,$72,$61,$6D,$73,$20             ; $4FFA counted string
-        dw      TERSE_COLON_44EA     ; $5007 TERSE_COLON_44EA
-        dw      TERSE_COLON_441E     ; $5009 TERSE_COLON_441E
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5007 DIAG_DRAW_COUNTED_TEXT
+        dw      DIAG_ADVANCE_TEXT_ROW     ; $5009 DIAG_ADVANCE_TEXT_ROW
         dw      XT_LIT                  ; $500B _LIT
         dw      $0700                ; $500D inline word
         dw      XT_LIT                  ; $500F _LIT
@@ -2456,7 +2456,7 @@ TERSE_COLON_5068:
         dw      L5077                ; $506B branch target
         dw      XT_Aquote               ; $506D _Aquote
         db      $01,$7E                                                         ; $506F counted string
-        dw      TERSE_COLON_44EA     ; $5071 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5071 DIAG_DRAW_COUNTED_TEXT
         dw      XT_BRANCH               ; $5073 _BRANCH
         dw      L5079                ; $5075 branch target
 L5077:
@@ -2473,7 +2473,7 @@ TERSE_COLON_507F:
         dw      TERSE_COLON_46A1     ; $5085 TERSE_COLON_46A1
         dw      XT_Aquote               ; $5087 _Aquote
         db      $02,$77,$70                                                     ; $5089 counted string
-        dw      TERSE_COLON_44EA     ; $508C TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $508C DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_5068     ; $508E TERSE_COLON_5068
         dw      XT_RETURN               ; $5090 _RETURN
 TERSE_COLON_5092:
@@ -2503,7 +2503,7 @@ TERSE_COLON_50B0:
         dw      TERSE_COLON_4413     ; $50B7 TERSE_COLON_4413
         dw      XT_Aquote               ; $50B9 _Aquote
         db      $02,$68,$69                                                     ; $50BB counted string
-        dw      TERSE_COLON_44EA     ; $50BE TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $50BE DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4F9A     ; $50C0 TERSE_COLON_4F9A
         dw      XT_RETURN               ; $50C2 _RETURN
 TERSE_COLON_50C4:
@@ -2514,7 +2514,7 @@ TERSE_COLON_50C4:
         dw      TERSE_COLON_4413     ; $50CB TERSE_COLON_4413
         dw      XT_Aquote               ; $50CD _Aquote
         db      $02,$6C,$6F                                                     ; $50CF counted string
-        dw      TERSE_COLON_44EA     ; $50D2 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $50D2 DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4F9A     ; $50D4 TERSE_COLON_4F9A
         dw      XT_RETURN               ; $50D6 _RETURN
 TERSE_COLON_50D8:
@@ -2525,42 +2525,42 @@ TERSE_COLON_50D8:
         dw      TERSE_COLON_4413     ; $50DF TERSE_COLON_4413
         dw      XT_Aquote               ; $50E1 _Aquote
         db      $04,$70,$61,$73,$74                                             ; $50E3 counted string
-        dw      TERSE_COLON_44EA     ; $50E8 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $50E8 DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4F9A     ; $50EA TERSE_COLON_4F9A
         dw      XT_RETURN               ; $50EC _RETURN
 TERSE_COLON_50EE:
         rst     $08                             ; $50EE colon entry
         dw      TERSE_COLON_47DC     ; $50EF TERSE_COLON_47DC
         dw      TERSE_COLON_44FA     ; $50F1 TERSE_COLON_44FA
-        dw      TERSE_COLON_4686     ; $50F3 TERSE_COLON_4686
+        dw      DIAG_TEXT_POSITION_13B0     ; $50F3 DIAG_TEXT_POSITION_13B0
         dw      XT_Aquote               ; $50F5 _Aquote
         db      $0E,$77,$72,$69,$74,$65,$20,$70,$72,$6F,$74,$65,$63,$74,$20     ; $50F7 counted string
-        dw      TERSE_COLON_44EA     ; $5106 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5106 DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4434     ; $5108 TERSE_COLON_4434
-        dw      TERSE_COLON_4502     ; $510A TERSE_COLON_4502
+        dw      DIAG_SET_FEA8_MASK_08     ; $510A DIAG_SET_FEA8_MASK_08
         dw      TERSE_COLON_46A1     ; $510C TERSE_COLON_46A1
         dw      XT_Aquote               ; $510E _Aquote
         db      $05,$77,$72,$6F,$74,$65                                         ; $5110 counted string
-        dw      TERSE_COLON_44EA     ; $5116 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5116 DIAG_DRAW_COUNTED_TEXT
         dw      XT_LIT                  ; $5118 _LIT
         dw      $1F40                ; $511A inline word
         dw      TERSE_COLON_4413     ; $511C TERSE_COLON_4413
         dw      XT_Aquote               ; $511E _Aquote
         db      $04,$72,$65,$61,$64                                             ; $5120 counted string
-        dw      TERSE_COLON_44EA     ; $5125 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5125 DIAG_DRAW_COUNTED_TEXT
         dw      XT_LIT                  ; $5127 _LIT
         dw      $3100                ; $5129 inline word
         dw      TERSE_COLON_4413     ; $512B TERSE_COLON_4413
         dw      XT_Aquote               ; $512D _Aquote
         db      $04,$62,$79,$74,$65                                             ; $512F counted string
-        dw      TERSE_COLON_44EA     ; $5134 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5134 DIAG_DRAW_COUNTED_TEXT
         dw      XT_LIT                  ; $5136 _LIT
         dw      $40C0                ; $5138 inline word
         dw      TERSE_COLON_4413     ; $513A TERSE_COLON_4413
         dw      XT_Aquote               ; $513C _Aquote
         db      $04,$70,$61,$73,$73                                             ; $513E counted string
-        dw      TERSE_COLON_44EA     ; $5143 TERSE_COLON_44EA
-        dw      TERSE_COLON_441E     ; $5145 TERSE_COLON_441E
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5143 DIAG_DRAW_COUNTED_TEXT
+        dw      DIAG_ADVANCE_TEXT_ROW     ; $5145 DIAG_ADVANCE_TEXT_ROW
         dw      XT_LIT                  ; $5147 _LIT
         dw      $E14E                ; $5149 inline word
         dw      ALIAS_ZERO           ; $514B ALIAS_ZERO
@@ -2731,7 +2731,7 @@ TERSE_COLON_5266:
         dw      XT_Aquote               ; $5281 _Aquote
         db      $06,$2D,$65,$6D,$70,$74,$79                                     ; $5283 counted string
         dw      TERSE_COLON_451A     ; $528A TERSE_COLON_451A
-        dw      TERSE_COLON_44EA     ; $528C TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $528C DIAG_DRAW_COUNTED_TEXT
         dw      XT_DROP                 ; $528E _DROP
         dw      XT_BRANCH               ; $5290 _BRANCH
         dw      L52B9                ; $5292 branch target
@@ -2757,7 +2757,7 @@ L5294:
         dw      TERSE_COLON_5209     ; $52B7 TERSE_COLON_5209
 L52B9:
         dw      TERSE_COLON_452A     ; $52B9 TERSE_COLON_452A
-        dw      TERSE_COLON_468F     ; $52BB TERSE_COLON_468F
+        dw      DIAG_TEXT_POSITION_3640     ; $52BB DIAG_TEXT_POSITION_3640
         dw      XT_LIT                  ; $52BD _LIT
         dw      $0240                ; $52BF inline word
         dw      XT_LIT                  ; $52C1 _LIT
@@ -2774,7 +2774,7 @@ TERSE_COLON_52D0:
         dw      XT_LIT                  ; $52D1 _LIT
         dw      $FECF                ; $52D3 inline word
         dw      XT_Bat                  ; $52D5 _Bat
-        dw      TERSE_COLON_4502     ; $52D7 TERSE_COLON_4502
+        dw      DIAG_SET_FEA8_MASK_08     ; $52D7 DIAG_SET_FEA8_MASK_08
         dw      XT_LITbyte              ; $52D9 _LITbyte
         db      $02                  ; $52DB inline byte
         dw      TERSE_COLON_4986     ; $52DC TERSE_COLON_4986
@@ -2806,7 +2806,7 @@ TERSE_COLON_52FD:
         dw      TERSE_COLON_44F1     ; $5303 TERSE_COLON_44F1
         dw      XT_Aquote               ; $5305 _Aquote
         db      $05,$64,$6F,$6E,$65,$20                                         ; $5307 counted string
-        dw      TERSE_COLON_44EA     ; $530D TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $530D DIAG_DRAW_COUNTED_TEXT
         dw      XT_RETURN               ; $530F _RETURN
 TERSE_COLON_5311:
         rst     $08                             ; $5311 colon entry
@@ -2816,11 +2816,11 @@ TERSE_COLON_5311:
         dw      TERSE_COLON_44F1     ; $5317 TERSE_COLON_44F1
         dw      XT_Aquote               ; $5319 _Aquote
         db      $11,$70,$72,$65,$73,$73,$20,$62,$20,$66,$6F,$72,$20,$6D,$6F,$72,$65,$20 ; $531B counted string
-        dw      TERSE_COLON_44EA     ; $532D TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $532D DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_450A     ; $532F TERSE_COLON_450A
         dw      XT_Aquote               ; $5331 _Aquote
         db      $0C,$2D,$20,$63,$20,$74,$6F,$20,$65,$78,$69,$74,$20             ; $5333 counted string
-        dw      TERSE_COLON_44EA     ; $5340 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5340 DIAG_DRAW_COUNTED_TEXT
 L5342:
         dw      READ_SERVICE_INPUT_BITS          ; $5342 READ_SERVICE_INPUT_BITS
         dw      XT_DUP                  ; $5344 _DUP
@@ -2853,7 +2853,7 @@ L5355:
         dw      NATIVE_51FD          ; $5375 NATIVE_51FD
         dw      XT_0BRANCH              ; $5377 _0BRANCH
         dw      L5391                ; $5379 branch target
-        dw      TERSE_COLON_4686     ; $537B TERSE_COLON_4686
+        dw      DIAG_TEXT_POSITION_13B0     ; $537B DIAG_TEXT_POSITION_13B0
         dw      XT_Aquote               ; $537D _Aquote
         db      $0D,$33,$32,$6B,$20,$72,$6F,$6D,$20,$63,$61,$72,$64,$20         ; $537F counted string
         dw      XT_BRANCH               ; $538D _BRANCH
@@ -2862,8 +2862,8 @@ L5391:
         dw      XT_Aquote               ; $5391 _Aquote
         db      $1D,$36,$34,$30,$6B,$20,$6D,$65,$6D,$6F,$72,$79,$20,$63,$61,$72,$64,$20,$2D,$31,$36,$6B,$20,$65,$70,$72,$6F,$6D,$73,$20 ; $5393 counted string
 L53B1:
-        dw      TERSE_COLON_44EA     ; $53B1 TERSE_COLON_44EA
-        dw      TERSE_COLON_441E     ; $53B3 TERSE_COLON_441E
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $53B1 DIAG_DRAW_COUNTED_TEXT
+        dw      DIAG_ADVANCE_TEXT_ROW     ; $53B3 DIAG_ADVANCE_TEXT_ROW
 L53B5:
         dw      XT_RETURN               ; $53B5 _RETURN
 TERSE_COLON_53B7:
@@ -2903,9 +2903,9 @@ L53E9:
         dw      TERSE_COLON_44F1     ; $53F2 TERSE_COLON_44F1
         dw      XT_Aquote               ; $53F4 _Aquote
         db      $0B,$2D,$6E,$6F,$74,$20,$72,$65,$61,$64,$79,$20                 ; $53F6 counted string
-        dw      TERSE_COLON_44EA     ; $5402 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5402 DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_522F     ; $5404 TERSE_COLON_522F
-        dw      TERSE_COLON_468F     ; $5406 TERSE_COLON_468F
+        dw      DIAG_TEXT_POSITION_3640     ; $5406 DIAG_TEXT_POSITION_3640
 L5408:
         dw      NATIVE_43B7          ; $5408 NATIVE_43B7
         dw      XT_RETURN               ; $540A _RETURN
@@ -2960,7 +2960,7 @@ L5456:
         dw      XT_Aquote               ; $545B _Aquote
         db      $07,$2D,$65,$6D,$70,$74,$79,$20                                 ; $545D counted string
 L5465:
-        dw      TERSE_COLON_44EA     ; $5465 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5465 DIAG_DRAW_COUNTED_TEXT
         dw      XT_RETURN               ; $5467 _RETURN
 TERSE_COLON_5469:
         rst     $08                             ; $5469 colon entry
@@ -2976,7 +2976,7 @@ TERSE_COLON_5469:
         dw      TERSE_COLON_44FA     ; $547B TERSE_COLON_44FA
         dw      XT_Aquote               ; $547D _Aquote
         db      $22,$73,$75,$70,$65,$72,$20,$67,$61,$6D,$65,$20,$6D,$65,$6D,$6F,$72,$79,$20,$63,$61,$72,$64,$20,$2D,$38,$6B,$20,$65,$70,$72,$6F,$6D,$73,$20 ; $547F counted string
-        dw      TERSE_COLON_44EA     ; $54A2 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $54A2 DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4DCC     ; $54A4 TERSE_COLON_4DCC
         dw      XT_0                    ; $54A6 _0
         dw      XT_LITbyte              ; $54A8 _LITbyte
@@ -3104,11 +3104,11 @@ TERSE_COLON_5576:
         dw      $FED0                ; $5588 inline word
         dw      XT_SBbang               ; $558A _SBbang
         dw      TERSE_COLON_446A     ; $558C TERSE_COLON_446A
-        dw      TERSE_COLON_47D3     ; $558E TERSE_COLON_47D3
+        dw      DIAG_INCREMENT_FEAA     ; $558E DIAG_INCREMENT_FEAA
         dw      TERSE_COLON_44FA     ; $5590 TERSE_COLON_44FA
         dw      XT_Aquote               ; $5592 _Aquote
         db      $1D,$36,$34,$30,$6B,$20,$6D,$65,$6D,$6F,$72,$79,$20,$63,$61,$72,$64,$20,$2D,$31,$36,$6B,$20,$65,$70,$72,$6F,$6D,$73,$20 ; $5594 counted string
-        dw      TERSE_COLON_44EA     ; $55B2 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $55B2 DIAG_DRAW_COUNTED_TEXT
         dw      XT_LIT                  ; $55B4 _LIT
         dw      $DF35                ; $55B6 inline word
         dw      XT_Bat                  ; $55B8 _Bat
@@ -3174,7 +3174,7 @@ L561A:
         dw      XT_BRANCH               ; $5628 _BRANCH
         dw      L562E                ; $562A branch target
 L562C:
-        dw      TERSE_COLON_468F     ; $562C TERSE_COLON_468F
+        dw      DIAG_TEXT_POSITION_3640     ; $562C DIAG_TEXT_POSITION_3640
 L562E:
         dw      XT_I                    ; $562E _I
         dw      XT_DUP                  ; $5630 _DUP
@@ -3212,11 +3212,11 @@ TERSE_COLON_5650:
         dw      XT_BONE                 ; $5664 _BONE
         dw      TERSE_COLON_47DC     ; $5666 TERSE_COLON_47DC
         dw      TERSE_COLON_44FA     ; $5668 TERSE_COLON_44FA
-        dw      TERSE_COLON_4686     ; $566A TERSE_COLON_4686
+        dw      DIAG_TEXT_POSITION_13B0     ; $566A DIAG_TEXT_POSITION_13B0
         dw      XT_Aquote               ; $566C _Aquote
         db      $0D,$33,$32,$6B,$20,$72,$6F,$6D,$20,$63,$61,$72,$64,$20         ; $566E counted string
-        dw      TERSE_COLON_44EA     ; $567C TERSE_COLON_44EA
-        dw      TERSE_COLON_441E     ; $567E TERSE_COLON_441E
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $567C DIAG_DRAW_COUNTED_TEXT
+        dw      DIAG_ADVANCE_TEXT_ROW     ; $567E DIAG_ADVANCE_TEXT_ROW
         dw      TERSE_COLON_4DCC     ; $5680 TERSE_COLON_4DCC
         dw      XT_0                    ; $5682 _0
         dw      XT_LITbyte              ; $5684 _LITbyte
@@ -3271,7 +3271,7 @@ TERSE_COLON_5650:
         dw      TERSE_COLON_44F1     ; $56DD TERSE_COLON_44F1
         dw      XT_Aquote               ; $56DF _Aquote
         db      $09,$38,$6B,$20,$65,$70,$72,$6F,$6D,$20                         ; $56E1 counted string
-        dw      TERSE_COLON_44EA     ; $56EB TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $56EB DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4DCC     ; $56ED TERSE_COLON_4DCC
         dw      XT_LITbyte              ; $56EF _LITbyte
         db      $09                  ; $56F1 inline byte
@@ -3357,8 +3357,8 @@ L5781:
         dw      TERSE_COLON_452A     ; $5785 TERSE_COLON_452A
         dw      XT_Aquote               ; $5787 _Aquote
         db      $0B,$2D,$6E,$6F,$74,$20,$72,$65,$61,$64,$79,$20                 ; $5789 counted string
-        dw      TERSE_COLON_44EA     ; $5795 TERSE_COLON_44EA
-        dw      TERSE_COLON_468F     ; $5797 TERSE_COLON_468F
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5795 DIAG_DRAW_COUNTED_TEXT
+        dw      DIAG_TEXT_POSITION_3640     ; $5797 DIAG_TEXT_POSITION_3640
         dw      TERSE_COLON_522F     ; $5799 TERSE_COLON_522F
 L579B:
         dw      XT_LITbyte              ; $579B _LITbyte
@@ -3402,7 +3402,7 @@ L57AE:
         dw      XT_BRANCH               ; $57E3 _BRANCH
         dw      L57E9                ; $57E5 branch target
 L57E7:
-        dw      TERSE_COLON_468F     ; $57E7 TERSE_COLON_468F
+        dw      DIAG_TEXT_POSITION_3640     ; $57E7 DIAG_TEXT_POSITION_3640
 L57E9:
         dw      XT_I                    ; $57E9 _I
         dw      XT_LIT                  ; $57EB _LIT
@@ -3616,16 +3616,16 @@ L5954:
         dw      SELFTEST_HARDWARE_RESET ; $596F SELFTEST_HARDWARE_RESET
         dw      TERSE_COLON_47DC     ; $5971 TERSE_COLON_47DC
         dw      TERSE_COLON_44FA     ; $5973 TERSE_COLON_44FA
-        dw      TERSE_COLON_4686     ; $5975 TERSE_COLON_4686
+        dw      DIAG_TEXT_POSITION_13B0     ; $5975 DIAG_TEXT_POSITION_13B0
         dw      XT_Aquote               ; $5977 _Aquote
         db      $09,$69,$6E,$74,$65,$72,$63,$65,$70,$74                         ; $5979 counted string
-        dw      TERSE_COLON_44EA     ; $5983 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5983 DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4DED     ; $5985 TERSE_COLON_4DED
         dw      TERSE_COLON_452A     ; $5987 TERSE_COLON_452A
         dw      TERSE_COLON_4DCC     ; $5989 TERSE_COLON_4DCC
         dw      XT_Aquote               ; $598B _Aquote
         db      $04,$62,$69,$74,$23                                             ; $598D counted string
-        dw      TERSE_COLON_44EA     ; $5992 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5992 DIAG_DRAW_COUNTED_TEXT
         dw      XT_LITbyte              ; $5994 _LITbyte
         db      $0B                  ; $5996 inline byte
         dw      TERSE_COLON_44F1     ; $5997 TERSE_COLON_44F1
@@ -3637,7 +3637,7 @@ L5954:
         dw      TERSE_COLON_4408     ; $59A2 TERSE_COLON_4408
         dw      XT_Aquote               ; $59A4 _Aquote
         db      $09,$70,$69,$78,$65,$6C,$2F,$70,$6C,$61                         ; $59A6 counted string
-        dw      TERSE_COLON_44EA     ; $59B0 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $59B0 DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4DCC     ; $59B2 TERSE_COLON_4DCC
         dw      XT_LITbyte              ; $59B4 _LITbyte
         db      $06                  ; $59B6 inline byte
@@ -3682,7 +3682,7 @@ L5954:
         dw      TERSE_COLON_4D92     ; $59FE TERSE_COLON_4D92
         dw      XT_LOOP                 ; $5A00 _LOOP
         dw      XT_LOOP                 ; $5A02 _LOOP
-        dw      TERSE_COLON_441E     ; $5A04 TERSE_COLON_441E
+        dw      DIAG_ADVANCE_TEXT_ROW     ; $5A04 DIAG_ADVANCE_TEXT_ROW
         dw      TERSE_COLON_4DCC     ; $5A06 TERSE_COLON_4DCC
         dw      XT_DUP                  ; $5A08 _DUP
         dw      TERSE_COLON_4D92     ; $5A0A TERSE_COLON_4D92
@@ -3691,11 +3691,11 @@ L5954:
         dw      L5A1B                ; $5A10 branch target
         dw      XT_Aquote               ; $5A12 _Aquote
         db      $04,$6E,$6F,$74,$20                                             ; $5A14 counted string
-        dw      TERSE_COLON_44EA     ; $5A19 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5A19 DIAG_DRAW_COUNTED_TEXT
 L5A1B:
         dw      XT_Aquote               ; $5A1B _Aquote
         db      $16,$61,$6C,$6C,$20,$76,$61,$6C,$75,$65,$73,$20,$63,$6C,$65,$61,$72,$20,$66,$6C,$61,$67,$73 ; $5A1D counted string
-        dw      TERSE_COLON_44EA     ; $5A34 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5A34 DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_492C     ; $5A36 TERSE_COLON_492C
         dw      XT_RETURN               ; $5A38 _RETURN
 TERSE_COLON_5A3A:
@@ -4128,10 +4128,10 @@ TERSE_COLON_5CDC:
         dw      XT_MOVE                 ; $5D19 _MOVE
         dw      TERSE_COLON_47DC     ; $5D1B TERSE_COLON_47DC
         dw      TERSE_COLON_44FA     ; $5D1D TERSE_COLON_44FA
-        dw      TERSE_COLON_4686     ; $5D1F TERSE_COLON_4686
+        dw      DIAG_TEXT_POSITION_13B0     ; $5D1F DIAG_TEXT_POSITION_13B0
         dw      XT_Aquote               ; $5D21 _Aquote
         db      $10,$77,$72,$69,$74,$65,$20,$66,$75,$6E,$63,$74,$69,$6F,$6E,$73,$20 ; $5D23 counted string
-        dw      TERSE_COLON_44EA     ; $5D34 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5D34 DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4DED     ; $5D36 TERSE_COLON_4DED
         dw      TERSE_COLON_452A     ; $5D38 TERSE_COLON_452A
         dw      TERSE_COLON_4DCC     ; $5D3A TERSE_COLON_4DCC
@@ -4140,7 +4140,7 @@ TERSE_COLON_5CDC:
         dw      TERSE_COLON_4986     ; $5D3F TERSE_COLON_4986
         dw      XT_Aquote               ; $5D41 _Aquote
         db      $09,$70,$69,$78,$65,$6C,$2F,$70,$6C,$61                         ; $5D43 counted string
-        dw      TERSE_COLON_44EA     ; $5D4D TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5D4D DIAG_DRAW_COUNTED_TEXT
         dw      TERSE_COLON_4DCC     ; $5D4F TERSE_COLON_4DCC
         dw      XT_LITbyte              ; $5D51 _LITbyte
         db      $06                  ; $5D53 inline byte
@@ -4156,7 +4156,7 @@ TERSE_COLON_5CDC:
         dw      TERSE_COLON_4553     ; $5D65 TERSE_COLON_4553
         dw      TERSE_COLON_4DC1     ; $5D67 TERSE_COLON_4DC1
         dw      XT_LOOP                 ; $5D69 _LOOP
-        dw      TERSE_COLON_4502     ; $5D6B TERSE_COLON_4502
+        dw      DIAG_SET_FEA8_MASK_08     ; $5D6B DIAG_SET_FEA8_MASK_08
         dw      TERSE_COLON_4DCC     ; $5D6D TERSE_COLON_4DCC
         dw      XT_Aquote               ; $5D6F _Aquote
         db      $05,$70,$6C,$6F,$70,$20                                         ; $5D71 counted string
@@ -4241,7 +4241,7 @@ TERSE_COLON_5DF7:
         dw      TERSE_COLON_450A     ; $5E16 TERSE_COLON_450A
         dw      XT_Aquote               ; $5E18 _Aquote
         db      $06,$74,$6F,$74,$61,$6C,$20                                     ; $5E1A counted string
-        dw      TERSE_COLON_44EA     ; $5E21 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5E21 DIAG_DRAW_COUNTED_TEXT
         dw      XT_LITbyte              ; $5E23 _LITbyte
         db      $06                  ; $5E25 inline byte
         dw      TERSE_COLON_444C     ; $5E26 TERSE_COLON_444C
@@ -4272,15 +4272,15 @@ TERSE_COLON_5E3A:
         dw      TERSE_COLON_4413     ; $5E51 TERSE_COLON_4413
         dw      XT_Aquote               ; $5E53 _Aquote
         db      $13,$73,$65,$63,$6F,$6E,$64,$73,$20,$20,$20,$20,$20,$20,$20,$67,$61,$6D,$65,$73 ; $5E55 counted string
-        dw      TERSE_COLON_44EA     ; $5E69 TERSE_COLON_44EA
-        dw      TERSE_COLON_441E     ; $5E6B TERSE_COLON_441E
-        dw      TERSE_COLON_441E     ; $5E6D TERSE_COLON_441E
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5E69 DIAG_DRAW_COUNTED_TEXT
+        dw      DIAG_ADVANCE_TEXT_ROW     ; $5E6B DIAG_ADVANCE_TEXT_ROW
+        dw      DIAG_ADVANCE_TEXT_ROW     ; $5E6D DIAG_ADVANCE_TEXT_ROW
         dw      XT_LITbyte              ; $5E6F _LITbyte
         db      $09                  ; $5E71 inline byte
         dw      XT_0                    ; $5E72 _0
         dw      XT_DO                   ; $5E74 _DO
         dw      TERSE_COLON_4522     ; $5E76 TERSE_COLON_4522
-        dw      TERSE_COLON_4686     ; $5E78 TERSE_COLON_4686
+        dw      DIAG_TEXT_POSITION_13B0     ; $5E78 DIAG_TEXT_POSITION_13B0
         dw      XT_I                    ; $5E7A _I
         dw      XT_LITbyte              ; $5E7C _LITbyte
         db      $5A                  ; $5E7E inline byte
@@ -4288,23 +4288,23 @@ TERSE_COLON_5E3A:
         dw      TERSE_COLON_4596     ; $5E81 TERSE_COLON_4596
         dw      XT_Aquote               ; $5E83 _Aquote
         db      $06,$20,$2D,$20,$20,$20,$20                                     ; $5E85 counted string
-        dw      TERSE_COLON_44EA     ; $5E8C TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5E8C DIAG_DRAW_COUNTED_TEXT
         dw      XT_I                    ; $5E8E _I
         dw      XT_1plus                ; $5E90 _1plus
         dw      XT_LITbyte              ; $5E92 _LITbyte
         db      $5A                  ; $5E94 inline byte
         dw      XT_star                 ; $5E95 _star
         dw      TERSE_COLON_4596     ; $5E97 TERSE_COLON_4596
-        dw      TERSE_COLON_468F     ; $5E99 TERSE_COLON_468F
+        dw      DIAG_TEXT_POSITION_3640     ; $5E99 DIAG_TEXT_POSITION_3640
         dw      TERSE_COLON_452A     ; $5E9B TERSE_COLON_452A
         dw      XT_I                    ; $5E9D _I
         dw      XT_ARRAY                ; $5E9F _ARRAY
         dw      $E1C0                ; $5EA1 inline word
         dw      XT_at                   ; $5EA3 _at
         dw      TERSE_COLON_4596     ; $5EA5 TERSE_COLON_4596
-        dw      TERSE_COLON_441E     ; $5EA7 TERSE_COLON_441E
+        dw      DIAG_ADVANCE_TEXT_ROW     ; $5EA7 DIAG_ADVANCE_TEXT_ROW
         dw      XT_LOOP                 ; $5EA9 _LOOP
-        dw      TERSE_COLON_4686     ; $5EAB TERSE_COLON_4686
+        dw      DIAG_TEXT_POSITION_13B0     ; $5EAB DIAG_TEXT_POSITION_13B0
         dw      XT_LITbyte              ; $5EAD _LITbyte
         db      $0A                  ; $5EAF inline byte
         dw      XT_1minus               ; $5EB0 _1minus
@@ -4315,8 +4315,8 @@ TERSE_COLON_5E3A:
         dw      TERSE_COLON_4596     ; $5EB9 TERSE_COLON_4596
         dw      XT_Aquote               ; $5EBB _Aquote
         db      $02,$20,$2B                                                     ; $5EBD counted string
-        dw      TERSE_COLON_44EA     ; $5EC0 TERSE_COLON_44EA
-        dw      TERSE_COLON_468F     ; $5EC2 TERSE_COLON_468F
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5EC0 DIAG_DRAW_COUNTED_TEXT
+        dw      DIAG_TEXT_POSITION_3640     ; $5EC2 DIAG_TEXT_POSITION_3640
         dw      XT_LITbyte              ; $5EC4 _LITbyte
         db      $09                  ; $5EC6 inline byte
         dw      XT_ARRAY                ; $5EC7 _ARRAY
@@ -4360,15 +4360,15 @@ TERSE_COLON_5EF3:
         dw      TERSE_COLON_4413     ; $5F0A TERSE_COLON_4413
         dw      XT_Aquote               ; $5F0C _Aquote
         db      $13,$73,$65,$63,$6F,$6E,$64,$73,$20,$20,$20,$20,$20,$20,$20,$67,$61,$6D,$65,$73 ; $5F0E counted string
-        dw      TERSE_COLON_44EA     ; $5F22 TERSE_COLON_44EA
-        dw      TERSE_COLON_441E     ; $5F24 TERSE_COLON_441E
-        dw      TERSE_COLON_441E     ; $5F26 TERSE_COLON_441E
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5F22 DIAG_DRAW_COUNTED_TEXT
+        dw      DIAG_ADVANCE_TEXT_ROW     ; $5F24 DIAG_ADVANCE_TEXT_ROW
+        dw      DIAG_ADVANCE_TEXT_ROW     ; $5F26 DIAG_ADVANCE_TEXT_ROW
         dw      XT_LITbyte              ; $5F28 _LITbyte
         db      $09                  ; $5F2A inline byte
         dw      XT_0                    ; $5F2B _0
         dw      XT_DO                   ; $5F2D _DO
         dw      TERSE_COLON_4522     ; $5F2F TERSE_COLON_4522
-        dw      TERSE_COLON_4686     ; $5F31 TERSE_COLON_4686
+        dw      DIAG_TEXT_POSITION_13B0     ; $5F31 DIAG_TEXT_POSITION_13B0
         dw      XT_I                    ; $5F33 _I
         dw      XT_LITbyte              ; $5F35 _LITbyte
         db      $5A                  ; $5F37 inline byte
@@ -4377,7 +4377,7 @@ TERSE_COLON_5EF3:
         dw      TERSE_COLON_4596     ; $5F3C TERSE_COLON_4596
         dw      XT_Aquote               ; $5F3E _Aquote
         db      $06,$20,$2D,$20,$20,$20,$20                                     ; $5F40 counted string
-        dw      TERSE_COLON_44EA     ; $5F47 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5F47 DIAG_DRAW_COUNTED_TEXT
         dw      XT_I                    ; $5F49 _I
         dw      XT_1plus                ; $5F4B _1plus
         dw      XT_LITbyte              ; $5F4D _LITbyte
@@ -4385,16 +4385,16 @@ TERSE_COLON_5EF3:
         dw      XT_2splat               ; $5F50 _2splat
         dw      XT_star                 ; $5F52 _star
         dw      TERSE_COLON_4596     ; $5F54 TERSE_COLON_4596
-        dw      TERSE_COLON_468F     ; $5F56 TERSE_COLON_468F
+        dw      DIAG_TEXT_POSITION_3640     ; $5F56 DIAG_TEXT_POSITION_3640
         dw      TERSE_COLON_452A     ; $5F58 TERSE_COLON_452A
         dw      XT_I                    ; $5F5A _I
         dw      XT_ARRAY                ; $5F5C _ARRAY
         dw      $E1AC                ; $5F5E inline word
         dw      XT_at                   ; $5F60 _at
         dw      TERSE_COLON_4596     ; $5F62 TERSE_COLON_4596
-        dw      TERSE_COLON_441E     ; $5F64 TERSE_COLON_441E
+        dw      DIAG_ADVANCE_TEXT_ROW     ; $5F64 DIAG_ADVANCE_TEXT_ROW
         dw      XT_LOOP                 ; $5F66 _LOOP
-        dw      TERSE_COLON_4686     ; $5F68 TERSE_COLON_4686
+        dw      DIAG_TEXT_POSITION_13B0     ; $5F68 DIAG_TEXT_POSITION_13B0
         dw      TERSE_COLON_4512     ; $5F6A TERSE_COLON_4512
         dw      XT_LITbyte              ; $5F6C _LITbyte
         db      $0A                  ; $5F6E inline byte
@@ -4406,8 +4406,8 @@ TERSE_COLON_5EF3:
         dw      TERSE_COLON_4596     ; $5F78 TERSE_COLON_4596
         dw      XT_Aquote               ; $5F7A _Aquote
         db      $02,$20,$2B                                                     ; $5F7C counted string
-        dw      TERSE_COLON_44EA     ; $5F7F TERSE_COLON_44EA
-        dw      TERSE_COLON_468F     ; $5F81 TERSE_COLON_468F
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5F7F DIAG_DRAW_COUNTED_TEXT
+        dw      DIAG_TEXT_POSITION_3640     ; $5F81 DIAG_TEXT_POSITION_3640
         dw      TERSE_COLON_452A     ; $5F83 TERSE_COLON_452A
         dw      XT_LITbyte              ; $5F85 _LITbyte
         db      $09                  ; $5F87 inline byte
@@ -4440,18 +4440,18 @@ TERSE_COLON_5FB2:
         dw      XT_LITbyte              ; $5FB5 _LITbyte
         db      $03                  ; $5FB7 inline byte
         dw      TERSE_COLON_44F1     ; $5FB8 TERSE_COLON_44F1
-        dw      TERSE_COLON_4686     ; $5FBA TERSE_COLON_4686
+        dw      DIAG_TEXT_POSITION_13B0     ; $5FBA DIAG_TEXT_POSITION_13B0
         dw      XT_Aquote               ; $5FBC _Aquote
         db      $10,$73,$63,$6F,$72,$65,$73,$20,$20,$20,$20,$20,$67,$61,$6D,$65,$73 ; $5FBE counted string
-        dw      TERSE_COLON_44EA     ; $5FCF TERSE_COLON_44EA
-        dw      TERSE_COLON_441E     ; $5FD1 TERSE_COLON_441E
-        dw      TERSE_COLON_441E     ; $5FD3 TERSE_COLON_441E
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5FCF DIAG_DRAW_COUNTED_TEXT
+        dw      DIAG_ADVANCE_TEXT_ROW     ; $5FD1 DIAG_ADVANCE_TEXT_ROW
+        dw      DIAG_ADVANCE_TEXT_ROW     ; $5FD3 DIAG_ADVANCE_TEXT_ROW
         dw      XT_LITbyte              ; $5FD5 _LITbyte
         db      $09                  ; $5FD7 inline byte
         dw      XT_0                    ; $5FD8 _0
         dw      XT_DO                   ; $5FDA _DO
         dw      TERSE_COLON_4522     ; $5FDC TERSE_COLON_4522
-        dw      TERSE_COLON_4686     ; $5FDE TERSE_COLON_4686
+        dw      DIAG_TEXT_POSITION_13B0     ; $5FDE DIAG_TEXT_POSITION_13B0
         dw      XT_I                    ; $5FE0 _I
         dw      XT_LIT                  ; $5FE2 _LIT
         dw      $1388                ; $5FE4 inline word
@@ -4462,7 +4462,7 @@ TERSE_COLON_5FB2:
         dw      TERSE_COLON_4596     ; $5FEE TERSE_COLON_4596
         dw      XT_Aquote               ; $5FF0 _Aquote
         db      $06,$20,$6B,$2D,$20,$20,$20                                     ; $5FF2 counted string
-        dw      TERSE_COLON_44EA     ; $5FF9 TERSE_COLON_44EA
+        dw      DIAG_DRAW_COUNTED_TEXT     ; $5FF9 DIAG_DRAW_COUNTED_TEXT
         dw      XT_I                    ; $5FFB _I
         dw      XT_1plus                ; $5FFD _1plus
         db      $09                                                             ; $5FFF

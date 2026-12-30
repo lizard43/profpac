@@ -19,6 +19,7 @@ const question = component('question-words');
 
 for (const c of [runtime, roots, platform, game, question]) {
     assert.equal(c.compatibilityId, compatibility.compatibilityId, c.id);
+    assert.equal(c.version, compatibility.version, c.id);
 }
 const roms = new Map();
 const hashes = {...compatibility.requiredROMs.program, ...compatibility.requiredROMs.questions};
@@ -43,8 +44,14 @@ for (const name of ['profpac_common.include', 'profpac_question_common.include']
         equates.set(match[1].toLowerCase(), parseInt(match[2], 16));
     }
 }
+const platformLayouts = new Map(compatibility.bankLayouts.map(b => [b.rom, b]));
 for (const word of platform.words) {
     assert.equal(equates.get(word.symbol.toLowerCase()), word.address, word.symbol);
+    for (const context of word.bankContexts) {
+        const layout = platformLayouts.get(context.rom);
+        assert.ok(layout && word.address >= layout.start && word.address <= layout.end, word.symbol);
+        assert.equal(context.configuration, layout.configuration, word.symbol);
+    }
 }
 
 // Source labels are explicit annotations: use the following addressed source

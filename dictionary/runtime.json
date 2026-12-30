@@ -1,14 +1,14 @@
 {
   "schema": "dna-terse-runtime-component-v1",
   "id": "profpac-direct-threaded",
-  "version": "v20261102-0008",
+  "version": "v20261229-0001",
   "compatibilityId": "z80-direct16-profpac-v20261102-0008-pps1-f7a9606ce6d66c3e6d210cc25572904aeab2b6c8",
   "identity": {
     "originGame": "Professor Pac-Man",
     "originYear": 1983,
     "historicalProductName": null,
     "historicalRuntimeVersion": null,
-    "currentLibraryVersion": "v20261102-0008"
+    "currentLibraryVersion": "v20261229-0001"
   },
   "provenance": {
     "repository": "lizard43/profpac",

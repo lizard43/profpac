@@ -1,7 +1,7 @@
 {
   "schema": "dna-terse-dictionary-component-v1",
   "id": "profpac-platform",
-  "version": "v20261102-0008",
+  "version": "v20261229-0001",
   "compatibilityId": "z80-direct16-profpac-v20261102-0008-pps1-f7a9606ce6d66c3e6d210cc25572904aeab2b6c8",
   "encoding": "execution-address16",
   "layers": [
@@ -89,6 +89,19 @@
       "source": "src/profpac_common.include"
     },
     {
+      "symbol": "XT_TERSE_DISABLE_INTERRUPTS",
+      "address": 3119,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps1",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
       "symbol": "XT_INSTALL_INTERRUPT_HANDLER",
       "address": 5082,
       "kind": "execution-alias",
@@ -147,8 +160,60 @@
       "stackEffect": null
     },
     {
+      "symbol": "XT_RESCHEDULE_CURRENT_OBJECT",
+      "address": 5607,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps1",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
       "symbol": "XT_YIELD_ACTION_TASK",
       "address": 5623,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps1",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5",
+      "address": 6633,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps1",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_INSTALL_OBJECT_UPDATE_SET_FLAG5",
+      "address": 6700,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps1",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_TEST_INDEXED_BIT",
+      "address": 6784,
       "kind": "execution-alias",
       "layer": "platform",
       "bankContexts": [
@@ -190,6 +255,32 @@
     {
       "symbol": "XT_SET_TASK_VECTOR_0D",
       "address": 7135,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps1",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_SET_OBJ_WORD_13_AND_FLAG1",
+      "address": 7197,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps1",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_SET_OBJECT_FLAGS_0F_10_BIT3",
+      "address": 7235,
       "kind": "execution-alias",
       "layer": "platform",
       "bankContexts": [
@@ -319,6 +410,19 @@
       "nativeEvidence": "pps1:$1D54 calls $1D3C then $1D24; each consumes one parameter"
     },
     {
+      "symbol": "XT_STORE_CONVERTED_OBJ_WORD_23",
+      "address": 7515,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps1",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
       "symbol": "XT_GET_CURRENT_OBJECT_VALUE_1",
       "address": 7579,
       "kind": "execution-alias",
@@ -349,6 +453,19 @@
       "nativeEvidence": "pps1:$1DAA POP HL object pointer, read +27/+28, transform, PUSH HL"
     },
     {
+      "symbol": "XT_CLEAR_OBJ_WORDS_23_25_27_29",
+      "address": 7648,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps1",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
       "symbol": "XT_RENDER_CURRENT_OBJECT",
       "address": 7667,
       "kind": "execution-alias",
@@ -364,6 +481,32 @@
     {
       "symbol": "XT_DRAW_CURRENT_OBJECT",
       "address": 7692,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps1",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_UPDATE_OBJECT_POSITION_DRAW",
+      "address": 7732,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps1",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_STORE_CURRENT_OBJECT_BYTE_18",
+      "address": 7772,
       "kind": "execution-alias",
       "layer": "platform",
       "bankContexts": [
@@ -405,6 +548,19 @@
       "nativeEvidence": "pps1:$1E8E POP DE then store DE into current-object +29/+30"
     },
     {
+      "symbol": "XT_SET_CURRENT_OBJECT_MODE_1",
+      "address": 7835,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps1",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
       "symbol": "XT_SET_OBJECT_MODE_2",
       "address": 7848,
       "kind": "execution-alias",
@@ -418,8 +574,73 @@
       "source": "src/profpac_common.include"
     },
     {
+      "symbol": "XT_SET_OBJ_FLAG7_CLEAR_FLAG6",
+      "address": 7874,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps1",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
       "symbol": "XT_SET_OBJECT_MODE_1",
       "address": 7887,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps1",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_CLEAR_CURRENT_OBJECT_MODE_BITS",
+      "address": 7900,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps1",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_SET_CURRENT_OBJECT_FLAGS_6_7",
+      "address": 7913,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps1",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_CLEAR_CURRENT_OBJECT_FLAGS_6_7",
+      "address": 7926,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps1",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_STORE_CURRENT_OBJECT_FLAGS_17",
+      "address": 7939,
       "kind": "execution-alias",
       "layer": "platform",
       "bankContexts": [
@@ -457,6 +678,32 @@
       "source": "src/profpac_common.include"
     },
     {
+      "symbol": "XT_SET_OBJ_DELAY_FROM_FEA0",
+      "address": 7969,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps1",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_STORE_CURRENT_OBJECT_BYTE_0B",
+      "address": 7983,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps1",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
       "symbol": "XT_SET_TASK_BYTE_0C",
       "address": 8000,
       "kind": "execution-alias",
@@ -464,6 +711,32 @@
       "bankContexts": [
         {
           "rom": "pps1",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_READ_PORT_AND_DISCARD",
+      "address": 8011,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps1",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_DRAW_CURRENT_GLYPH_STRING",
+      "address": 8318,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
           "configuration": "fixed"
         }
       ],
@@ -483,6 +756,19 @@
       "source": "src/profpac_common.include",
       "stackEffect": null,
       "nativeEvidence": "PPS2:$2083 refreshes current-object glyph through PPS1:$1FC4 and restores +25/+26; internal stack balanced; callee compound contract unverified"
+    },
+    {
+      "symbol": "XT_BLANK_LEADING_ASCII_ZEROES",
+      "address": 8582,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
     },
     {
       "symbol": "XT_CLEAR_TASK_ACTIVE_BIT",
@@ -591,6 +877,175 @@
       "source": "src/profpac_common.include"
     },
     {
+      "symbol": "XT_SOUND_WRITE_REGISTER_08",
+      "address": 10994,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_SOUND_WRITE_REGISTER_01",
+      "address": 11009,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_SOUND_WRITE_REGISTER_PAIR_02_03",
+      "address": 11054,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_SOUND_WRITE_REGISTER_04",
+      "address": 11061,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_SOUND_WRITE_REGISTER_07",
+      "address": 11076,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_SOUND_WRITE_REGISTER_06",
+      "address": 11091,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_SOUND_WRITE_REGISTER_05",
+      "address": 11106,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_SOUND_WRITE_REGISTER_TRIO_05_07",
+      "address": 11121,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_SOUND_REFRESH_CHANNEL_STATE",
+      "address": 11148,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_SOUND_SET_CHANNEL_WORD_10",
+      "address": 11176,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_SOUND_LOAD_SIX_STATE_BYTES",
+      "address": 11195,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_SOUND_RECORD_CHANNEL_STATE",
+      "address": 11247,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_SOUND_SETUP_BOTH_CHANNELS",
+      "address": 11290,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
       "symbol": "XT_RESET_OBJECT_DRAW_STATE",
       "address": 11411,
       "kind": "execution-alias",
@@ -617,8 +1072,47 @@
       "source": "src/profpac_common.include"
     },
     {
+      "symbol": "XT_SWAP_LOW_BYTE_NIBBLES",
+      "address": 11449,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
       "symbol": "XT_IS_SELECTED_ANSWER_CORRECT",
       "address": 11459,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_FETCH_BYTE_F727",
+      "address": 11476,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_SET_OBJ_WORD_48_INCREMENTED",
+      "address": 11485,
       "kind": "execution-alias",
       "layer": "platform",
       "bankContexts": [
@@ -645,6 +1139,32 @@
     {
       "symbol": "XT_GET_QUESTION_VARIANT_BYTE",
       "address": 11511,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_SET_OBJ_WORD_1D_INIT_DRAW",
+      "address": 11520,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_SCREEN_INTERCEPT_DRAW_NATIVE_2D08",
+      "address": 11528,
       "kind": "execution-alias",
       "layer": "platform",
       "bankContexts": [
@@ -697,6 +1217,19 @@
       "source": "src/profpac_common.include"
     },
     {
+      "symbol": "XT_LOAD_PRESENTATION_30_AND_SET_FDAF",
+      "address": 11644,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
       "symbol": "XT_QUESTION_MINUS_DUP",
       "address": 13471,
       "kind": "execution-alias",
@@ -736,6 +1269,188 @@
       "source": "src/profpac_common.include"
     },
     {
+      "symbol": "XT_SOUND_PAIR_17_DD",
+      "address": 16294,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_SOUND_PAIR_0F_0F",
+      "address": 16306,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_SOUND_PAIR_0F_F0",
+      "address": 16328,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_SOUND_PAIR_0F_00",
+      "address": 16351,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_SOUND_PAIR_00_00",
+      "address": 16362,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "CFG1_XT_DIAG_ADVANCE_TEXT_ROW",
+      "address": 17438,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps5",
+          "configuration": 1
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "CFG1_XT_DIAG_DRAW_COUNTED_TEXT",
+      "address": 17642,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps5",
+          "configuration": 1
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "CFG1_XT_DIAG_SET_FEA8_MASK_08",
+      "address": 17666,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps5",
+          "configuration": 1
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "CFG1_XT_DIAG_TEXT_POSITION_0B40",
+      "address": 18045,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps5",
+          "configuration": 1
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "CFG1_XT_DIAG_TEXT_POSITION_13B0",
+      "address": 18054,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps5",
+          "configuration": 1
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "CFG1_XT_DIAG_TEXT_POSITION_3640",
+      "address": 18063,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps5",
+          "configuration": 1
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "CFG1_XT_DIAG_INCREMENT_FEAA",
+      "address": 18387,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps5",
+          "configuration": 1
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "CFG1_XT_DIAG_CLEAR_FIELD_AND_ADVANCE",
+      "address": 18451,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps5",
+          "configuration": 1
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_ROUND_TERSE_C5ED",
+      "address": 50669,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps9",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
       "symbol": "XT_SELECT_NONREPEATING_QUESTION",
       "address": 53218,
       "kind": "execution-alias",
@@ -764,6 +1479,97 @@
     {
       "symbol": "XT_SELECT_SUPER_GAME_CONFIGURATION_1",
       "address": 53460,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps9",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_DRAW_INITIALS_ENTRY_INSTRUCTIONS",
+      "address": 54892,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps9",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_ROUND_TERSE_D851",
+      "address": 55377,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps9",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_ROUND_TERSE_D885",
+      "address": 55429,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps9",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_ROUND_TERSE_D8CD",
+      "address": 55501,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps9",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_ROUND_TERSE_D96B",
+      "address": 55659,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps9",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_ROUND_TERSE_DA22",
+      "address": 55842,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps9",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_INSERT_HIGH_SCORE_ENTRY",
+      "address": 55893,
       "kind": "execution-alias",
       "layer": "platform",
       "bankContexts": [

@@ -1038,7 +1038,7 @@ CITY_OBJECT_COUNT_IMG_12:
         db      $0B,$50,$29,$53,$7C,$4E,$29,$53,$7C,$4E,$0B,$50,$7C,$4E,$0B,$50 ; $6E92
 CITY_OBJECT_COUNT_PRESENT_RENDER:
         rst     $08                                                             ; $6EA2 colon entry
-        dw      $1E9B                                                           ; $6EA3 execution token
+        dw      XT_SET_CURRENT_OBJECT_MODE_1                                    ; $6EA3 execution token
         dw      XT_LITbyte                                                      ; $6EA5 execution token
         db      $05                                                             ; $6EA7 inline byte
         dw      XT_0                                                            ; $6EA8 execution token
@@ -1093,7 +1093,7 @@ CITY_OBJECT_COUNT_PRESENT_RENDER:
         dw      $FFA6                                                           ; $6F05 inline word
         dw      XT_SET_CURRENT_OBJECT_VALUE_1                                   ; $6F07 execution token
         dw      XT_DRAW_CURRENT_OBJECT                                          ; $6F09 execution token
-        dw      $1EF6                                                           ; $6F0B execution token
+        dw      XT_CLEAR_CURRENT_OBJECT_FLAGS_6_7                               ; $6F0B execution token
         dw      XT_RETURN                                                       ; $6F0D execution token
 
 CITY_OBJECT_COUNT_SETUP_ACTION:
@@ -1112,23 +1112,23 @@ CITY_OBJECT_COUNT_SETUP_ACTION:
         dw      CFG0_XT_CONFIGURE_QUESTION_SCENE                                ; $6F26 execution token
         dw      XT_LIT                                                          ; $6F28 execution token
         dw      $6BB0                                                           ; $6F2A inline word
-        dw      $2D7C                                                           ; $6F2C execution token
-        dw      $1F21                                                           ; $6F2E execution token
+        dw      XT_LOAD_PRESENTATION_30_AND_SET_FDAF                            ; $6F2C execution token
+        dw      XT_SET_OBJ_DELAY_FROM_FEA0                                      ; $6F2E execution token
         dw      XT_LIT                                                          ; $6F30 execution token
         dw      $0064                                                           ; $6F32 inline word
         dw      XT_SET_TASK_VECTOR_0D                                           ; $6F34 execution token
-        dw      $1A2C                                                           ; $6F36 execution token
+        dw      XT_INSTALL_OBJECT_UPDATE_SET_FLAG5                              ; $6F36 execution token
         dw      $2D40                                                           ; $6F38 execution token
         dw      CITY_OBJECT_COUNT_PRESENT_RENDER                                ; $6F3A execution token
         dw      XT_LIT                                                          ; $6F3C execution token
         dw      $6E68                                                           ; $6F3E inline word
-        dw      $3D67                                                           ; $6F40 execution token
+        dw      XT_SOUND_UPDATE_STATE_F6E2                                      ; $6F40 execution token
         dw      XT_LIT                                                          ; $6F42 execution token
         dw      $F6DD                                                           ; $6F44 inline word
         dw      XT_DUP                                                          ; $6F46 execution token
         dw      XT_BZERO                                                        ; $6F48 execution token
-        dw      $1C1D                                                           ; $6F4A execution token
-        dw      $1A2C                                                           ; $6F4C execution token
+        dw      XT_SET_OBJ_WORD_13_AND_FLAG1                                    ; $6F4A execution token
+        dw      XT_INSTALL_OBJECT_UPDATE_SET_FLAG5                              ; $6F4C execution token
         dw      $2D40                                                           ; $6F4E execution token
         dw      XT_LIT                                                          ; $6F50 execution token
         dw      $FFA0                                                           ; $6F52 inline word
@@ -1375,7 +1375,7 @@ CITY_OBJECT_COUNT_V9_11_T4_INIT:
 CITY_REASONING_SETUP_RENDER:
         rst     $08                                                             ; $741F colon entry
         dw      XT_RESET_OBJECT_DRAW_STATE                                      ; $7420 execution token
-        dw      $1E9B                                                           ; $7422 execution token
+        dw      XT_SET_CURRENT_OBJECT_MODE_1                                    ; $7422 execution token
         dw      XT_LITbyte                                                      ; $7424 execution token
         db      $05                                                             ; $7426 inline byte
         dw      XT_0                                                            ; $7427 execution token
@@ -1453,12 +1453,12 @@ CITY_REASONING_SETUP_ACTION:
         dw      CFG0_XT_CONFIGURE_QUESTION_SCENE                                ; $757A execution token
         dw      XT_LIT                                                          ; $757C execution token
         dw      $6BB0                                                           ; $757E inline word
-        dw      $2D7C                                                           ; $7580 execution token
-        dw      $1F21                                                           ; $7582 execution token
+        dw      XT_LOAD_PRESENTATION_30_AND_SET_FDAF                            ; $7580 execution token
+        dw      XT_SET_OBJ_DELAY_FROM_FEA0                                      ; $7582 execution token
         dw      XT_LIT                                                          ; $7584 execution token
         dw      $0064                                                           ; $7586 inline word
         dw      XT_SET_TASK_VECTOR_0D                                           ; $7588 execution token
-        dw      $1A2C                                                           ; $758A execution token
+        dw      XT_INSTALL_OBJECT_UPDATE_SET_FLAG5                              ; $758A execution token
         dw      $2D40                                                           ; $758C execution token
         dw      CITY_REASONING_SETUP_RENDER                                     ; $758E execution token
         dw      XT_LITbyte                                                      ; $7590 execution token
@@ -1471,7 +1471,7 @@ CITY_REASONING_SETUP_ACTION:
         dw      XT_SET_CURRENT_OBJECT_VALUE_PAIR                                ; $759D execution token
         dw      XT_LIT                                                          ; $759F execution token
         dw      $713E                                                           ; $75A1 inline word
-        dw      $2D00                                                           ; $75A3 execution token
+        dw      XT_SET_OBJ_WORD_1D_INIT_DRAW                                    ; $75A3 execution token
         dw      XT_LITbyte                                                      ; $75A5 execution token
         db      $00                                                             ; $75A7 inline byte
         dw      XT_LIT                                                          ; $75A8 execution token
@@ -1479,7 +1479,7 @@ CITY_REASONING_SETUP_ACTION:
         dw      XT_SET_CURRENT_OBJECT_VALUE_PAIR                                ; $75AC execution token
         dw      XT_LIT                                                          ; $75AE execution token
         dw      $7141                                                           ; $75B0 inline word
-        dw      $2D00                                                           ; $75B2 execution token
+        dw      XT_SET_OBJ_WORD_1D_INIT_DRAW                                    ; $75B2 execution token
         dw      XT_LIT                                                          ; $75B4 execution token
         dw      PORT_PATTERN_SOURCE_LO                                          ; $75B6 inline word
         dw      XT_LIT                                                          ; $75B8 execution token
@@ -1487,16 +1487,16 @@ CITY_REASONING_SETUP_ACTION:
         dw      XT_SET_CURRENT_OBJECT_VALUE_PAIR                                ; $75BC execution token
         dw      XT_LIT                                                          ; $75BE execution token
         dw      $7144                                                           ; $75C0 inline word
-        dw      $2D00                                                           ; $75C2 execution token
+        dw      XT_SET_OBJ_WORD_1D_INIT_DRAW                                    ; $75C2 execution token
         dw      XT_LIT                                                          ; $75C4 execution token
         dw      $7119                                                           ; $75C6 inline word
-        dw      $3D67                                                           ; $75C8 execution token
+        dw      XT_SOUND_UPDATE_STATE_F6E2                                      ; $75C8 execution token
         dw      XT_LIT                                                          ; $75CA execution token
         dw      $F6DD                                                           ; $75CC inline word
         dw      XT_DUP                                                          ; $75CE execution token
         dw      XT_BZERO                                                        ; $75D0 execution token
-        dw      $1C1D                                                           ; $75D2 execution token
-        dw      $1A2C                                                           ; $75D4 execution token
+        dw      XT_SET_OBJ_WORD_13_AND_FLAG1                                    ; $75D2 execution token
+        dw      XT_INSTALL_OBJECT_UPDATE_SET_FLAG5                              ; $75D4 execution token
         dw      $2D40                                                           ; $75D6 execution token
         dw      XT_LIT                                                          ; $75D8 execution token
         dw      $FF97                                                           ; $75DA inline word
@@ -1540,7 +1540,7 @@ CITY_REASONING_CORRECT_ACTION:
         dw      XT_SBbang                                                       ; $761F execution token
         dw      XT_WAIT_FOR_CHILD_ACTIONS                                       ; $7621 execution token
         dw      XT_YIELD_ACTION_TASK                                            ; $7623 execution token
-        dw      $15E7                                                           ; $7625 execution token
+        dw      XT_RESCHEDULE_CURRENT_OBJECT                                    ; $7625 execution token
         dw      XT_LIT                                                          ; $7627 execution token
         dw      $7560                                                           ; $7629 inline word
         dw      XT_START_COUNTED_ACTION_LIST                                    ; $762B execution token

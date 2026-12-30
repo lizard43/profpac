@@ -106,6 +106,7 @@ CHECK_FIXED_ROM:
         ld hl,$0000                     ; $009B
         ld de,$0000                     ; $009E
         xor a                           ; $00A1
+SELECT_8K_CHECKSUM_LENGTH:
         ld bc,$2000                     ; $00A2
 ; Sum the selected ROM window and compare against the stored checksum;
 ; caller supplies bank selection and extent. Output: status through flags.
@@ -1948,7 +1949,7 @@ L0E37:
         ld (iy+46),h                    ; $0E41
         ld (iy+45),l                    ; $0E44
         ret                             ; $0E47
-NATIVE_0E48:
+CONFIGURE_INTERCEPT_AND_EXPANSION:
         ld a,b                          ; $0E48
         and $0f                         ; $0E49
         jp z,L0E54                      ; $0E4B
@@ -2514,7 +2515,7 @@ L11EB:
         ld a,b                          ; $11EF
         and $c0                         ; $11F0
         jp nz,NATIVE_0FD2               ; $11F2
-        jp NATIVE_0E48                  ; $11F5
+        jp CONFIGURE_INTERCEPT_AND_EXPANSION                  ; $11F5
 L11F8:
         ld e,(ix+0)                     ; $11F8
         inc ix                          ; $11FB
@@ -2877,7 +2878,7 @@ L15D9:
         ld b,(ix+0)                     ; $15E0
         inc ix                          ; $15E3
         jp (iy)                         ; $15E5
-NATIVE_15E7:
+RESCHEDULE_CURRENT_OBJECT:
         ld iy,($fe8f)                   ; $15E7
         ld (iy+2),c                     ; $15EB
         ld (iy+3),b                     ; $15EE
@@ -2946,11 +2947,40 @@ NATIVE_15E7:
         db      $91,$FD,$77,$0A,$0E,$00,$FD,$7E,$0F,$CB,$4F,$C4,$F4,$16,$CB,$7F ; $19B7
         db      $C4,$D0,$16,$CB,$6F,$C2,$E6,$19,$CD,$25,$16,$CB,$67,$CA,$DA,$19 ; $19C7
         db      $CD,$D6,$18,$CB,$5F,$C4,$8B,$16,$FD,$CB,$22,$66,$C4,$08,$17,$C3 ; $19D7
-        db      $0C,$19,$FD,$2A,$8F,$FE,$FD,$CB,$0F,$AE,$21,$A4,$19,$FD,$74,$07 ; $19E7
-        db      $FD,$75,$06,$21,$95,$12,$FD,$74,$09,$FD,$75,$08,$FD,$36,$11,$00 ; $19F7
-        db      $FD,$36,$12,$00,$AF,$FD,$BE,$0B,$C2,$16,$1A,$FD,$36,$0B,$01,$FD ; $1A07
-        db      $BE,$0C,$C2,$20,$1A,$FD,$36,$0C,$FF,$FD,$71,$02,$FD,$70,$03,$CD ; $1A17
-        db      $66,$0D,$C3,$7E,$15,$FD,$2A,$8F,$FE,$FD,$CB,$0F,$EE,$C3,$F1,$19 ; $1A27
+        db      $0C,$19                 ; $19E7 tail of preceding JP
+; Current-object update setup: clear flag bit 5 in object byte +$0F.
+INSTALL_OBJECT_UPDATE_CLEAR_FLAG5:
+        ld iy,($fe8f)                   ; $19E9
+        res 5,(iy+15)                   ; $19ED
+; Install update and continuation pointers, initialize object fields,
+; save threaded BC and enter the scheduler continuation.
+INSTALL_OBJECT_UPDATE_CALLBACKS:
+        ld hl,$19a4                     ; $19F1
+        ld (iy+7),h                     ; $19F4
+        ld (iy+6),l                     ; $19F7
+        ld hl,$1295                     ; $19FA
+        ld (iy+9),h                     ; $19FD
+        ld (iy+8),l                     ; $1A00
+        ld (iy+17),$00                  ; $1A03
+        ld (iy+18),$00                  ; $1A07
+        xor a                           ; $1A0B
+        cp (iy+11)                      ; $1A0C
+        jp nz,OBJECT_UPDATE_CHECK_LIMIT ; $1A0F
+        ld (iy+11),$01                  ; $1A12
+OBJECT_UPDATE_CHECK_LIMIT:
+        cp (iy+12)                      ; $1A16
+        jp nz,OBJECT_UPDATE_SAVE_CONTEXT; $1A19
+        ld (iy+12),$ff                  ; $1A1C
+OBJECT_UPDATE_SAVE_CONTEXT:
+        ld (iy+2),c                     ; $1A20
+        ld (iy+3),b                     ; $1A23
+        call NATIVE_0D66                ; $1A26
+        jp L157E                        ; $1A29
+; Alternate update entry: set flag bit 5 and share callback setup.
+INSTALL_OBJECT_UPDATE_SET_FLAG5:
+        ld iy,($fe8f)                   ; $1A2C
+        set 5,(iy+15)                   ; $1A30
+        jp INSTALL_OBJECT_UPDATE_CALLBACKS; $1A34
 L1A37:
         ld hl,($fe8f)                   ; $1A37
         add hl,de                       ; $1A3A
@@ -2985,7 +3015,7 @@ NATIVE_1A59:
         jp L1A37                        ; $1A5C
         db      $11,$4A,$00,$C3,$37,$1A,$11,$4A,$00,$C3,$41,$1A,$11,$4F,$00,$C3 ; $1A5F
         db      $49,$1A,$11,$4F,$00,$C3,$51,$1A                                 ; $1A6F
-NATIVE_1A77:
+MAKE_BIT_MASK_FROM_INDEX:
         inc e                           ; $1A77
         xor a                           ; $1A78
         scf                             ; $1A79
@@ -2994,18 +3024,29 @@ L1A7A:
         dec e                           ; $1A7B
         jp nz,L1A7A                     ; $1A7C
         ret                             ; $1A7F
-        db      $E1,$D1,$CD,$77,$1A,$11,$00,$00,$A6,$CA,$8D,$1A,$1C,$D5,$FD,$E9 ; $1A80
+; ( bit-index address -- flag ) Test the indexed bit and push 0 or 1.
+TEST_INDEXED_BIT:
+        pop hl                          ; $1A80
+        pop de                          ; $1A81
+        call MAKE_BIT_MASK_FROM_INDEX    ; $1A82
+        ld de,$0000                     ; $1A85
+        and (hl)                        ; $1A88
+        jp z,TEST_INDEXED_BIT_RESULT    ; $1A89
+        inc e                           ; $1A8C
+TEST_INDEXED_BIT_RESULT:
+        push de                         ; $1A8D
+        jp (iy)                         ; $1A8E
 NATIVE_1A90:
         pop hl                          ; $1A90
         pop de                          ; $1A91
-        call NATIVE_1A77                ; $1A92
+        call MAKE_BIT_MASK_FROM_INDEX                ; $1A92
         or (hl)                         ; $1A95
         ld (hl),a                       ; $1A96
         jp (iy)                         ; $1A97
 NATIVE_1A99:
         pop hl                          ; $1A99
         pop de                          ; $1A9A
-        call NATIVE_1A77                ; $1A9B
+        call MAKE_BIT_MASK_FROM_INDEX                ; $1A9B
         xor $ff                         ; $1A9E
         and (hl)                        ; $1AA0
         ld (hl),a                       ; $1AA1
@@ -3258,7 +3299,7 @@ NATIVE_1C0A:
 L1C1A:
         push de                         ; $1C1A
         jp (iy)                         ; $1C1B
-NATIVE_1C1D:
+SET_OBJ_WORD_13_AND_FLAG1:
         ld hl,($fe8f)                   ; $1C1D
         ld de,$000f                     ; $1C20
         add hl,de                       ; $1C23
@@ -3281,7 +3322,7 @@ NATIVE_1C30:
 L1C40:
         push de                         ; $1C40
         jp (iy)                         ; $1C41
-NATIVE_1C43:
+SET_OBJECT_FLAGS_0F_10_BIT3:
         ld hl,($fe8f)                   ; $1C43
         ld de,$000f                     ; $1C46
         add hl,de                       ; $1C49
@@ -3446,7 +3487,7 @@ TERSE_COLON_1D54:
         dw      SET_OBJECT_VALUE2_NATIVE          ; $1D55 SET_OBJECT_VALUE2_NATIVE
         dw      SET_OBJECT_VALUE1_NATIVE          ; $1D57 SET_OBJECT_VALUE1_NATIVE
         dw      _RETURN              ; $1D59 _RETURN
-NATIVE_1D5B:
+STORE_CONVERTED_OBJ_WORD_23:
         ld hl,($fe8f)                   ; $1D5B
         ld de,$0023                     ; $1D5E
         add hl,de                       ; $1D61
@@ -3537,7 +3578,7 @@ TERSE_COLON_1DD5:
         dw      _0                   ; $1DDA _0
         dw      SET_OBJECT_VALUE2_NATIVE          ; $1DDC SET_OBJECT_VALUE2_NATIVE
         dw      _RETURN              ; $1DDE _RETURN
-TERSE_COLON_1DE0:
+CLEAR_OBJ_WORDS_23_25_27_29:
         rst     $08                             ; $1DE0 colon entry
         dw      _0                   ; $1DE1 _0
         dw      _DUP                 ; $1DE3 _DUP
@@ -3546,7 +3587,7 @@ TERSE_COLON_1DE0:
         dw      NATIVE_1D8B          ; $1DE9 NATIVE_1D8B
         dw      NATIVE_1D7B          ; $1DEB NATIVE_1D7B
         dw      NATIVE_1D6B          ; $1DED NATIVE_1D6B
-        dw      NATIVE_1D5B          ; $1DEF NATIVE_1D5B
+        dw      STORE_CONVERTED_OBJ_WORD_23          ; $1DEF STORE_CONVERTED_OBJ_WORD_23
         dw      _RETURN              ; $1DF1 _RETURN
 NATIVE_1DF3:
         push iy                         ; $1DF3
@@ -3577,7 +3618,7 @@ NATIVE_1E0C:
         pop bc                          ; $1E2F
         pop iy                          ; $1E30
         jp (iy)                         ; $1E32
-NATIVE_1E34:
+UPDATE_OBJECT_POSITION_DRAW:
         push iy                         ; $1E34
         push bc                         ; $1E36
         push ix                         ; $1E37
@@ -3594,7 +3635,7 @@ NATIVE_1E34:
         pop bc                          ; $1E57
         pop iy                          ; $1E58
         jp (iy)                         ; $1E5A
-NATIVE_1E5C:
+STORE_CURRENT_OBJECT_BYTE_18:
         ld hl,($fe8f)                   ; $1E5C
         ld de,$0018                     ; $1E5F
         add hl,de                       ; $1E62
@@ -3634,7 +3675,7 @@ SET_OBJECT_WORD1D_NATIVE:
         inc hl                          ; $1E97
         ld (hl),d                       ; $1E98
         jp (iy)                         ; $1E99
-NATIVE_1E9B:
+SET_CURRENT_OBJECT_MODE_1:
         ld hl,($fe8f)                   ; $1E9B
         ld de,$0017                     ; $1E9E
         add hl,de                       ; $1EA1
@@ -3655,7 +3696,7 @@ NATIVE_1EB5:
         set 4,(hl)                      ; $1EBC
         set 5,(hl)                      ; $1EBE
         jp (iy)                         ; $1EC0
-NATIVE_1EC2:
+SET_OBJ_FLAG7_CLEAR_FLAG6:
         ld hl,($fe8f)                   ; $1EC2
         ld de,$0017                     ; $1EC5
         add hl,de                       ; $1EC8
@@ -3669,28 +3710,28 @@ NATIVE_1ECF:
         res 7,(hl)                      ; $1ED6
         set 6,(hl)                      ; $1ED8
         jp (iy)                         ; $1EDA
-NATIVE_1EDC:
+CLEAR_CURRENT_OBJECT_MODE_BITS:
         ld hl,($fe8f)                   ; $1EDC
         ld de,$0017                     ; $1EDF
         add hl,de                       ; $1EE2
         res 4,(hl)                      ; $1EE3
         res 5,(hl)                      ; $1EE5
         jp (iy)                         ; $1EE7
-NATIVE_1EE9:
+SET_CURRENT_OBJECT_FLAGS_6_7:
         ld hl,($fe8f)                   ; $1EE9
         ld de,$0017                     ; $1EEC
         add hl,de                       ; $1EEF
         set 6,(hl)                      ; $1EF0
         set 7,(hl)                      ; $1EF2
         jp (iy)                         ; $1EF4
-NATIVE_1EF6:
+CLEAR_CURRENT_OBJECT_FLAGS_6_7:
         ld hl,($fe8f)                   ; $1EF6
         ld de,$0017                     ; $1EF9
         add hl,de                       ; $1EFC
         res 7,(hl)                      ; $1EFD
         res 6,(hl)                      ; $1EFF
         jp (iy)                         ; $1F01
-NATIVE_1F03:
+STORE_CURRENT_OBJECT_FLAGS_17:
         ld hl,($fe8f)                   ; $1F03
         ld de,$0017                     ; $1F06
         add hl,de                       ; $1F09
@@ -3708,7 +3749,7 @@ NATIVE_1F14:
         set 0,(hl)                      ; $1F1B
         set 2,(hl)                      ; $1F1D
         jp (iy)                         ; $1F1F
-NATIVE_1F21:
+SET_OBJ_DELAY_FROM_FEA0:
         ld hl,($fe8f)                   ; $1F21
         ld de,$000a                     ; $1F24
         add hl,de                       ; $1F27
@@ -3716,7 +3757,7 @@ NATIVE_1F21:
         dec a                           ; $1F2B
         ld (hl),a                       ; $1F2C
         jp (iy)                         ; $1F2D
-NATIVE_1F2F:
+STORE_CURRENT_OBJECT_BYTE_0B:
         ld hl,($fe8f)                   ; $1F2F
         ld de,$000b                     ; $1F32
         add hl,de                       ; $1F35
@@ -3734,7 +3775,7 @@ NATIVE_1F40:
         pop de                          ; $1F47
         ld (hl),e                       ; $1F48
         jp (iy)                         ; $1F49
-NATIVE_1F4B:
+READ_PORT_AND_DISCARD:
         exx                             ; $1F4B
         pop bc                          ; $1F4C
         in a,(c)                        ; $1F4D
@@ -3748,7 +3789,7 @@ TERSE_COLON_1F52:
         dw      $0515                ; $1F59 inline word
         dw      _DO                  ; $1F5B _DO
         dw      _I                   ; $1F5D _I
-        dw      NATIVE_1F4B          ; $1F5F NATIVE_1F4B
+        dw      READ_PORT_AND_DISCARD          ; $1F5F READ_PORT_AND_DISCARD
         dw      _LIT                 ; $1F61 _LIT
         dw      $0200                ; $1F63 inline word
         dw      _plusLOOP            ; $1F65 _plusLOOP
@@ -3775,7 +3816,7 @@ TERSE_COLON_1F7E:
         dw      $FDAA                ; $1F84 inline word
         dw      _SBbang              ; $1F86 _SBbang
         dw      _RETURN              ; $1F88 _RETURN
-NATIVE_1F8A:
+DRAW_POSITIONED_GLYPH_ROW:
         ld d,(iy+26)                    ; $1F8A
         ld e,(iy+25)                    ; $1F8D
         call NATIVE_0DBC                ; $1F90
@@ -3804,7 +3845,7 @@ L1FBD:
         call INTERRUPT_DISABLE          ; $1FC0
 L1FC3:
         ret                             ; $1FC3
-NATIVE_1FC4:
+RENDER_CURRENT_GLYPH_STRING:
         push iy                         ; $1FC4
         push bc                         ; $1FC6
         push ix                         ; $1FC7
@@ -3813,6 +3854,7 @@ NATIVE_1FC4:
         ld l,(iy+29)                    ; $1FD0
         push hl                         ; $1FD3
         ld a,(hl)                       ; $1FD4
+GLYPH_NEXT_CHARACTER:
         ex af,af'                       ; $1FD5
         inc hl                          ; $1FD6
         ld a,(hl)                       ; $1FD7
@@ -3840,5 +3882,5 @@ NATIVE_1FC4:
         inc de                          ; $1FF6
         ld a,(de)                       ; $1FF7
         bit 7,(iy+24)                   ; $1FF8
-        jp z,$2003                      ; $1FFC
+        jp z,FIXED_GLYPH_HORIZONTAL_SCALE ; $1FFC
         db      $CB                                                             ; $1FFF

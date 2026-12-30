@@ -363,3 +363,79 @@ FIXED_NVRAM_STORE_WORD                        equ $05DD
 FIXED_ACCOUNT_TIME_IN_90_UNIT_BUCKETS         equ $07FE
 FIXED_ACCOUNT_TIME_IN_180_UNIT_BUCKETS        equ $0813
 FIXED_ACCOUNT_ONE_OR_TWO_PLAYER_SCORES        equ $07E7
+
+; Fixed ROM cross-unit native entry points for glyph, bitmap and checksum services.
+FIXED_SELECT_8K_CHECKSUM_LENGTH             equ $00A2
+FIXED_CONFIGURE_INTERCEPT_AND_EXPANSION     equ $0E48
+FIXED_MAKE_BIT_MASK_FROM_INDEX               equ $1A77
+FIXED_DRAW_POSITIONED_GLYPH_ROW              equ $1F8A
+FIXED_RENDER_CURRENT_GLYPH_STRING            equ $1FC4
+FIXED_GLYPH_NEXT_CHARACTER                   equ $1FD5
+FIXED_GLYPH_HORIZONTAL_SCALE                 equ $2003
+
+XT_TERSE_DISABLE_INTERRUPTS                   equ $0C2F
+XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5          equ $19E9
+XT_INSTALL_OBJECT_UPDATE_SET_FLAG5            equ $1A2C
+XT_CLEAR_OBJ_WORDS_23_25_27_29                equ $1DE0
+XT_STORE_CURRENT_OBJECT_BYTE_18               equ $1E5C
+XT_SET_CURRENT_OBJECT_MODE_1                  equ $1E9B
+XT_CLEAR_CURRENT_OBJECT_MODE_BITS             equ $1EDC
+XT_SET_CURRENT_OBJECT_FLAGS_6_7               equ $1EE9
+XT_CLEAR_CURRENT_OBJECT_FLAGS_6_7             equ $1EF6
+XT_STORE_CURRENT_OBJECT_FLAGS_17              equ $1F03
+XT_SOUND_WRITE_REGISTER_08                    equ $2AF2
+XT_SOUND_WRITE_REGISTER_01                    equ $2B01
+XT_SOUND_WRITE_REGISTER_PAIR_02_03            equ $2B2E
+XT_SOUND_WRITE_REGISTER_04                    equ $2B35
+XT_SOUND_WRITE_REGISTER_07                    equ $2B44
+XT_SOUND_WRITE_REGISTER_06                    equ $2B53
+XT_SOUND_WRITE_REGISTER_05                    equ $2B62
+XT_SOUND_WRITE_REGISTER_TRIO_05_07            equ $2B71
+XT_SOUND_REFRESH_CHANNEL_STATE                equ $2B8C
+XT_SOUND_SET_CHANNEL_WORD_10                  equ $2BA8
+XT_SOUND_LOAD_SIX_STATE_BYTES                 equ $2BBB
+XT_SOUND_RECORD_CHANNEL_STATE                 equ $2BEF
+XT_SOUND_SETUP_BOTH_CHANNELS                  equ $2C1A
+XT_SCREEN_INTERCEPT_DRAW_NATIVE_2D08          equ $2D08
+XT_LOAD_PRESENTATION_30_AND_SET_FDAF          equ $2D7C
+XT_SOUND_PAIR_17_DD                           equ $3FA6
+XT_SOUND_PAIR_0F_0F                           equ $3FB2
+XT_SOUND_PAIR_0F_F0                           equ $3FC8
+XT_SOUND_PAIR_0F_00                           equ $3FDF
+XT_SOUND_PAIR_00_00                           equ $3FEA
+XT_ROUND_TERSE_C5ED                           equ $C5ED
+XT_DRAW_INITIALS_ENTRY_INSTRUCTIONS           equ $D66C
+XT_ROUND_TERSE_D851                           equ $D851
+XT_ROUND_TERSE_D885                           equ $D885
+XT_ROUND_TERSE_D8CD                           equ $D8CD
+XT_ROUND_TERSE_D96B                           equ $D96B
+XT_ROUND_TERSE_DA22                           equ $DA22
+XT_INSERT_HIGH_SCORE_ENTRY                    equ $DA55
+
+; Fixed-ROM object and presentation references.
+XT_BLANK_LEADING_ASCII_ZEROES                  equ $2186
+XT_RESCHEDULE_CURRENT_OBJECT                   equ $15E7
+XT_UPDATE_OBJECT_POSITION_DRAW                 equ $1E34
+XT_SET_OBJ_WORD_13_AND_FLAG1                   equ $1C1D
+XT_SET_OBJ_DELAY_FROM_FEA0                     equ $1F21
+XT_READ_PORT_AND_DISCARD                       equ $1F4B
+XT_STORE_CURRENT_OBJECT_BYTE_0B                equ $1F2F
+XT_SET_OBJECT_FLAGS_0F_10_BIT3                 equ $1C43
+XT_SET_OBJ_FLAG7_CLEAR_FLAG6                   equ $1EC2
+XT_STORE_CONVERTED_OBJ_WORD_23                 equ $1D5B
+XT_TEST_INDEXED_BIT                            equ $1A80
+XT_DRAW_CURRENT_GLYPH_STRING                   equ $207E
+XT_SWAP_LOW_BYTE_NIBBLES                       equ $2CB9
+XT_FETCH_BYTE_F727                             equ $2CD4
+XT_SET_OBJ_WORD_1D_INIT_DRAW                   equ $2D00
+XT_SET_OBJ_WORD_48_INCREMENTED                 equ $2CDD
+
+; Configuration-1 diagnostics vocabulary.
+CFG1_XT_DIAG_SET_FEA8_MASK_08                  equ $4502
+CFG1_XT_DIAG_TEXT_POSITION_13B0                equ $4686
+CFG1_XT_DIAG_CLEAR_FIELD_AND_ADVANCE           equ $4813
+CFG1_XT_DIAG_ADVANCE_TEXT_ROW                  equ $441E
+CFG1_XT_DIAG_DRAW_COUNTED_TEXT                 equ $44EA
+CFG1_XT_DIAG_TEXT_POSITION_0B40                equ $467D
+CFG1_XT_DIAG_TEXT_POSITION_3640                equ $468F
+CFG1_XT_DIAG_INCREMENT_FEAA                    equ $47D3

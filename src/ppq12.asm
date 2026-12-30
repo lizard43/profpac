@@ -1180,18 +1180,18 @@ GROUP_MEMBERSHIP_SETUP_ACTION_C_2:
         dw      CFG0_XT_CONFIGURE_QUESTION_SCENE                                ; $78A2 execution token
         dw      XT_LIT                                                          ; $78A4 execution token
         dw      $766B                                                           ; $78A6 inline word
-        dw      $2D7C                                                           ; $78A8 execution token
+        dw      XT_LOAD_PRESENTATION_30_AND_SET_FDAF                            ; $78A8 execution token
         dw      XT_LIT                                                          ; $78AA execution token
         dw      $F6DD                                                           ; $78AC inline word
         dw      XT_BZERO                                                        ; $78AE execution token
         dw      GROUP_MEMBERSHIP_SETUP_THREAD_2                                 ; $78B0 execution token
         dw      XT_LIT                                                          ; $78B2 execution token
         dw      $761A                                                           ; $78B4 inline word
-        dw      $3D67                                                           ; $78B6 execution token
+        dw      XT_SOUND_UPDATE_STATE_F6E2                                      ; $78B6 execution token
         dw      XT_LIT                                                          ; $78B8 execution token
         dw      $F6DD                                                           ; $78BA inline word
-        dw      $1C1D                                                           ; $78BC execution token
-        dw      $1A2C                                                           ; $78BE execution token
+        dw      XT_SET_OBJ_WORD_13_AND_FLAG1                                    ; $78BC execution token
+        dw      XT_INSTALL_OBJECT_UPDATE_SET_FLAG5                              ; $78BE execution token
         dw      XT_LITbyte                                                      ; $78C0 execution token
         db      $03                                                             ; $78C2 inline byte
         dw      XT_0                                                            ; $78C3 execution token

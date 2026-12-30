@@ -640,7 +640,7 @@ PPQ2_SHARED_IMG_09:
 
 CIRCLE_COUNT_SETUP_RENDER:
         rst     $08                                                             ; $576E colon entry
-        dw      $1E9B                                                           ; $576F execution token
+        dw      XT_SET_CURRENT_OBJECT_MODE_1                                    ; $576F execution token
         dw      XT_0                                                            ; $5771 execution token
         dw      XT_0                                                            ; $5773 execution token
         dw      XT_SET_CURRENT_OBJECT_VALUE_PAIR                                ; $5775 execution token
@@ -890,7 +890,7 @@ LINE_COUNT_SETUP_THREAD:
         rst     $08                                                             ; $5ADD colon entry
         dw      XT_0                                                            ; $5ADE execution token
         dw      XT_SET_CURRENT_OBJECT_BYTE_18                                   ; $5AE0 execution token
-        dw      $1E9B                                                           ; $5AE2 execution token
+        dw      XT_SET_CURRENT_OBJECT_MODE_1                                    ; $5AE2 execution token
         dw      XT_LIT                                                          ; $5AE4 execution token
         dw      $FFA6                                                           ; $5AE6 inline word
         dw      XT_LITbyte                                                      ; $5AE8 execution token
@@ -904,12 +904,12 @@ LINE_COUNT_SETUP_THREAD:
         dw      XT_ARRAY                                                        ; $5AF6 execution token
         dw      $5911                                                           ; $5AF8 inline word
         dw      XT_at                                                           ; $5AFA execution token
-        dw      $1C5F                                                           ; $5AFC execution token
+        dw      XT_SET_CURRENT_OBJECT_AXIS_A                                    ; $5AFC execution token
         dw      XT_I                                                            ; $5AFE execution token
         dw      XT_ARRAY                                                        ; $5B00 execution token
         dw      $592F                                                           ; $5B02 inline word
         dw      XT_at                                                           ; $5B04 execution token
-        dw      $1C71                                                           ; $5B06 execution token
+        dw      XT_SET_CURRENT_OBJECT_AXIS_B                                    ; $5B06 execution token
         dw      XT_GET_QUESTION_VARIANT_BYTE                                    ; $5B08 execution token
         dw      XT_ARRAY                                                        ; $5B0A execution token
         dw      $5A3D                                                           ; $5B0C inline word
@@ -917,7 +917,7 @@ LINE_COUNT_SETUP_THREAD:
         dw      XT_I                                                            ; $5B10 execution token
         dw      XT_plus                                                         ; $5B12 execution token
         dw      XT_Bat                                                          ; $5B14 execution token
-        dw      $1E5C                                                           ; $5B16 execution token
+        dw      XT_STORE_CURRENT_OBJECT_BYTE_18                                 ; $5B16 execution token
         dw      $2630                                                           ; $5B18 execution token
         dw      XT_LOOP                                                         ; $5B1A execution token
         dw      XT_RESET_OBJECT_DRAW_STATE                                      ; $5B1C execution token
@@ -1162,8 +1162,8 @@ FIGURE_MIRROR_CORRECT_STATE_1:
         rst     $08                                                             ; $5CD0 colon entry
         dw      XT_LITbyte                                                      ; $5CD1 execution token
         db      $30                                                             ; $5CD3 inline byte
-        dw      $2AF2                                                           ; $5CD4 execution token
-        dw      $3FDF                                                           ; $5CD6 execution token
+        dw      XT_SOUND_WRITE_REGISTER_08                                      ; $5CD4 execution token
+        dw      XT_SOUND_PAIR_0F_00                                             ; $5CD6 execution token
         dw      XT_LIT                                                          ; $5CD8 execution token
         dw      $F2F9                                                           ; $5CDA inline word
         dw      XT_BZERO                                                        ; $5CDC execution token
@@ -1181,8 +1181,8 @@ FIGURE_MIRROR_CORRECT_STATE_2:
         rst     $08                                                             ; $5CEF colon entry
         dw      XT_LITbyte                                                      ; $5CF0 execution token
         db      $30                                                             ; $5CF2 inline byte
-        dw      $2AF2                                                           ; $5CF3 execution token
-        dw      $3FDF                                                           ; $5CF5 execution token
+        dw      XT_SOUND_WRITE_REGISTER_08                                      ; $5CF3 execution token
+        dw      XT_SOUND_PAIR_0F_00                                             ; $5CF5 execution token
         dw      XT_LIT                                                          ; $5CF7 execution token
         dw      $F2F9                                                           ; $5CF9 inline word
         dw      XT_BZERO                                                        ; $5CFB execution token
@@ -1201,7 +1201,7 @@ FIGURE_MIRROR_CORRECT_THREAD_1:
         dw      XT_LIT                                                          ; $5D0F execution token
         dw      $F2FB                                                           ; $5D11 inline word
         dw      XT_Bat                                                          ; $5D13 execution token
-        dw      $2B62                                                           ; $5D15 execution token
+        dw      XT_SOUND_WRITE_REGISTER_05                                      ; $5D15 execution token
         dw      XT_RETURN                                                       ; $5D17 execution token
 
 FIGURE_MIRROR_CORRECT_STATE_3:
@@ -1281,13 +1281,13 @@ FIGURE_MIRROR_CORRECT_LOOP_1:
         dw      XT_0                                                            ; $5D92 execution token
         dw      XT_LIT                                                          ; $5D94 execution token
         dw      $FD3D                                                           ; $5D96 inline word
-        dw      $2BEF                                                           ; $5D98 execution token
+        dw      XT_SOUND_RECORD_CHANNEL_STATE                                   ; $5D98 execution token
         dw      FIGURE_MIRROR_CORRECT_STATE_2                                   ; $5D9A execution token
 FIGURE_MIRROR_CORRECT_LOOP_1_R_1:
         dw      FIGURE_MIRROR_CORRECT_THREAD_1                                  ; $5D9C execution token
         dw      XT_LITbyte                                                      ; $5D9E execution token
         db      $02                                                             ; $5DA0 inline byte
-        dw      $2BA8                                                           ; $5DA1 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $5DA1 execution token
         dw      FIGURE_MIRROR_CORRECT_STATE_3                                   ; $5DA3 execution token
         dw      XT_LITbyte                                                      ; $5DA5 execution token
         db      $03                                                             ; $5DA7 inline byte
@@ -1300,7 +1300,7 @@ FIGURE_MIRROR_CORRECT_LOOP_1_R_1:
         dw      FIGURE_MIRROR_CORRECT_THREAD_1                                  ; $5DB4 execution token
         dw      XT_LITbyte                                                      ; $5DB6 execution token
         db      $02                                                             ; $5DB8 inline byte
-        dw      $2BA8                                                           ; $5DB9 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $5DB9 execution token
         dw      FIGURE_MIRROR_CORRECT_STATE_4                                   ; $5DBB execution token
         dw      XT_1                                                            ; $5DBD execution token
         dw      XT_gt                                                           ; $5DBF execution token
@@ -1311,7 +1311,7 @@ FIGURE_MIRROR_CORRECT_LOOP_1_R_2:
         dw      FIGURE_MIRROR_CORRECT_THREAD_1                                  ; $5DC7 execution token
         dw      XT_LITbyte                                                      ; $5DC9 execution token
         db      $02                                                             ; $5DCB inline byte
-        dw      $2BA8                                                           ; $5DCC execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $5DCC execution token
         dw      FIGURE_MIRROR_CORRECT_STATE_5                                   ; $5DCE execution token
         dw      XT_LITbyte                                                      ; $5DD0 execution token
         db      $04                                                             ; $5DD2 inline byte
@@ -1324,7 +1324,7 @@ FIGURE_MIRROR_CORRECT_LOOP_1_R_2:
         dw      FIGURE_MIRROR_CORRECT_THREAD_1                                  ; $5DDF execution token
         dw      XT_LITbyte                                                      ; $5DE1 execution token
         db      $02                                                             ; $5DE3 inline byte
-        dw      $2BA8                                                           ; $5DE4 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $5DE4 execution token
         dw      FIGURE_MIRROR_CORRECT_STATE_6                                   ; $5DE6 execution token
         dw      XT_0                                                            ; $5DE8 execution token
         dw      XT_gt                                                           ; $5DEA execution token
@@ -1335,7 +1335,7 @@ FIGURE_MIRROR_CORRECT_LOOP_1_R_3:
         dw      FIGURE_MIRROR_CORRECT_THREAD_1                                  ; $5DF2 execution token
         dw      XT_LITbyte                                                      ; $5DF4 execution token
         db      $02                                                             ; $5DF6 inline byte
-        dw      $2BA8                                                           ; $5DF7 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $5DF7 execution token
         dw      FIGURE_MIRROR_CORRECT_STATE_3                                   ; $5DF9 execution token
         dw      XT_LITbyte                                                      ; $5DFB execution token
         db      $04                                                             ; $5DFD inline byte
@@ -1348,13 +1348,13 @@ FIGURE_MIRROR_CORRECT_LOOP_1_R_3:
         dw      FIGURE_MIRROR_CORRECT_THREAD_1                                  ; $5E0A execution token
         dw      XT_LITbyte                                                      ; $5E0C execution token
         db      $02                                                             ; $5E0E inline byte
-        dw      $2BA8                                                           ; $5E0F execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $5E0F execution token
         dw      FIGURE_MIRROR_CORRECT_STATE_4                                   ; $5E11 execution token
         dw      XT_1                                                            ; $5E13 execution token
         dw      XT_gt                                                           ; $5E15 execution token
         dw      XT_0BRANCH                                                      ; $5E17 execution token
         dw      FIGURE_MIRROR_CORRECT_LOOP_1_R_3                                ; $5E19 branch target
-        dw      $2B8C                                                           ; $5E1B execution token
+        dw      XT_SOUND_REFRESH_CHANNEL_STATE                                  ; $5E1B execution token
         dw      XT_RETURN                                                       ; $5E1D execution token
 
 FIGURE_MIRROR_CORRECT_LOOP_2:
@@ -1362,21 +1362,21 @@ FIGURE_MIRROR_CORRECT_LOOP_2:
         dw      XT_0                                                            ; $5E20 execution token
         dw      XT_LIT                                                          ; $5E22 execution token
         dw      $FD6D                                                           ; $5E24 inline word
-        dw      $2BEF                                                           ; $5E26 execution token
+        dw      XT_SOUND_RECORD_CHANNEL_STATE                                   ; $5E26 execution token
         dw      XT_LITbyte                                                      ; $5E28 execution token
         db      $00                                                             ; $5E2A inline byte
         dw      XT_LITbyte                                                      ; $5E2B execution token
         db      $00                                                             ; $5E2D inline byte
-        dw      $2B2E                                                           ; $5E2E execution token
+        dw      XT_SOUND_WRITE_REGISTER_PAIR_02_03                              ; $5E2E execution token
         dw      XT_LITbyte                                                      ; $5E30 execution token
         db      $04                                                             ; $5E32 inline byte
-        dw      $2BA8                                                           ; $5E33 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $5E33 execution token
         dw      FIGURE_MIRROR_CORRECT_STATE_2                                   ; $5E35 execution token
 FIGURE_MIRROR_CORRECT_LOOP_2_R_1:
         dw      FIGURE_MIRROR_CORRECT_THREAD_1                                  ; $5E37 execution token
         dw      XT_LITbyte                                                      ; $5E39 execution token
         db      $02                                                             ; $5E3B inline byte
-        dw      $2BA8                                                           ; $5E3C execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $5E3C execution token
         dw      FIGURE_MIRROR_CORRECT_STATE_3                                   ; $5E3E execution token
         dw      XT_LITbyte                                                      ; $5E40 execution token
         db      $03                                                             ; $5E42 inline byte
@@ -1389,7 +1389,7 @@ FIGURE_MIRROR_CORRECT_LOOP_2_R_1:
         dw      FIGURE_MIRROR_CORRECT_THREAD_1                                  ; $5E4F execution token
         dw      XT_LITbyte                                                      ; $5E51 execution token
         db      $02                                                             ; $5E53 inline byte
-        dw      $2BA8                                                           ; $5E54 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $5E54 execution token
         dw      FIGURE_MIRROR_CORRECT_STATE_4                                   ; $5E56 execution token
         dw      XT_1                                                            ; $5E58 execution token
         dw      XT_gt                                                           ; $5E5A execution token
@@ -1400,7 +1400,7 @@ FIGURE_MIRROR_CORRECT_LOOP_2_R_2:
         dw      FIGURE_MIRROR_CORRECT_THREAD_1                                  ; $5E62 execution token
         dw      XT_LITbyte                                                      ; $5E64 execution token
         db      $02                                                             ; $5E66 inline byte
-        dw      $2BA8                                                           ; $5E67 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $5E67 execution token
         dw      FIGURE_MIRROR_CORRECT_STATE_5                                   ; $5E69 execution token
         dw      XT_LITbyte                                                      ; $5E6B execution token
         db      $04                                                             ; $5E6D inline byte
@@ -1413,7 +1413,7 @@ FIGURE_MIRROR_CORRECT_LOOP_2_R_2:
         dw      FIGURE_MIRROR_CORRECT_THREAD_1                                  ; $5E7A execution token
         dw      XT_LITbyte                                                      ; $5E7C execution token
         db      $02                                                             ; $5E7E inline byte
-        dw      $2BA8                                                           ; $5E7F execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $5E7F execution token
         dw      FIGURE_MIRROR_CORRECT_STATE_6                                   ; $5E81 execution token
         dw      XT_0                                                            ; $5E83 execution token
         dw      XT_gt                                                           ; $5E85 execution token
@@ -1424,7 +1424,7 @@ FIGURE_MIRROR_CORRECT_LOOP_2_R_3:
         dw      FIGURE_MIRROR_CORRECT_THREAD_1                                  ; $5E8D execution token
         dw      XT_LITbyte                                                      ; $5E8F execution token
         db      $02                                                             ; $5E91 inline byte
-        dw      $2BA8                                                           ; $5E92 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $5E92 execution token
         dw      FIGURE_MIRROR_CORRECT_STATE_3                                   ; $5E94 execution token
         dw      XT_LITbyte                                                      ; $5E96 execution token
         db      $04                                                             ; $5E98 inline byte
@@ -1437,13 +1437,13 @@ FIGURE_MIRROR_CORRECT_LOOP_2_R_3:
         dw      FIGURE_MIRROR_CORRECT_THREAD_1                                  ; $5EA5 execution token
         dw      XT_LITbyte                                                      ; $5EA7 execution token
         db      $02                                                             ; $5EA9 inline byte
-        dw      $2BA8                                                           ; $5EAA execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $5EAA execution token
         dw      FIGURE_MIRROR_CORRECT_STATE_4                                   ; $5EAC execution token
         dw      XT_1                                                            ; $5EAE execution token
         dw      XT_gt                                                           ; $5EB0 execution token
         dw      XT_0BRANCH                                                      ; $5EB2 execution token
         dw      FIGURE_MIRROR_CORRECT_LOOP_2_R_3                                ; $5EB4 branch target
-        dw      $2B8C                                                           ; $5EB6 execution token
+        dw      XT_SOUND_REFRESH_CHANNEL_STATE                                  ; $5EB6 execution token
         dw      XT_RETURN                                                       ; $5EB8 execution token
 
 FIGURE_MIRROR_CORRECT_THREAD_2:
@@ -1654,7 +1654,7 @@ FIGURE_MIRROR_SETUP_ACTION:
         dw      XT_LITbyte                                                      ; $667B execution token
         db      $57                                                             ; $667D inline byte
         dw      XT_SET_TASK_VECTOR_0D                                           ; $667E execution token
-        dw      $19E9                                                           ; $6680 execution token
+        dw      XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5                            ; $6680 execution token
         dw      XT_WAIT_FOR_CHILD_ACTIONS                                       ; $6682 execution token
         dw      XT_YIELD_ACTION_TASK                                            ; $6684 execution token
         dw      CFG0_XT_COMPLETE_QUESTION_ACTION                                ; $6686 execution token
@@ -1702,7 +1702,7 @@ FIGURE_MIRROR_CORRECT_ACTION_C:
         dw      XT_LITbyte                                                      ; $66D2 execution token
         db      $56                                                             ; $66D4 inline byte
         dw      XT_SET_TASK_VECTOR_0D                                           ; $66D5 execution token
-        dw      $19E9                                                           ; $66D7 execution token
+        dw      XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5                            ; $66D7 execution token
         dw      CFG0_XT_COMPLETE_QUESTION_ACTION                                ; $66D9 execution token
         dw      XT_RETURN                                                       ; $66DB execution token
 
@@ -1746,7 +1746,7 @@ FIGURE_MIRROR_SECOND_ACTION_C:
         dw      XT_LITbyte                                                      ; $6721 execution token
         db      $3C                                                             ; $6723 inline byte
         dw      XT_SET_TASK_VECTOR_0D                                           ; $6724 execution token
-        dw      $19E9                                                           ; $6726 execution token
+        dw      XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5                            ; $6726 execution token
         dw      XT_RENDER_CURRENT_OBJECT                                        ; $6728 execution token
         dw      XT_LIT                                                          ; $672A execution token
         dw      $6527                                                           ; $672C inline word
@@ -1798,7 +1798,7 @@ FIGURE_MIRROR_REMAINING_ACTION:
         dw      XT_LITbyte                                                      ; $6781 execution token
         db      $3C                                                             ; $6783 inline byte
         dw      XT_SET_TASK_VECTOR_0D                                           ; $6784 execution token
-        dw      $19E9                                                           ; $6786 execution token
+        dw      XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5                            ; $6786 execution token
         dw      XT_RENDER_CURRENT_OBJECT                                        ; $6788 execution token
         dw      XT_LIT                                                          ; $678A execution token
         dw      $6527                                                           ; $678C inline word
@@ -2122,21 +2122,21 @@ PPQ2_SHARED_DIST_THREAD:
         db      $40                                                             ; $72EF inline byte
         dw      XT_LITbyte                                                      ; $72F0 execution token
         db      $20                                                             ; $72F2 inline byte
-        dw      $2B71                                                           ; $72F3 execution token
+        dw      XT_SOUND_WRITE_REGISTER_TRIO_05_07                              ; $72F3 execution token
         dw      XT_LITbyte                                                      ; $72F5 execution token
         db      $0F                                                             ; $72F7 inline byte
         dw      XT_LIT                                                          ; $72F8 execution token
         dw      $00FF                                                           ; $72FA inline word
-        dw      $2B2E                                                           ; $72FC execution token
+        dw      XT_SOUND_WRITE_REGISTER_PAIR_02_03                              ; $72FC execution token
         dw      XT_LIT                                                          ; $72FE execution token
         dw      QUESTION_BANK_BASE                                              ; $7300 inline word
-        dw      $2B35                                                           ; $7302 execution token
+        dw      XT_SOUND_WRITE_REGISTER_04                                      ; $7302 execution token
         dw      XT_LITbyte                                                      ; $7304 execution token
         db      $40                                                             ; $7306 inline byte
-        dw      $2AF2                                                           ; $7307 execution token
+        dw      XT_SOUND_WRITE_REGISTER_08                                      ; $7307 execution token
         dw      XT_LITbyte                                                      ; $7309 execution token
         db      $00                                                             ; $730B inline byte
-        dw      $2B01                                                           ; $730C execution token
+        dw      XT_SOUND_WRITE_REGISTER_01                                      ; $730C execution token
         dw      XT_1                                                            ; $730E execution token
         dw      XT_LITbyte                                                      ; $7310 execution token
         db      $03                                                             ; $7312 inline byte
@@ -2149,7 +2149,7 @@ PPQ2_SHARED_DIST_THREAD:
         dw      $00FF                                                           ; $731D inline word
         dw      XT_LIT                                                          ; $731F execution token
         dw      $FFF9                                                           ; $7321 inline word
-        dw      $2BBB                                                           ; $7323 execution token
+        dw      XT_SOUND_LOAD_SIX_STATE_BYTES                                   ; $7323 execution token
         dw      XT_RETURN                                                       ; $7325 execution token
 
 PICTURE_COUNT_DIST_THREAD_1:
@@ -2157,31 +2157,31 @@ PICTURE_COUNT_DIST_THREAD_1:
         dw      XT_0                                                            ; $7328 execution token
         dw      XT_LIT                                                          ; $732A execution token
         dw      $FD6D                                                           ; $732C inline word
-        dw      $2BEF                                                           ; $732E execution token
-        dw      $3FEA                                                           ; $7330 execution token
+        dw      XT_SOUND_RECORD_CHANNEL_STATE                                   ; $732E execution token
+        dw      XT_SOUND_PAIR_00_00                                             ; $7330 execution token
         dw      XT_LITbyte                                                      ; $7332 execution token
         db      $18                                                             ; $7334 inline byte
-        dw      $2BA8                                                           ; $7335 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $7335 execution token
         dw      $3EAD                                                           ; $7337 execution token
         dw      XT_LITbyte                                                      ; $7339 execution token
         db      $1A                                                             ; $733B inline byte
-        dw      $2BA8                                                           ; $733C execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $733C execution token
         dw      $3E73                                                           ; $733E execution token
-        dw      $3FEA                                                           ; $7340 execution token
+        dw      XT_SOUND_PAIR_00_00                                             ; $7340 execution token
         dw      XT_LITbyte                                                      ; $7342 execution token
         db      $02                                                             ; $7344 inline byte
-        dw      $2BA8                                                           ; $7345 execution token
-        dw      $3FA6                                                           ; $7347 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $7345 execution token
+        dw      XT_SOUND_PAIR_17_DD                                             ; $7347 execution token
         dw      $3E8B                                                           ; $7349 execution token
-        dw      $3FEA                                                           ; $734B execution token
+        dw      XT_SOUND_PAIR_00_00                                             ; $734B execution token
         dw      XT_LITbyte                                                      ; $734D execution token
         db      $17                                                             ; $734F inline byte
-        dw      $2BA8                                                           ; $7350 execution token
-        dw      $3FA6                                                           ; $7352 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $7350 execution token
+        dw      XT_SOUND_PAIR_17_DD                                             ; $7352 execution token
         dw      XT_LITbyte                                                      ; $7354 execution token
         db      $10                                                             ; $7356 inline byte
-        dw      $2BA8                                                           ; $7357 execution token
-        dw      $2B8C                                                           ; $7359 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $7357 execution token
+        dw      XT_SOUND_REFRESH_CHANNEL_STATE                                  ; $7359 execution token
         dw      XT_RETURN                                                       ; $735B execution token
 
 PICTURE_COUNT_DIST_THREAD_2:
@@ -2189,30 +2189,30 @@ PICTURE_COUNT_DIST_THREAD_2:
         dw      XT_0                                                            ; $735E execution token
         dw      XT_LIT                                                          ; $7360 execution token
         dw      $FD3D                                                           ; $7362 inline word
-        dw      $2BEF                                                           ; $7364 execution token
-        dw      $3FEA                                                           ; $7366 execution token
+        dw      XT_SOUND_RECORD_CHANNEL_STATE                                   ; $7364 execution token
+        dw      XT_SOUND_PAIR_00_00                                             ; $7366 execution token
         dw      XT_LITbyte                                                      ; $7368 execution token
         db      $1D                                                             ; $736A inline byte
-        dw      $2BA8                                                           ; $736B execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $736B execution token
         dw      PPQ2_SHARED_DIST_THREAD                                         ; $736D execution token
         dw      XT_LITbyte                                                      ; $736F execution token
         db      $1A                                                             ; $7371 inline byte
-        dw      $2BA8                                                           ; $7372 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $7372 execution token
         dw      $3E73                                                           ; $7374 execution token
-        dw      $3FEA                                                           ; $7376 execution token
+        dw      XT_SOUND_PAIR_00_00                                             ; $7376 execution token
         dw      XT_LITbyte                                                      ; $7378 execution token
         db      $06                                                             ; $737A inline byte
-        dw      $2BA8                                                           ; $737B execution token
-        dw      $3FA6                                                           ; $737D execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $737B execution token
+        dw      XT_SOUND_PAIR_17_DD                                             ; $737D execution token
         dw      $3E8B                                                           ; $737F execution token
         dw      XT_LITbyte                                                      ; $7381 execution token
         db      $10                                                             ; $7383 inline byte
-        dw      $2BA8                                                           ; $7384 execution token
-        dw      $3FEA                                                           ; $7386 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $7384 execution token
+        dw      XT_SOUND_PAIR_00_00                                             ; $7386 execution token
         dw      XT_LITbyte                                                      ; $7388 execution token
         db      $03                                                             ; $738A inline byte
-        dw      $2BA8                                                           ; $738B execution token
-        dw      $2B8C                                                           ; $738D execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $738B execution token
+        dw      XT_SOUND_REFRESH_CHANNEL_STATE                                  ; $738D execution token
         dw      XT_RETURN                                                       ; $738F execution token
 
 PICTURE_COUNT_DIST_THREAD_3:
@@ -2226,29 +2226,29 @@ PICTURE_COUNT_CORRECT_THREAD_1:
         dw      XT_0                                                            ; $7399 execution token
         dw      XT_LIT                                                          ; $739B execution token
         dw      $FD6D                                                           ; $739D inline word
-        dw      $2BEF                                                           ; $739F execution token
-        dw      $3FEA                                                           ; $73A1 execution token
+        dw      XT_SOUND_RECORD_CHANNEL_STATE                                   ; $739F execution token
+        dw      XT_SOUND_PAIR_00_00                                             ; $73A1 execution token
         dw      XT_LITbyte                                                      ; $73A3 execution token
         db      $18                                                             ; $73A5 inline byte
-        dw      $2BA8                                                           ; $73A6 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $73A6 execution token
         dw      $3EEC                                                           ; $73A8 execution token
         dw      XT_LITbyte                                                      ; $73AA execution token
         db      $19                                                             ; $73AC inline byte
-        dw      $2BA8                                                           ; $73AD execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $73AD execution token
         dw      $3E73                                                           ; $73AF execution token
-        dw      $3FEA                                                           ; $73B1 execution token
+        dw      XT_SOUND_PAIR_00_00                                             ; $73B1 execution token
         dw      XT_LITbyte                                                      ; $73B3 execution token
         db      $02                                                             ; $73B5 inline byte
-        dw      $2BA8                                                           ; $73B6 execution token
-        dw      $3FEA                                                           ; $73B8 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $73B6 execution token
+        dw      XT_SOUND_PAIR_00_00                                             ; $73B8 execution token
         dw      XT_LITbyte                                                      ; $73BA execution token
         db      $1B                                                             ; $73BC inline byte
-        dw      $2BA8                                                           ; $73BD execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $73BD execution token
         dw      $3EEC                                                           ; $73BF execution token
         dw      XT_LITbyte                                                      ; $73C1 execution token
         db      $19                                                             ; $73C3 inline byte
-        dw      $2BA8                                                           ; $73C4 execution token
-        dw      $2B8C                                                           ; $73C6 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $73C4 execution token
+        dw      XT_SOUND_REFRESH_CHANNEL_STATE                                  ; $73C6 execution token
         dw      XT_RETURN                                                       ; $73C8 execution token
 
 PICTURE_COUNT_CORRECT_THREAD_2:
@@ -2256,21 +2256,21 @@ PICTURE_COUNT_CORRECT_THREAD_2:
         dw      XT_0                                                            ; $73CB execution token
         dw      XT_LIT                                                          ; $73CD execution token
         dw      $FD3D                                                           ; $73CF inline word
-        dw      $2BEF                                                           ; $73D1 execution token
-        dw      $3FEA                                                           ; $73D3 execution token
+        dw      XT_SOUND_RECORD_CHANNEL_STATE                                   ; $73D1 execution token
+        dw      XT_SOUND_PAIR_00_00                                             ; $73D3 execution token
         dw      XT_LITbyte                                                      ; $73D5 execution token
         db      $33                                                             ; $73D7 inline byte
-        dw      $2BA8                                                           ; $73D8 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $73D8 execution token
         dw      $3EEC                                                           ; $73DA execution token
         dw      XT_LITbyte                                                      ; $73DC execution token
         db      $19                                                             ; $73DE inline byte
-        dw      $2BA8                                                           ; $73DF execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $73DF execution token
         dw      $3E73                                                           ; $73E1 execution token
-        dw      $3FEA                                                           ; $73E3 execution token
+        dw      XT_SOUND_PAIR_00_00                                             ; $73E3 execution token
         dw      XT_LITbyte                                                      ; $73E5 execution token
         db      $02                                                             ; $73E7 inline byte
-        dw      $2BA8                                                           ; $73E8 execution token
-        dw      $2B8C                                                           ; $73EA execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $73E8 execution token
+        dw      XT_SOUND_REFRESH_CHANNEL_STATE                                  ; $73EA execution token
         dw      XT_RETURN                                                       ; $73EC execution token
 PICTURE_COUNT_CORRECT_THREAD_3:
         rst     $08                                                             ; $73EE colon entry
@@ -2283,30 +2283,30 @@ IMAGE_MIRROR_DIST_THREAD_1:
         dw      XT_0                                                            ; $73F6 execution token
         dw      XT_LIT                                                          ; $73F8 execution token
         dw      $FD6D                                                           ; $73FA inline word
-        dw      $2BEF                                                           ; $73FC execution token
-        dw      $3FEA                                                           ; $73FE execution token
+        dw      XT_SOUND_RECORD_CHANNEL_STATE                                   ; $73FC execution token
+        dw      XT_SOUND_PAIR_00_00                                             ; $73FE execution token
         dw      XT_LITbyte                                                      ; $7400 execution token
         db      $05                                                             ; $7402 inline byte
-        dw      $2BA8                                                           ; $7403 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $7403 execution token
         dw      $3EAD                                                           ; $7405 execution token
         dw      XT_LITbyte                                                      ; $7407 execution token
         db      $1A                                                             ; $7409 inline byte
-        dw      $2BA8                                                           ; $740A execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $740A execution token
         dw      $3E73                                                           ; $740C execution token
-        dw      $3FEA                                                           ; $740E execution token
+        dw      XT_SOUND_PAIR_00_00                                             ; $740E execution token
         dw      XT_LITbyte                                                      ; $7410 execution token
         db      $08                                                             ; $7412 inline byte
-        dw      $2BA8                                                           ; $7413 execution token
-        dw      $3FA6                                                           ; $7415 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $7413 execution token
+        dw      XT_SOUND_PAIR_17_DD                                             ; $7415 execution token
         dw      $3E8B                                                           ; $7417 execution token
         dw      XT_LITbyte                                                      ; $7419 execution token
         db      $10                                                             ; $741B inline byte
-        dw      $2BA8                                                           ; $741C execution token
-        dw      $3FEA                                                           ; $741E execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $741C execution token
+        dw      XT_SOUND_PAIR_00_00                                             ; $741E execution token
         dw      XT_LITbyte                                                      ; $7420 execution token
         db      $06                                                             ; $7422 inline byte
-        dw      $2BA8                                                           ; $7423 execution token
-        dw      $2B8C                                                           ; $7425 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $7423 execution token
+        dw      XT_SOUND_REFRESH_CHANNEL_STATE                                  ; $7425 execution token
         dw      XT_RETURN                                                       ; $7427 execution token
 
 IMAGE_MIRROR_DIST_THREAD_2:
@@ -2314,31 +2314,31 @@ IMAGE_MIRROR_DIST_THREAD_2:
         dw      XT_0                                                            ; $742A execution token
         dw      XT_LIT                                                          ; $742C execution token
         dw      $FD3D                                                           ; $742E inline word
-        dw      $2BEF                                                           ; $7430 execution token
-        dw      $3FEA                                                           ; $7432 execution token
+        dw      XT_SOUND_RECORD_CHANNEL_STATE                                   ; $7430 execution token
+        dw      XT_SOUND_PAIR_00_00                                             ; $7432 execution token
         dw      XT_LITbyte                                                      ; $7434 execution token
         db      $0A                                                             ; $7436 inline byte
-        dw      $2BA8                                                           ; $7437 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $7437 execution token
         dw      PPQ2_SHARED_DIST_THREAD                                         ; $7439 execution token
         dw      XT_LITbyte                                                      ; $743B execution token
         db      $1A                                                             ; $743D inline byte
-        dw      $2BA8                                                           ; $743E execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $743E execution token
         dw      $3E73                                                           ; $7440 execution token
-        dw      $3FEA                                                           ; $7442 execution token
+        dw      XT_SOUND_PAIR_00_00                                             ; $7442 execution token
         dw      XT_LITbyte                                                      ; $7444 execution token
         db      $08                                                             ; $7446 inline byte
-        dw      $2BA8                                                           ; $7447 execution token
-        dw      $3FA6                                                           ; $7449 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $7447 execution token
+        dw      XT_SOUND_PAIR_17_DD                                             ; $7449 execution token
         dw      $3E8B                                                           ; $744B execution token
-        dw      $3FEA                                                           ; $744D execution token
+        dw      XT_SOUND_PAIR_00_00                                             ; $744D execution token
         dw      XT_LITbyte                                                      ; $744F execution token
         db      $11                                                             ; $7451 inline byte
-        dw      $2BA8                                                           ; $7452 execution token
-        dw      $3FA6                                                           ; $7454 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $7452 execution token
+        dw      XT_SOUND_PAIR_17_DD                                             ; $7454 execution token
         dw      XT_LITbyte                                                      ; $7456 execution token
         db      $10                                                             ; $7458 inline byte
-        dw      $2BA8                                                           ; $7459 execution token
-        dw      $2B8C                                                           ; $745B execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $7459 execution token
+        dw      XT_SOUND_REFRESH_CHANNEL_STATE                                  ; $745B execution token
         dw      XT_RETURN                                                       ; $745D execution token
 
 IMAGE_MIRROR_DIST_THREAD_3:
@@ -2352,33 +2352,33 @@ IMAGE_MIRROR_CORRECT_THREAD_1:
         dw      XT_0                                                            ; $7467 execution token
         dw      XT_LIT                                                          ; $7469 execution token
         dw      $FD6D                                                           ; $746B inline word
-        dw      $2BEF                                                           ; $746D execution token
-        dw      $3FEA                                                           ; $746F execution token
+        dw      XT_SOUND_RECORD_CHANNEL_STATE                                   ; $746D execution token
+        dw      XT_SOUND_PAIR_00_00                                             ; $746F execution token
         dw      XT_LITbyte                                                      ; $7471 execution token
         db      $1B                                                             ; $7473 inline byte
-        dw      $2BA8                                                           ; $7474 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $7474 execution token
         dw      $3EEC                                                           ; $7476 execution token
         dw      XT_LITbyte                                                      ; $7478 execution token
         db      $19                                                             ; $747A inline byte
-        dw      $2BA8                                                           ; $747B execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $747B execution token
         dw      $3E73                                                           ; $747D execution token
-        dw      $3FEA                                                           ; $747F execution token
+        dw      XT_SOUND_PAIR_00_00                                             ; $747F execution token
         dw      XT_LITbyte                                                      ; $7481 execution token
         db      $02                                                             ; $7483 inline byte
-        dw      $2BA8                                                           ; $7484 execution token
-        dw      $3FEA                                                           ; $7486 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $7484 execution token
+        dw      XT_SOUND_PAIR_00_00                                             ; $7486 execution token
         dw      XT_LITbyte                                                      ; $7488 execution token
         db      $1B                                                             ; $748A inline byte
-        dw      $2BA8                                                           ; $748B execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $748B execution token
         dw      $3EEC                                                           ; $748D execution token
         dw      XT_LITbyte                                                      ; $748F execution token
         db      $19                                                             ; $7491 inline byte
-        dw      $2BA8                                                           ; $7492 execution token
-        dw      $3FEA                                                           ; $7494 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $7492 execution token
+        dw      XT_SOUND_PAIR_00_00                                             ; $7494 execution token
         dw      XT_LITbyte                                                      ; $7496 execution token
         db      $08                                                             ; $7498 inline byte
-        dw      $2BA8                                                           ; $7499 execution token
-        dw      $2B8C                                                           ; $749B execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $7499 execution token
+        dw      XT_SOUND_REFRESH_CHANNEL_STATE                                  ; $749B execution token
         dw      XT_RETURN                                                       ; $749D execution token
 
 IMAGE_MIRROR_CORRECT_THREAD_2:
@@ -2386,30 +2386,30 @@ IMAGE_MIRROR_CORRECT_THREAD_2:
         dw      XT_0                                                            ; $74A0 execution token
         dw      XT_LIT                                                          ; $74A2 execution token
         dw      $FD3D                                                           ; $74A4 inline word
-        dw      $2BEF                                                           ; $74A6 execution token
+        dw      XT_SOUND_RECORD_CHANNEL_STATE                                   ; $74A6 execution token
         dw      $3EEC                                                           ; $74A8 execution token
         dw      XT_LITbyte                                                      ; $74AA execution token
         db      $19                                                             ; $74AC inline byte
-        dw      $2BA8                                                           ; $74AD execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $74AD execution token
         dw      $3E73                                                           ; $74AF execution token
-        dw      $3FEA                                                           ; $74B1 execution token
+        dw      XT_SOUND_PAIR_00_00                                             ; $74B1 execution token
         dw      XT_LITbyte                                                      ; $74B3 execution token
         db      $02                                                             ; $74B5 inline byte
-        dw      $2BA8                                                           ; $74B6 execution token
-        dw      $3FEA                                                           ; $74B8 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $74B6 execution token
+        dw      XT_SOUND_PAIR_00_00                                             ; $74B8 execution token
         dw      XT_LITbyte                                                      ; $74BA execution token
         db      $1B                                                             ; $74BC inline byte
-        dw      $2BA8                                                           ; $74BD execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $74BD execution token
         dw      $3EEC                                                           ; $74BF execution token
         dw      XT_LITbyte                                                      ; $74C1 execution token
         db      $19                                                             ; $74C3 inline byte
-        dw      $2BA8                                                           ; $74C4 execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $74C4 execution token
         dw      $3E73                                                           ; $74C6 execution token
-        dw      $3FEA                                                           ; $74C8 execution token
+        dw      XT_SOUND_PAIR_00_00                                             ; $74C8 execution token
         dw      XT_LITbyte                                                      ; $74CA execution token
         db      $02                                                             ; $74CC inline byte
-        dw      $2BA8                                                           ; $74CD execution token
-        dw      $2B8C                                                           ; $74CF execution token
+        dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $74CD execution token
+        dw      XT_SOUND_REFRESH_CHANNEL_STATE                                  ; $74CF execution token
         dw      XT_RETURN                                                       ; $74D1 execution token
 
 IMAGE_MIRROR_CORRECT_THREAD_3:
@@ -2502,12 +2502,12 @@ PICTURE_COUNT_SETUP_ACTION:
         dw      CFG0_XT_CONFIGURE_QUESTION_SCENE                                ; $7909 execution token
         dw      XT_LIT                                                          ; $790B execution token
         dw      $7893                                                           ; $790D inline word
-        dw      $2CDD                                                           ; $790F execution token
+        dw      XT_SET_OBJ_WORD_48_INCREMENTED                                  ; $790F execution token
         dw      XT_SWAP_TASK_THREAD_IP                                          ; $7911 execution token
         dw      XT_LITbyte                                                      ; $7913 execution token
         db      $5F                                                             ; $7915 inline byte
         dw      XT_SET_TASK_VECTOR_0D                                           ; $7916 execution token
-        dw      $1A2C                                                           ; $7918 execution token
+        dw      XT_INSTALL_OBJECT_UPDATE_SET_FLAG5                              ; $7918 execution token
         dw      $2D40                                                           ; $791A execution token
         dw      XT_LIT                                                          ; $791C execution token
         dw      $FFA1                                                           ; $791E inline word
@@ -2577,7 +2577,7 @@ PICTURE_COUNT_CORRECT_ACTION:
         dw      XT_LIT                                                          ; $798E execution token
         dw      $006C                                                           ; $7990 inline word
         dw      XT_SET_TASK_VECTOR_0D                                           ; $7992 execution token
-        dw      $19E9                                                           ; $7994 execution token
+        dw      XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5                            ; $7994 execution token
         dw      CFG0_XT_COMPLETE_QUESTION_ACTION                                ; $7996 execution token
         dw      XT_RETURN                                                       ; $7998 execution token
 
@@ -2607,14 +2607,14 @@ PICTURE_COUNT_SECOND_ACTION:
         dw      XT_LITbyte                                                      ; $79C4 execution token
         db      $32                                                             ; $79C6 inline byte
         dw      XT_SET_TASK_VECTOR_0D                                           ; $79C7 execution token
-        dw      $1A2C                                                           ; $79C9 execution token
+        dw      XT_INSTALL_OBJECT_UPDATE_SET_FLAG5                              ; $79C9 execution token
         dw      XT_RENDER_CURRENT_OBJECT                                        ; $79CB execution token
-        dw      $1EC2                                                           ; $79CD execution token
+        dw      XT_SET_OBJ_FLAG7_CLEAR_FLAG6                                    ; $79CD execution token
         dw      XT_SWAP_TASK_THREAD_IP                                          ; $79CF execution token
         dw      XT_LITbyte                                                      ; $79D1 execution token
         db      $14                                                             ; $79D3 inline byte
         dw      XT_SET_TASK_VECTOR_0D                                           ; $79D4 execution token
-        dw      $1A2C                                                           ; $79D6 execution token
+        dw      XT_INSTALL_OBJECT_UPDATE_SET_FLAG5                              ; $79D6 execution token
         dw      CFG0_XT_COMPLETE_QUESTION_ACTION                                ; $79D8 execution token
         dw      XT_RETURN                                                       ; $79DA execution token
 
@@ -2644,14 +2644,14 @@ PICTURE_COUNT_REMAINING_ACTION:
         dw      XT_LITbyte                                                      ; $7A06 execution token
         db      $32                                                             ; $7A08 inline byte
         dw      XT_SET_TASK_VECTOR_0D                                           ; $7A09 execution token
-        dw      $1A2C                                                           ; $7A0B execution token
+        dw      XT_INSTALL_OBJECT_UPDATE_SET_FLAG5                              ; $7A0B execution token
         dw      XT_RENDER_CURRENT_OBJECT                                        ; $7A0D execution token
-        dw      $1EC2                                                           ; $7A0F execution token
+        dw      XT_SET_OBJ_FLAG7_CLEAR_FLAG6                                    ; $7A0F execution token
         dw      XT_SWAP_TASK_THREAD_IP                                          ; $7A11 execution token
         dw      XT_LITbyte                                                      ; $7A13 execution token
         db      $14                                                             ; $7A15 inline byte
         dw      XT_SET_TASK_VECTOR_0D                                           ; $7A16 execution token
-        dw      $1A2C                                                           ; $7A18 execution token
+        dw      XT_INSTALL_OBJECT_UPDATE_SET_FLAG5                              ; $7A18 execution token
         dw      CFG0_XT_COMPLETE_QUESTION_ACTION                                ; $7A1A execution token
         dw      XT_RETURN                                                       ; $7A1C execution token
 PICTURE_COUNT_ACTIONS:
@@ -2760,7 +2760,7 @@ IMAGE_MIRROR_SETUP_ACTION:
         dw      XT_BARRAY                                                       ; $7BAF execution token
         dw      $7B8D                                                           ; $7BB1 inline word
         dw      XT_Bat                                                          ; $7BB3 execution token
-        dw      $1F03                                                           ; $7BB5 execution token
+        dw      XT_STORE_CURRENT_OBJECT_FLAGS_17                                ; $7BB5 execution token
         dw      XT_LIT                                                          ; $7BB7 execution token
         dw      $FF97                                                           ; $7BB9 inline word
         dw      XT_LIT                                                          ; $7BBB execution token
@@ -2769,7 +2769,7 @@ IMAGE_MIRROR_SETUP_ACTION:
         dw      XT_LIT                                                          ; $7BC1 execution token
         dw      $6CB2                                                           ; $7BC3 inline word
         dw      XT_APPLY_AND_DRAW_OBJECT                                        ; $7BC5 execution token
-        dw      $1EF6                                                           ; $7BC7 execution token
+        dw      XT_CLEAR_CURRENT_OBJECT_FLAGS_6_7                               ; $7BC7 execution token
         dw      XT_WAIT_FOR_CHILD_ACTIONS                                       ; $7BC9 execution token
         dw      XT_YIELD_ACTION_TASK                                            ; $7BCB execution token
         dw      CFG0_XT_COMPLETE_QUESTION_ACTION                                ; $7BCD execution token
@@ -2803,17 +2803,17 @@ IMAGE_MIRROR_CORRECT_ACTION_C:
         dw      XT_APPLY_OBJECT_DESCRIPTOR                                      ; $7BFC execution token
         dw      XT_SWAP_TASK_THREAD_IP                                          ; $7BFE execution token
         dw      IMAGE_MIRROR_CORRECT_THREAD_3                                   ; $7C00 execution token
-        dw      $15E7                                                           ; $7C02 execution token
-        dw      $1E34                                                           ; $7C04 execution token
-        dw      $1EF6                                                           ; $7C06 execution token
-        dw      $1DE0                                                           ; $7C08 execution token
+        dw      XT_RESCHEDULE_CURRENT_OBJECT                                    ; $7C02 execution token
+        dw      XT_UPDATE_OBJECT_POSITION_DRAW                                  ; $7C04 execution token
+        dw      XT_CLEAR_CURRENT_OBJECT_FLAGS_6_7                               ; $7C06 execution token
+        dw      XT_CLEAR_OBJ_WORDS_23_25_27_29                                  ; $7C08 execution token
         dw      XT_LIT                                                          ; $7C0A execution token
         dw      $7B4E                                                           ; $7C0C inline word
         dw      XT_APPLY_OBJECT_DESCRIPTOR                                      ; $7C0E execution token
         dw      XT_LIT                                                          ; $7C10 execution token
         dw      $0073                                                           ; $7C12 inline word
         dw      XT_SET_TASK_VECTOR_0D                                           ; $7C14 execution token
-        dw      $19E9                                                           ; $7C16 execution token
+        dw      XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5                            ; $7C16 execution token
         dw      CFG0_XT_COMPLETE_QUESTION_ACTION                                ; $7C18 execution token
         dw      XT_RETURN                                                       ; $7C1A execution token
 
@@ -2842,16 +2842,16 @@ IMAGE_MIRROR_SECOND_ACTION_C:
         dw      XT_SWAP_TASK_THREAD_IP                                          ; $7C42 execution token
         dw      IMAGE_MIRROR_DIST_THREAD_3                                      ; $7C44 execution token
         dw      XT_SET_OBJECT_MODE_1                                            ; $7C46 execution token
-        dw      $1E34                                                           ; $7C48 execution token
+        dw      XT_UPDATE_OBJECT_POSITION_DRAW                                  ; $7C48 execution token
         dw      XT_LITbyte                                                      ; $7C4A execution token
         db      $1E                                                             ; $7C4C inline byte
         dw      XT_SET_TASK_VECTOR_0D                                           ; $7C4D execution token
-        dw      $1A2C                                                           ; $7C4F execution token
+        dw      XT_INSTALL_OBJECT_UPDATE_SET_FLAG5                              ; $7C4F execution token
         dw      XT_LIT                                                          ; $7C51 execution token
         dw      $7AD3                                                           ; $7C53 inline word
         dw      XT_CONFIGURE_OBJECT_RENDER                                      ; $7C55 execution token
-        dw      $1EE9                                                           ; $7C57 execution token
-        dw      $1E34                                                           ; $7C59 execution token
+        dw      XT_SET_CURRENT_OBJECT_FLAGS_6_7                                 ; $7C57 execution token
+        dw      XT_UPDATE_OBJECT_POSITION_DRAW                                  ; $7C59 execution token
         dw      XT_SWAP_TASK_THREAD_IP                                          ; $7C5B execution token
         dw      CFG0_XT_COMPLETE_QUESTION_ACTION                                ; $7C5D execution token
         dw      XT_RETURN                                                       ; $7C5F execution token
@@ -2881,16 +2881,16 @@ IMAGE_MIRROR_REMAINING_ACTION_C:
         dw      XT_SWAP_TASK_THREAD_IP                                          ; $7C87 execution token
         dw      IMAGE_MIRROR_DIST_THREAD_3                                      ; $7C89 execution token
         dw      XT_SET_OBJECT_MODE_1                                            ; $7C8B execution token
-        dw      $1E34                                                           ; $7C8D execution token
+        dw      XT_UPDATE_OBJECT_POSITION_DRAW                                  ; $7C8D execution token
         dw      XT_LITbyte                                                      ; $7C8F execution token
         db      $1E                                                             ; $7C91 inline byte
         dw      XT_SET_TASK_VECTOR_0D                                           ; $7C92 execution token
-        dw      $1A2C                                                           ; $7C94 execution token
+        dw      XT_INSTALL_OBJECT_UPDATE_SET_FLAG5                              ; $7C94 execution token
         dw      XT_LIT                                                          ; $7C96 execution token
         dw      $7AD3                                                           ; $7C98 inline word
         dw      XT_CONFIGURE_OBJECT_RENDER                                      ; $7C9A execution token
-        dw      $1EE9                                                           ; $7C9C execution token
-        dw      $1E34                                                           ; $7C9E execution token
+        dw      XT_SET_CURRENT_OBJECT_FLAGS_6_7                                 ; $7C9C execution token
+        dw      XT_UPDATE_OBJECT_POSITION_DRAW                                  ; $7C9E execution token
         dw      XT_SWAP_TASK_THREAD_IP                                          ; $7CA0 execution token
         dw      CFG0_XT_COMPLETE_QUESTION_ACTION                                ; $7CA2 execution token
         dw      XT_RETURN                                                       ; $7CA4 execution token

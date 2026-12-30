@@ -658,7 +658,7 @@ UNFOLDED_DIE_ANSWER_RENDER_1:
         dw      $56CB                                                           ; $64E0 inline word
         dw      XT_APPLY_OBJECT_DESCRIPTOR                                      ; $64E2 execution token
         dw      XT_DRAW_CURRENT_OBJECT                                          ; $64E4 execution token
-        dw      $1E9B                                                           ; $64E6 execution token
+        dw      XT_SET_CURRENT_OBJECT_MODE_1                                    ; $64E6 execution token
         dw      XT_RETURN                                                       ; $64E8 execution token
 
 UNFOLDED_DIE_ANSWER_RENDER_2:
@@ -696,7 +696,7 @@ UNFOLDED_DIE_SETUP_ACTION:
         dw      CFG0_XT_CONFIGURE_QUESTION_SCENE                                ; $651F execution token
         dw      XT_LIT                                                          ; $6521 execution token
         dw      $626D                                                           ; $6523 inline word
-        dw      $2D7C                                                           ; $6525 execution token
+        dw      XT_LOAD_PRESENTATION_30_AND_SET_FDAF                            ; $6525 execution token
         dw      XT_LITbyte                                                      ; $6527 execution token
         db      $46                                                             ; $6529 inline byte
         dw      XT_LITbyte                                                      ; $652A execution token
@@ -722,7 +722,7 @@ UNFOLDED_DIE_SETUP_ACTION:
         dw      XT_LIT                                                          ; $654F execution token
         dw      $00C8                                                           ; $6551 inline word
         dw      XT_SET_TASK_VECTOR_0D                                           ; $6553 execution token
-        dw      $1A2C                                                           ; $6555 execution token
+        dw      XT_INSTALL_OBJECT_UPDATE_SET_FLAG5                              ; $6555 execution token
         dw      XT_LITbyte                                                      ; $6557 execution token
         db      $03                                                             ; $6559 inline byte
         dw      XT_0                                                            ; $655A execution token
@@ -802,7 +802,7 @@ UNFOLDED_DIE_CORRECT_ACTION_C_2:
         dw      UNFOLDED_DIE_ANSWER_RENDER_2                                    ; $65E0 execution token
         dw      XT_WAIT_FOR_CHILD_ACTIONS                                       ; $65E2 execution token
         dw      XT_YIELD_ACTION_TASK                                            ; $65E4 execution token
-        dw      $1EF6                                                           ; $65E6 execution token
+        dw      XT_CLEAR_CURRENT_OBJECT_FLAGS_6_7                               ; $65E6 execution token
         dw      XT_SET_OBJECT_MODE_2                                            ; $65E8 execution token
         dw      XT_LIT                                                          ; $65EA execution token
         dw      $0087                                                           ; $65EC inline word
@@ -1500,8 +1500,8 @@ VISUAL_ANALOGY_SETUP_ACTION_C_3:
         dw      XT_LIT                                                          ; $7668 execution token
         dw      $756B                                                           ; $766A inline word
 VISUAL_ANALOGY_SETUP_ACTION_C_4:
-        dw      $2D7C                                                           ; $766C execution token
-        dw      $1E9B                                                           ; $766E execution token
+        dw      XT_LOAD_PRESENTATION_30_AND_SET_FDAF                            ; $766C execution token
+        dw      XT_SET_CURRENT_OBJECT_MODE_1                                    ; $766E execution token
         dw      XT_GET_QUESTION_VARIANT_BYTE                                    ; $7670 execution token
         dw      XT_DUP                                                          ; $7672 execution token
         dw      XT_DUP                                                          ; $7674 execution token
@@ -1589,11 +1589,11 @@ VISUAL_ANALOGY_CORRECT_ACTION:
         dw      $F6E8                                                           ; $770F inline word
         dw      XT_BONE                                                         ; $7711 execution token
         dw      XT_SWAP_TASK_THREAD_IP                                          ; $7713 execution token
-        dw      $1DE0                                                           ; $7715 execution token
+        dw      XT_CLEAR_OBJ_WORDS_23_25_27_29                                  ; $7715 execution token
         dw      XT_LITbyte                                                      ; $7717 execution token
         db      $14                                                             ; $7719 inline byte
         dw      XT_SET_TASK_VECTOR_0D                                           ; $771A execution token
-        dw      $1A2C                                                           ; $771C execution token
+        dw      XT_INSTALL_OBJECT_UPDATE_SET_FLAG5                              ; $771C execution token
         dw      XT_RENDER_CURRENT_OBJECT                                        ; $771E execution token
         dw      XT_LITbyte                                                      ; $7720 execution token
         db      $12                                                             ; $7722 inline byte
@@ -1626,7 +1626,7 @@ VISUAL_ANALOGY_SECOND_ACTION:
         dw      XT_LITbyte                                                      ; $7752 execution token
         db      $0A                                                             ; $7754 inline byte
         dw      XT_SET_TASK_VECTOR_0D                                           ; $7755 execution token
-        dw      $1A2C                                                           ; $7757 execution token
+        dw      XT_INSTALL_OBJECT_UPDATE_SET_FLAG5                              ; $7757 execution token
         dw      XT_GET_CURRENT_TASK                                             ; $7759 execution token
         dw      XT_GET_CURRENT_OBJECT_VALUE_1                                   ; $775B execution token
         dw      XT_LITbyte                                                      ; $775D execution token
@@ -1666,7 +1666,7 @@ VISUAL_ANALOGY_REMAINING_ACTION:
         dw      XT_LITbyte                                                      ; $7798 execution token
         db      $0A                                                             ; $779A inline byte
         dw      XT_SET_TASK_VECTOR_0D                                           ; $779B execution token
-        dw      $1A2C                                                           ; $779D execution token
+        dw      XT_INSTALL_OBJECT_UPDATE_SET_FLAG5                              ; $779D execution token
         dw      XT_GET_CURRENT_TASK                                             ; $779F execution token
         dw      XT_GET_CURRENT_OBJECT_VALUE_1                                   ; $77A1 execution token
         dw      XT_LITbyte                                                      ; $77A3 execution token

@@ -1,7 +1,7 @@
 {
   "schema": "dna-terse-dictionary-component-v1",
   "id": "profpac-game",
-  "version": "v20261102-0008",
+  "version": "v20261229-0001",
   "compatibilityId": "z80-direct16-profpac-v20261102-0008-pps1-f7a9606ce6d66c3e6d210cc25572904aeab2b6c8",
   "encoding": "execution-address16",
   "layers": [
@@ -119,7 +119,7 @@
     },
     {
       "id": "pps1-1DE0",
-      "symbol": "TERSE_COLON_1DE0",
+      "symbol": "CLEAR_OBJ_WORDS_23_25_27_29",
       "address": 7648,
       "kind": "colon",
       "layer": "game",
@@ -459,7 +459,7 @@
     },
     {
       "id": "pps2-2CD4",
-      "symbol": "TERSE_COLON_2CD4",
+      "symbol": "FETCH_BYTE_F727",
       "address": 11476,
       "kind": "colon",
       "layer": "game",
@@ -469,7 +469,7 @@
     },
     {
       "id": "pps2-2CDD",
-      "symbol": "TERSE_COLON_2CDD",
+      "symbol": "SET_OBJ_WORD_48_INCREMENTED",
       "address": 11485,
       "kind": "colon",
       "layer": "game",
@@ -509,7 +509,7 @@
     },
     {
       "id": "pps2-2D00",
-      "symbol": "TERSE_COLON_2D00",
+      "symbol": "SET_OBJ_WORD_1D_INIT_DRAW",
       "address": 11520,
       "kind": "colon",
       "layer": "game",
@@ -564,7 +564,7 @@
     },
     {
       "id": "pps2-2D7C",
-      "symbol": "TERSE_COLON_2D7C",
+      "symbol": "LOAD_PRESENTATION_30_AND_SET_FDAF",
       "address": 11644,
       "kind": "colon",
       "layer": "game",
@@ -764,7 +764,7 @@
     },
     {
       "id": "pps2-3FA6",
-      "symbol": "TERSE_COLON_3FA6",
+      "symbol": "SOUND_PAIR_17_DD",
       "address": 16294,
       "kind": "colon",
       "layer": "game",
@@ -774,7 +774,7 @@
     },
     {
       "id": "pps2-3FB2",
-      "symbol": "TERSE_COLON_3FB2",
+      "symbol": "SOUND_PAIR_0F_0F",
       "address": 16306,
       "kind": "colon",
       "layer": "game",
@@ -794,7 +794,7 @@
     },
     {
       "id": "pps2-3FC8",
-      "symbol": "TERSE_COLON_3FC8",
+      "symbol": "SOUND_PAIR_0F_F0",
       "address": 16328,
       "kind": "colon",
       "layer": "game",
@@ -814,7 +814,7 @@
     },
     {
       "id": "pps2-3FDF",
-      "symbol": "TERSE_COLON_3FDF",
+      "symbol": "SOUND_PAIR_0F_00",
       "address": 16351,
       "kind": "colon",
       "layer": "game",
@@ -824,7 +824,7 @@
     },
     {
       "id": "pps2-3FEA",
-      "symbol": "TERSE_COLON_3FEA",
+      "symbol": "SOUND_PAIR_00_00",
       "address": 16362,
       "kind": "colon",
       "layer": "game",
@@ -1614,7 +1614,7 @@
     },
     {
       "id": "pps5-441E",
-      "symbol": "TERSE_COLON_441E",
+      "symbol": "DIAG_ADVANCE_TEXT_ROW",
       "address": 17438,
       "kind": "colon",
       "layer": "game",
@@ -1704,7 +1704,7 @@
     },
     {
       "id": "pps5-44EA",
-      "symbol": "TERSE_COLON_44EA",
+      "symbol": "DIAG_DRAW_COUNTED_TEXT",
       "address": 17642,
       "kind": "colon",
       "layer": "game",
@@ -1734,7 +1734,7 @@
     },
     {
       "id": "pps5-4502",
-      "symbol": "TERSE_COLON_4502",
+      "symbol": "DIAG_SET_FEA8_MASK_08",
       "address": 17666,
       "kind": "colon",
       "layer": "game",
@@ -1884,7 +1884,7 @@
     },
     {
       "id": "pps5-467D",
-      "symbol": "TERSE_COLON_467D",
+      "symbol": "DIAG_TEXT_POSITION_0B40",
       "address": 18045,
       "kind": "colon",
       "layer": "game",
@@ -1894,7 +1894,7 @@
     },
     {
       "id": "pps5-4686",
-      "symbol": "TERSE_COLON_4686",
+      "symbol": "DIAG_TEXT_POSITION_13B0",
       "address": 18054,
       "kind": "colon",
       "layer": "game",
@@ -1904,7 +1904,7 @@
     },
     {
       "id": "pps5-468F",
-      "symbol": "TERSE_COLON_468F",
+      "symbol": "DIAG_TEXT_POSITION_3640",
       "address": 18063,
       "kind": "colon",
       "layer": "game",
@@ -2054,7 +2054,7 @@
     },
     {
       "id": "pps5-47D3",
-      "symbol": "TERSE_COLON_47D3",
+      "symbol": "DIAG_INCREMENT_FEAA",
       "address": 18387,
       "kind": "colon",
       "layer": "game",
@@ -2094,7 +2094,7 @@
     },
     {
       "id": "pps5-4813",
-      "symbol": "TERSE_COLON_4813",
+      "symbol": "DIAG_CLEAR_FIELD_AND_ADVANCE",
       "address": 18451,
       "kind": "colon",
       "layer": "game",
@@ -4752,7 +4752,7 @@
     }
   ],
   "notes": "Physical ROM+address identifies each entry. Bank 0 and bank 1 are separate; semantic names may evolve independently.",
-  "semanticRevision": "Stage 5 232-cell path-complete body stack proof, explicit two-outcome native scheduler contract, current working baseline",
+  "semanticRevision": "Stage 5 232-cell path-complete body stack proof, explicit two-outcome native scheduler contract, current working baseline; v20261229-0001 semantic label update",
   "semanticEvidence": {
     "sourceRepo": "lizard43/profpac",
     "stage5PhysicalTrace": "docs/STAGE5-PHYSICAL-TRACE.md",

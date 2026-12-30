@@ -1,7 +1,7 @@
 {
   "schema": "dna-terse-compatibility-v1",
   "id": "z80-direct16-profpac-v20261102-0008-pps1-f7a9606ce6d66c3e6d210cc25572904aeab2b6c8",
-  "version": "v20261102-0008",
+  "version": "v20261229-0001",
   "cpu": "z80",
   "threading": "direct-address16",
   "fixedAddress": true,
