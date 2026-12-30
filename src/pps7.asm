@@ -45,7 +45,7 @@ PROGRAM_IMAGE_8000_END:
         db      $AA,$00,$AA,$A0,$00,$00,$A8,$00,$0A,$A8,$00,$2A,$A0,$00,$00          ; $81F0
 ; Animation frame with four-byte geometry, 9 source bytes per row, 29 rows; frame-list descriptor pps7:$92C9.
 PROGRAM_IMAGE_81FF:
-        db      $22                                                                  ; $81FF
+        db      $22
         db      $1C,$09,$1D,$AF,$05,$01,$00,$00,$00,$A2,$80,$00,$00,$00,$00,$00      ; $8200
         db      $00,$04,$84,$84,$00,$00,$00,$00,$00,$00,$05,$15,$14,$00,$00,$00      ; $8210
         db      $00,$00,$00,$05,$55,$54,$00,$00,$00,$00,$00,$00,$05,$55,$54,$00      ; $8220
@@ -212,7 +212,7 @@ PROGRAM_IMAGE_8A0B:
         db      $55,$40,$00,$01,$55,$55,$3F,$C5,$55,$40,$00,$15,$55,$55,$00,$15      ; $8B10
         db      $55,$00,$01,$55,$01,$55,$40,$05,$54,$00,$00,$50,$00,$54,$00          ; $8B20
 PROGRAM_IMAGE_8A0B_END:
-        db      $01                                                                  ; $8B2F
+        db      $01
         db      $40,$00,$00,$00,$3C,$00,$00,$00,$00,$00,$00,$00,$C3,$00,$00,$00 ; $8B30
         db      $00,$00,$00,$00,$C3,$00,$00,$00,$00,$00,$00,$00,$0C,$00,$00,$00 ; $8B40
         db      $00,$00,$00,$00,$03,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00 ; $8B50
@@ -268,7 +268,7 @@ PROGRAM_IMAGE_8C52_END:
         db      $00,$00,$AA,$AA,$AA,$AA,$AA,$00,$02,$AA,$AA,$AA,$AA,$AA,$00,$0A ; $8E20
         db      $AB,$AA,$2B,$AA,$AB,$00,$2A,$AE,$AA,$AE,$AA,$AB,$00,$AA,$BA,$AA ; $8E30
         db      $BA,$AA,$AB,$02,$80,$2A,$A0,$0A,$A8,$02,$08,$00,$0A,$80,$02,$A0 ; $8E40
-        db      $00                                                                  ; $8E50
+        db      $00
 ; Animation frame with four-byte geometry, 8 source bytes per row, 32 rows; frame-list descriptor pps7:$92B1.
 PROGRAM_IMAGE_8E51:
         db      $1C,$1F,$08,$20,$AF,$00,$01,$00,$00,$50,$00,$00,$00,$00,$00          ; $8E51
@@ -348,7 +348,7 @@ PROGRAM_IMAGE_9058_END:
         db      $AA,$AA,$E0,$00,$00,$00,$AB,$EA,$AF,$AA,$AA,$E0,$00,$00,$02,$AE ; $9280
         db      $AA,$BA,$AA,$AB,$A0,$00,$00,$0A,$AA,$AA,$AA,$AA,$AE,$80,$00,$00 ; $9290
         db      $AA,$00,$AA,$80,$2A,$AA,$00,$00,$02,$A0,$00,$2A,$00,$02,$A8,$00 ; $92A0
-        db      $00                                                                  ; $92B0
+        db      $00
 ; Extended descriptor prefix; flag bit 7 set; operand pps8:$B65D. Variable payload begins at +3 and remains separately reviewed.
 PROGRAM_DESCRIPTOR_HEADER_92B1:
         db      $06,$00,$81                                                          ; $92B1
@@ -529,7 +529,7 @@ PROGRAM_IMAGE_9ADA_END:
         db      $01,$AB,$00                                                          ; $9AFC
 ; Animation frame with four-byte geometry, 3 source bytes per row, 6 rows; frame-list descriptor pps8:$B5AA.
 PROGRAM_IMAGE_9AFF:
-        db      $01                                                                  ; $9AFF
+        db      $01
         db      $FF,$03,$06,$1D,$20,$30,$10,$00,$00,$54,$00,$00,$55,$40,$00,$55      ; $9B00
         db      $54,$00,$55,$55,$40                                                  ; $9B10
 PROGRAM_IMAGE_9AFF_END:
@@ -559,7 +559,7 @@ PROGRAM_IMAGE_9B18_END:
         db      $00,$30,$CF,$FF,$00,$08,$00,$00,$30,$C0,$2A,$BF,$FF,$00,$00,$30 ; $9C30
         db      $C0,$00,$00,$00,$00,$00,$30,$C0,$08,$00,$08,$00,$30,$FF,$38,$0C ; $9C40
         db      $00,$0C,$00,$F3,$FF,$FC,$0C,$00,$0C,$00,$F3,$FF,$FC,$0C,$00,$0C ; $9C50
-        db      $00                                                                  ; $9C60
+        db      $00
 ; Animation frame with four-byte geometry, 3 source bytes per row, 10 rows; frame-list descriptor pps7:$9D6D.
 PROGRAM_IMAGE_9C61:
         db      $0B,$0B,$03,$0A,$AF,$1E,$00,$0D,$00,$00,$33,$43,$00,$1C,$D3          ; $9C61
@@ -609,7 +609,7 @@ PROGRAM_FRAME_LIST_9D6D:
 PROGRAM_FRAME_LIST_9D6D_END:
 ; Configuration-1 direct image, 56 bytes per row, 37 rows; pps8:$B74E, draw $B752. Physical continuation in PPS8:$A000-$A59A.
 PROGRAM_IMAGE_SPAN_9D7F_HEAD:
-        db      $00                                                                  ; $9D7F
+        db      $00
         db      $00,$38,$25,$1C,$2D,$3A,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00      ; $9D80
         db      $00,$00,$00,$00,$00,$00,$00,$00,$01,$00,$00,$00,$00,$00,$00,$00      ; $9D90
         db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00      ; $9DA0

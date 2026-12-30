@@ -1,35 +1,35 @@
 # Release Reference Review
 
-Final release reference review, v20261229-0001. Numeric native direct calls and jumps: 0. The inventory records the remaining explicit numeric execution tokens, direct numeric RAM references and immediate I/O operands. Source coordinates are physical ROM plus CPU address.
+Reference review based on the native ROM listing. Numeric native direct calls and jumps: 0. The inventory records token-reference exceptions and the original physical RAM and I/O reference locations. Source coordinates are physical ROM plus CPU address.
 
-| ROM | Numeric token cells | Address-only DB bytes |
+| ROM | Numeric token cells | Format review bytes |
 | --- | ---: | ---: |
-| ppq1 | 1 | 6911 |
-| ppq2 | 13 | 9159 |
-| ppq3 | 14 | 10107 |
-| ppq4 | 19 | 12843 |
-| ppq5 | 2 | 9567 |
-| ppq6 | 0 | 10148 |
-| ppq7 | 2 | 10816 |
-| ppq8 | 2 | 11802 |
-| ppq9 | 12 | 8936 |
-| ppq10 | 0 | 12345 |
-| ppq11 | 4 | 13385 |
-| ppq12 | 0 | 12263 |
-| ppq13 | 2 | 7825 |
-| ppq14 | 4 | 9025 |
-| pps1 | 0 | 1788 |
-| pps2 | 18 | 5632 |
-| pps3 | 24 | 5042 |
-| pps4 | 3 | 7607 |
-| pps5 | 3 | 278 |
-| pps6 | 76 | 5474 |
-| pps7 | 0 | 8141 |
-| pps8 | 41 | 5604 |
-| pps9 | 113 | 984 |
-| **Total** | **353** | **185682** |
+| ppq1 | 1 | 6869 |
+| ppq2 | 0 | 9199 |
+| ppq3 | 1 | 10021 |
+| ppq4 | 5 | 12537 |
+| ppq5 | 2 | 9577 |
+| ppq6 | 0 | 9498 |
+| ppq7 | 0 | 10645 |
+| ppq8 | 0 | 9170 |
+| ppq9 | 4 | 8884 |
+| ppq10 | 0 | 12458 |
+| ppq11 | 4 | 13309 |
+| ppq12 | 0 | 12351 |
+| ppq13 | 0 | 7719 |
+| ppq14 | 0 | 8154 |
+| pps1 | 0 | 924 |
+| pps2 | 18 | 3794 |
+| pps3 | 24 | 2486 |
+| pps4 | 3 | 438 |
+| pps5 | 3 | 1736 |
+| pps6 | 76 | 5762 |
+| pps7 | 0 | 3747 |
+| pps8 | 41 | 729 |
+| pps9 | 113 | 916 |
+| **Total** | **295** | **160923** |
 
-The final source pass resolved 30 explicit cells through `XT_REFRESH_TASK_DELAY` ($1608) and `XT_DRAW_OBJECT_AND_SAVE_AXES` ($2630). The new native delay routine adds one explicit $FEA0 operand to the RAM ledger.
+The prior source pass resolved 30 explicit cells through `XT_REFRESH_TASK_DELAY` ($1608) and `XT_DRAW_OBJECT_AND_SAVE_AXES` ($2630). The new native delay routine adds one explicit $FEA0 operand to the RAM ledger.
 
 ## Token Reference Exceptions
 
@@ -45,17 +45,11 @@ Each target is mapped to its physical range where caller context establishes it.
 
 | Target | Source cells | Target observation / follow-up |
 | --- | --- | --- |
-| `$3E8B` | `$7349`, `$737F`, `$7417`, `$744B` | pps2 Byte declaration (review) (PPS2_3E8B_3F1F); WP2 format review |
-| `$3EAD` | `$7337`, `$7405` | pps2 Byte declaration (review) (PPS2_3E8B_3F1F); WP2 format review |
-| `$3EEC` | `$73A8`, `$73BF`, `$73DA`, `$7476`, `$748D`, `$74A8`, `$74BF` | pps2 Byte declaration (review) (PPS2_3E8B_3F1F); WP2 format review |
 
 ### ppq3
 
 | Target | Source cells | Target observation / follow-up |
 | --- | --- | --- |
-| `$3E8B` | `$4F34`, `$4F61`, `$5AFB`, `$5B2F`, `$6484`, `$64B1` | pps2 Byte declaration (review) (PPS2_3E8B_3F1F); WP2 format review |
-| `$3EAD` | `$4F24`, `$4F51`, `$5B1F`, `$6474`, `$64A1` | pps2 Byte declaration (review) (PPS2_3E8B_3F1F); WP2 format review |
-| `$3F38` | `$4E5E`, `$4EC1` | pps2 Byte declaration (review) (PPS2_3F38_3F77); WP2 format review |
 | `$866C` | `$50ED` | pps3 TERSE encoding or address word (TERSE_COLON_866C); WP3 semantic naming |
 
 ### ppq4
@@ -63,10 +57,6 @@ Each target is mapped to its physical range where caller context establishes it.
 | Target | Source cells | Target observation / follow-up |
 | --- | --- | --- |
 | `$2CEB` | `$4D28` | pps2 TERSE encoding or address word (TERSE_COLON_2CEB); WP3 semantic naming |
-| `$3E8B` | `$4AA5`, `$4B3C` | pps2 Byte declaration (review) (PPS2_3E8B_3F1F); WP2 format review |
-| `$3EAD` | `$4A3F`, `$4A95`, `$4AD6`, `$4B2C`, `$555E`, `$556D`, `$558D`, `$559C` | pps2 Byte declaration (review) (PPS2_3E8B_3F1F); WP2 format review |
-| `$3F38` | `$492F`, `$49DC` | pps2 Byte declaration (review) (PPS2_3F38_3F77); WP2 format review |
-| `$3F56` | `$4A4F`, `$4AE6` | pps2 Byte declaration (review) (PPS2_3F38_3F77); WP2 format review |
 | `$866C` | `$4D3A`, `$56E1`, `$73A0`, `$73E5` | pps3 TERSE encoding or address word (TERSE_COLON_866C); WP3 semantic naming |
 
 ### ppq5
@@ -84,20 +74,16 @@ Each target is mapped to its physical range where caller context establishes it.
 
 | Target | Source cells | Target observation / follow-up |
 | --- | --- | --- |
-| `$3EAD` | `$6BAA`, `$6C66` | pps2 Byte declaration (review) (PPS2_3E8B_3F1F); WP2 format review |
 
 ### ppq8
 
 | Target | Source cells | Target observation / follow-up |
 | --- | --- | --- |
-| `$3EAD` | `$4CA6`, `$4D70` | pps2 Byte declaration (review) (PPS2_3E8B_3F1F); WP2 format review |
 
 ### ppq9
 
 | Target | Source cells | Target observation / follow-up |
 | --- | --- | --- |
-| `$3E8B` | `$4B15`, `$4B5D` | pps2 Byte declaration (review) (PPS2_3E8B_3F1F); WP2 format review |
-| `$3EAD` | `$4AFF`, `$4B0E`, `$4B47`, `$4B56`, `$4CFF`, `$4D73` | pps2 Byte declaration (review) (PPS2_3E8B_3F1F); WP2 format review |
 | `$85C0` | `$40ED`, `$4A53` | pps3 TERSE encoding or address word (ROUND_TERSE_85C0); WP3 semantic naming |
 | `$866C` | `$7438`, `$76C5` | pps3 TERSE encoding or address word (TERSE_COLON_866C); WP3 semantic naming |
 
@@ -121,14 +107,11 @@ Each target is mapped to its physical range where caller context establishes it.
 
 | Target | Source cells | Target observation / follow-up |
 | --- | --- | --- |
-| `$3E8B` | `$7C51`, `$7C77` | pps2 Byte declaration (review) (PPS2_3E8B_3F1F); WP2 format review |
 
 ### ppq14
 
 | Target | Source cells | Target observation / follow-up |
 | --- | --- | --- |
-| `$3F38` | `$6D38`, `$6DF7` | pps2 Byte declaration (review) (PPS2_3F38_3F77); WP2 format review |
-| `$3F56` | `$6E65`, `$6EDB` | pps2 Byte declaration (review) (PPS2_3F38_3F77); WP2 format review |
 
 ### pps2
 
@@ -318,6 +301,7 @@ Each target is mapped to its physical range where caller context establishes it.
 | `$DA16` | `$DE8F`, `$DE9B` | pps9 TERSE encoding or address word (TERSE_COLON_DA16); WP3 semantic naming |
 | `$DA1D` | `$DA37`, `$DA45` | pps9 Byte declaration (review) (PPS9_DA1D_DA21); WP2 format review |
 | `$DAD3` | `$DD8E`, `$DE3F` | pps9 TERSE encoding or address word (TERSE_COLON_DAD3); WP3 semantic naming |
+
 
 ## Numeric RAM Operands
 

@@ -747,147 +747,151 @@ pps2	fixed		$2D74	$2D7B	8	TERSE encoding or address word	TERSE_COLON_2D6B	1188	1
 pps2	fixed		$2D7C	$2D81	6	TERSE encoding or address word	LOAD_PRESENTATION_30_AND_SET_FDAF	1193	1196	Explicit token, operand or symbolic address annotation
 pps2	fixed		$2D82	$2D83	2	Word declaration (review)	PPS2_2D82_2D83	1197	1197	Physical boundary confirmed; format or consumer review
 pps2	fixed		$2D84	$2D8B	8	TERSE encoding or address word	LOAD_PRESENTATION_30_AND_SET_FDAF	1198	1201	Explicit token, operand or symbolic address annotation
-pps2	fixed		$2D8C	$2FCA	575	Byte declaration (review)	PPS2_2D8C_2FCA	1202	1237	Physical boundary confirmed; format or consumer review
-pps2	fixed		$2FCB	$3002	56	Native 2-bpp image record	PROGRAM_IMAGE_2FCB	1240	1244	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-pps2	fixed		$3003	$31A9	423	Byte declaration (review)	PPS2_3003_31A9	1246	1272	Physical boundary confirmed; format or consumer review
-pps2	fixed		$31AA	$322B	130	Native 2-bpp image record	PROGRAM_IMAGE_31AA	1275	1283	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-pps2	fixed		$322C	$322E	3	Byte declaration (review)	PPS2_322C_322E	1285	1285	Physical boundary confirmed; format or consumer review
-pps2	fixed		$322F	$3296	104	Native 2-bpp image record	PROGRAM_IMAGE_322F	1288	1294	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-pps2	fixed		$3297	$3299	3	Byte declaration (review)	PPS2_3297_3299	1296	1296	Physical boundary confirmed; format or consumer review
-pps2	fixed		$329A	$3321	136	Native 2-bpp image record	PROGRAM_IMAGE_329A	1299	1308	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-pps2	fixed		$3322	$3324	3	Byte declaration (review)	PPS2_3322_3324	1310	1310	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3325	$332E	10	Glyph record	GLYPH_RECORD_3326	1313	1314	Advance byte, geometry and raster; native renderer $1FC4/$2034
-pps2	fixed		$332F	$3338	10	Glyph record	GLYPH_RECORD_3330	1318	1318	Advance byte, geometry and raster; native renderer $1FC4/$2034
-pps2	fixed		$3339	$3342	10	Glyph record	GLYPH_RECORD_333A	1322	1323	Advance byte, geometry and raster; native renderer $1FC4/$2034
-pps2	fixed		$3343	$334C	10	Glyph record	GLYPH_RECORD_3344	1327	1328	Advance byte, geometry and raster; native renderer $1FC4/$2034
-pps2	fixed		$334D	$3356	10	Glyph record	GLYPH_RECORD_334E	1332	1332	Advance byte, geometry and raster; native renderer $1FC4/$2034
-pps2	fixed		$3357	$3360	10	Glyph record	GLYPH_RECORD_3358	1336	1337	Advance byte, geometry and raster; native renderer $1FC4/$2034
-pps2	fixed		$3361	$336A	10	Glyph record	GLYPH_RECORD_3362	1341	1341	Advance byte, geometry and raster; native renderer $1FC4/$2034
-pps2	fixed		$336B	$3374	10	Glyph record	GLYPH_RECORD_336C	1345	1346	Advance byte, geometry and raster; native renderer $1FC4/$2034
-pps2	fixed		$3375	$337E	10	Glyph record	GLYPH_RECORD_3376	1350	1351	Advance byte, geometry and raster; native renderer $1FC4/$2034
-pps2	fixed		$337F	$3388	10	Glyph record	GLYPH_RECORD_3380	1355	1355	Advance byte, geometry and raster; native renderer $1FC4/$2034
-pps2	fixed		$3389	$33B0	40	Byte declaration (review)	PPS2_3389_33B0	1357	1360	Physical boundary confirmed; format or consumer review
-pps2	fixed		$33B1	$33BB	11	TERSE encoding or address word	TERSE_COLON_33B1	1362	1367	Explicit token, operand or symbolic address annotation
-pps2	fixed		$33BC	$33D2	23	TERSE encoding or address word	TERSE_COLON_33BC	1369	1381	Explicit token, operand or symbolic address annotation
-pps2	fixed		$33D3	$33E2	16	TERSE encoding or address word	L33D3	1383	1390	Explicit token, operand or symbolic address annotation
-pps2	fixed		$33E3	$33E4	2	Word declaration (review)	PPS2_33E3_33E4	1391	1391	Physical boundary confirmed; format or consumer review
-pps2	fixed		$33E5	$33E7	3	TERSE encoding or address word	L33D3	1392	1393	Explicit token, operand or symbolic address annotation
-pps2	fixed		$33E8	$33E9	2	Word declaration (review)	PPS2_33E8_33E9	1394	1394	Physical boundary confirmed; format or consumer review
-pps2	fixed		$33EA	$33F5	12	TERSE encoding or address word	L33D3	1395	1401	Explicit token, operand or symbolic address annotation
-pps2	fixed		$33F6	$33F7	2	Word declaration (review)	PPS2_33F6_33F7	1402	1402	Physical boundary confirmed; format or consumer review
-pps2	fixed		$33F8	$33FD	6	TERSE encoding or address word	L33D3	1403	1405	Explicit token, operand or symbolic address annotation
-pps2	fixed		$33FE	$33FF	2	Word declaration (review)	PPS2_33FE_33FF	1406	1406	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3400	$3402	3	TERSE encoding or address word	L33D3	1407	1408	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3403	$3406	4	Word declaration (review)	PPS2_3403_3406	1409	1410	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3407	$3409	3	TERSE encoding or address word	L3407	1412	1413	Explicit token, operand or symbolic address annotation
-pps2	fixed		$340A	$340B	2	Word declaration (review)	PPS2_340A_340B	1414	1414	Physical boundary confirmed; format or consumer review
-pps2	fixed		$340C	$3425	26	TERSE encoding or address word	L3407	1415	1428	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3426	$3434	15	Glyph record	GLYPH_RECORD_3427	1431	1431	Advance byte, geometry and raster; native renderer $1FC4/$2034
-pps2	fixed		$3435	$3443	15	Glyph record	GLYPH_RECORD_3436	1435	1436	Advance byte, geometry and raster; native renderer $1FC4/$2034
-pps2	fixed		$3444	$3452	15	Glyph record	GLYPH_RECORD_3445	1440	1441	Advance byte, geometry and raster; native renderer $1FC4/$2034
-pps2	fixed		$3453	$345C	10	Glyph record	GLYPH_RECORD_3454	1445	1446	Advance byte, geometry and raster; native renderer $1FC4/$2034
-pps2	fixed		$345D	$3464	8	Glyph record	GLYPH_RECORD_345E	1450	1450	Advance byte, geometry and raster; native renderer $1FC4/$2034
-pps2	fixed		$3465	$346C	8	Glyph record	GLYPH_RECORD_3466	1454	1455	Advance byte, geometry and raster; native renderer $1FC4/$2034
-pps2	fixed		$346D	$347B	15	Glyph record	GLYPH_RECORD_346E	1459	1460	Advance byte, geometry and raster; native renderer $1FC4/$2034
-pps2	fixed		$347C	$3483	8	Glyph record	GLYPH_RECORD_347D	1464	1464	Advance byte, geometry and raster; native renderer $1FC4/$2034
-pps2	fixed		$3484	$3492	15	Glyph record	GLYPH_RECORD_3485	1468	1469	Advance byte, geometry and raster; native renderer $1FC4/$2034
-pps2	fixed		$3493	$349E	12	Glyph record	GLYPH_RECORD_3494	1473	1474	Advance byte, geometry and raster; native renderer $1FC4/$2034
-pps2	fixed		$349F	$34A7	9	Byte declaration (review)	PPS2_349F_34A7	1476	1477	Physical boundary confirmed; format or consumer review
-pps2	fixed		$34A8	$34B0	9	TERSE encoding or address word	TERSE_COLON_34A8	1479	1483	Explicit token, operand or symbolic address annotation
-pps2	fixed		$34B1	$34B1	1	TERSE encoding or address word	TERSE_COLON_34B1	1485	1485	Explicit token, operand or symbolic address annotation
-pps2	fixed		$34B2	$34B3	2	Word declaration (review)	PPS2_34B2_34B3	1486	1486	Physical boundary confirmed; format or consumer review
-pps2	fixed		$34B4	$34BC	9	TERSE encoding or address word	TERSE_COLON_34B1	1487	1491	Explicit token, operand or symbolic address annotation
-pps2	fixed		$34BD	$34BE	2	Word declaration (review)	PPS2_34BD_34BE	1492	1492	Physical boundary confirmed; format or consumer review
-pps2	fixed		$34BF	$34C2	4	TERSE encoding or address word	TERSE_COLON_34B1	1493	1494	Explicit token, operand or symbolic address annotation
-pps2	fixed		$34C3	$34FA	56	TERSE encoding or address word	TERSE_COLON_34C3	1496	1525	Explicit token, operand or symbolic address annotation
-pps2	fixed		$34FB	$3508	14	TERSE encoding or address word	TERSE_COLON_34FB	1527	1534	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3509	$36C7	447	Byte declaration (review)	PPS2_3509_36C7	1535	1562	Physical boundary confirmed; format or consumer review
-pps2	fixed		$36C8	$36D4	13	TERSE encoding or address word	TERSE_COLON_36C8	1564	1570	Explicit token, operand or symbolic address annotation
-pps2	fixed		$36D5	$372D	89	TERSE encoding or address word	TERSE_COLON_36D5	1572	1618	Explicit token, operand or symbolic address annotation
-pps2	fixed		$372E	$372F	2	Word declaration (review)	PPS2_372E_372F	1619	1619	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3730	$3731	2	TERSE encoding or address word	TERSE_COLON_36D5	1620	1620	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3732	$3753	34	Native 2-bpp image record	PROGRAM_IMAGE_3732	1623	1625	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-pps2	fixed		$3754	$3775	34	Native 2-bpp image record	PROGRAM_IMAGE_3754	1629	1631	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-pps2	fixed		$3776	$3797	34	Native 2-bpp image record	PROGRAM_IMAGE_3776	1635	1637	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-pps2	fixed		$3798	$379A	3	Extended descriptor prefix	PROGRAM_DESCRIPTOR_HEADER_3798	1641	1641	Bit 7 of byte +2 selects variable descriptor; installer $1CB4
-pps2	fixed		$379B	$37A6	12	Animation frame list	PROGRAM_FRAME_LIST_3798	1645	1652	Duration and frame pointer; zero-duration restart; native consumer PPS1:$1708-$17CF
-pps2	fixed		$37A7	$38AA	260	Native 2-bpp image record	PROGRAM_IMAGE_37A7	1656	1672	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-pps2	fixed		$38AB	$38AD	3	Uniform byte declaration (review)	PPS2_38AB_38AD	1674	1674	Uniform 000 values; consumer review
-pps2	fixed		$38AE	$3933	134	Native 2-bpp image record	PROGRAM_IMAGE_38AE	1677	1686	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-pps2	fixed		$3934	$3936	3	Byte declaration (review)	PPS2_3934_3936	1688	1688	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3937	$39BC	134	Native 2-bpp image record	PROGRAM_IMAGE_3937	1691	1699	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-pps2	fixed		$39BD	$39BF	3	Byte declaration (review)	PPS2_39BD_39BF	1701	1701	Physical boundary confirmed; format or consumer review
-pps2	fixed		$39C0	$3A4F	144	Native 2-bpp image record	PROGRAM_IMAGE_39C0	1704	1713	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-pps2	fixed		$3A50	$3A51	2	Byte declaration (review)	PPS2_3A50_3A51	1715	1715	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3A52	$3A52	1	Uniform byte declaration (review)	PPS2_3A52_3A52	1716	1716	Uniform 000 values; consumer review
-pps2	fixed		$3A53	$3B67	277	Native 2-bpp image record	PROGRAM_IMAGE_3A53	1719	1736	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-pps2	fixed		$3B68	$3CDD	374	Byte declaration (review)	PPS2_3B68_3CDD	1738	1761	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3CDE	$3CEE	17	TERSE encoding or address word	DRAW_DESCRIPTOR_37A7_TWO_MODES	1763	1771	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3CEF	$3CF8	10	TERSE encoding or address word	READ_PORT_SET_TASK_VECTOR_0B	1773	1778	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3CF9	$3D1B	35	TERSE encoding or address word	TERSE_COLON_3CF9	1780	1797	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3D1C	$3D1F	4	TERSE encoding or address word	TERSE_COLON_3D1C	1799	1801	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3D20	$3D21	2	Word declaration (review)	PPS2_3D20_3D21	1802	1802	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3D22	$3D24	3	TERSE encoding or address word	TERSE_COLON_3D1C	1803	1804	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3D25	$3D26	2	Word declaration (review)	PPS2_3D25_3D26	1805	1805	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3D27	$3D29	3	TERSE encoding or address word	TERSE_COLON_3D1C	1806	1807	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3D2A	$3D2D	4	Word declaration (review)	PPS2_3D2A_3D2D	1808	1809	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3D2E	$3D2F	2	TERSE encoding or address word	TERSE_COLON_3D1C	1810	1810	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3D30	$3D52	35	TERSE encoding or address word	TERSE_COLON_3D30	1812	1829	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3D53	$3D56	4	TERSE encoding or address word	TERSE_COLON_3D53	1831	1833	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3D57	$3D58	2	Word declaration (review)	PPS2_3D57_3D58	1834	1834	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3D59	$3D5B	3	TERSE encoding or address word	TERSE_COLON_3D53	1835	1836	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3D5C	$3D5D	2	Word declaration (review)	PPS2_3D5C_3D5D	1837	1837	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3D5E	$3D60	3	TERSE encoding or address word	TERSE_COLON_3D53	1838	1839	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3D61	$3D64	4	Word declaration (review)	PPS2_3D61_3D64	1840	1841	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3D65	$3D66	2	TERSE encoding or address word	TERSE_COLON_3D53	1842	1842	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3D67	$3D73	13	TERSE encoding or address word	SOUND_UPDATE_STATE_F6E2	1848	1854	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3D74	$3D75	2	Word declaration (review)	PPS2_3D74_3D75	1855	1855	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3D76	$3DA4	47	TERSE encoding or address word	SOUND_UPDATE_STATE_F6E2	1856	1879	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3DA5	$3DAA	6	TERSE encoding or address word	SOUND_UPDATE_STATE_F6E2_BRANCH_1	1881	1883	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3DAB	$3DE6	60	TERSE encoding or address word	SOUND_UPDATE_STATE_F6E2_BRANCH_2	1885	1915	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3DE7	$3DF3	13	TERSE encoding or address word	SOUND_UPDATE_STATE_F6E0	1921	1927	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3DF4	$3DF5	2	Word declaration (review)	PPS2_3DF4_3DF5	1928	1928	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3DF6	$3E30	59	TERSE encoding or address word	SOUND_UPDATE_STATE_F6E0	1929	1959	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3E31	$3E36	6	TERSE encoding or address word	SOUND_UPDATE_STATE_F6E0_BRANCH_1	1961	1963	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3E37	$3E72	60	TERSE encoding or address word	SOUND_UPDATE_STATE_F6E0_BRANCH_2	1965	1995	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3E73	$3E86	20	TERSE encoding or address word	SOUND_LOAD_STATE_PROFILE_03	1997	2007	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3E87	$3E88	2	Word declaration (review)	PPS2_3E87_3E88	2008	2008	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3E89	$3E8A	2	TERSE encoding or address word	SOUND_LOAD_STATE_PROFILE_03	2009	2009	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3E8B	$3F1F	149	Byte declaration (review)	PPS2_3E8B_3F1F	2010	2019	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3F20	$3F33	20	TERSE encoding or address word	TERSE_COLON_3F20	2021	2031	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3F34	$3F35	2	Word declaration (review)	PPS2_3F34_3F35	2032	2032	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3F36	$3F37	2	TERSE encoding or address word	TERSE_COLON_3F20	2033	2033	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3F38	$3F77	64	Byte declaration (review)	PPS2_3F38_3F77	2034	2037	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3F78	$3F7C	5	TERSE encoding or address word	SOUND_REG4_A0_PAIR_0F	2039	2041	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3F7D	$3F7E	2	Word declaration (review)	PPS2_3F7D_3F7E	2042	2042	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3F7F	$3F84	6	TERSE encoding or address word	SOUND_REG4_A0_PAIR_0F	2043	2046	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3F85	$3F86	2	Word declaration (review)	PPS2_3F85_3F86	2047	2047	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3F87	$3F88	2	TERSE encoding or address word	SOUND_REG4_A0_PAIR_0F	2048	2048	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3F89	$3FA5	29	Byte declaration (review)	PPS2_3F89_3FA5	2049	2050	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3FA6	$3FAD	8	TERSE encoding or address word	SOUND_PAIR_17_DD	2052	2056	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3FAE	$3FAF	2	Word declaration (review)	PPS2_3FAE_3FAF	2057	2057	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3FB0	$3FB1	2	TERSE encoding or address word	SOUND_PAIR_17_DD	2058	2058	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3FB2	$3FB7	6	TERSE encoding or address word	SOUND_PAIR_0F_0F	2060	2063	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3FB8	$3FB9	2	Word declaration (review)	PPS2_3FB8_3FB9	2064	2064	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3FBA	$3FBB	2	TERSE encoding or address word	SOUND_PAIR_0F_0F	2065	2065	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3FBC	$3FC3	8	TERSE encoding or address word	SOUND_PAIR_00_F0	2067	2071	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3FC4	$3FC5	2	Word declaration (review)	PPS2_3FC4_3FC5	2072	2072	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3FC6	$3FC7	2	TERSE encoding or address word	SOUND_PAIR_00_F0	2073	2073	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3FC8	$3FCF	8	TERSE encoding or address word	SOUND_PAIR_0F_F0	2075	2079	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3FD0	$3FD1	2	Word declaration (review)	PPS2_3FD0_3FD1	2080	2080	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3FD2	$3FD3	2	TERSE encoding or address word	SOUND_PAIR_0F_F0	2081	2081	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3FD4	$3FDA	7	TERSE encoding or address word	SOUND_PAIR_00_0F	2083	2087	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3FDB	$3FDC	2	Word declaration (review)	PPS2_3FDB_3FDC	2088	2088	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3FDD	$3FDE	2	TERSE encoding or address word	SOUND_PAIR_00_0F	2089	2089	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3FDF	$3FE5	7	TERSE encoding or address word	SOUND_PAIR_0F_00	2091	2095	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3FE6	$3FE7	2	Word declaration (review)	PPS2_3FE6_3FE7	2096	2096	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3FE8	$3FE9	2	TERSE encoding or address word	SOUND_PAIR_0F_00	2097	2097	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3FEA	$3FEF	6	TERSE encoding or address word	SOUND_PAIR_00_00	2099	2102	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3FF0	$3FF1	2	Word declaration (review)	PPS2_3FF0_3FF1	2103	2103	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3FF2	$3FF3	2	TERSE encoding or address word	SOUND_PAIR_00_00	2104	2104	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3FF4	$3FFB	8	TERSE encoding or address word	TERSE_COLON_3FF4	2106	2110	Explicit token, operand or symbolic address annotation
-pps2	fixed		$3FFC	$3FFD	2	Word declaration (review)	PPS2_3FFC_3FFD	2111	2111	Physical boundary confirmed; format or consumer review
-pps2	fixed		$3FFE	$3FFF	2	TERSE encoding or address word	TERSE_COLON_3FF4	2112	2112	Explicit token, operand or symbolic address annotation
+pps2	fixed		$2D8C	$2D94	9	Presentation pattern data	FIXED_PRESENTATION_PATTERN_DATA	1204	1204	
+pps2	fixed		$2D95	$2FCA	566	Byte declaration (review)	PPS2_2D95_2FCA	1206	1241	Physical boundary confirmed; format or consumer review
+pps2	fixed		$2FCB	$3002	56	Native 2-bpp image record	PROGRAM_IMAGE_2FCB	1244	1248	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps2	fixed		$3003	$31A9	423	Byte declaration (review)	PPS2_3003_31A9	1250	1276	Physical boundary confirmed; format or consumer review
+pps2	fixed		$31AA	$322B	130	Native 2-bpp image record	PROGRAM_IMAGE_31AA	1279	1287	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps2	fixed		$322C	$322E	3	Byte declaration (review)	PPS2_322C_322E	1289	1289	Physical boundary confirmed; format or consumer review
+pps2	fixed		$322F	$3296	104	Native 2-bpp image record	PROGRAM_IMAGE_322F	1292	1298	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps2	fixed		$3297	$3299	3	Byte declaration (review)	PPS2_3297_3299	1300	1300	Physical boundary confirmed; format or consumer review
+pps2	fixed		$329A	$3321	136	Native 2-bpp image record	PROGRAM_IMAGE_329A	1303	1312	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps2	fixed		$3322	$3324	3	Byte declaration (review)	PPS2_3322_3324	1314	1314	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3325	$332E	10	Glyph record	GLYPH_RECORD_3326	1317	1318	Advance byte, geometry and raster; native renderer $1FC4/$2034
+pps2	fixed		$332F	$3338	10	Glyph record	GLYPH_RECORD_3330	1322	1322	Advance byte, geometry and raster; native renderer $1FC4/$2034
+pps2	fixed		$3339	$3342	10	Glyph record	GLYPH_RECORD_333A	1326	1327	Advance byte, geometry and raster; native renderer $1FC4/$2034
+pps2	fixed		$3343	$334C	10	Glyph record	GLYPH_RECORD_3344	1331	1332	Advance byte, geometry and raster; native renderer $1FC4/$2034
+pps2	fixed		$334D	$3356	10	Glyph record	GLYPH_RECORD_334E	1336	1336	Advance byte, geometry and raster; native renderer $1FC4/$2034
+pps2	fixed		$3357	$3360	10	Glyph record	GLYPH_RECORD_3358	1340	1341	Advance byte, geometry and raster; native renderer $1FC4/$2034
+pps2	fixed		$3361	$336A	10	Glyph record	GLYPH_RECORD_3362	1345	1345	Advance byte, geometry and raster; native renderer $1FC4/$2034
+pps2	fixed		$336B	$3374	10	Glyph record	GLYPH_RECORD_336C	1349	1350	Advance byte, geometry and raster; native renderer $1FC4/$2034
+pps2	fixed		$3375	$337E	10	Glyph record	GLYPH_RECORD_3376	1354	1355	Advance byte, geometry and raster; native renderer $1FC4/$2034
+pps2	fixed		$337F	$3388	10	Glyph record	GLYPH_RECORD_3380	1359	1359	Advance byte, geometry and raster; native renderer $1FC4/$2034
+pps2	fixed		$3389	$33B0	40	Byte declaration (review)	PPS2_3389_33B0	1361	1364	Physical boundary confirmed; format or consumer review
+pps2	fixed		$33B1	$33BB	11	TERSE encoding or address word	TERSE_COLON_33B1	1366	1371	Explicit token, operand or symbolic address annotation
+pps2	fixed		$33BC	$33D2	23	TERSE encoding or address word	TERSE_COLON_33BC	1373	1385	Explicit token, operand or symbolic address annotation
+pps2	fixed		$33D3	$33E2	16	TERSE encoding or address word	L33D3	1387	1394	Explicit token, operand or symbolic address annotation
+pps2	fixed		$33E3	$33E4	2	Word declaration (review)	PPS2_33E3_33E4	1395	1395	Physical boundary confirmed; format or consumer review
+pps2	fixed		$33E5	$33E7	3	TERSE encoding or address word	L33D3	1396	1397	Explicit token, operand or symbolic address annotation
+pps2	fixed		$33E8	$33E9	2	Word declaration (review)	PPS2_33E8_33E9	1398	1398	Physical boundary confirmed; format or consumer review
+pps2	fixed		$33EA	$33F5	12	TERSE encoding or address word	L33D3	1399	1405	Explicit token, operand or symbolic address annotation
+pps2	fixed		$33F6	$33F7	2	Word declaration (review)	PPS2_33F6_33F7	1406	1406	Physical boundary confirmed; format or consumer review
+pps2	fixed		$33F8	$33FD	6	TERSE encoding or address word	L33D3	1407	1409	Explicit token, operand or symbolic address annotation
+pps2	fixed		$33FE	$33FF	2	Word declaration (review)	PPS2_33FE_33FF	1410	1410	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3400	$3402	3	TERSE encoding or address word	L33D3	1411	1412	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3403	$3406	4	Word declaration (review)	PPS2_3403_3406	1413	1414	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3407	$3409	3	TERSE encoding or address word	L3407	1416	1417	Explicit token, operand or symbolic address annotation
+pps2	fixed		$340A	$340B	2	Word declaration (review)	PPS2_340A_340B	1418	1418	Physical boundary confirmed; format or consumer review
+pps2	fixed		$340C	$3425	26	TERSE encoding or address word	L3407	1419	1432	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3426	$3434	15	Glyph record	GLYPH_RECORD_3427	1435	1435	Advance byte, geometry and raster; native renderer $1FC4/$2034
+pps2	fixed		$3435	$3443	15	Glyph record	GLYPH_RECORD_3436	1439	1440	Advance byte, geometry and raster; native renderer $1FC4/$2034
+pps2	fixed		$3444	$3452	15	Glyph record	GLYPH_RECORD_3445	1444	1445	Advance byte, geometry and raster; native renderer $1FC4/$2034
+pps2	fixed		$3453	$345C	10	Glyph record	GLYPH_RECORD_3454	1449	1450	Advance byte, geometry and raster; native renderer $1FC4/$2034
+pps2	fixed		$345D	$3464	8	Glyph record	GLYPH_RECORD_345E	1454	1454	Advance byte, geometry and raster; native renderer $1FC4/$2034
+pps2	fixed		$3465	$346C	8	Glyph record	GLYPH_RECORD_3466	1458	1459	Advance byte, geometry and raster; native renderer $1FC4/$2034
+pps2	fixed		$346D	$347B	15	Glyph record	GLYPH_RECORD_346E	1463	1464	Advance byte, geometry and raster; native renderer $1FC4/$2034
+pps2	fixed		$347C	$3483	8	Glyph record	GLYPH_RECORD_347D	1468	1468	Advance byte, geometry and raster; native renderer $1FC4/$2034
+pps2	fixed		$3484	$3492	15	Glyph record	GLYPH_RECORD_3485	1472	1473	Advance byte, geometry and raster; native renderer $1FC4/$2034
+pps2	fixed		$3493	$349E	12	Glyph record	GLYPH_RECORD_3494	1477	1478	Advance byte, geometry and raster; native renderer $1FC4/$2034
+pps2	fixed		$349F	$34A7	9	Byte declaration (review)	PPS2_349F_34A7	1480	1481	Physical boundary confirmed; format or consumer review
+pps2	fixed		$34A8	$34B0	9	TERSE encoding or address word	TERSE_COLON_34A8	1483	1487	Explicit token, operand or symbolic address annotation
+pps2	fixed		$34B1	$34B1	1	TERSE encoding or address word	TERSE_COLON_34B1	1489	1489	Explicit token, operand or symbolic address annotation
+pps2	fixed		$34B2	$34B3	2	Word declaration (review)	PPS2_34B2_34B3	1490	1490	Physical boundary confirmed; format or consumer review
+pps2	fixed		$34B4	$34BC	9	TERSE encoding or address word	TERSE_COLON_34B1	1491	1495	Explicit token, operand or symbolic address annotation
+pps2	fixed		$34BD	$34BE	2	Word declaration (review)	PPS2_34BD_34BE	1496	1496	Physical boundary confirmed; format or consumer review
+pps2	fixed		$34BF	$34C2	4	TERSE encoding or address word	TERSE_COLON_34B1	1497	1498	Explicit token, operand or symbolic address annotation
+pps2	fixed		$34C3	$34FA	56	TERSE encoding or address word	TERSE_COLON_34C3	1500	1529	Explicit token, operand or symbolic address annotation
+pps2	fixed		$34FB	$3508	14	TERSE encoding or address word	TERSE_COLON_34FB	1531	1538	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3509	$36C7	447	Byte declaration (review)	PPS2_3509_36C7	1539	1566	Physical boundary confirmed; format or consumer review
+pps2	fixed		$36C8	$36D4	13	TERSE encoding or address word	TERSE_COLON_36C8	1568	1574	Explicit token, operand or symbolic address annotation
+pps2	fixed		$36D5	$372D	89	TERSE encoding or address word	TERSE_COLON_36D5	1576	1622	Explicit token, operand or symbolic address annotation
+pps2	fixed		$372E	$372F	2	Word declaration (review)	PPS2_372E_372F	1623	1623	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3730	$3731	2	TERSE encoding or address word	TERSE_COLON_36D5	1624	1624	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3732	$3753	34	Native 2-bpp image record	PROGRAM_IMAGE_3732	1627	1629	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps2	fixed		$3754	$3775	34	Native 2-bpp image record	PROGRAM_IMAGE_3754	1633	1635	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps2	fixed		$3776	$3797	34	Native 2-bpp image record	PROGRAM_IMAGE_3776	1639	1641	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps2	fixed		$3798	$379A	3	Extended descriptor prefix	PROGRAM_DESCRIPTOR_HEADER_3798	1645	1645	Bit 7 of byte +2 selects variable descriptor; installer $1CB4
+pps2	fixed		$379B	$37A6	12	Animation frame list	PROGRAM_FRAME_LIST_3798	1649	1656	Duration and frame pointer; zero-duration restart; native consumer PPS1:$1708-$17CF
+pps2	fixed		$37A7	$38AA	260	Native 2-bpp image record	PROGRAM_IMAGE_37A7	1660	1676	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps2	fixed		$38AB	$38AD	3	Uniform byte declaration (review)	PPS2_38AB_38AD	1678	1678	Uniform 000 values; consumer review
+pps2	fixed		$38AE	$3933	134	Native 2-bpp image record	PROGRAM_IMAGE_38AE	1681	1690	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps2	fixed		$3934	$3936	3	Byte declaration (review)	PPS2_3934_3936	1692	1692	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3937	$39BC	134	Native 2-bpp image record	PROGRAM_IMAGE_3937	1695	1703	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps2	fixed		$39BD	$39BF	3	Byte declaration (review)	PPS2_39BD_39BF	1705	1705	Physical boundary confirmed; format or consumer review
+pps2	fixed		$39C0	$3A4F	144	Native 2-bpp image record	PROGRAM_IMAGE_39C0	1708	1717	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps2	fixed		$3A50	$3A51	2	Byte declaration (review)	PPS2_3A50_3A51	1719	1719	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3A52	$3A52	1	Uniform byte declaration (review)	PPS2_3A52_3A52	1720	1720	Uniform 000 values; consumer review
+pps2	fixed		$3A53	$3B67	277	Native 2-bpp image record	PROGRAM_IMAGE_3A53	1723	1740	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps2	fixed		$3B68	$3CDD	374	Byte declaration (review)	PPS2_3B68_3CDD	1742	1765	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3CDE	$3CEE	17	TERSE encoding or address word	DRAW_DESCRIPTOR_37A7_TWO_MODES	1767	1775	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3CEF	$3CF8	10	TERSE encoding or address word	READ_PORT_SET_TASK_VECTOR_0B	1777	1782	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3CF9	$3D1B	35	TERSE encoding or address word	TERSE_COLON_3CF9	1784	1801	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3D1C	$3D1F	4	TERSE encoding or address word	TERSE_COLON_3D1C	1803	1805	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3D20	$3D21	2	Word declaration (review)	PPS2_3D20_3D21	1806	1806	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3D22	$3D24	3	TERSE encoding or address word	TERSE_COLON_3D1C	1807	1808	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3D25	$3D26	2	Word declaration (review)	PPS2_3D25_3D26	1809	1809	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3D27	$3D29	3	TERSE encoding or address word	TERSE_COLON_3D1C	1810	1811	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3D2A	$3D2D	4	Word declaration (review)	PPS2_3D2A_3D2D	1812	1813	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3D2E	$3D2F	2	TERSE encoding or address word	TERSE_COLON_3D1C	1814	1814	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3D30	$3D52	35	TERSE encoding or address word	TERSE_COLON_3D30	1816	1833	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3D53	$3D56	4	TERSE encoding or address word	TERSE_COLON_3D53	1835	1837	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3D57	$3D58	2	Word declaration (review)	PPS2_3D57_3D58	1838	1838	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3D59	$3D5B	3	TERSE encoding or address word	TERSE_COLON_3D53	1839	1840	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3D5C	$3D5D	2	Word declaration (review)	PPS2_3D5C_3D5D	1841	1841	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3D5E	$3D60	3	TERSE encoding or address word	TERSE_COLON_3D53	1842	1843	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3D61	$3D64	4	Word declaration (review)	PPS2_3D61_3D64	1844	1845	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3D65	$3D66	2	TERSE encoding or address word	TERSE_COLON_3D53	1846	1846	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3D67	$3D73	13	TERSE encoding or address word	SOUND_UPDATE_STATE_F6E2	1852	1858	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3D74	$3D75	2	Word declaration (review)	PPS2_3D74_3D75	1859	1859	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3D76	$3DA4	47	TERSE encoding or address word	SOUND_UPDATE_STATE_F6E2	1860	1883	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3DA5	$3DAA	6	TERSE encoding or address word	SOUND_UPDATE_STATE_F6E2_BRANCH_1	1885	1887	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3DAB	$3DE6	60	TERSE encoding or address word	SOUND_UPDATE_STATE_F6E2_BRANCH_2	1889	1919	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3DE7	$3DF3	13	TERSE encoding or address word	SOUND_UPDATE_STATE_F6E0	1925	1931	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3DF4	$3DF5	2	Word declaration (review)	PPS2_3DF4_3DF5	1932	1932	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3DF6	$3E30	59	TERSE encoding or address word	SOUND_UPDATE_STATE_F6E0	1933	1963	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3E31	$3E36	6	TERSE encoding or address word	SOUND_UPDATE_STATE_F6E0_BRANCH_1	1965	1967	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3E37	$3E72	60	TERSE encoding or address word	SOUND_UPDATE_STATE_F6E0_BRANCH_2	1969	1999	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3E73	$3E86	20	TERSE encoding or address word	SOUND_LOAD_STATE_PROFILE_03	2001	2011	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3E87	$3E88	2	Word declaration (review)	PPS2_3E87_3E88	2012	2012	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3E89	$3E8A	2	TERSE encoding or address word	SOUND_LOAD_STATE_PROFILE_03	2013	2013	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3E8B	$3EAC	34	TERSE encoding or address word	SOUND_PROFILE_REG8_4A	2022	2039	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3EAD	$3EEB	63	TERSE encoding or address word	SOUND_PROFILE_TRIO_80_40_20	2042	2077	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3EEC	$3F1F	52	TERSE encoding or address word	SOUND_PROFILE_TRIO_80_40_60	2080	2109	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3F20	$3F33	20	TERSE encoding or address word	TERSE_COLON_3F20	2112	2122	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3F34	$3F35	2	Word declaration (review)	PPS2_3F34_3F35	2123	2123	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3F36	$3F37	2	TERSE encoding or address word	TERSE_COLON_3F20	2124	2124	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3F38	$3F55	30	TERSE encoding or address word	SOUND_PROFILE_PAIR_00_0F_TRIO_80	2132	2148	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3F56	$3F77	34	TERSE encoding or address word	SOUND_PROFILE_REG4_88_PAIR_0F	2151	2170	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3F78	$3F7C	5	TERSE encoding or address word	SOUND_REG4_A0_PAIR_0F	2173	2175	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3F7D	$3F7E	2	Word declaration (review)	PPS2_3F7D_3F7E	2176	2176	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3F7F	$3F84	6	TERSE encoding or address word	SOUND_REG4_A0_PAIR_0F	2177	2180	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3F85	$3F86	2	Word declaration (review)	PPS2_3F85_3F86	2181	2181	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3F87	$3F88	2	TERSE encoding or address word	SOUND_REG4_A0_PAIR_0F	2182	2182	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3F89	$3FA5	29	TERSE encoding or address word	SOUND_PROFILE_TRIO_80_60_40	2185	2201	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3FA6	$3FAD	8	TERSE encoding or address word	SOUND_PAIR_17_DD	2204	2208	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3FAE	$3FAF	2	Word declaration (review)	PPS2_3FAE_3FAF	2209	2209	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3FB0	$3FB1	2	TERSE encoding or address word	SOUND_PAIR_17_DD	2210	2210	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3FB2	$3FB7	6	TERSE encoding or address word	SOUND_PAIR_0F_0F	2212	2215	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3FB8	$3FB9	2	Word declaration (review)	PPS2_3FB8_3FB9	2216	2216	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3FBA	$3FBB	2	TERSE encoding or address word	SOUND_PAIR_0F_0F	2217	2217	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3FBC	$3FC3	8	TERSE encoding or address word	SOUND_PAIR_00_F0	2219	2223	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3FC4	$3FC5	2	Word declaration (review)	PPS2_3FC4_3FC5	2224	2224	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3FC6	$3FC7	2	TERSE encoding or address word	SOUND_PAIR_00_F0	2225	2225	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3FC8	$3FCF	8	TERSE encoding or address word	SOUND_PAIR_0F_F0	2227	2231	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3FD0	$3FD1	2	Word declaration (review)	PPS2_3FD0_3FD1	2232	2232	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3FD2	$3FD3	2	TERSE encoding or address word	SOUND_PAIR_0F_F0	2233	2233	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3FD4	$3FDA	7	TERSE encoding or address word	SOUND_PAIR_00_0F	2235	2239	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3FDB	$3FDC	2	Word declaration (review)	PPS2_3FDB_3FDC	2240	2240	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3FDD	$3FDE	2	TERSE encoding or address word	SOUND_PAIR_00_0F	2241	2241	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3FDF	$3FE5	7	TERSE encoding or address word	SOUND_PAIR_0F_00	2243	2247	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3FE6	$3FE7	2	Word declaration (review)	PPS2_3FE6_3FE7	2248	2248	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3FE8	$3FE9	2	TERSE encoding or address word	SOUND_PAIR_0F_00	2249	2249	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3FEA	$3FEF	6	TERSE encoding or address word	SOUND_PAIR_00_00	2251	2254	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3FF0	$3FF1	2	Word declaration (review)	PPS2_3FF0_3FF1	2255	2255	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3FF2	$3FF3	2	TERSE encoding or address word	SOUND_PAIR_00_00	2256	2256	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3FF4	$3FFB	8	TERSE encoding or address word	TERSE_COLON_3FF4	2258	2262	Explicit token, operand or symbolic address annotation
+pps2	fixed		$3FFC	$3FFD	2	Word declaration (review)	PPS2_3FFC_3FFD	2263	2263	Physical boundary confirmed; format or consumer review
+pps2	fixed		$3FFE	$3FFF	2	TERSE encoding or address word	TERSE_COLON_3FF4	2264	2264	Explicit token, operand or symbolic address annotation
 pps3	0		$8000	$82DF	736	Sound pattern data	SOUND_PATTERN_DATA_8000	15	60	SOUND_APPLY_PATTERN_* and paired sound-state update words
 pps3	0		$82E0	$82E8	9	TERSE encoding or address word	SOUND_UPDATE_BOTH_CHANNEL_STATES	64	68	Explicit token, operand or symbolic address annotation
 pps3	0		$82E9	$82ED	5	TERSE encoding or address word	SOUND_APPLY_PATTERN_818C	71	73	Explicit token, operand or symbolic address annotation

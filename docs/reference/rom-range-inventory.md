@@ -6,30 +6,30 @@ The original zmac listing accounts for each byte of the 23 physical ROMs. The ra
 | --- | ---: |
 | Physical ROMs | 23/23 |
 | Bytes inventoried | 303,104 |
-| Contiguous source ranges | 5,844 |
-| Source-typed bytes | 138,702 |
-| Preserved declaration / format review bytes | 164,402 |
+| Contiguous source ranges | 6,119 |
+| Source-typed bytes | 142,181 |
+| Preserved declaration / format review bytes | 160,923 |
 
 ## Per-ROM coverage
 
 | Physical ROM | Bytes | Source ranges | Review bytes |
 | --- | ---: | ---: | ---: |
-| ppq1 | 16384 | 226 | 7197 |
-| ppq2 | 16384 | 248 | 9421 |
-| ppq3 | 16384 | 166 | 10349 |
-| ppq4 | 16384 | 129 | 12847 |
-| ppq5 | 16384 | 216 | 9905 |
-| ppq6 | 16384 | 259 | 9826 |
-| ppq7 | 16384 | 139 | 10973 |
-| ppq8 | 16384 | 137 | 9498 |
-| ppq9 | 16384 | 174 | 8902 |
-| ppq10 | 16384 | 109 | 12476 |
-| ppq11 | 16384 | 129 | 13327 |
-| ppq12 | 16384 | 82 | 12369 |
-| ppq13 | 16384 | 199 | 8047 |
-| ppq14 | 16384 | 145 | 8482 |
+| ppq1 | 16384 | 252 | 6869 |
+| ppq2 | 16384 | 261 | 9199 |
+| ppq3 | 16384 | 192 | 10021 |
+| ppq4 | 16384 | 150 | 12537 |
+| ppq5 | 16384 | 244 | 9577 |
+| ppq6 | 16384 | 286 | 9498 |
+| ppq7 | 16384 | 167 | 10645 |
+| ppq8 | 16384 | 163 | 9170 |
+| ppq9 | 16384 | 178 | 8884 |
+| ppq10 | 16384 | 116 | 12458 |
+| ppq11 | 16384 | 135 | 13309 |
+| ppq12 | 16384 | 89 | 12351 |
+| ppq13 | 16384 | 225 | 7719 |
+| ppq14 | 16384 | 171 | 8154 |
 | pps1 | 8192 | 600 | 924 |
-| pps2 | 8192 | 289 | 4045 |
+| pps2 | 8192 | 293 | 3794 |
 | pps3 | 8192 | 156 | 2486 |
 | pps4 | 8192 | 113 | 438 |
 | pps5 | 8192 | 1428 | 1736 |
@@ -43,35 +43,39 @@ The original zmac listing accounts for each byte of the 23 physical ROMs. The ra
 | Type | Bytes |
 | --- | ---: |
 | Native Z80 mnemonic | 8,467 |
-| Byte declaration (review) | 146,398 |
+| Byte declaration (review) | 123,625 |
 | Glyph pointer table | 192 |
-| TERSE colon entry | 974 |
-| Symbolic execution-address word | 8,916 |
-| TERSE inline operand | 10,851 |
+| TERSE colon entry | 1,022 |
+| Symbolic execution-address word | 36,628 |
+| TERSE encoding or address word | 13,923 |
 | Glyph record | 938 |
 | Motion quarter-wave magnitude table | 65 |
 | Word declaration (review) | 3,034 |
-| TERSE execution token | 29,662 |
-| Uniform byte declaration (review) | 6,666 |
+| TERSE execution token | 714 |
+| Uniform byte declaration (review) | 6,538 |
+| Presentation pattern data | 1,143 |
 | Native 2-bpp image record | 68,869 |
-| Extended descriptor prefix | 45 |
+| Extended descriptor prefix | 84 |
 | Animation frame list | 294 |
 | Sound pattern data | 736 |
 | Counted text | 881 |
-| Directory or action-list record | 809 |
+| Directory or action-list record | 1,003 |
+| TERSE inline operand | 24 |
 | Uniform FF tail (review) | 4,557 |
 | Program data (format review) | 3,747 |
 | Cross-ROM image segment | 2,076 |
 | ROM checksum table | 79 |
+| Shared animation frame payload (review) | 19,422 |
+| Shared animation frame list | 195 |
 | Replicated question image record | 4,848 |
 
 The image, sound, directory and text types are established by existing source annotations. TERSE token, operand and symbolic address word counts describe the explicit source representation. Uniform byte declarations describe observed contents. Format review identifies physical regions that retain their original bytes and require further semantic classification.
 
 The [graphics and animation guide](../ARCHITECTURE.md#graphics-and-sound) describes the glyph dispatch table, image records, counted text and descriptor prefixes.
 
-## Final Physical Review
+## Physical Review
 
-The release review covers all 23 assembly units and all original device bytes.
+The physical inventory covers all 23 assembly units and all original device bytes.
 Each remaining format-review span has an inclusive physical address, source
 line range and observation in the TSV inventory. Uniform values and complete
 equal spans in other question ROMs are identified by byte comparison.
@@ -81,14 +85,13 @@ ownership is a separate semantic question.
 
 | Review scope | Source-typed bytes | Format/consumer review bytes |
 | --- | ---: | ---: |
-| Nine program ROMs | 52,945 | 20,783 |
-| Fourteen question ROMs | 85,757 | 143,619 |
-| All devices | 138,702 | 164,402 |
+| Nine program ROMs | 53,196 | 20,532 |
+| Fourteen question ROMs | 88,985 | 140,391 |
+| All devices | 142,181 | 160,923 |
 
 Source-typed coverage measures the assembly representation, including known
 threaded encoding and data structure; it is distinct from physical coverage
-and complete functional understanding. The remaining exact ranges form the
-post-release research inventory.
+and complete functional understanding. The remaining exact ranges guide continued semantic analysis.
 
 ## Range tables
 

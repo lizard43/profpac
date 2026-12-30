@@ -132,6 +132,16 @@ $4002, PPQ5/14 share 3,213 at $7221, and PPQ3/4 share 2,583 at $7497.
 Additional common ranges and post-directory bytes are recorded in the
 [question data inventory](reference/question-data.tsv).
 
+Nine question banks (PPQ1, PPQ3–PPQ8, PPQ13 and PPQ14) share a presentation
+pattern table, its nine-pointer sequence and four TERSE words. PPQ2 uses
+the same two-channel sound setup with a different pair of counted tasks.
+The pattern loader copies nine values into $FDB3–$FDBB; bank-local RAM
+operands and branch pointers preserve each variant. Thirteen question ROMs
+contain the same four animation frame payloads and a relocated $81 timed
+descriptor. Its four durations are $10, $12, $14 and $12, followed by a
+zero-duration restart. Frame boundaries and references are established;
+complete payload packing remains a rendering-analysis task.
+
 ## TERSE
 
 The fixed PPS1 interpreter uses direct threading: the threaded program is
@@ -182,7 +192,7 @@ The [shared-state trace](reference/shared-state-trace.md) details the
 resumed task stack contracts and access sites.
 
 The [TERSE dictionary](dictionary/README.md) contains 100 native root words,
-149 platform aliases, 437 program definitions and 535 question definitions.
+155 platform aliases, 443 program definitions and 577 question definitions.
 The [glossary](dictionary/GLOSSARY.md) gives word semantics and stack
 effects, while the six JSON components preserve execution addresses, bank
 context and ROM identity.

@@ -1574,37 +1574,37 @@ GLYPH_POINTER_TABLE:
         db      $00,$0B,$0C,$0B,$1B,$0B,$00,$00,$15,$0C,$00,$00,$D3,$0B,$00,$00      ; $0970
 GLYPH_POINTER_TABLE_END:
 TERSE_COLON_0980:
-        rst     $08                             ; $0980 colon entry
-        dw      _DUP                 ; $0981 _DUP
-        dw      _LIT                 ; $0983 _LIT
-        dw      $0080                ; $0985 inline word
-        dw      _gt                  ; $0987 _gt
-        dw      _OVER                ; $0989 _OVER
-        dw      _LITbyte             ; $098B _LITbyte
-        db      $20                  ; $098D inline byte
-        dw      _less                ; $098E _less
-        dw      _OR                  ; $0990 _OR
-        dw      _0BRANCH             ; $0992 _0BRANCH
-        dw      L099B                ; $0994 branch target
-        dw      _DROP                ; $0996 _DROP
-        dw      _LITbyte             ; $0998 _LITbyte
-        db      $20                  ; $099A inline byte
+        rst     $08
+        dw      _DUP
+        dw      _LIT
+        dw      $0080
+        dw      _gt
+        dw      _OVER
+        dw      _LITbyte
+        db      $20
+        dw      _less
+        dw      _OR
+        dw      _0BRANCH
+        dw      L099B
+        dw      _DROP
+        dw      _LITbyte
+        db      $20
 L099B:
-        dw      _LITbyte             ; $099B _LITbyte
-        db      $20                  ; $099D inline byte
-        dw      _minussign           ; $099E _minussign
-        dw      _ARRAY               ; $09A0 _ARRAY
-        dw      GLYPH_POINTER_TABLE                ; $09A2 inline word
-        dw      _at                  ; $09A4 _at
-        dw      _DUP                 ; $09A6 _DUP
-        dw      _NOT                 ; $09A8 _NOT
-        dw      _0BRANCH             ; $09AA _0BRANCH
-        dw      L09B4                ; $09AC branch target
-        dw      _ARRAY               ; $09AE _ARRAY
-        dw      GLYPH_POINTER_TABLE                ; $09B0 inline word
-        dw      _at                  ; $09B2 _at
+        dw      _LITbyte
+        db      $20
+        dw      _minussign
+        dw      _ARRAY
+        dw      GLYPH_POINTER_TABLE
+        dw      _at
+        dw      _DUP
+        dw      _NOT
+        dw      _0BRANCH
+        dw      L09B4
+        dw      _ARRAY
+        dw      GLYPH_POINTER_TABLE
+        dw      _at
 L09B4:
-        dw      _RETURN              ; $09B4 _RETURN
+        dw      _RETURN
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $61. Consumer $1FC4 and $2034.
 GLYPH_RECORD_09B7:
         db      $06,$00,$00,$01,$07,$78,$CC,$0C,$FC,$CC,$CC,$7C                      ; $09B6
@@ -1632,7 +1632,7 @@ GLYPH_RECORD_09ED_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $66. Consumer $1FC4 and $2034.
 GLYPH_RECORD_09F9:
         db      $05,$00,$00,$01,$0A,$38,$68,$60,$F8,$60,$60,$60,$60,$60              ; $09F8
-        db      $60                                                                  ; $0A06
+        db      $60
 GLYPH_RECORD_09F9_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $67. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0A08:
@@ -1644,7 +1644,7 @@ GLYPH_RECORD_0A17:
 GLYPH_RECORD_0A17_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $69. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0A26:
-        db      $02                                                                  ; $0A25
+        db      $02
         db      $00,$00,$01,$0A,$C0,$C0,$00,$C0,$C0,$C0,$C0,$C0,$C0,$C0              ; $0A26
 GLYPH_RECORD_0A26_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $6A. Consumer $1FC4 and $2034.
@@ -1658,14 +1658,14 @@ GLYPH_RECORD_0A47:
 GLYPH_RECORD_0A47_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $6C. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0A56:
-        db      $02                                                                  ; $0A55
+        db      $02
         db      $00,$00,$01,$0A,$C0,$C0,$C0,$C0,$C0,$C0,$C0,$C0,$C0,$C0              ; $0A56
 GLYPH_RECORD_0A56_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $6D. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0A65:
         db      $0A,$00                                                              ; $0A64
         db      $00,$02,$07,$FB,$80,$CC,$C0,$CC,$C0,$CC,$C0,$CC,$C0,$CC,$C0,$CC      ; $0A66
-        db      $C0                                                                  ; $0A76
+        db      $C0
 GLYPH_RECORD_0A65_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $6E. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0A78:
@@ -1697,7 +1697,7 @@ GLYPH_RECORD_0ABA:
 GLYPH_RECORD_0ABA_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $74. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0AC6:
-        db      $06                                                                  ; $0AC5
+        db      $06
         db      $00,$00,$01,$0A,$20,$60,$60,$FC,$60,$60,$60,$60,$64,$38              ; $0AC6
 GLYPH_RECORD_0AC6_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $75. Consumer $1FC4 and $2034.
@@ -1735,7 +1735,7 @@ GLYPH_RECORD_0B27:
 GLYPH_RECORD_0B27_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $32. Consumer $1FC4 and $2034.
 GLYPH_RECORD_0B36:
-        db      $06                                                                  ; $0B35
+        db      $06
         db      $00,$00,$01,$0A,$78,$CC,$CC,$0C,$0C,$78,$C0,$C0,$C0,$FC              ; $0B36
 GLYPH_RECORD_0B36_END:
 ; Advance byte at pointer - 1; image geometry at pointer; character codes $33. Consumer $1FC4 and $2034.
@@ -1839,20 +1839,20 @@ NATIVE_0C35:
         pop af                          ; $0C3D
         ret                             ; $0C3E
 TERSE_COLON_0C3F:
-        rst     $08                             ; $0C3F colon entry
-        dw      _at                  ; $0C40 _at
-        dw      _DUP                 ; $0C42 _DUP
-        dw      _LITbyte             ; $0C44 _LITbyte
-        db      $04                  ; $0C46 inline byte
-        dw      _plus                ; $0C47 _plus
-        dw      _SWAP                ; $0C49 _SWAP
-        dw      _2DUP                ; $0C4B _2DUP
-        dw      _bang                ; $0C4D _bang
-        dw      _LITbyte             ; $0C4F _LITbyte
-        db      $02                  ; $0C51 inline byte
-        dw      _plus                ; $0C52 _plus
-        dw      _bang                ; $0C54 _bang
-        dw      _RETURN              ; $0C56 _RETURN
+        rst     $08
+        dw      _at
+        dw      _DUP
+        dw      _LITbyte
+        db      $04
+        dw      _plus
+        dw      _SWAP
+        dw      _2DUP
+        dw      _bang
+        dw      _LITbyte
+        db      $02
+        dw      _plus
+        dw      _bang
+        dw      _RETURN
 INTERRUPT_DISABLE:
         di                              ; $0C58
         push hl                         ; $0C59
@@ -2028,7 +2028,7 @@ NATIVE_0D66:
         db      $21,$93,$FE,$34,$3A,$86,$FE,$B7,$C2,$86,$0D,$3A,$99,$FE,$FD,$BE ; $0D72
         db      $1C,$C3,$8E,$0D,$3A,$99,$FE,$47,$FD,$7E,$1C,$B8,$D2,$99,$0D,$3E ; $0D82
         db      $04,$21,$46,$0D,$C3,$9E,$0D,$3E,$03,$21,$42,$0D,$C3,$4F,$0D,$29 ; $0D92
-        db      $29                                                             ; $0DA2
+        db      $29
 NATIVE_0DA3:
         ld l,h                          ; $0DA3
         ld h,$00                        ; $0DA4
@@ -2764,7 +2764,7 @@ L1294:
         ret                             ; $1294
         db      $CD,$53,$12,$FD,$7E,$11,$A7,$C2,$A7,$12,$FD,$CB,$04,$56,$C0,$C3 ; $1295
         db      $66,$0D,$FD,$36,$0F,$00,$FD,$36,$10,$00,$FD,$CB,$04,$96,$C3,$4A ; $12A5
-        db      $0D                                                             ; $12B5
+        db      $0D
 NATIVE_12B6:
         ei                              ; $12B6
         push af                         ; $12B7
@@ -3104,7 +3104,7 @@ REFRESH_TASK_DELAY_DONE:
         db      $FD,$6E,$0D,$7D,$58,$B7,$ED,$52,$D2,$EB,$16,$4D,$47,$FD,$CB,$11 ; $16D7
         db      $DE,$C3,$F2,$16,$C2,$F2,$16,$FD,$CB,$11,$DE,$08,$C9,$08,$FD,$6E ; $16E7
         db      $13,$FD,$66,$14,$7E,$B7,$CA,$06,$17,$36,$00,$FD,$CB,$11,$E6,$08 ; $16F7
-        db      $C9                     ; $1707
+        db      $C9
 ; Native object animation selector. IY addresses the active object.
 ; Descriptor payload pointer +$38/+39; frame remainder +$3A, index +$3B.
 ; Bit 2 selects an indirect list; bit 1 selects the angle/mode table;
@@ -3527,24 +3527,24 @@ NATIVE_1A99:
         ld (hl),a                       ; $1AA1
         jp (iy)                         ; $1AA2
 TERSE_COLON_1AA4:
-        rst     $08                             ; $1AA4 colon entry
-        dw      _0                   ; $1AA5 _0
-        dw      _LITbyte             ; $1AA7 _LITbyte
-        db      $15                  ; $1AA9 inline byte
-        dw      _OUTP                ; $1AAA _OUTP
-        dw      _0                   ; $1AAC _0
-        dw      _LITbyte             ; $1AAE _LITbyte
-        db      $16                  ; $1AB0 inline byte
-        dw      _OUTP                ; $1AB1 _OUTP
-        dw      _0                   ; $1AB3 _0
-        dw      _LITbyte             ; $1AB5 _LITbyte
-        db      $55                  ; $1AB7 inline byte
-        dw      _OUTP                ; $1AB8 _OUTP
-        dw      _0                   ; $1ABA _0
-        dw      _LITbyte             ; $1ABC _LITbyte
-        db      $56                  ; $1ABE inline byte
-        dw      _OUTP                ; $1ABF _OUTP
-        dw      _RETURN              ; $1AC1 _RETURN
+        rst     $08
+        dw      _0
+        dw      _LITbyte
+        db      $15
+        dw      _OUTP
+        dw      _0
+        dw      _LITbyte
+        db      $16
+        dw      _OUTP
+        dw      _0
+        dw      _LITbyte
+        db      $55
+        dw      _OUTP
+        dw      _0
+        dw      _LITbyte
+        db      $56
+        dw      _OUTP
+        dw      _RETURN
 NATIVE_1AC3:
         push bc                         ; $1AC3
         ld bc,($fdab)                   ; $1AC4
@@ -3958,10 +3958,10 @@ SET_OBJECT_VALUE2_NATIVE:
         jp (iy)                         ; $1D52
 ; Pair object value setter ( value1 value2 -- ); invokes SET_OBJECT_VALUE2_NATIVE then SET_OBJECT_VALUE1_NATIVE.
 TERSE_COLON_1D54:
-        rst     $08                             ; $1D54 colon entry
-        dw      SET_OBJECT_VALUE2_NATIVE          ; $1D55 SET_OBJECT_VALUE2_NATIVE
-        dw      SET_OBJECT_VALUE1_NATIVE          ; $1D57 SET_OBJECT_VALUE1_NATIVE
-        dw      _RETURN              ; $1D59 _RETURN
+        rst     $08
+        dw      SET_OBJECT_VALUE2_NATIVE
+        dw      SET_OBJECT_VALUE1_NATIVE
+        dw      _RETURN
 STORE_CONVERTED_OBJ_WORD_23:
         ld hl,(CURRENT_OBJECT_PTR_ADDR) ; $1D5B
         ld de,$0023                     ; $1D5E
@@ -4047,23 +4047,23 @@ NATIVE_1DC7:
         push de                         ; $1DD2
         jp (iy)                         ; $1DD3
 TERSE_COLON_1DD5:
-        rst     $08                             ; $1DD5 colon entry
-        dw      _0                   ; $1DD6 _0
-        dw      SET_OBJECT_VALUE1_NATIVE          ; $1DD8 SET_OBJECT_VALUE1_NATIVE
-        dw      _0                   ; $1DDA _0
-        dw      SET_OBJECT_VALUE2_NATIVE          ; $1DDC SET_OBJECT_VALUE2_NATIVE
-        dw      _RETURN              ; $1DDE _RETURN
+        rst     $08
+        dw      _0
+        dw      SET_OBJECT_VALUE1_NATIVE
+        dw      _0
+        dw      SET_OBJECT_VALUE2_NATIVE
+        dw      _RETURN
 CLEAR_OBJ_WORDS_23_25_27_29:
-        rst     $08                             ; $1DE0 colon entry
-        dw      _0                   ; $1DE1 _0
-        dw      _DUP                 ; $1DE3 _DUP
-        dw      _DUP                 ; $1DE5 _DUP
-        dw      _DUP                 ; $1DE7 _DUP
-        dw      NATIVE_1D8B          ; $1DE9 NATIVE_1D8B
-        dw      NATIVE_1D7B          ; $1DEB NATIVE_1D7B
-        dw      NATIVE_1D6B          ; $1DED NATIVE_1D6B
-        dw      STORE_CONVERTED_OBJ_WORD_23          ; $1DEF STORE_CONVERTED_OBJ_WORD_23
-        dw      _RETURN              ; $1DF1 _RETURN
+        rst     $08
+        dw      _0
+        dw      _DUP
+        dw      _DUP
+        dw      _DUP
+        dw      NATIVE_1D8B
+        dw      NATIVE_1D7B
+        dw      NATIVE_1D6B
+        dw      STORE_CONVERTED_OBJ_WORD_23
+        dw      _RETURN
 NATIVE_1DF3:
         push iy                         ; $1DF3
         push bc                         ; $1DF5
@@ -4257,40 +4257,40 @@ READ_PORT_AND_DISCARD:
         exx                             ; $1F4F
         jp (iy)                         ; $1F50
 TERSE_COLON_1F52:
-        rst     $08                             ; $1F52 colon entry
-        dw      _LIT                 ; $1F53 _LIT
-        dw      $0D15                ; $1F55 inline word
-        dw      _LIT                 ; $1F57 _LIT
-        dw      $0515                ; $1F59 inline word
-        dw      _DO                  ; $1F5B _DO
-        dw      _I                   ; $1F5D _I
-        dw      READ_PORT_AND_DISCARD          ; $1F5F READ_PORT_AND_DISCARD
-        dw      _LIT                 ; $1F61 _LIT
-        dw      $0200                ; $1F63 inline word
-        dw      _plusLOOP            ; $1F65 _plusLOOP
-        dw      _RETURN              ; $1F67 _RETURN
+        rst     $08
+        dw      _LIT
+        dw      $0D15
+        dw      _LIT
+        dw      $0515
+        dw      _DO
+        dw      _I
+        dw      READ_PORT_AND_DISCARD
+        dw      _LIT
+        dw      $0200
+        dw      _plusLOOP
+        dw      _RETURN
 CLEAR_RENDER_CONTROL_FDAA:
-        rst     $08                             ; $1F69 colon entry
-        dw      _LIT                 ; $1F6A _LIT
-        dw      $FDAA                ; $1F6C inline word
-        dw      _BZERO               ; $1F6E _BZERO
-        dw      _RETURN              ; $1F70 _RETURN
+        rst     $08
+        dw      _LIT
+        dw      $FDAA
+        dw      _BZERO
+        dw      _RETURN
 TERSE_COLON_1F72:
-        rst     $08                             ; $1F72 colon entry
-        dw      _LITbyte             ; $1F73 _LITbyte
-        db      $06                  ; $1F75 inline byte
-        dw      _LIT                 ; $1F76 _LIT
-        dw      $FDAA                ; $1F78 inline word
-        dw      _SBbang              ; $1F7A _SBbang
-        dw      _RETURN              ; $1F7C _RETURN
+        rst     $08
+        dw      _LITbyte
+        db      $06
+        dw      _LIT
+        dw      $FDAA
+        dw      _SBbang
+        dw      _RETURN
 TERSE_COLON_1F7E:
-        rst     $08                             ; $1F7E colon entry
-        dw      _LITbyte             ; $1F7F _LITbyte
-        db      $10                  ; $1F81 inline byte
-        dw      _LIT                 ; $1F82 _LIT
-        dw      $FDAA                ; $1F84 inline word
-        dw      _SBbang              ; $1F86 _SBbang
-        dw      _RETURN              ; $1F88 _RETURN
+        rst     $08
+        dw      _LITbyte
+        db      $10
+        dw      _LIT
+        dw      $FDAA
+        dw      _SBbang
+        dw      _RETURN
 DRAW_POSITIONED_GLYPH_ROW:
         ld d,(iy+26)                    ; $1F8A
         ld e,(iy+25)                    ; $1F8D
@@ -4358,4 +4358,4 @@ GLYPH_NEXT_CHARACTER:
         ld a,(de)                       ; $1FF7
         bit 7,(iy+24)                   ; $1FF8
         jp z,FIXED_GLYPH_HORIZONTAL_SCALE ; $1FFC
-        db      $CB                                                             ; $1FFF
+        db      $CB

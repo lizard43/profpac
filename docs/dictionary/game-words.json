@@ -4759,6 +4759,66 @@
       "rom": "pps9",
       "configuration": "fixed",
       "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps2-3E8B",
+      "symbol": "SOUND_PROFILE_REG8_4A",
+      "address": 16011,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-3EAD",
+      "symbol": "SOUND_PROFILE_TRIO_80_40_20",
+      "address": 16045,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-3EEC",
+      "symbol": "SOUND_PROFILE_TRIO_80_40_60",
+      "address": 16108,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-3F38",
+      "symbol": "SOUND_PROFILE_PAIR_00_0F_TRIO_80",
+      "address": 16184,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-3F56",
+      "symbol": "SOUND_PROFILE_REG4_88_PAIR_0F",
+      "address": 16214,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-3F89",
+      "symbol": "SOUND_PROFILE_TRIO_80_60_40",
+      "address": 16265,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
     }
   ],
   "notes": "Physical ROM+address identifies each entry. Bank 0 and bank 1 are separate; semantic names may evolve independently.",

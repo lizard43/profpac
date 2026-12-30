@@ -54,21 +54,15 @@ for (const word of platform.words) {
     }
 }
 
-// Source labels are explicit annotations: use the following addressed source
-// statement to verify each dictionary entry, without inferring any new words.
+// Native zmac resolves the physical labels; comments are for meaning only.
 const sourceSymbols = new Map();
 for (const name of roms.keys()) {
     const symbols = new Map();
-    let label = null;
-    for (const line of read('src/' + name + '.asm').toString().split(/\r?\n/)) {
-        const found = line.match(/^([A-Za-z_][\w]*):\s*$/);
-        if (found) { label = found[1]; continue; }
-        if (/^\s*(?:;|$)/.test(line)) continue;
-        if (label) {
-            const address = line.match(/;\s*\$([0-9a-f]{4})\b/i);
-            if (address) symbols.set(label.toLowerCase(), parseInt(address[1], 16));
-            label = null;
-        }
+    const listing = read('build/professor_pacman_' + name + '.lst').toString();
+    const marker = '**** src/' + name + '.asm ****';
+    const body = listing.slice(listing.indexOf(marker) + marker.length);
+    for (const match of body.matchAll(/^\s*\d+:\t([0-9A-F]{4})[ ]*\t([A-Za-z_][\w]*):\s*$/gmi)) {
+        symbols.set(match[2].toLowerCase(), parseInt(match[1], 16));
     }
     sourceSymbols.set(name, symbols);
 }

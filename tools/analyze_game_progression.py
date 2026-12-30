@@ -15,6 +15,7 @@ from analyze_question_families import (  # noqa: E402
     decode_definition,
     definition_is_promoted,
     existing_definition_labels,
+    native_source_rows,
 )
 from analyze_question_round import ProgramSpace  # noqa: E402
 
@@ -110,35 +111,19 @@ def source_for(address: int) -> str:
 
 
 def check_sources(root: Path, decoded: dict[int, Definition]) -> None:
-    cache: dict[str, list[str]] = {}
+    cache = {rom: native_source_rows(root, rom) for rom in ("pps8", "pps9")}
     for address, definition in decoded.items():
-        name = source_for(address)
-        lines = cache.setdefault(
-            name, (root / "src" / name).read_text(encoding="utf-8").splitlines()
-        )
-        if not definition_is_promoted(lines, definition.address):
-            raise ValueError(f"src/{name}:${address:04X} is not structured")
-
-    labels: dict[int, str] = {}
-    for name, lines in cache.items():
-        labels.update(existing_definition_labels(lines))
-    for address, expected in ROOTS.items():
-        if labels.get(address) != expected:
-            raise ValueError(
-                f"${address:04X}: expected label {expected}, found {labels.get(address)}"
-            )
-
-    pps8 = cache["pps8.asm"]
+        rom = source_for(address).removesuffix(".asm")
+        statements, labels = cache[rom]
+        if not statements.get(address, "").lower().startswith("rst"):
+            raise ValueError(f"src/{rom}.asm:${address:04X} is not structured")
+        if address in ROOTS and labels.get(address) != ROOTS[address]:
+            raise ValueError(f"${address:04X}: expected label {ROOTS[address]}")
+    statements, _ = cache["pps8"]
     for address in (0xB4F2, 0xB4F5, 0xB6C2, 0xB8B1):
-        required = {address + 1 + 2 * index for index in range(len(ACTION_LISTS[address]))}
-        found = {
-            int(match.group(1), 16)
-            for line in pps8
-            if re.match(r"\s+dw\s+", line, re.IGNORECASE)
-            and (match := re.search(r"; \$([0-9A-Fa-f]{4})", line))
-        }
-        if not required <= found:
-            raise ValueError(f"src/pps8.asm:${address:04X} is not structured")
+        if any(not statements.get(address + 1 + 2 * index, "").lower().startswith("dw")
+               for index in range(len(ACTION_LISTS[address]))):
+            raise ValueError(f"${address:04X} action list is not structured")
 
 
 def main() -> None:

@@ -20,6 +20,20 @@ const layouts = [
 const colonAddresses = new Set([...game.words,...question.words].map(w => w.rom+':'+w.address));
 const hex = n => '$'+n.toString(16).toUpperCase().padStart(4,'0');
 const columns = ['ROM','Configuration','Selector','Start','End inclusive','Bytes','Kind','Source anchor','First source line','Last source line','Consumer or source evidence'];
+// Preserve the already reviewed TERSE cell ranges independently of the
+// old mechanical inline comments. The native listing remains the byte authority.
+const reviewedCells = new Map();
+for(const file of ['program-rom-ranges.tsv','question-rom-ranges-1-5.tsv','question-rom-ranges-6-10.tsv','question-rom-ranges-11-14.tsv']) {
+    for(const row of read('docs/reference/'+file).toString().split(/\r?\n/).slice(1)) {
+        const [rom,,,start,end,,type] = row.split('\t');
+        if(type !== 'TERSE encoding or address word')continue;
+        if(!reviewedCells.has(rom))reviewedCells.set(rom,new Set());
+        for(let a=parseInt(start.slice(1),16);a<=parseInt(end.slice(1),16);a++)reviewedCells.get(rom).add(a);
+    }
+}
+// End-exclusive recorded descriptor boundaries, established from bank-local pointers.
+const sharedAnimationEnds = new Map(Object.entries({ppq1:0x4720,ppq2:0x4CA8,ppq3:0x4720,ppq5:0x49BA,ppq6:0x4BEC,ppq7:0x5700,ppq8:0x4720,ppq9:0x4831,ppq10:0x542E,ppq11:0x4BDC,ppq12:0x542E,ppq13:0x4720,ppq14:0x4720}));
+const presentationEnds = new Map(Object.entries({ppq1:0x4138,ppq2:0x46C0,ppq3:0x4138,ppq4:0x4138,ppq5:0x43D2,ppq6:0x4604,ppq7:0x5947,ppq8:0x4138,ppq13:0x4138,ppq14:0x4138}));
 const ranges = [];
 const counts = {};
 
@@ -28,13 +42,24 @@ function classify(layout, address, statement, label, bytes) {
     const op = code.trim().match(/^([a-z]+)\b/i)?.[1]?.toLowerCase();
     if (!op) throw new Error(layout.rom + ' ' + hex(address) + ': statement unavailable');
     if (op === 'rst' && /\$08\b/i.test(code) &&
-        (colonAddresses.has(layout.rom+':'+address)||/colon entry/i.test(comment))) {
+        (colonAddresses.has(layout.rom+':'+address)||reviewedCells.get(layout.rom)?.has(address)||/colon entry/i.test(comment))) {
         return 'TERSE colon entry';
     }
     if (!['db','dw','ds','defb','defw','defs'].includes(op)) return 'Native Z80 mnemonic';
     // Explicit program data boundaries established from native consumers.
     if (label === 'GLYPH_POINTER_TABLE') return 'Glyph pointer table';
     if (label === 'MOTION_QUARTER_WAVE_TABLE') return 'Motion quarter-wave magnitude table';
+    if (/^SHARED_ANIMATION_FRAME_[1-4]$/.test(label))
+        return 'Shared animation frame payload (review)';
+    if (label === 'SHARED_ANIMATION_DESCRIPTOR') return 'Extended descriptor prefix';
+    if (label === 'SHARED_ANIMATION_FRAMES' && address < sharedAnimationEnds.get(layout.rom))
+        return 'Shared animation frame list';
+    if (/^PRESENTATION_PATTERN_\d\d$/.test(label) || (label === 'FIXED_PRESENTATION_PATTERN_DATA' && address === 0x2D8C))
+        return 'Presentation pattern data';
+    if (label === 'PRESENTATION_PATTERN_SEQUENCE' || (label === 'PRESENTATION_PATTERN_ACTIONS' && address < presentationEnds.get(layout.rom)))
+        return 'Directory or action-list record';
+    if (/^PRESENTATION_SOUND_|^PRESENTATION_RANDOM_PATTERN|^PRESENTATION_PATTERN_(TASK|RESTART|NEXT)$/.test(label) ||
+        /^SOUND_PROFILE_(REG8_4A|TRIO_80_40_20|TRIO_80_40_60|PAIR_00_0F_TRIO_80|REG4_88_PAIR_0F|TRIO_80_60_40)$/.test(label)) return 'TERSE encoding or address word';
     if (/^GLYPH_RECORD_[0-9A-F]{4}$/.test(label)) return 'Glyph record';
     if (/^PROGRAM_IMAGE_SPAN_9D7F_(HEAD|TAIL)$/.test(label)) return 'Cross-ROM image segment';
     if (/^REPLICATED_IMAGE_[0-9A-F]{4}$/.test(label)) return 'Replicated question image record';
@@ -52,6 +77,8 @@ function classify(layout, address, statement, label, bytes) {
     if (label === 'SOUND_PATTERN_DATA_8000' && layout.rom === 'pps3') return 'Sound pattern data';
     if (layout.rom === 'pps7') return 'Program data (format review)';
     if (/^(?:dw|defw)\b/i.test(code.trim())&&/^(?:XT_|CFG[01]_XT_|_)[\w]+\b/.test(code.trim().replace(/^dw\s+/i,''))) return 'Symbolic execution-address word';
+    if (reviewedCells.has(layout.rom) && bytes.every((_,i)=>reviewedCells.get(layout.rom).has(address+i)))
+        return 'TERSE encoding or address word';
     if (/^\s*dw\s+/i.test(code)) return 'Word declaration (review)';
     if (bytes.every(v=>v===0xff)||bytes.every(v=>v===0)) return 'Uniform byte declaration (review)';
     return 'Byte declaration (review)';
@@ -76,7 +103,7 @@ for (const layout of layouts) {
         const kind=/^(?:TERSE colon entry|TERSE execution token|TERSE inline operand|Symbolic execution-address word)$/.test(detail)? "TERSE encoding or address word":detail;
         // Keep evidence-backed labels with structured regions. Review ranges
         // use physical boundaries so preceding code labels do not imply ownership.
-        const name=/review\)$/.test(kind)&&kind!=='Uniform FF tail (review)'?'':anchor;
+        const name=/review\)$/.test(kind)&&kind!=='Uniform FF tail (review)'&&kind!=='Shared animation frame payload (review)'?'':anchor;
         const prev=local.at(-1);
         if(prev&&prev.end+1===address&&prev.kind===kind&&prev.anchor===name){
             prev.end=address+bytes.length-1;prev.bytes+=bytes.length;prev.lastLine=sourceLine;
@@ -180,6 +207,21 @@ for(const r of frameLists) {
 console.log('Animation frame lists: '+frameLists.length+' sequences, '+frameCells+' duration/frame entries and 15 restart records.');
 assert.equal(ranges.find(r=>r.anchor==='PROGRAM_ROM_CHECKSUM_TABLE').bytes,17*3);
 assert.equal(ranges.find(r=>r.anchor==='QUESTION_ROM_CHECKSUM_TABLE').bytes,14*2);
+const sharedLists = ranges.filter(r=>r.kind==='Shared animation frame list');
+assert.equal(sharedLists.length,13);
+for (const r of sharedLists) {
+    const b=read('roms/'+r.rom);
+    const at=r.start-0x4000;
+    assert.equal(r.bytes,15,r.anchor);
+    const frames=ranges.filter(f=>f.rom===r.rom && /^SHARED_ANIMATION_FRAME_[1-4]$/.test(f.anchor));
+    assert.equal(frames.length,4,r.rom);
+    for(let i=0;i<4;i++) {
+        assert.equal(b[at+i*3],[0x10,0x12,0x14,0x12][i],r.rom);
+        assert.equal(b.readUInt16LE(at+i*3+1),frames[i].start,r.rom);
+    }
+    assert.equal(b[at+12],0,r.rom);
+    assert.equal(b.readUInt16LE(at+13),r.start,r.rom);
+}
 const total=ranges.reduce((n,r)=>n+r.bytes,0);assert.equal(total,303104);
 const perRom={};
 for(const r of ranges){const p=perRom[r.rom]||={bytes:0,reviewBytes:0,ranges:0};p.bytes+=r.bytes;p.ranges++;if(/review\)$/.test(r.kind))p.reviewBytes+=r.bytes;}

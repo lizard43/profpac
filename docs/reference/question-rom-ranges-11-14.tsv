@@ -10,547 +10,612 @@ ppq11	0	$008A	$4374	$4413	160	Native 2-bpp image record	CITY_OBJECT_COUNT_IMG_05
 ppq11	0	$008A	$4414	$44B3	160	Native 2-bpp image record	CITY_OBJECT_COUNT_IMG_06	219	245	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
 ppq11	0	$008A	$44B4	$4553	160	Native 2-bpp image record	CITY_OBJECT_COUNT_IMG_07	253	279	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
 ppq11	0	$008A	$4554	$45F3	160	Native 2-bpp image record	CITY_OBJECT_COUNT_IMG_08	287	313	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq11	0	$008A	$45F4	$4E7B	2184	Byte declaration (review)	PPQ11_45F4_4E7B	314	450	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$4E7C	$4F43	200	Native 2-bpp image record	CITY_OBJECT_COUNT_IMG_09	458	486	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq11	0	$008A	$4F44	$500A	199	Byte declaration (review)	PPQ11_4F44_500A	487	499	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$500B	$50D2	200	Native 2-bpp image record	CITY_OBJECT_COUNT_IMG_10	507	535	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq11	0	$008A	$50D3	$5328	598	Byte declaration (review)	PPQ11_50D3_5328	536	573	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$5329	$53F0	200	Native 2-bpp image record	CITY_OBJECT_COUNT_IMG_11	581	609	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq11	0	$008A	$53F1	$54C1	209	Byte declaration (review)	PPQ11_53F1_54C1	610	623	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$54C2	$54D1	16	Uniform byte declaration (review)	PPQ11_54C2_54D1	624	624	Uniform 000 values; consumer review
-ppq11	0	$008A	$54D2	$6681	4528	Byte declaration (review)	PPQ11_54D2_6681	625	907	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$6682	$6691	16	Uniform byte declaration (review)	PPQ11_6682_6691	908	908	Uniform 000 values; consumer review
-ppq11	0	$008A	$6692	$6BA7	1302	Byte declaration (review)	PPQ11_6692_6BA7	909	990	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$6BA8	$6BAC	5	Native 2-bpp image record	CITY_OBJECT_COUNT_IMG_12	998	999	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq11	0	$008A	$6BAD	$6EA1	757	Byte declaration (review)	PPQ11_6BAD_6EA1	1000	1047	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$6EA2	$6F0E	109	TERSE encoding or address word	CITY_OBJECT_COUNT_PRESENT_RENDER	1049	1106	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$6F0F	$6F89	123	TERSE encoding or address word	CITY_OBJECT_COUNT_SETUP_ACTION	1109	1172	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$6F8A	$7000	119	Byte declaration (review)	PPQ11_6F8A_7000	1174	1181	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$7001	$7034	52	TERSE encoding or address word	CITY_OBJECT_COUNT_CORRECT_ACTION	1184	1210	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$7035	$7062	46	TERSE encoding or address word	CITY_OBJECT_COUNT_SECOND_ACTION	1213	1236	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$7063	$7090	46	TERSE encoding or address word	CITY_OBJECT_COUNT_REMAINING_ACTION	1239	1262	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$7091	$7091	1	Directory or action-list record	CITY_OBJECT_COUNT_ACTIONS	1265	1265	Root, tier, initializer or action-list source annotation
-ppq11	0	$008A	$7092	$7099	8	Word declaration (review)	PPQ11_7092_7099	1266	1269	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$709A	$709C	3	TERSE encoding or address word	CITY_OBJECT_COUNT_V0_2_T5_INIT	1273	1274	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$709D	$709D	1	Byte declaration (review)	PPQ11_709D_709D	1275	1275	Uniform 003 values; consumer review
-ppq11	0	$008A	$709E	$70A1	4	TERSE encoding or address word	CITY_OBJECT_COUNT_V0_2_T5_INIT	1276	1277	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$70A2	$70A3	2	Word declaration (review)	PPQ11_70A2_70A3	1278	1278	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$70A4	$70A7	4	TERSE encoding or address word	CITY_OBJECT_COUNT_V0_2_T5_INIT	1279	1280	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$70A8	$70A9	2	Word declaration (review)	PPQ11_70A8_70A9	1281	1281	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$70AA	$70AB	2	TERSE encoding or address word	CITY_OBJECT_COUNT_V0_2_T5_INIT	1282	1282	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$70AC	$70AE	3	TERSE encoding or address word	CITY_OBJECT_COUNT_V3_5_T2_6_INIT	1286	1287	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$70AF	$70AF	1	Byte declaration (review)	PPQ11_70AF_70AF	1288	1288	Uniform 003 values; consumer review
-ppq11	0	$008A	$70B0	$70B3	4	TERSE encoding or address word	CITY_OBJECT_COUNT_V3_5_T2_6_INIT	1289	1290	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$70B4	$70B4	1	Byte declaration (review)	PPQ11_70B4_70B4	1291	1291	Uniform 003 values; consumer review
-ppq11	0	$008A	$70B5	$70B8	4	TERSE encoding or address word	CITY_OBJECT_COUNT_V3_5_T2_6_INIT	1292	1293	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$70B9	$70BA	2	Word declaration (review)	PPQ11_70B9_70BA	1294	1294	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$70BB	$70BE	4	TERSE encoding or address word	CITY_OBJECT_COUNT_V3_5_T2_6_INIT	1295	1296	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$70BF	$70C0	2	Word declaration (review)	PPQ11_70BF_70C0	1297	1297	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$70C1	$70C2	2	TERSE encoding or address word	CITY_OBJECT_COUNT_V3_5_T2_6_INIT	1298	1298	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$70C3	$70C5	3	TERSE encoding or address word	CITY_OBJECT_COUNT_V6_8_T3_7_INIT	1302	1303	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$70C6	$70C6	1	Byte declaration (review)	PPQ11_70C6_70C6	1304	1304	Uniform 003 values; consumer review
-ppq11	0	$008A	$70C7	$70CA	4	TERSE encoding or address word	CITY_OBJECT_COUNT_V6_8_T3_7_INIT	1305	1306	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$70CB	$70CB	1	Byte declaration (review)	PPQ11_70CB_70CB	1307	1307	Uniform 006 values; consumer review
-ppq11	0	$008A	$70CC	$70CF	4	TERSE encoding or address word	CITY_OBJECT_COUNT_V6_8_T3_7_INIT	1308	1309	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$70D0	$70D1	2	Word declaration (review)	PPQ11_70D0_70D1	1310	1310	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$70D2	$70D5	4	TERSE encoding or address word	CITY_OBJECT_COUNT_V6_8_T3_7_INIT	1311	1312	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$70D6	$70D7	2	Word declaration (review)	PPQ11_70D6_70D7	1313	1313	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$70D8	$70D9	2	TERSE encoding or address word	CITY_OBJECT_COUNT_V6_8_T3_7_INIT	1314	1314	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$70DA	$70DC	3	TERSE encoding or address word	CITY_OBJECT_COUNT_V9_11_T4_INIT	1318	1319	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$70DD	$70DD	1	Byte declaration (review)	PPQ11_70DD_70DD	1320	1320	Uniform 003 values; consumer review
-ppq11	0	$008A	$70DE	$70E1	4	TERSE encoding or address word	CITY_OBJECT_COUNT_V9_11_T4_INIT	1321	1322	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$70E2	$70E2	1	Byte declaration (review)	PPQ11_70E2_70E2	1323	1323	Uniform 009 values; consumer review
-ppq11	0	$008A	$70E3	$70E6	4	TERSE encoding or address word	CITY_OBJECT_COUNT_V9_11_T4_INIT	1324	1325	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$70E7	$70E8	2	Word declaration (review)	PPQ11_70E7_70E8	1326	1326	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$70E9	$70EC	4	TERSE encoding or address word	CITY_OBJECT_COUNT_V9_11_T4_INIT	1327	1328	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$70ED	$70EE	2	Word declaration (review)	PPQ11_70ED_70EE	1329	1329	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$70EF	$70F0	2	TERSE encoding or address word	CITY_OBJECT_COUNT_V9_11_T4_INIT	1330	1330	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$70F1	$741E	814	Byte declaration (review)	PPQ11_70F1_741E	1331	1382	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$741F	$7473	85	TERSE encoding or address word	CITY_REASONING_SETUP_RENDER	1385	1430	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$7474	$7562	239	Byte declaration (review)	PPQ11_7474_7562	1432	1447	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$7563	$7603	161	TERSE encoding or address word	CITY_REASONING_SETUP_ACTION	1450	1532	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$7604	$7632	47	TERSE encoding or address word	CITY_REASONING_CORRECT_ACTION	1535	1558	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$7633	$7653	33	TERSE encoding or address word	CITY_REASONING_SECOND_ACTION	1561	1577	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$7654	$7674	33	TERSE encoding or address word	CITY_REASONING_REMAINING_ACTION	1580	1596	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$7675	$7675	1	Directory or action-list record	CITY_REASONING_ACTIONS	1599	1599	Root, tier, initializer or action-list source annotation
-ppq11	0	$008A	$7676	$767D	8	Word declaration (review)	PPQ11_7676_767D	1600	1603	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$767E	$7680	3	TERSE encoding or address word	CITY_REASONING_V0_2_T0_INIT	1607	1608	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$7681	$7681	1	Byte declaration (review)	PPQ11_7681_7681	1609	1609	Uniform 003 values; consumer review
-ppq11	0	$008A	$7682	$7685	4	TERSE encoding or address word	CITY_REASONING_V0_2_T0_INIT	1610	1611	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$7686	$7687	2	Word declaration (review)	PPQ11_7686_7687	1612	1612	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$7688	$768B	4	TERSE encoding or address word	CITY_REASONING_V0_2_T0_INIT	1613	1614	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$768C	$768D	2	Word declaration (review)	PPQ11_768C_768D	1615	1615	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$768E	$768F	2	TERSE encoding or address word	CITY_REASONING_V0_2_T0_INIT	1616	1616	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$7690	$7692	3	TERSE encoding or address word	CITY_REASONING_V3_5_T1_INIT	1620	1621	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$7693	$7693	1	Byte declaration (review)	PPQ11_7693_7693	1622	1622	Uniform 003 values; consumer review
-ppq11	0	$008A	$7694	$7697	4	TERSE encoding or address word	CITY_REASONING_V3_5_T1_INIT	1623	1624	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$7698	$7698	1	Byte declaration (review)	PPQ11_7698_7698	1625	1625	Uniform 003 values; consumer review
-ppq11	0	$008A	$7699	$769C	4	TERSE encoding or address word	CITY_REASONING_V3_5_T1_INIT	1626	1627	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$769D	$769E	2	Word declaration (review)	PPQ11_769D_769E	1628	1628	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$769F	$76A2	4	TERSE encoding or address word	CITY_REASONING_V3_5_T1_INIT	1629	1630	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$76A3	$76A4	2	Word declaration (review)	PPQ11_76A3_76A4	1631	1631	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$76A5	$76A6	2	TERSE encoding or address word	CITY_REASONING_V3_5_T1_INIT	1632	1632	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$76A7	$76A9	3	TERSE encoding or address word	CITY_REASONING_V6_8_T5_INIT	1636	1637	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$76AA	$76AA	1	Byte declaration (review)	PPQ11_76AA_76AA	1638	1638	Uniform 003 values; consumer review
-ppq11	0	$008A	$76AB	$76AE	4	TERSE encoding or address word	CITY_REASONING_V6_8_T5_INIT	1639	1640	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$76AF	$76AF	1	Byte declaration (review)	PPQ11_76AF_76AF	1641	1641	Uniform 006 values; consumer review
-ppq11	0	$008A	$76B0	$76B3	4	TERSE encoding or address word	CITY_REASONING_V6_8_T5_INIT	1642	1643	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$76B4	$76B5	2	Word declaration (review)	PPQ11_76B4_76B5	1644	1644	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$76B6	$76B9	4	TERSE encoding or address word	CITY_REASONING_V6_8_T5_INIT	1645	1646	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$76BA	$76BB	2	Word declaration (review)	PPQ11_76BA_76BB	1647	1647	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$76BC	$76BD	2	TERSE encoding or address word	CITY_REASONING_V6_8_T5_INIT	1648	1648	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$76BE	$76C0	3	TERSE encoding or address word	CITY_REASONING_V9_12_T6_INIT	1652	1653	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$76C1	$76C1	1	Byte declaration (review)	PPQ11_76C1_76C1	1654	1654	Uniform 004 values; consumer review
-ppq11	0	$008A	$76C2	$76C5	4	TERSE encoding or address word	CITY_REASONING_V9_12_T6_INIT	1655	1656	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$76C6	$76C6	1	Byte declaration (review)	PPQ11_76C6_76C6	1657	1657	Uniform 009 values; consumer review
-ppq11	0	$008A	$76C7	$76CA	4	TERSE encoding or address word	CITY_REASONING_V9_12_T6_INIT	1658	1659	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$76CB	$76CC	2	Word declaration (review)	PPQ11_76CB_76CC	1660	1660	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$76CD	$76D0	4	TERSE encoding or address word	CITY_REASONING_V9_12_T6_INIT	1661	1662	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$76D1	$76D2	2	Word declaration (review)	PPQ11_76D1_76D2	1663	1663	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$76D3	$76D4	2	TERSE encoding or address word	CITY_REASONING_V9_12_T6_INIT	1664	1664	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$76D5	$76D7	3	TERSE encoding or address word	CITY_REASONING_V12_15_T7_INIT	1668	1669	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$76D8	$76D8	1	Byte declaration (review)	PPQ11_76D8_76D8	1670	1670	Uniform 004 values; consumer review
-ppq11	0	$008A	$76D9	$76DC	4	TERSE encoding or address word	CITY_REASONING_V12_15_T7_INIT	1671	1672	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$76DD	$76DD	1	Byte declaration (review)	PPQ11_76DD_76DD	1673	1673	Uniform 00C values; consumer review
-ppq11	0	$008A	$76DE	$76E1	4	TERSE encoding or address word	CITY_REASONING_V12_15_T7_INIT	1674	1675	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$76E2	$76E3	2	Word declaration (review)	PPQ11_76E2_76E3	1676	1676	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$76E4	$76E7	4	TERSE encoding or address word	CITY_REASONING_V12_15_T7_INIT	1677	1678	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$76E8	$76E9	2	Word declaration (review)	PPQ11_76E8_76E9	1679	1679	Physical boundary confirmed; format or consumer review
-ppq11	0	$008A	$76EA	$76EB	2	TERSE encoding or address word	CITY_REASONING_V12_15_T7_INIT	1680	1680	Explicit token, operand or symbolic address annotation
-ppq11	0	$008A	$76EC	$76EE	3	Directory or action-list record	QUESTION_TIER_0_BUCKET	1684	1685	Root, tier, initializer or action-list source annotation
-ppq11	0	$008A	$76EF	$76F1	3	Directory or action-list record	QUESTION_TIER_1_BUCKET	1689	1690	Root, tier, initializer or action-list source annotation
-ppq11	0	$008A	$76F2	$76F4	3	Directory or action-list record	QUESTION_TIER_2_BUCKET	1694	1695	Root, tier, initializer or action-list source annotation
-ppq11	0	$008A	$76F5	$76F7	3	Directory or action-list record	QUESTION_TIER_3_BUCKET	1699	1700	Root, tier, initializer or action-list source annotation
-ppq11	0	$008A	$76F8	$76FA	3	Directory or action-list record	QUESTION_TIER_4_BUCKET	1704	1705	Root, tier, initializer or action-list source annotation
-ppq11	0	$008A	$76FB	$76FF	5	Directory or action-list record	QUESTION_TIER_5_BUCKET	1709	1711	Root, tier, initializer or action-list source annotation
-ppq11	0	$008A	$7700	$7704	5	Directory or action-list record	QUESTION_TIER_6_BUCKET	1715	1717	Root, tier, initializer or action-list source annotation
-ppq11	0	$008A	$7705	$7709	5	Directory or action-list record	QUESTION_TIER_7_BUCKET	1721	1723	Root, tier, initializer or action-list source annotation
-ppq11	0	$008A	$770A	$7719	16	Directory or action-list record	QUESTION_ROOT_DIRECTORY	1727	1734	Root, tier, initializer or action-list source annotation
-ppq11	0	$008A	$771A	$7EB9	1952	Byte declaration (review)	PPQ11_771A_7EB9	1735	1856	Complete byte-identical span: PPQ9:$771A; format/consumer review
-ppq11	0	$008A	$7EBA	$7FFF	326	Uniform byte declaration (review)	PPQ11_7EBA_7FFF	1857	1877	Uniform 0FF values; consumer review
+ppq11	0	$008A	$45F4	$474A	343	Shared animation frame payload (review)	SHARED_ANIMATION_FRAME_1	324	346	Complete byte-identical span: PPQ1:$4138, PPQ2:$46C0, PPQ3:$4138, PPQ5:$43D2, PPQ6:$4604, PPQ7:$5118, PPQ8:$4138, PPQ9:$4249, PPQ10:$4E46, PPQ12:$4E46, PPQ13:$4138, PPQ14:$4138; format/consumer review
+ppq11	0	$008A	$474B	$48BD	371	Shared animation frame payload (review)	SHARED_ANIMATION_FRAME_2	349	372	Complete byte-identical span: PPQ1:$428F, PPQ2:$4817, PPQ3:$428F, PPQ5:$4529, PPQ6:$475B, PPQ7:$526F, PPQ8:$428F, PPQ9:$43A0, PPQ10:$4F9D, PPQ12:$4F9D, PPQ13:$428F, PPQ14:$428F; format/consumer review
+ppq11	0	$008A	$48BE	$4A22	357	Shared animation frame payload (review)	SHARED_ANIMATION_FRAME_3	375	398	Complete byte-identical span: PPQ1:$4402, PPQ2:$498A, PPQ3:$4402, PPQ5:$469C, PPQ6:$48CE, PPQ7:$53E2, PPQ8:$4402, PPQ9:$4513, PPQ10:$5110, PPQ12:$5110, PPQ13:$4402, PPQ14:$4402; format/consumer review
+ppq11	0	$008A	$4A23	$4BC9	423	Shared animation frame payload (review)	SHARED_ANIMATION_FRAME_4	401	428	Complete byte-identical span: PPQ1:$4567, PPQ2:$4AEF, PPQ3:$4567, PPQ5:$4801, PPQ6:$4A33, PPQ7:$5547, PPQ8:$4567, PPQ9:$4678, PPQ10:$5275, PPQ12:$5275, PPQ13:$4567, PPQ14:$4567; format/consumer review
+ppq11	0	$008A	$4BCA	$4BCC	3	Extended descriptor prefix	SHARED_ANIMATION_DESCRIPTOR	433	433	Bit 7 of byte +2 selects variable descriptor; installer $1CB4
+ppq11	0	$008A	$4BCD	$4BDB	15	Shared animation frame list	SHARED_ANIMATION_FRAMES	435	444	
+ppq11	0	$008A	$4BDC	$4E7B	672	Byte declaration (review)	PPQ11_4BDC_4E7B	446	488	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$4E7C	$4F43	200	Native 2-bpp image record	CITY_OBJECT_COUNT_IMG_09	496	524	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq11	0	$008A	$4F44	$500A	199	Byte declaration (review)	PPQ11_4F44_500A	525	537	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$500B	$50D2	200	Native 2-bpp image record	CITY_OBJECT_COUNT_IMG_10	545	573	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq11	0	$008A	$50D3	$5328	598	Byte declaration (review)	PPQ11_50D3_5328	574	611	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$5329	$53F0	200	Native 2-bpp image record	CITY_OBJECT_COUNT_IMG_11	619	647	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq11	0	$008A	$53F1	$54C1	209	Byte declaration (review)	PPQ11_53F1_54C1	648	661	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$54C2	$54D1	16	Uniform byte declaration (review)	PPQ11_54C2_54D1	662	662	Uniform 000 values; consumer review
+ppq11	0	$008A	$54D2	$6681	4528	Byte declaration (review)	PPQ11_54D2_6681	663	945	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$6682	$6691	16	Uniform byte declaration (review)	PPQ11_6682_6691	946	946	Uniform 000 values; consumer review
+ppq11	0	$008A	$6692	$6BA7	1302	Byte declaration (review)	PPQ11_6692_6BA7	947	1028	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$6BA8	$6BAC	5	Native 2-bpp image record	CITY_OBJECT_COUNT_IMG_12	1036	1037	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq11	0	$008A	$6BAD	$6EA1	757	Byte declaration (review)	PPQ11_6BAD_6EA1	1038	1085	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$6EA2	$6F0E	109	TERSE encoding or address word	CITY_OBJECT_COUNT_PRESENT_RENDER	1087	1144	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$6F0F	$6F89	123	TERSE encoding or address word	CITY_OBJECT_COUNT_SETUP_ACTION	1147	1210	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$6F8A	$7000	119	Byte declaration (review)	PPQ11_6F8A_7000	1212	1219	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$7001	$7034	52	TERSE encoding or address word	CITY_OBJECT_COUNT_CORRECT_ACTION	1222	1248	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$7035	$7062	46	TERSE encoding or address word	CITY_OBJECT_COUNT_SECOND_ACTION	1251	1274	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$7063	$7090	46	TERSE encoding or address word	CITY_OBJECT_COUNT_REMAINING_ACTION	1277	1300	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$7091	$7091	1	Directory or action-list record	CITY_OBJECT_COUNT_ACTIONS	1303	1303	Root, tier, initializer or action-list source annotation
+ppq11	0	$008A	$7092	$7099	8	Word declaration (review)	PPQ11_7092_7099	1304	1307	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$709A	$709C	3	TERSE encoding or address word	CITY_OBJECT_COUNT_V0_2_T5_INIT	1311	1312	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$709D	$709D	1	Byte declaration (review)	PPQ11_709D_709D	1313	1313	Uniform 003 values; consumer review
+ppq11	0	$008A	$709E	$70A1	4	TERSE encoding or address word	CITY_OBJECT_COUNT_V0_2_T5_INIT	1314	1315	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$70A2	$70A3	2	Word declaration (review)	PPQ11_70A2_70A3	1316	1316	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$70A4	$70A7	4	TERSE encoding or address word	CITY_OBJECT_COUNT_V0_2_T5_INIT	1317	1318	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$70A8	$70A9	2	Word declaration (review)	PPQ11_70A8_70A9	1319	1319	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$70AA	$70AB	2	TERSE encoding or address word	CITY_OBJECT_COUNT_V0_2_T5_INIT	1320	1320	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$70AC	$70AE	3	TERSE encoding or address word	CITY_OBJECT_COUNT_V3_5_T2_6_INIT	1324	1325	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$70AF	$70AF	1	Byte declaration (review)	PPQ11_70AF_70AF	1326	1326	Uniform 003 values; consumer review
+ppq11	0	$008A	$70B0	$70B3	4	TERSE encoding or address word	CITY_OBJECT_COUNT_V3_5_T2_6_INIT	1327	1328	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$70B4	$70B4	1	Byte declaration (review)	PPQ11_70B4_70B4	1329	1329	Uniform 003 values; consumer review
+ppq11	0	$008A	$70B5	$70B8	4	TERSE encoding or address word	CITY_OBJECT_COUNT_V3_5_T2_6_INIT	1330	1331	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$70B9	$70BA	2	Word declaration (review)	PPQ11_70B9_70BA	1332	1332	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$70BB	$70BE	4	TERSE encoding or address word	CITY_OBJECT_COUNT_V3_5_T2_6_INIT	1333	1334	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$70BF	$70C0	2	Word declaration (review)	PPQ11_70BF_70C0	1335	1335	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$70C1	$70C2	2	TERSE encoding or address word	CITY_OBJECT_COUNT_V3_5_T2_6_INIT	1336	1336	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$70C3	$70C5	3	TERSE encoding or address word	CITY_OBJECT_COUNT_V6_8_T3_7_INIT	1340	1341	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$70C6	$70C6	1	Byte declaration (review)	PPQ11_70C6_70C6	1342	1342	Uniform 003 values; consumer review
+ppq11	0	$008A	$70C7	$70CA	4	TERSE encoding or address word	CITY_OBJECT_COUNT_V6_8_T3_7_INIT	1343	1344	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$70CB	$70CB	1	Byte declaration (review)	PPQ11_70CB_70CB	1345	1345	Uniform 006 values; consumer review
+ppq11	0	$008A	$70CC	$70CF	4	TERSE encoding or address word	CITY_OBJECT_COUNT_V6_8_T3_7_INIT	1346	1347	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$70D0	$70D1	2	Word declaration (review)	PPQ11_70D0_70D1	1348	1348	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$70D2	$70D5	4	TERSE encoding or address word	CITY_OBJECT_COUNT_V6_8_T3_7_INIT	1349	1350	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$70D6	$70D7	2	Word declaration (review)	PPQ11_70D6_70D7	1351	1351	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$70D8	$70D9	2	TERSE encoding or address word	CITY_OBJECT_COUNT_V6_8_T3_7_INIT	1352	1352	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$70DA	$70DC	3	TERSE encoding or address word	CITY_OBJECT_COUNT_V9_11_T4_INIT	1356	1357	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$70DD	$70DD	1	Byte declaration (review)	PPQ11_70DD_70DD	1358	1358	Uniform 003 values; consumer review
+ppq11	0	$008A	$70DE	$70E1	4	TERSE encoding or address word	CITY_OBJECT_COUNT_V9_11_T4_INIT	1359	1360	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$70E2	$70E2	1	Byte declaration (review)	PPQ11_70E2_70E2	1361	1361	Uniform 009 values; consumer review
+ppq11	0	$008A	$70E3	$70E6	4	TERSE encoding or address word	CITY_OBJECT_COUNT_V9_11_T4_INIT	1362	1363	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$70E7	$70E8	2	Word declaration (review)	PPQ11_70E7_70E8	1364	1364	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$70E9	$70EC	4	TERSE encoding or address word	CITY_OBJECT_COUNT_V9_11_T4_INIT	1365	1366	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$70ED	$70EE	2	Word declaration (review)	PPQ11_70ED_70EE	1367	1367	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$70EF	$70F0	2	TERSE encoding or address word	CITY_OBJECT_COUNT_V9_11_T4_INIT	1368	1368	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$70F1	$741E	814	Byte declaration (review)	PPQ11_70F1_741E	1369	1420	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$741F	$7473	85	TERSE encoding or address word	CITY_REASONING_SETUP_RENDER	1423	1468	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$7474	$7562	239	Byte declaration (review)	PPQ11_7474_7562	1470	1485	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$7563	$7603	161	TERSE encoding or address word	CITY_REASONING_SETUP_ACTION	1488	1570	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$7604	$7632	47	TERSE encoding or address word	CITY_REASONING_CORRECT_ACTION	1573	1596	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$7633	$7653	33	TERSE encoding or address word	CITY_REASONING_SECOND_ACTION	1599	1615	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$7654	$7674	33	TERSE encoding or address word	CITY_REASONING_REMAINING_ACTION	1618	1634	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$7675	$7675	1	Directory or action-list record	CITY_REASONING_ACTIONS	1637	1637	Root, tier, initializer or action-list source annotation
+ppq11	0	$008A	$7676	$767D	8	Word declaration (review)	PPQ11_7676_767D	1638	1641	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$767E	$7680	3	TERSE encoding or address word	CITY_REASONING_V0_2_T0_INIT	1645	1646	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$7681	$7681	1	Byte declaration (review)	PPQ11_7681_7681	1647	1647	Uniform 003 values; consumer review
+ppq11	0	$008A	$7682	$7685	4	TERSE encoding or address word	CITY_REASONING_V0_2_T0_INIT	1648	1649	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$7686	$7687	2	Word declaration (review)	PPQ11_7686_7687	1650	1650	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$7688	$768B	4	TERSE encoding or address word	CITY_REASONING_V0_2_T0_INIT	1651	1652	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$768C	$768D	2	Word declaration (review)	PPQ11_768C_768D	1653	1653	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$768E	$768F	2	TERSE encoding or address word	CITY_REASONING_V0_2_T0_INIT	1654	1654	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$7690	$7692	3	TERSE encoding or address word	CITY_REASONING_V3_5_T1_INIT	1658	1659	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$7693	$7693	1	Byte declaration (review)	PPQ11_7693_7693	1660	1660	Uniform 003 values; consumer review
+ppq11	0	$008A	$7694	$7697	4	TERSE encoding or address word	CITY_REASONING_V3_5_T1_INIT	1661	1662	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$7698	$7698	1	Byte declaration (review)	PPQ11_7698_7698	1663	1663	Uniform 003 values; consumer review
+ppq11	0	$008A	$7699	$769C	4	TERSE encoding or address word	CITY_REASONING_V3_5_T1_INIT	1664	1665	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$769D	$769E	2	Word declaration (review)	PPQ11_769D_769E	1666	1666	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$769F	$76A2	4	TERSE encoding or address word	CITY_REASONING_V3_5_T1_INIT	1667	1668	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$76A3	$76A4	2	Word declaration (review)	PPQ11_76A3_76A4	1669	1669	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$76A5	$76A6	2	TERSE encoding or address word	CITY_REASONING_V3_5_T1_INIT	1670	1670	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$76A7	$76A9	3	TERSE encoding or address word	CITY_REASONING_V6_8_T5_INIT	1674	1675	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$76AA	$76AA	1	Byte declaration (review)	PPQ11_76AA_76AA	1676	1676	Uniform 003 values; consumer review
+ppq11	0	$008A	$76AB	$76AE	4	TERSE encoding or address word	CITY_REASONING_V6_8_T5_INIT	1677	1678	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$76AF	$76AF	1	Byte declaration (review)	PPQ11_76AF_76AF	1679	1679	Uniform 006 values; consumer review
+ppq11	0	$008A	$76B0	$76B3	4	TERSE encoding or address word	CITY_REASONING_V6_8_T5_INIT	1680	1681	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$76B4	$76B5	2	Word declaration (review)	PPQ11_76B4_76B5	1682	1682	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$76B6	$76B9	4	TERSE encoding or address word	CITY_REASONING_V6_8_T5_INIT	1683	1684	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$76BA	$76BB	2	Word declaration (review)	PPQ11_76BA_76BB	1685	1685	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$76BC	$76BD	2	TERSE encoding or address word	CITY_REASONING_V6_8_T5_INIT	1686	1686	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$76BE	$76C0	3	TERSE encoding or address word	CITY_REASONING_V9_12_T6_INIT	1690	1691	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$76C1	$76C1	1	Byte declaration (review)	PPQ11_76C1_76C1	1692	1692	Uniform 004 values; consumer review
+ppq11	0	$008A	$76C2	$76C5	4	TERSE encoding or address word	CITY_REASONING_V9_12_T6_INIT	1693	1694	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$76C6	$76C6	1	Byte declaration (review)	PPQ11_76C6_76C6	1695	1695	Uniform 009 values; consumer review
+ppq11	0	$008A	$76C7	$76CA	4	TERSE encoding or address word	CITY_REASONING_V9_12_T6_INIT	1696	1697	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$76CB	$76CC	2	Word declaration (review)	PPQ11_76CB_76CC	1698	1698	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$76CD	$76D0	4	TERSE encoding or address word	CITY_REASONING_V9_12_T6_INIT	1699	1700	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$76D1	$76D2	2	Word declaration (review)	PPQ11_76D1_76D2	1701	1701	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$76D3	$76D4	2	TERSE encoding or address word	CITY_REASONING_V9_12_T6_INIT	1702	1702	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$76D5	$76D7	3	TERSE encoding or address word	CITY_REASONING_V12_15_T7_INIT	1706	1707	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$76D8	$76D8	1	Byte declaration (review)	PPQ11_76D8_76D8	1708	1708	Uniform 004 values; consumer review
+ppq11	0	$008A	$76D9	$76DC	4	TERSE encoding or address word	CITY_REASONING_V12_15_T7_INIT	1709	1710	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$76DD	$76DD	1	Byte declaration (review)	PPQ11_76DD_76DD	1711	1711	Uniform 00C values; consumer review
+ppq11	0	$008A	$76DE	$76E1	4	TERSE encoding or address word	CITY_REASONING_V12_15_T7_INIT	1712	1713	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$76E2	$76E3	2	Word declaration (review)	PPQ11_76E2_76E3	1714	1714	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$76E4	$76E7	4	TERSE encoding or address word	CITY_REASONING_V12_15_T7_INIT	1715	1716	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$76E8	$76E9	2	Word declaration (review)	PPQ11_76E8_76E9	1717	1717	Physical boundary confirmed; format or consumer review
+ppq11	0	$008A	$76EA	$76EB	2	TERSE encoding or address word	CITY_REASONING_V12_15_T7_INIT	1718	1718	Explicit token, operand or symbolic address annotation
+ppq11	0	$008A	$76EC	$76EE	3	Directory or action-list record	QUESTION_TIER_0_BUCKET	1722	1723	Root, tier, initializer or action-list source annotation
+ppq11	0	$008A	$76EF	$76F1	3	Directory or action-list record	QUESTION_TIER_1_BUCKET	1727	1728	Root, tier, initializer or action-list source annotation
+ppq11	0	$008A	$76F2	$76F4	3	Directory or action-list record	QUESTION_TIER_2_BUCKET	1732	1733	Root, tier, initializer or action-list source annotation
+ppq11	0	$008A	$76F5	$76F7	3	Directory or action-list record	QUESTION_TIER_3_BUCKET	1737	1738	Root, tier, initializer or action-list source annotation
+ppq11	0	$008A	$76F8	$76FA	3	Directory or action-list record	QUESTION_TIER_4_BUCKET	1742	1743	Root, tier, initializer or action-list source annotation
+ppq11	0	$008A	$76FB	$76FF	5	Directory or action-list record	QUESTION_TIER_5_BUCKET	1747	1749	Root, tier, initializer or action-list source annotation
+ppq11	0	$008A	$7700	$7704	5	Directory or action-list record	QUESTION_TIER_6_BUCKET	1753	1755	Root, tier, initializer or action-list source annotation
+ppq11	0	$008A	$7705	$7709	5	Directory or action-list record	QUESTION_TIER_7_BUCKET	1759	1761	Root, tier, initializer or action-list source annotation
+ppq11	0	$008A	$770A	$7719	16	Directory or action-list record	QUESTION_ROOT_DIRECTORY	1765	1772	Root, tier, initializer or action-list source annotation
+ppq11	0	$008A	$771A	$7EB9	1952	Byte declaration (review)	PPQ11_771A_7EB9	1773	1894	Complete byte-identical span: PPQ9:$771A; format/consumer review
+ppq11	0	$008A	$7EBA	$7FFF	326	Uniform byte declaration (review)	PPQ11_7EBA_7FFF	1895	1915	Uniform 0FF values; consumer review
 ppq12	0	$008B	$4000	$4001	2	Directory or action-list record	QUESTION_BANK_HEADER	15	15	Root, tier, initializer or action-list source annotation
-ppq12	0	$008B	$4002	$553E	5437	Byte declaration (review)	PPQ12_4002_553E	16	355	Complete byte-identical span: PPQ10:$4002; format/consumer review
-ppq12	0	$008B	$553F	$56A0	354	Native 2-bpp image record	GROUP_MEMBERSHIP_IMG_01	363	398	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq12	0	$008B	$56A1	$56A1	1	Byte declaration (review)	PPQ12_56A1_56A1	399	399	Uniform 008 values; consumer review
-ppq12	0	$008B	$56A2	$56A3	2	Uniform byte declaration (review)	PPQ12_56A2_56A3	400	400	Uniform 000 values; consumer review
-ppq12	0	$008B	$56A4	$5887	484	Native 2-bpp image record	GROUP_MEMBERSHIP_IMG_02	408	448	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq12	0	$008B	$5888	$5A6A	483	Byte declaration (review)	PPQ12_5888_5A6A	449	479	Physical boundary confirmed; format or consumer review
-ppq12	0	$008B	$5A6B	$5ED0	1126	Native 2-bpp image record	GROUP_MEMBERSHIP_IMG_03	487	553	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq12	0	$008B	$5ED1	$5ED1	1	Uniform byte declaration (review)	PPQ12_5ED1_5ED1	554	554	Uniform 000 values; consumer review
-ppq12	0	$008B	$5ED2	$5EE1	16	Byte declaration (review)	PPQ12_5ED2_5EE1	555	555	Physical boundary confirmed; format or consumer review
-ppq12	0	$008B	$5EE2	$5EF1	16	Uniform byte declaration (review)	PPQ12_5EE2_5EF1	556	556	Uniform 000 values; consumer review
-ppq12	0	$008B	$5EF2	$62C1	976	Byte declaration (review)	PPQ12_5EF2_62C1	557	617	Physical boundary confirmed; format or consumer review
-ppq12	0	$008B	$62C2	$62D1	16	Uniform byte declaration (review)	PPQ12_62C2_62D1	618	618	Uniform 000 values; consumer review
-ppq12	0	$008B	$62D2	$62E1	16	Byte declaration (review)	PPQ12_62D2_62E1	619	619	Physical boundary confirmed; format or consumer review
-ppq12	0	$008B	$62E2	$62F1	16	Uniform byte declaration (review)	PPQ12_62E2_62F1	620	620	Uniform 000 values; consumer review
-ppq12	0	$008B	$62F2	$66B1	960	Byte declaration (review)	PPQ12_62F2_66B1	621	680	Physical boundary confirmed; format or consumer review
-ppq12	0	$008B	$66B2	$66C1	16	Uniform byte declaration (review)	PPQ12_66B2_66C1	681	681	Uniform 000 values; consumer review
-ppq12	0	$008B	$66C2	$66D1	16	Byte declaration (review)	PPQ12_66C2_66D1	682	682	Physical boundary confirmed; format or consumer review
-ppq12	0	$008B	$66D2	$66E4	19	Uniform byte declaration (review)	PPQ12_66D2_66E4	683	684	Uniform 000 values; consumer review
-ppq12	0	$008B	$66E5	$68C9	485	Native 2-bpp image record	GROUP_MEMBERSHIP_IMG_04	692	729	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq12	0	$008B	$68CA	$6AAD	484	Byte declaration (review)	PPQ12_68CA_6AAD	730	760	Physical boundary confirmed; format or consumer review
-ppq12	0	$008B	$6AAE	$6CC1	532	Native 2-bpp image record	GROUP_MEMBERSHIP_IMG_05	768	812	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq12	0	$008B	$6CC2	$6ED1	528	Byte declaration (review)	PPQ12_6CC2_6ED1	813	845	Physical boundary confirmed; format or consumer review
-ppq12	0	$008B	$6ED2	$6ED4	3	Uniform byte declaration (review)	PPQ12_6ED2_6ED4	846	846	Uniform 000 values; consumer review
-ppq12	0	$008B	$6ED5	$6FE1	269	Native 2-bpp image record	GROUP_MEMBERSHIP_IMG_06	854	907	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq12	0	$008B	$6FE2	$7271	656	Byte declaration (review)	PPQ12_6FE2_7271	908	948	Physical boundary confirmed; format or consumer review
-ppq12	0	$008B	$7272	$7281	16	Uniform byte declaration (review)	PPQ12_7272_7281	949	949	Uniform 000 values; consumer review
-ppq12	0	$008B	$7282	$7400	383	Byte declaration (review)	PPQ12_7282_7400	950	973	Physical boundary confirmed; format or consumer review
-ppq12	0	$008B	$7401	$74D1	209	Native 2-bpp image record	GROUP_MEMBERSHIP_IMG_07	981	1022	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq12	0	$008B	$74D2	$7751	640	Byte declaration (review)	PPQ12_74D2_7751	1023	1062	Physical boundary confirmed; format or consumer review
-ppq12	0	$008B	$7752	$7775	36	TERSE encoding or address word	GROUP_MEMBERSHIP_SETUP_RENDER	1064	1082	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$7776	$777E	9	TERSE encoding or address word	GROUP_MEMBERSHIP_PRESENT_THREAD	1085	1089	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$777F	$7789	11	TERSE encoding or address word	GROUP_MEMBERSHIP_SETUP_THREAD_1	1092	1097	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$778A	$7798	15	TERSE encoding or address word	GROUP_MEMBERSHIP_SETUP_THREAD_2	1100	1107	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$7799	$779C	4	TERSE encoding or address word	GROUP_MEMBERSHIP_SETUP_THREAD_2_C_1	1109	1110	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$779D	$77B6	26	TERSE encoding or address word	GROUP_MEMBERSHIP_SETUP_THREAD_2_C_2	1112	1125	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$77B7	$77B9	3	TERSE encoding or address word	GROUP_MEMBERSHIP_SETUP_THREAD_2_C_3	1127	1128	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$77BA	$77BD	4	TERSE encoding or address word	GROUP_MEMBERSHIP_SETUP_THREAD_2_C_4	1130	1131	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$77BE	$7866	169	Byte declaration (review)	PPQ12_77BE_7866	1133	1144	Physical boundary confirmed; format or consumer review
-ppq12	0	$008B	$7867	$787E	24	TERSE encoding or address word	GROUP_MEMBERSHIP_SETUP_ACTION	1147	1159	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$787F	$7880	2	TERSE encoding or address word	GROUP_MEMBERSHIP_SETUP_ACTION_C_1	1161	1161	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$7881	$78E4	100	TERSE encoding or address word	GROUP_MEMBERSHIP_SETUP_ACTION_C_2	1163	1213	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$78E5	$78E8	4	TERSE encoding or address word	GROUP_MEMBERSHIP_SETUP_ACTION_C_3	1215	1216	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$78E9	$78FA	18	TERSE encoding or address word	GROUP_MEMBERSHIP_SETUP_ACTION_C_4	1218	1226	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$78FB	$7912	24	TERSE encoding or address word	GROUP_MEMBERSHIP_CORRECT_ACTION	1229	1241	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$7913	$7918	6	TERSE encoding or address word	GROUP_MEMBERSHIP_CORRECT_ACTION_C_1	1243	1246	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$7919	$7937	31	TERSE encoding or address word	GROUP_MEMBERSHIP_CORRECT_ACTION_C_2	1248	1263	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$7938	$7945	14	TERSE encoding or address word	GROUP_MEMBERSHIP_CORRECT_ACTION_C_3	1265	1271	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$7946	$7955	16	TERSE encoding or address word	GROUP_MEMBERSHIP_CORRECT_ACTION_C_4	1273	1280	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$7956	$796D	24	TERSE encoding or address word	GROUP_MEMBERSHIP_SECOND_ACTION	1283	1295	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$796E	$7973	6	TERSE encoding or address word	GROUP_MEMBERSHIP_SECOND_ACTION_C_1	1297	1300	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$7974	$7992	31	TERSE encoding or address word	GROUP_MEMBERSHIP_SECOND_ACTION_C_2	1302	1317	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$7993	$79A4	18	TERSE encoding or address word	GROUP_MEMBERSHIP_SECOND_ACTION_C_3	1319	1327	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$79A5	$79BC	24	TERSE encoding or address word	GROUP_MEMBERSHIP_REMAINING_ACTION	1330	1342	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$79BD	$79C2	6	TERSE encoding or address word	GROUP_MEMBERSHIP_REMAINING_ACTION_C_1	1344	1347	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$79C3	$79E1	31	TERSE encoding or address word	GROUP_MEMBERSHIP_REMAINING_ACTION_C_2	1349	1364	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$79E2	$79F3	18	TERSE encoding or address word	GROUP_MEMBERSHIP_REMAINING_ACTION_C_3	1366	1374	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$79F4	$79F4	1	Directory or action-list record	GROUP_MEMBERSHIP_ACTIONS	1377	1377	Root, tier, initializer or action-list source annotation
-ppq12	0	$008B	$79F5	$79FC	8	Word declaration (review)	PPQ12_79F5_79FC	1378	1381	Physical boundary confirmed; format or consumer review
-ppq12	0	$008B	$79FD	$79FF	3	TERSE encoding or address word	GROUP_MEMBERSHIP_V0_5_T0_2_4_6_INIT	1385	1386	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$7A00	$7A00	1	Byte declaration (review)	PPQ12_7A00_7A00	1387	1387	Uniform 006 values; consumer review
-ppq12	0	$008B	$7A01	$7A04	4	TERSE encoding or address word	GROUP_MEMBERSHIP_V0_5_T0_2_4_6_INIT	1388	1389	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$7A05	$7A06	2	Word declaration (review)	PPQ12_7A05_7A06	1390	1390	Physical boundary confirmed; format or consumer review
-ppq12	0	$008B	$7A07	$7A0A	4	TERSE encoding or address word	GROUP_MEMBERSHIP_V0_5_T0_2_4_6_INIT	1391	1392	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$7A0B	$7A0C	2	Word declaration (review)	PPQ12_7A0B_7A0C	1393	1393	Physical boundary confirmed; format or consumer review
-ppq12	0	$008B	$7A0D	$7A0E	2	TERSE encoding or address word	GROUP_MEMBERSHIP_V0_5_T0_2_4_6_INIT	1394	1394	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$7A0F	$7A11	3	TERSE encoding or address word	GROUP_MEMBERSHIP_V6_11_T1_3_5_7_INIT	1398	1399	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$7A12	$7A12	1	Byte declaration (review)	PPQ12_7A12_7A12	1400	1400	Uniform 006 values; consumer review
-ppq12	0	$008B	$7A13	$7A16	4	TERSE encoding or address word	GROUP_MEMBERSHIP_V6_11_T1_3_5_7_INIT	1401	1402	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$7A17	$7A17	1	Byte declaration (review)	PPQ12_7A17_7A17	1403	1403	Uniform 006 values; consumer review
-ppq12	0	$008B	$7A18	$7A1B	4	TERSE encoding or address word	GROUP_MEMBERSHIP_V6_11_T1_3_5_7_INIT	1404	1405	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$7A1C	$7A1D	2	Word declaration (review)	PPQ12_7A1C_7A1D	1406	1406	Physical boundary confirmed; format or consumer review
-ppq12	0	$008B	$7A1E	$7A21	4	TERSE encoding or address word	GROUP_MEMBERSHIP_V6_11_T1_3_5_7_INIT	1407	1408	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$7A22	$7A23	2	Word declaration (review)	PPQ12_7A22_7A23	1409	1409	Physical boundary confirmed; format or consumer review
-ppq12	0	$008B	$7A24	$7A25	2	TERSE encoding or address word	GROUP_MEMBERSHIP_V6_11_T1_3_5_7_INIT	1410	1410	Explicit token, operand or symbolic address annotation
-ppq12	0	$008B	$7A26	$7A26	1	Directory or action-list record	QUESTION_TIER_0_2_4_6_BUCKET	1414	1414	Root, tier, initializer or action-list source annotation
-ppq12	0	$008B	$7A27	$7A28	2	Word declaration (review)	PPQ12_7A27_7A28	1415	1415	Physical boundary confirmed; format or consumer review
-ppq12	0	$008B	$7A29	$7A29	1	Directory or action-list record	QUESTION_TIER_1_3_5_7_BUCKET	1419	1419	Root, tier, initializer or action-list source annotation
-ppq12	0	$008B	$7A2A	$7A2B	2	Word declaration (review)	PPQ12_7A2A_7A2B	1420	1420	Physical boundary confirmed; format or consumer review
-ppq12	0	$008B	$7A2C	$7A3B	16	Directory or action-list record	QUESTION_ROOT_DIRECTORY	1424	1431	Root, tier, initializer or action-list source annotation
-ppq12	0	$008B	$7A3C	$7ECB	1168	Byte declaration (review)	PPQ12_7A3C_7ECB	1432	1504	Complete byte-identical span: PPQ8:$7A3C, PPQ10:$7A3C; format/consumer review
-ppq12	0	$008B	$7ECC	$7FFF	308	Uniform byte declaration (review)	PPQ12_7ECC_7FFF	1505	1524	Uniform 0FF values; consumer review
+ppq12	0	$008B	$4002	$4E45	3652	Byte declaration (review)	PPQ12_4002_4E45	16	244	Complete byte-identical span: PPQ10:$4002; format/consumer review
+ppq12	0	$008B	$4E46	$4F9C	343	Shared animation frame payload (review)	SHARED_ANIMATION_FRAME_1	255	277	Complete byte-identical span: PPQ1:$4138, PPQ2:$46C0, PPQ3:$4138, PPQ5:$43D2, PPQ6:$4604, PPQ7:$5118, PPQ8:$4138, PPQ9:$4249, PPQ10:$4E46, PPQ11:$45F4, PPQ13:$4138, PPQ14:$4138; format/consumer review
+ppq12	0	$008B	$4F9D	$510F	371	Shared animation frame payload (review)	SHARED_ANIMATION_FRAME_2	280	303	Complete byte-identical span: PPQ1:$428F, PPQ2:$4817, PPQ3:$428F, PPQ5:$4529, PPQ6:$475B, PPQ7:$526F, PPQ8:$428F, PPQ9:$43A0, PPQ10:$4F9D, PPQ11:$474B, PPQ13:$428F, PPQ14:$428F; format/consumer review
+ppq12	0	$008B	$5110	$5274	357	Shared animation frame payload (review)	SHARED_ANIMATION_FRAME_3	306	329	Complete byte-identical span: PPQ1:$4402, PPQ2:$498A, PPQ3:$4402, PPQ5:$469C, PPQ6:$48CE, PPQ7:$53E2, PPQ8:$4402, PPQ9:$4513, PPQ10:$5110, PPQ11:$48BE, PPQ13:$4402, PPQ14:$4402; format/consumer review
+ppq12	0	$008B	$5275	$541B	423	Shared animation frame payload (review)	SHARED_ANIMATION_FRAME_4	332	359	Complete byte-identical span: PPQ1:$4567, PPQ2:$4AEF, PPQ3:$4567, PPQ5:$4801, PPQ6:$4A33, PPQ7:$5547, PPQ8:$4567, PPQ9:$4678, PPQ10:$5275, PPQ11:$4A23, PPQ13:$4567, PPQ14:$4567; format/consumer review
+ppq12	0	$008B	$541C	$541E	3	Extended descriptor prefix	SHARED_ANIMATION_DESCRIPTOR	364	364	Bit 7 of byte +2 selects variable descriptor; installer $1CB4
+ppq12	0	$008B	$541F	$542D	15	Shared animation frame list	SHARED_ANIMATION_FRAMES	366	375	
+ppq12	0	$008B	$542E	$553E	273	Byte declaration (review)	PPQ12_542E_553E	377	394	Complete byte-identical span: PPQ10:$542E; format/consumer review
+ppq12	0	$008B	$553F	$56A0	354	Native 2-bpp image record	GROUP_MEMBERSHIP_IMG_01	402	437	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq12	0	$008B	$56A1	$56A1	1	Byte declaration (review)	PPQ12_56A1_56A1	438	438	Uniform 008 values; consumer review
+ppq12	0	$008B	$56A2	$56A3	2	Uniform byte declaration (review)	PPQ12_56A2_56A3	439	439	Uniform 000 values; consumer review
+ppq12	0	$008B	$56A4	$5887	484	Native 2-bpp image record	GROUP_MEMBERSHIP_IMG_02	447	487	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq12	0	$008B	$5888	$5A6A	483	Byte declaration (review)	PPQ12_5888_5A6A	488	518	Physical boundary confirmed; format or consumer review
+ppq12	0	$008B	$5A6B	$5ED0	1126	Native 2-bpp image record	GROUP_MEMBERSHIP_IMG_03	526	592	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq12	0	$008B	$5ED1	$5ED1	1	Uniform byte declaration (review)	PPQ12_5ED1_5ED1	593	593	Uniform 000 values; consumer review
+ppq12	0	$008B	$5ED2	$5EE1	16	Byte declaration (review)	PPQ12_5ED2_5EE1	594	594	Physical boundary confirmed; format or consumer review
+ppq12	0	$008B	$5EE2	$5EF1	16	Uniform byte declaration (review)	PPQ12_5EE2_5EF1	595	595	Uniform 000 values; consumer review
+ppq12	0	$008B	$5EF2	$62C1	976	Byte declaration (review)	PPQ12_5EF2_62C1	596	656	Physical boundary confirmed; format or consumer review
+ppq12	0	$008B	$62C2	$62D1	16	Uniform byte declaration (review)	PPQ12_62C2_62D1	657	657	Uniform 000 values; consumer review
+ppq12	0	$008B	$62D2	$62E1	16	Byte declaration (review)	PPQ12_62D2_62E1	658	658	Physical boundary confirmed; format or consumer review
+ppq12	0	$008B	$62E2	$62F1	16	Uniform byte declaration (review)	PPQ12_62E2_62F1	659	659	Uniform 000 values; consumer review
+ppq12	0	$008B	$62F2	$66B1	960	Byte declaration (review)	PPQ12_62F2_66B1	660	719	Physical boundary confirmed; format or consumer review
+ppq12	0	$008B	$66B2	$66C1	16	Uniform byte declaration (review)	PPQ12_66B2_66C1	720	720	Uniform 000 values; consumer review
+ppq12	0	$008B	$66C2	$66D1	16	Byte declaration (review)	PPQ12_66C2_66D1	721	721	Physical boundary confirmed; format or consumer review
+ppq12	0	$008B	$66D2	$66E4	19	Uniform byte declaration (review)	PPQ12_66D2_66E4	722	723	Uniform 000 values; consumer review
+ppq12	0	$008B	$66E5	$68C9	485	Native 2-bpp image record	GROUP_MEMBERSHIP_IMG_04	731	768	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq12	0	$008B	$68CA	$6AAD	484	Byte declaration (review)	PPQ12_68CA_6AAD	769	799	Physical boundary confirmed; format or consumer review
+ppq12	0	$008B	$6AAE	$6CC1	532	Native 2-bpp image record	GROUP_MEMBERSHIP_IMG_05	807	851	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq12	0	$008B	$6CC2	$6ED1	528	Byte declaration (review)	PPQ12_6CC2_6ED1	852	884	Physical boundary confirmed; format or consumer review
+ppq12	0	$008B	$6ED2	$6ED4	3	Uniform byte declaration (review)	PPQ12_6ED2_6ED4	885	885	Uniform 000 values; consumer review
+ppq12	0	$008B	$6ED5	$6FE1	269	Native 2-bpp image record	GROUP_MEMBERSHIP_IMG_06	893	946	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq12	0	$008B	$6FE2	$7271	656	Byte declaration (review)	PPQ12_6FE2_7271	947	987	Physical boundary confirmed; format or consumer review
+ppq12	0	$008B	$7272	$7281	16	Uniform byte declaration (review)	PPQ12_7272_7281	988	988	Uniform 000 values; consumer review
+ppq12	0	$008B	$7282	$7400	383	Byte declaration (review)	PPQ12_7282_7400	989	1012	Physical boundary confirmed; format or consumer review
+ppq12	0	$008B	$7401	$74D1	209	Native 2-bpp image record	GROUP_MEMBERSHIP_IMG_07	1020	1061	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq12	0	$008B	$74D2	$7751	640	Byte declaration (review)	PPQ12_74D2_7751	1062	1101	Physical boundary confirmed; format or consumer review
+ppq12	0	$008B	$7752	$7775	36	TERSE encoding or address word	GROUP_MEMBERSHIP_SETUP_RENDER	1103	1121	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$7776	$777E	9	TERSE encoding or address word	GROUP_MEMBERSHIP_PRESENT_THREAD	1124	1128	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$777F	$7789	11	TERSE encoding or address word	GROUP_MEMBERSHIP_SETUP_THREAD_1	1131	1136	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$778A	$7798	15	TERSE encoding or address word	GROUP_MEMBERSHIP_SETUP_THREAD_2	1139	1146	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$7799	$779C	4	TERSE encoding or address word	GROUP_MEMBERSHIP_SETUP_THREAD_2_C_1	1148	1149	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$779D	$77B6	26	TERSE encoding or address word	GROUP_MEMBERSHIP_SETUP_THREAD_2_C_2	1151	1164	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$77B7	$77B9	3	TERSE encoding or address word	GROUP_MEMBERSHIP_SETUP_THREAD_2_C_3	1166	1167	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$77BA	$77BD	4	TERSE encoding or address word	GROUP_MEMBERSHIP_SETUP_THREAD_2_C_4	1169	1170	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$77BE	$7866	169	Byte declaration (review)	PPQ12_77BE_7866	1172	1183	Physical boundary confirmed; format or consumer review
+ppq12	0	$008B	$7867	$787E	24	TERSE encoding or address word	GROUP_MEMBERSHIP_SETUP_ACTION	1186	1198	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$787F	$7880	2	TERSE encoding or address word	GROUP_MEMBERSHIP_SETUP_ACTION_C_1	1200	1200	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$7881	$78E4	100	TERSE encoding or address word	GROUP_MEMBERSHIP_SETUP_ACTION_C_2	1202	1252	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$78E5	$78E8	4	TERSE encoding or address word	GROUP_MEMBERSHIP_SETUP_ACTION_C_3	1254	1255	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$78E9	$78FA	18	TERSE encoding or address word	GROUP_MEMBERSHIP_SETUP_ACTION_C_4	1257	1265	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$78FB	$7912	24	TERSE encoding or address word	GROUP_MEMBERSHIP_CORRECT_ACTION	1268	1280	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$7913	$7918	6	TERSE encoding or address word	GROUP_MEMBERSHIP_CORRECT_ACTION_C_1	1282	1285	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$7919	$7937	31	TERSE encoding or address word	GROUP_MEMBERSHIP_CORRECT_ACTION_C_2	1287	1302	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$7938	$7945	14	TERSE encoding or address word	GROUP_MEMBERSHIP_CORRECT_ACTION_C_3	1304	1310	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$7946	$7955	16	TERSE encoding or address word	GROUP_MEMBERSHIP_CORRECT_ACTION_C_4	1312	1319	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$7956	$796D	24	TERSE encoding or address word	GROUP_MEMBERSHIP_SECOND_ACTION	1322	1334	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$796E	$7973	6	TERSE encoding or address word	GROUP_MEMBERSHIP_SECOND_ACTION_C_1	1336	1339	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$7974	$7992	31	TERSE encoding or address word	GROUP_MEMBERSHIP_SECOND_ACTION_C_2	1341	1356	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$7993	$79A4	18	TERSE encoding or address word	GROUP_MEMBERSHIP_SECOND_ACTION_C_3	1358	1366	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$79A5	$79BC	24	TERSE encoding or address word	GROUP_MEMBERSHIP_REMAINING_ACTION	1369	1381	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$79BD	$79C2	6	TERSE encoding or address word	GROUP_MEMBERSHIP_REMAINING_ACTION_C_1	1383	1386	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$79C3	$79E1	31	TERSE encoding or address word	GROUP_MEMBERSHIP_REMAINING_ACTION_C_2	1388	1403	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$79E2	$79F3	18	TERSE encoding or address word	GROUP_MEMBERSHIP_REMAINING_ACTION_C_3	1405	1413	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$79F4	$79F4	1	Directory or action-list record	GROUP_MEMBERSHIP_ACTIONS	1416	1416	Root, tier, initializer or action-list source annotation
+ppq12	0	$008B	$79F5	$79FC	8	Word declaration (review)	PPQ12_79F5_79FC	1417	1420	Physical boundary confirmed; format or consumer review
+ppq12	0	$008B	$79FD	$79FF	3	TERSE encoding or address word	GROUP_MEMBERSHIP_V0_5_T0_2_4_6_INIT	1424	1425	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$7A00	$7A00	1	Byte declaration (review)	PPQ12_7A00_7A00	1426	1426	Uniform 006 values; consumer review
+ppq12	0	$008B	$7A01	$7A04	4	TERSE encoding or address word	GROUP_MEMBERSHIP_V0_5_T0_2_4_6_INIT	1427	1428	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$7A05	$7A06	2	Word declaration (review)	PPQ12_7A05_7A06	1429	1429	Physical boundary confirmed; format or consumer review
+ppq12	0	$008B	$7A07	$7A0A	4	TERSE encoding or address word	GROUP_MEMBERSHIP_V0_5_T0_2_4_6_INIT	1430	1431	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$7A0B	$7A0C	2	Word declaration (review)	PPQ12_7A0B_7A0C	1432	1432	Physical boundary confirmed; format or consumer review
+ppq12	0	$008B	$7A0D	$7A0E	2	TERSE encoding or address word	GROUP_MEMBERSHIP_V0_5_T0_2_4_6_INIT	1433	1433	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$7A0F	$7A11	3	TERSE encoding or address word	GROUP_MEMBERSHIP_V6_11_T1_3_5_7_INIT	1437	1438	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$7A12	$7A12	1	Byte declaration (review)	PPQ12_7A12_7A12	1439	1439	Uniform 006 values; consumer review
+ppq12	0	$008B	$7A13	$7A16	4	TERSE encoding or address word	GROUP_MEMBERSHIP_V6_11_T1_3_5_7_INIT	1440	1441	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$7A17	$7A17	1	Byte declaration (review)	PPQ12_7A17_7A17	1442	1442	Uniform 006 values; consumer review
+ppq12	0	$008B	$7A18	$7A1B	4	TERSE encoding or address word	GROUP_MEMBERSHIP_V6_11_T1_3_5_7_INIT	1443	1444	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$7A1C	$7A1D	2	Word declaration (review)	PPQ12_7A1C_7A1D	1445	1445	Physical boundary confirmed; format or consumer review
+ppq12	0	$008B	$7A1E	$7A21	4	TERSE encoding or address word	GROUP_MEMBERSHIP_V6_11_T1_3_5_7_INIT	1446	1447	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$7A22	$7A23	2	Word declaration (review)	PPQ12_7A22_7A23	1448	1448	Physical boundary confirmed; format or consumer review
+ppq12	0	$008B	$7A24	$7A25	2	TERSE encoding or address word	GROUP_MEMBERSHIP_V6_11_T1_3_5_7_INIT	1449	1449	Explicit token, operand or symbolic address annotation
+ppq12	0	$008B	$7A26	$7A26	1	Directory or action-list record	QUESTION_TIER_0_2_4_6_BUCKET	1453	1453	Root, tier, initializer or action-list source annotation
+ppq12	0	$008B	$7A27	$7A28	2	Word declaration (review)	PPQ12_7A27_7A28	1454	1454	Physical boundary confirmed; format or consumer review
+ppq12	0	$008B	$7A29	$7A29	1	Directory or action-list record	QUESTION_TIER_1_3_5_7_BUCKET	1458	1458	Root, tier, initializer or action-list source annotation
+ppq12	0	$008B	$7A2A	$7A2B	2	Word declaration (review)	PPQ12_7A2A_7A2B	1459	1459	Physical boundary confirmed; format or consumer review
+ppq12	0	$008B	$7A2C	$7A3B	16	Directory or action-list record	QUESTION_ROOT_DIRECTORY	1463	1470	Root, tier, initializer or action-list source annotation
+ppq12	0	$008B	$7A3C	$7ECB	1168	Byte declaration (review)	PPQ12_7A3C_7ECB	1471	1543	Complete byte-identical span: PPQ8:$7A3C, PPQ10:$7A3C; format/consumer review
+ppq12	0	$008B	$7ECC	$7FFF	308	Uniform byte declaration (review)	PPQ12_7ECC_7FFF	1544	1563	Uniform 0FF values; consumer review
 ppq13	0	$008C	$4000	$4001	2	Directory or action-list record	QUESTION_BANK_HEADER	17	17	Root, tier, initializer or action-list source annotation
-ppq13	0	$008C	$4002	$41B1	432	Byte declaration (review)	PPQ13_4002_41B1	18	44	Complete byte-identical span: PPQ1:$4002, PPQ3:$4002, PPQ8:$4002; format/consumer review
-ppq13	0	$008C	$41B2	$41C1	16	Uniform byte declaration (review)	PPQ13_41B2_41C1	45	45	Uniform 000 values; consumer review
-ppq13	0	$008C	$41C2	$4F92	3537	Byte declaration (review)	PPQ13_41C2_4F92	46	267	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$4F93	$4FB7	37	TERSE encoding or address word	CUBE_COUNT_SETUP_RENDER	270	288	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$4FB8	$503D	134	TERSE encoding or address word	CUBE_COUNT_SETUP_ACTION	291	358	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$503E	$5070	51	TERSE encoding or address word	CUBE_COUNT_CORRECT_ACTION	361	387	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$5071	$50B8	72	TERSE encoding or address word	CUBE_COUNT_SECOND_ACTION	390	427	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$50B9	$5100	72	TERSE encoding or address word	CUBE_COUNT_REMAINING_ACTION	430	467	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$5101	$5101	1	Directory or action-list record	CUBE_COUNT_ACTIONS	470	470	Root, tier, initializer or action-list source annotation
-ppq13	0	$008C	$5102	$5109	8	Word declaration (review)	PPQ13_5102_5109	471	474	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$510A	$510C	3	TERSE encoding or address word	CUBE_COUNT_V0_2_T1_INIT	478	479	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$510D	$510D	1	Byte declaration (review)	PPQ13_510D_510D	480	480	Uniform 003 values; consumer review
-ppq13	0	$008C	$510E	$5111	4	TERSE encoding or address word	CUBE_COUNT_V0_2_T1_INIT	481	482	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$5112	$5113	2	Word declaration (review)	PPQ13_5112_5113	483	483	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$5114	$5117	4	TERSE encoding or address word	CUBE_COUNT_V0_2_T1_INIT	484	485	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$5118	$5119	2	Word declaration (review)	PPQ13_5118_5119	486	486	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$511A	$511B	2	TERSE encoding or address word	CUBE_COUNT_V0_2_T1_INIT	487	487	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$511C	$511E	3	TERSE encoding or address word	CUBE_COUNT_V3_4_T2_INIT	491	492	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$511F	$511F	1	Byte declaration (review)	PPQ13_511F_511F	493	493	Uniform 002 values; consumer review
-ppq13	0	$008C	$5120	$5123	4	TERSE encoding or address word	CUBE_COUNT_V3_4_T2_INIT	494	495	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$5124	$5124	1	Byte declaration (review)	PPQ13_5124_5124	496	496	Uniform 003 values; consumer review
-ppq13	0	$008C	$5125	$5128	4	TERSE encoding or address word	CUBE_COUNT_V3_4_T2_INIT	497	498	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$5129	$512A	2	Word declaration (review)	PPQ13_5129_512A	499	499	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$512B	$512E	4	TERSE encoding or address word	CUBE_COUNT_V3_4_T2_INIT	500	501	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$512F	$5130	2	Word declaration (review)	PPQ13_512F_5130	502	502	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$5131	$5132	2	TERSE encoding or address word	CUBE_COUNT_V3_4_T2_INIT	503	503	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$5133	$5135	3	TERSE encoding or address word	CUBE_COUNT_V5_7_T3_INIT	507	508	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$5136	$5136	1	Byte declaration (review)	PPQ13_5136_5136	509	509	Uniform 003 values; consumer review
-ppq13	0	$008C	$5137	$513A	4	TERSE encoding or address word	CUBE_COUNT_V5_7_T3_INIT	510	511	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$513B	$513B	1	Byte declaration (review)	PPQ13_513B_513B	512	512	Uniform 005 values; consumer review
-ppq13	0	$008C	$513C	$513F	4	TERSE encoding or address word	CUBE_COUNT_V5_7_T3_INIT	513	514	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$5140	$5141	2	Word declaration (review)	PPQ13_5140_5141	515	515	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$5142	$5145	4	TERSE encoding or address word	CUBE_COUNT_V5_7_T3_INIT	516	517	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$5146	$5147	2	Word declaration (review)	PPQ13_5146_5147	518	518	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$5148	$5149	2	TERSE encoding or address word	CUBE_COUNT_V5_7_T3_INIT	519	519	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$514A	$514C	3	TERSE encoding or address word	CUBE_COUNT_V8_9_T4_INIT	523	524	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$514D	$514D	1	Byte declaration (review)	PPQ13_514D_514D	525	525	Uniform 002 values; consumer review
-ppq13	0	$008C	$514E	$5151	4	TERSE encoding or address word	CUBE_COUNT_V8_9_T4_INIT	526	527	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$5152	$5152	1	Byte declaration (review)	PPQ13_5152_5152	528	528	Uniform 008 values; consumer review
-ppq13	0	$008C	$5153	$5156	4	TERSE encoding or address word	CUBE_COUNT_V8_9_T4_INIT	529	530	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$5157	$5158	2	Word declaration (review)	PPQ13_5157_5158	531	531	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$5159	$515C	4	TERSE encoding or address word	CUBE_COUNT_V8_9_T4_INIT	532	533	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$515D	$515E	2	Word declaration (review)	PPQ13_515D_515E	534	534	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$515F	$5160	2	TERSE encoding or address word	CUBE_COUNT_V8_9_T4_INIT	535	535	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$5161	$5163	3	TERSE encoding or address word	CUBE_COUNT_V10_11_T5_INIT	539	540	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$5164	$5164	1	Byte declaration (review)	PPQ13_5164_5164	541	541	Uniform 002 values; consumer review
-ppq13	0	$008C	$5165	$5168	4	TERSE encoding or address word	CUBE_COUNT_V10_11_T5_INIT	542	543	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$5169	$5169	1	Byte declaration (review)	PPQ13_5169_5169	544	544	Uniform 00A values; consumer review
-ppq13	0	$008C	$516A	$516D	4	TERSE encoding or address word	CUBE_COUNT_V10_11_T5_INIT	545	546	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$516E	$516F	2	Word declaration (review)	PPQ13_516E_516F	547	547	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$5170	$5173	4	TERSE encoding or address word	CUBE_COUNT_V10_11_T5_INIT	548	549	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$5174	$5175	2	Word declaration (review)	PPQ13_5174_5175	550	550	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$5176	$5177	2	TERSE encoding or address word	CUBE_COUNT_V10_11_T5_INIT	551	551	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$5178	$517A	3	TERSE encoding or address word	CUBE_COUNT_V12_13_T6_INIT	555	556	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$517B	$517B	1	Byte declaration (review)	PPQ13_517B_517B	557	557	Uniform 002 values; consumer review
-ppq13	0	$008C	$517C	$517F	4	TERSE encoding or address word	CUBE_COUNT_V12_13_T6_INIT	558	559	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$5180	$5180	1	Byte declaration (review)	PPQ13_5180_5180	560	560	Uniform 00C values; consumer review
-ppq13	0	$008C	$5181	$5184	4	TERSE encoding or address word	CUBE_COUNT_V12_13_T6_INIT	561	562	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$5185	$5186	2	Word declaration (review)	PPQ13_5185_5186	563	563	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$5187	$518A	4	TERSE encoding or address word	CUBE_COUNT_V12_13_T6_INIT	564	565	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$518B	$518C	2	Word declaration (review)	PPQ13_518B_518C	566	566	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$518D	$518E	2	TERSE encoding or address word	CUBE_COUNT_V12_13_T6_INIT	567	567	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$518F	$5191	3	TERSE encoding or address word	CUBE_COUNT_V14_15_T7_INIT	571	572	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$5192	$5192	1	Byte declaration (review)	PPQ13_5192_5192	573	573	Uniform 002 values; consumer review
-ppq13	0	$008C	$5193	$5196	4	TERSE encoding or address word	CUBE_COUNT_V14_15_T7_INIT	574	575	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$5197	$5197	1	Byte declaration (review)	PPQ13_5197_5197	576	576	Uniform 00E values; consumer review
-ppq13	0	$008C	$5198	$519B	4	TERSE encoding or address word	CUBE_COUNT_V14_15_T7_INIT	577	578	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$519C	$519D	2	Word declaration (review)	PPQ13_519C_519D	579	579	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$519E	$51A1	4	TERSE encoding or address word	CUBE_COUNT_V14_15_T7_INIT	580	581	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$51A2	$51A3	2	Word declaration (review)	PPQ13_51A2_51A3	582	582	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$51A4	$51A5	2	TERSE encoding or address word	CUBE_COUNT_V14_15_T7_INIT	583	583	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$51A6	$53DD	568	Native 2-bpp image record	ODD_ONE_OUT_IMG_01	591	638	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq13	0	$008C	$53DE	$53DE	1	Uniform byte declaration (review)	PPQ13_53DE_53DE	639	639	Uniform 000 values; consumer review
-ppq13	0	$008C	$53DF	$5614	566	Byte declaration (review)	PPQ13_53DF_5614	640	675	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$5615	$5864	592	Native 2-bpp image record	ODD_ONE_OUT_IMG_02	683	732	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq13	0	$008C	$5865	$586E	10	Byte declaration (review)	PPQ13_5865_586E	733	733	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$586F	$588E	32	Uniform byte declaration (review)	PPQ13_586F_588E	734	735	Uniform 000 values; consumer review
-ppq13	0	$008C	$588F	$5AB3	549	Byte declaration (review)	PPQ13_588F_5AB3	736	770	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$5AB4	$5BFB	328	Native 2-bpp image record	ODD_ONE_OUT_IMG_03	778	814	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq13	0	$008C	$5BFC	$5D42	327	Byte declaration (review)	PPQ13_5BFC_5D42	815	836	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$5D43	$5FF4	690	Native 2-bpp image record	ODD_ONE_OUT_IMG_04	844	893	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq13	0	$008C	$5FF5	$600E	26	Uniform byte declaration (review)	PPQ13_5FF5_600E	894	895	Uniform 000 values; consumer review
-ppq13	0	$008C	$600F	$62A5	663	Byte declaration (review)	PPQ13_600F_62A5	896	937	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$62A6	$6493	494	Native 2-bpp image record	ODD_ONE_OUT_IMG_05	945	980	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq13	0	$008C	$6494	$6496	3	Uniform byte declaration (review)	PPQ13_6494_6496	981	981	Uniform 000 values; consumer review
-ppq13	0	$008C	$6497	$663E	424	Native 2-bpp image record	ODD_ONE_OUT_IMG_06	989	1024	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq13	0	$008C	$663F	$664E	16	Byte declaration (review)	PPQ13_663F_664E	1025	1025	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$664F	$666E	32	Uniform byte declaration (review)	PPQ13_664F_666E	1026	1027	Uniform 000 values; consumer review
-ppq13	0	$008C	$666F	$677E	272	Byte declaration (review)	PPQ13_666F_677E	1028	1044	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$677F	$67E5	103	Uniform byte declaration (review)	PPQ13_677F_67E5	1045	1051	Uniform 000 values; consumer review
-ppq13	0	$008C	$67E6	$6960	379	Native 2-bpp image record	ODD_ONE_OUT_IMG_07	1059	1084	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq13	0	$008C	$6961	$69BE	94	Uniform byte declaration (review)	PPQ13_6961_69BE	1085	1090	Uniform 000 values; consumer review
-ppq13	0	$008C	$69BF	$6A4E	144	Byte declaration (review)	PPQ13_69BF_6A4E	1091	1099	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$6A4F	$6A5E	16	Uniform byte declaration (review)	PPQ13_6A4F_6A5E	1100	1100	Uniform 000 values; consumer review
-ppq13	0	$008C	$6A5F	$6A6E	16	Byte declaration (review)	PPQ13_6A5F_6A6E	1101	1101	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$6A6F	$6A7E	16	Uniform byte declaration (review)	PPQ13_6A6F_6A7E	1102	1102	Uniform 000 values; consumer review
-ppq13	0	$008C	$6A7F	$6AAE	48	Byte declaration (review)	PPQ13_6A7F_6AAE	1103	1105	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$6AAF	$6ADA	44	Uniform byte declaration (review)	PPQ13_6AAF_6ADA	1106	1108	Uniform 000 values; consumer review
-ppq13	0	$008C	$6ADB	$6D27	589	Native 2-bpp image record	ODD_ONE_OUT_IMG_08	1116	1161	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq13	0	$008C	$6D28	$6D2A	3	Uniform byte declaration (review)	PPQ13_6D28_6D2A	1162	1162	Uniform 000 values; consumer review
-ppq13	0	$008C	$6D2B	$6E38	270	Native 2-bpp image record	ODD_ONE_OUT_IMG_09	1170	1189	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq13	0	$008C	$6E39	$6F2E	246	Byte declaration (review)	PPQ13_6E39_6F2E	1190	1205	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$6F2F	$6F45	23	Uniform byte declaration (review)	PPQ13_6F2F_6F45	1206	1207	Uniform 000 values; consumer review
-ppq13	0	$008C	$6F46	$70ED	424	Native 2-bpp image record	PPQ13_SHARED_IMG_01	1215	1243	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq13	0	$008C	$70EE	$70EE	1	Byte declaration (review)	PPQ13_70EE_70EE	1244	1244	Uniform 030 values; consumer review
-ppq13	0	$008C	$70EF	$70F0	2	Uniform byte declaration (review)	PPQ13_70EF_70F0	1245	1245	Uniform 000 values; consumer review
-ppq13	0	$008C	$70F1	$7384	660	Native 2-bpp image record	VISUAL_PROGRESSION_IMG_01	1253	1294	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq13	0	$008C	$7385	$7387	3	Uniform byte declaration (review)	PPQ13_7385_7387	1295	1295	Uniform 000 values; consumer review
-ppq13	0	$008C	$7388	$767F	760	Native 2-bpp image record	VISUAL_PROGRESSION_IMG_02	1303	1345	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq13	0	$008C	$7680	$7682	3	Byte declaration (review)	PPQ13_7680_7682	1346	1346	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$7683	$7926	676	Native 2-bpp image record	VISUAL_PROGRESSION_IMG_03	1354	1396	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq13	0	$008C	$7927	$7929	3	Uniform byte declaration (review)	PPQ13_7927_7929	1397	1397	Uniform 000 values; consumer review
-ppq13	0	$008C	$792A	$7939	16	Native 2-bpp image record	VISUAL_PROGRESSION_IMG_04	1405	1406	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq13	0	$008C	$793A	$79F7	190	Byte declaration (review)	PPQ13_793A_79F7	1407	1419	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$79F8	$7A1D	38	TERSE encoding or address word	ODD_ONE_OUT_SETUP_ACTION	1422	1441	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7A1E	$7A3D	32	TERSE encoding or address word	ODD_ONE_OUT_CORRECT_ACTION	1444	1460	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7A3E	$7A67	42	TERSE encoding or address word	ODD_ONE_OUT_SECOND_ACTION	1463	1484	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7A68	$7A91	42	TERSE encoding or address word	ODD_ONE_OUT_REMAINING_ACTION	1487	1508	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7A92	$7A92	1	Directory or action-list record	ODD_ONE_OUT_ACTIONS	1511	1511	Root, tier, initializer or action-list source annotation
-ppq13	0	$008C	$7A93	$7A9A	8	Word declaration (review)	PPQ13_7A93_7A9A	1512	1515	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$7A9B	$7A9D	3	TERSE encoding or address word	ODD_ONE_OUT_V0_1_T0_INIT	1519	1520	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7A9E	$7A9E	1	Byte declaration (review)	PPQ13_7A9E_7A9E	1521	1521	Uniform 002 values; consumer review
-ppq13	0	$008C	$7A9F	$7AA2	4	TERSE encoding or address word	ODD_ONE_OUT_V0_1_T0_INIT	1522	1523	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7AA3	$7AA4	2	Word declaration (review)	PPQ13_7AA3_7AA4	1524	1524	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$7AA5	$7AA8	4	TERSE encoding or address word	ODD_ONE_OUT_V0_1_T0_INIT	1525	1526	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7AA9	$7AAA	2	Word declaration (review)	PPQ13_7AA9_7AAA	1527	1527	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$7AAB	$7AAC	2	TERSE encoding or address word	ODD_ONE_OUT_V0_1_T0_INIT	1528	1528	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7AAD	$7AAF	3	TERSE encoding or address word	ODD_ONE_OUT_V2_3_T0_INIT	1532	1533	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7AB0	$7AB0	1	Byte declaration (review)	PPQ13_7AB0_7AB0	1534	1534	Uniform 002 values; consumer review
-ppq13	0	$008C	$7AB1	$7AB4	4	TERSE encoding or address word	ODD_ONE_OUT_V2_3_T0_INIT	1535	1536	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7AB5	$7AB5	1	Byte declaration (review)	PPQ13_7AB5_7AB5	1537	1537	Uniform 002 values; consumer review
-ppq13	0	$008C	$7AB6	$7AB9	4	TERSE encoding or address word	ODD_ONE_OUT_V2_3_T0_INIT	1538	1539	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7ABA	$7ABB	2	Word declaration (review)	PPQ13_7ABA_7ABB	1540	1540	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$7ABC	$7ABF	4	TERSE encoding or address word	ODD_ONE_OUT_V2_3_T0_INIT	1541	1542	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7AC0	$7AC1	2	Word declaration (review)	PPQ13_7AC0_7AC1	1543	1543	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$7AC2	$7AC3	2	TERSE encoding or address word	ODD_ONE_OUT_V2_3_T0_INIT	1544	1544	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7AC4	$7AC6	3	TERSE encoding or address word	ODD_ONE_OUT_V4_5_T1_INIT	1548	1549	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7AC7	$7AC7	1	Byte declaration (review)	PPQ13_7AC7_7AC7	1550	1550	Uniform 002 values; consumer review
-ppq13	0	$008C	$7AC8	$7ACB	4	TERSE encoding or address word	ODD_ONE_OUT_V4_5_T1_INIT	1551	1552	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7ACC	$7ACC	1	Byte declaration (review)	PPQ13_7ACC_7ACC	1553	1553	Uniform 004 values; consumer review
-ppq13	0	$008C	$7ACD	$7AD0	4	TERSE encoding or address word	ODD_ONE_OUT_V4_5_T1_INIT	1554	1555	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7AD1	$7AD2	2	Word declaration (review)	PPQ13_7AD1_7AD2	1556	1556	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$7AD3	$7AD6	4	TERSE encoding or address word	ODD_ONE_OUT_V4_5_T1_INIT	1557	1558	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7AD7	$7AD8	2	Word declaration (review)	PPQ13_7AD7_7AD8	1559	1559	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$7AD9	$7ADA	2	TERSE encoding or address word	ODD_ONE_OUT_V4_5_T1_INIT	1560	1560	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7ADB	$7ADD	3	TERSE encoding or address word	ODD_ONE_OUT_V6_7_T1_INIT	1564	1565	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7ADE	$7ADE	1	Byte declaration (review)	PPQ13_7ADE_7ADE	1566	1566	Uniform 002 values; consumer review
-ppq13	0	$008C	$7ADF	$7AE2	4	TERSE encoding or address word	ODD_ONE_OUT_V6_7_T1_INIT	1567	1568	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7AE3	$7AE3	1	Byte declaration (review)	PPQ13_7AE3_7AE3	1569	1569	Uniform 006 values; consumer review
-ppq13	0	$008C	$7AE4	$7AE7	4	TERSE encoding or address word	ODD_ONE_OUT_V6_7_T1_INIT	1570	1571	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7AE8	$7AE9	2	Word declaration (review)	PPQ13_7AE8_7AE9	1572	1572	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$7AEA	$7AED	4	TERSE encoding or address word	ODD_ONE_OUT_V6_7_T1_INIT	1573	1574	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7AEE	$7AEF	2	Word declaration (review)	PPQ13_7AEE_7AEF	1575	1575	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$7AF0	$7AF1	2	TERSE encoding or address word	ODD_ONE_OUT_V6_7_T1_INIT	1576	1576	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7AF2	$7AF4	3	TERSE encoding or address word	ODD_ONE_OUT_V8_9_T2_INIT	1580	1581	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7AF5	$7AF5	1	Byte declaration (review)	PPQ13_7AF5_7AF5	1582	1582	Uniform 002 values; consumer review
-ppq13	0	$008C	$7AF6	$7AF9	4	TERSE encoding or address word	ODD_ONE_OUT_V8_9_T2_INIT	1583	1584	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7AFA	$7AFA	1	Byte declaration (review)	PPQ13_7AFA_7AFA	1585	1585	Uniform 008 values; consumer review
-ppq13	0	$008C	$7AFB	$7AFE	4	TERSE encoding or address word	ODD_ONE_OUT_V8_9_T2_INIT	1586	1587	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7AFF	$7B00	2	Word declaration (review)	PPQ13_7AFF_7B00	1588	1588	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$7B01	$7B04	4	TERSE encoding or address word	ODD_ONE_OUT_V8_9_T2_INIT	1589	1590	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7B05	$7B06	2	Word declaration (review)	PPQ13_7B05_7B06	1591	1591	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$7B07	$7B08	2	TERSE encoding or address word	ODD_ONE_OUT_V8_9_T2_INIT	1592	1592	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7B09	$7B1A	18	TERSE encoding or address word	VISUAL_PROGRESSION_SETUP_LOOP_1	1594	1603	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7B1B	$7B57	61	TERSE encoding or address word	VISUAL_PROGRESSION_SETUP_LOOP_1_R	1605	1636	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7B58	$7B7C	37	TERSE encoding or address word	VISUAL_PROGRESSION_SETUP_LOOP_1_C	1638	1656	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7B7D	$7B8E	18	TERSE encoding or address word	VISUAL_PROGRESSION_SETUP_LOOP_2	1659	1668	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7B8F	$7BCB	61	TERSE encoding or address word	VISUAL_PROGRESSION_SETUP_LOOP_2_R	1670	1701	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7BCC	$7BF0	37	TERSE encoding or address word	VISUAL_PROGRESSION_SETUP_LOOP_2_C	1703	1721	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7BF1	$7BF7	7	TERSE encoding or address word	VISUAL_PROGRESSION_SETUP_THREAD_1	1724	1727	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7BF8	$7C37	64	TERSE encoding or address word	VISUAL_PROGRESSION_CORRECT_THREAD_1	1730	1766	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7C38	$7C5D	38	TERSE encoding or address word	VISUAL_PROGRESSION_CORRECT_THREAD_2	1769	1789	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7C5E	$7C91	52	TERSE encoding or address word	VISUAL_PROGRESSION_CORRECT_THREAD_3	1792	1820	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7C92	$7C98	7	TERSE encoding or address word	VISUAL_PROGRESSION_CORRECT_THREAD_4	1822	1825	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7C99	$7CD7	63	Byte declaration (review)	PPQ13_7C99_7CD7	1827	1831	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$7CD8	$7CDE	7	TERSE encoding or address word	VISUAL_PROGRESSION_SETUP_THREAD_2	1834	1837	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7CDF	$7D46	104	Byte declaration (review)	PPQ13_7CDF_7D46	1839	1846	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$7D47	$7DB1	107	TERSE encoding or address word	VISUAL_PROGRESSION_SETUP_ACTION	1849	1902	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7DB2	$7DF3	66	TERSE encoding or address word	VISUAL_PROGRESSION_CORRECT_ACTION	1904	1937	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7DF4	$7E1E	43	TERSE encoding or address word	VISUAL_PROGRESSION_DIST_RENDER	1940	1961	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7E1F	$7E3E	32	TERSE encoding or address word	VISUAL_PROGRESSION_SECOND_ACTION	1964	1980	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7E3F	$7E5E	32	TERSE encoding or address word	VISUAL_PROGRESSION_REMAINING_ACTION	1983	1999	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7E5F	$7E5F	1	Directory or action-list record	VISUAL_PROGRESSION_ACTIONS	2002	2002	Root, tier, initializer or action-list source annotation
-ppq13	0	$008C	$7E60	$7E67	8	Word declaration (review)	PPQ13_7E60_7E67	2003	2006	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$7E68	$7E6A	3	TERSE encoding or address word	VISUAL_PROGRESSION_T0_1_2_INIT	2010	2011	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7E6B	$7E6C	2	Word declaration (review)	PPQ13_7E6B_7E6C	2012	2012	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$7E6D	$7E6E	2	TERSE encoding or address word	VISUAL_PROGRESSION_T0_1_2_INIT	2013	2013	Explicit token, operand or symbolic address annotation
-ppq13	0	$008C	$7E6F	$7E75	7	Directory or action-list record	QUESTION_TIER_0_BUCKET	2017	2020	Root, tier, initializer or action-list source annotation
-ppq13	0	$008C	$7E76	$7E7E	9	Directory or action-list record	QUESTION_TIER_1_BUCKET	2024	2028	Root, tier, initializer or action-list source annotation
-ppq13	0	$008C	$7E7F	$7E85	7	Directory or action-list record	QUESTION_TIER_2_BUCKET	2032	2035	Root, tier, initializer or action-list source annotation
-ppq13	0	$008C	$7E86	$7E88	3	Directory or action-list record	QUESTION_TIER_3_BUCKET	2039	2040	Root, tier, initializer or action-list source annotation
-ppq13	0	$008C	$7E89	$7E8B	3	Directory or action-list record	QUESTION_TIER_4_BUCKET	2044	2045	Root, tier, initializer or action-list source annotation
-ppq13	0	$008C	$7E8C	$7E8E	3	Directory or action-list record	QUESTION_TIER_5_BUCKET	2049	2050	Root, tier, initializer or action-list source annotation
-ppq13	0	$008C	$7E8F	$7E91	3	Directory or action-list record	QUESTION_TIER_6_BUCKET	2054	2055	Root, tier, initializer or action-list source annotation
-ppq13	0	$008C	$7E92	$7E94	3	Directory or action-list record	QUESTION_TIER_7_BUCKET	2059	2060	Root, tier, initializer or action-list source annotation
-ppq13	0	$008C	$7E95	$7EA4	16	Directory or action-list record	QUESTION_ROOT_DIRECTORY	2064	2071	Root, tier, initializer or action-list source annotation
-ppq13	0	$008C	$7EA5	$7EB4	16	Byte declaration (review)	PPQ13_7EA5_7EB4	2072	2072	Physical boundary confirmed; format or consumer review
-ppq13	0	$008C	$7EB5	$7FFF	331	Uniform byte declaration (review)	PPQ13_7EB5_7FFF	2073	2093	Uniform 0FF values; consumer review
+ppq13	0	$008C	$4002	$400A	9	Presentation pattern data	PRESENTATION_PATTERN_00	26	26	
+ppq13	0	$008C	$400B	$4013	9	Presentation pattern data	PRESENTATION_PATTERN_01	28	28	
+ppq13	0	$008C	$4014	$401C	9	Presentation pattern data	PRESENTATION_PATTERN_02	30	30	
+ppq13	0	$008C	$401D	$4025	9	Presentation pattern data	PRESENTATION_PATTERN_03	32	32	
+ppq13	0	$008C	$4026	$402E	9	Presentation pattern data	PRESENTATION_PATTERN_04	34	34	
+ppq13	0	$008C	$402F	$4037	9	Presentation pattern data	PRESENTATION_PATTERN_05	36	36	
+ppq13	0	$008C	$4038	$4040	9	Presentation pattern data	PRESENTATION_PATTERN_06	38	38	
+ppq13	0	$008C	$4041	$4049	9	Presentation pattern data	PRESENTATION_PATTERN_07	40	40	
+ppq13	0	$008C	$404A	$4052	9	Presentation pattern data	PRESENTATION_PATTERN_08	42	42	
+ppq13	0	$008C	$4053	$405B	9	Presentation pattern data	PRESENTATION_PATTERN_09	44	44	
+ppq13	0	$008C	$405C	$4064	9	Presentation pattern data	PRESENTATION_PATTERN_10	46	46	
+ppq13	0	$008C	$4065	$406D	9	Presentation pattern data	PRESENTATION_PATTERN_11	48	48	
+ppq13	0	$008C	$406E	$4076	9	Presentation pattern data	PRESENTATION_PATTERN_12	50	50	
+ppq13	0	$008C	$4077	$407F	9	Presentation pattern data	PRESENTATION_PATTERN_13	52	52	
+ppq13	0	$008C	$4080	$4091	18	Directory or action-list record	PRESENTATION_PATTERN_SEQUENCE	55	59	Root, tier, initializer or action-list source annotation
+ppq13	0	$008C	$4092	$40AC	27	TERSE encoding or address word	PRESENTATION_SOUND_FIRST_CHANNEL	68	82	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$40AD	$40D4	40	TERSE encoding or address word	PRESENTATION_SOUND_SECOND_CHANNEL	85	107	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$40D5	$40DB	7	TERSE encoding or address word	PRESENTATION_SOUND_BOTH_CHANNELS	110	113	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$40DC	$40E7	12	TERSE encoding or address word	PRESENTATION_PATTERN_TASK	123	129	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$40E8	$40EF	8	TERSE encoding or address word	PRESENTATION_PATTERN_RESTART	131	134	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$40F0	$4134	69	TERSE encoding or address word	PRESENTATION_PATTERN_NEXT	136	171	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$4135	$4137	3	Directory or action-list record	PRESENTATION_PATTERN_ACTIONS	175	176	Root, tier, initializer or action-list source annotation
+ppq13	0	$008C	$4138	$428E	343	Shared animation frame payload (review)	SHARED_ANIMATION_FRAME_1	189	211	Complete byte-identical span: PPQ1:$4138, PPQ2:$46C0, PPQ3:$4138, PPQ5:$43D2, PPQ6:$4604, PPQ7:$5118, PPQ8:$4138, PPQ9:$4249, PPQ10:$4E46, PPQ11:$45F4, PPQ12:$4E46, PPQ14:$4138; format/consumer review
+ppq13	0	$008C	$428F	$4401	371	Shared animation frame payload (review)	SHARED_ANIMATION_FRAME_2	214	237	Complete byte-identical span: PPQ1:$428F, PPQ2:$4817, PPQ3:$428F, PPQ5:$4529, PPQ6:$475B, PPQ7:$526F, PPQ8:$428F, PPQ9:$43A0, PPQ10:$4F9D, PPQ11:$474B, PPQ12:$4F9D, PPQ14:$428F; format/consumer review
+ppq13	0	$008C	$4402	$4566	357	Shared animation frame payload (review)	SHARED_ANIMATION_FRAME_3	240	263	Complete byte-identical span: PPQ1:$4402, PPQ2:$498A, PPQ3:$4402, PPQ5:$469C, PPQ6:$48CE, PPQ7:$53E2, PPQ8:$4402, PPQ9:$4513, PPQ10:$5110, PPQ11:$48BE, PPQ12:$5110, PPQ14:$4402; format/consumer review
+ppq13	0	$008C	$4567	$470D	423	Shared animation frame payload (review)	SHARED_ANIMATION_FRAME_4	266	293	Complete byte-identical span: PPQ1:$4567, PPQ2:$4AEF, PPQ3:$4567, PPQ5:$4801, PPQ6:$4A33, PPQ7:$5547, PPQ8:$4567, PPQ9:$4678, PPQ10:$5275, PPQ11:$4A23, PPQ12:$5275, PPQ14:$4567; format/consumer review
+ppq13	0	$008C	$470E	$4710	3	Extended descriptor prefix	SHARED_ANIMATION_DESCRIPTOR	298	298	Bit 7 of byte +2 selects variable descriptor; installer $1CB4
+ppq13	0	$008C	$4711	$471F	15	Shared animation frame list	SHARED_ANIMATION_FRAMES	300	309	
+ppq13	0	$008C	$4720	$4F92	2163	Byte declaration (review)	PPQ13_4720_4F92	311	447	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$4F93	$4FB7	37	TERSE encoding or address word	CUBE_COUNT_SETUP_RENDER	450	468	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$4FB8	$503D	134	TERSE encoding or address word	CUBE_COUNT_SETUP_ACTION	471	538	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$503E	$5070	51	TERSE encoding or address word	CUBE_COUNT_CORRECT_ACTION	541	567	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$5071	$50B8	72	TERSE encoding or address word	CUBE_COUNT_SECOND_ACTION	570	607	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$50B9	$5100	72	TERSE encoding or address word	CUBE_COUNT_REMAINING_ACTION	610	647	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$5101	$5101	1	Directory or action-list record	CUBE_COUNT_ACTIONS	650	650	Root, tier, initializer or action-list source annotation
+ppq13	0	$008C	$5102	$5109	8	Word declaration (review)	PPQ13_5102_5109	651	654	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$510A	$510C	3	TERSE encoding or address word	CUBE_COUNT_V0_2_T1_INIT	658	659	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$510D	$510D	1	Byte declaration (review)	PPQ13_510D_510D	660	660	Uniform 003 values; consumer review
+ppq13	0	$008C	$510E	$5111	4	TERSE encoding or address word	CUBE_COUNT_V0_2_T1_INIT	661	662	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$5112	$5113	2	Word declaration (review)	PPQ13_5112_5113	663	663	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$5114	$5117	4	TERSE encoding or address word	CUBE_COUNT_V0_2_T1_INIT	664	665	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$5118	$5119	2	Word declaration (review)	PPQ13_5118_5119	666	666	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$511A	$511B	2	TERSE encoding or address word	CUBE_COUNT_V0_2_T1_INIT	667	667	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$511C	$511E	3	TERSE encoding or address word	CUBE_COUNT_V3_4_T2_INIT	671	672	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$511F	$511F	1	Byte declaration (review)	PPQ13_511F_511F	673	673	Uniform 002 values; consumer review
+ppq13	0	$008C	$5120	$5123	4	TERSE encoding or address word	CUBE_COUNT_V3_4_T2_INIT	674	675	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$5124	$5124	1	Byte declaration (review)	PPQ13_5124_5124	676	676	Uniform 003 values; consumer review
+ppq13	0	$008C	$5125	$5128	4	TERSE encoding or address word	CUBE_COUNT_V3_4_T2_INIT	677	678	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$5129	$512A	2	Word declaration (review)	PPQ13_5129_512A	679	679	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$512B	$512E	4	TERSE encoding or address word	CUBE_COUNT_V3_4_T2_INIT	680	681	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$512F	$5130	2	Word declaration (review)	PPQ13_512F_5130	682	682	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$5131	$5132	2	TERSE encoding or address word	CUBE_COUNT_V3_4_T2_INIT	683	683	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$5133	$5135	3	TERSE encoding or address word	CUBE_COUNT_V5_7_T3_INIT	687	688	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$5136	$5136	1	Byte declaration (review)	PPQ13_5136_5136	689	689	Uniform 003 values; consumer review
+ppq13	0	$008C	$5137	$513A	4	TERSE encoding or address word	CUBE_COUNT_V5_7_T3_INIT	690	691	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$513B	$513B	1	Byte declaration (review)	PPQ13_513B_513B	692	692	Uniform 005 values; consumer review
+ppq13	0	$008C	$513C	$513F	4	TERSE encoding or address word	CUBE_COUNT_V5_7_T3_INIT	693	694	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$5140	$5141	2	Word declaration (review)	PPQ13_5140_5141	695	695	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$5142	$5145	4	TERSE encoding or address word	CUBE_COUNT_V5_7_T3_INIT	696	697	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$5146	$5147	2	Word declaration (review)	PPQ13_5146_5147	698	698	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$5148	$5149	2	TERSE encoding or address word	CUBE_COUNT_V5_7_T3_INIT	699	699	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$514A	$514C	3	TERSE encoding or address word	CUBE_COUNT_V8_9_T4_INIT	703	704	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$514D	$514D	1	Byte declaration (review)	PPQ13_514D_514D	705	705	Uniform 002 values; consumer review
+ppq13	0	$008C	$514E	$5151	4	TERSE encoding or address word	CUBE_COUNT_V8_9_T4_INIT	706	707	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$5152	$5152	1	Byte declaration (review)	PPQ13_5152_5152	708	708	Uniform 008 values; consumer review
+ppq13	0	$008C	$5153	$5156	4	TERSE encoding or address word	CUBE_COUNT_V8_9_T4_INIT	709	710	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$5157	$5158	2	Word declaration (review)	PPQ13_5157_5158	711	711	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$5159	$515C	4	TERSE encoding or address word	CUBE_COUNT_V8_9_T4_INIT	712	713	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$515D	$515E	2	Word declaration (review)	PPQ13_515D_515E	714	714	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$515F	$5160	2	TERSE encoding or address word	CUBE_COUNT_V8_9_T4_INIT	715	715	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$5161	$5163	3	TERSE encoding or address word	CUBE_COUNT_V10_11_T5_INIT	719	720	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$5164	$5164	1	Byte declaration (review)	PPQ13_5164_5164	721	721	Uniform 002 values; consumer review
+ppq13	0	$008C	$5165	$5168	4	TERSE encoding or address word	CUBE_COUNT_V10_11_T5_INIT	722	723	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$5169	$5169	1	Byte declaration (review)	PPQ13_5169_5169	724	724	Uniform 00A values; consumer review
+ppq13	0	$008C	$516A	$516D	4	TERSE encoding or address word	CUBE_COUNT_V10_11_T5_INIT	725	726	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$516E	$516F	2	Word declaration (review)	PPQ13_516E_516F	727	727	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$5170	$5173	4	TERSE encoding or address word	CUBE_COUNT_V10_11_T5_INIT	728	729	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$5174	$5175	2	Word declaration (review)	PPQ13_5174_5175	730	730	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$5176	$5177	2	TERSE encoding or address word	CUBE_COUNT_V10_11_T5_INIT	731	731	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$5178	$517A	3	TERSE encoding or address word	CUBE_COUNT_V12_13_T6_INIT	735	736	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$517B	$517B	1	Byte declaration (review)	PPQ13_517B_517B	737	737	Uniform 002 values; consumer review
+ppq13	0	$008C	$517C	$517F	4	TERSE encoding or address word	CUBE_COUNT_V12_13_T6_INIT	738	739	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$5180	$5180	1	Byte declaration (review)	PPQ13_5180_5180	740	740	Uniform 00C values; consumer review
+ppq13	0	$008C	$5181	$5184	4	TERSE encoding or address word	CUBE_COUNT_V12_13_T6_INIT	741	742	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$5185	$5186	2	Word declaration (review)	PPQ13_5185_5186	743	743	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$5187	$518A	4	TERSE encoding or address word	CUBE_COUNT_V12_13_T6_INIT	744	745	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$518B	$518C	2	Word declaration (review)	PPQ13_518B_518C	746	746	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$518D	$518E	2	TERSE encoding or address word	CUBE_COUNT_V12_13_T6_INIT	747	747	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$518F	$5191	3	TERSE encoding or address word	CUBE_COUNT_V14_15_T7_INIT	751	752	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$5192	$5192	1	Byte declaration (review)	PPQ13_5192_5192	753	753	Uniform 002 values; consumer review
+ppq13	0	$008C	$5193	$5196	4	TERSE encoding or address word	CUBE_COUNT_V14_15_T7_INIT	754	755	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$5197	$5197	1	Byte declaration (review)	PPQ13_5197_5197	756	756	Uniform 00E values; consumer review
+ppq13	0	$008C	$5198	$519B	4	TERSE encoding or address word	CUBE_COUNT_V14_15_T7_INIT	757	758	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$519C	$519D	2	Word declaration (review)	PPQ13_519C_519D	759	759	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$519E	$51A1	4	TERSE encoding or address word	CUBE_COUNT_V14_15_T7_INIT	760	761	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$51A2	$51A3	2	Word declaration (review)	PPQ13_51A2_51A3	762	762	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$51A4	$51A5	2	TERSE encoding or address word	CUBE_COUNT_V14_15_T7_INIT	763	763	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$51A6	$53DD	568	Native 2-bpp image record	ODD_ONE_OUT_IMG_01	771	818	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq13	0	$008C	$53DE	$53DE	1	Uniform byte declaration (review)	PPQ13_53DE_53DE	819	819	Uniform 000 values; consumer review
+ppq13	0	$008C	$53DF	$5614	566	Byte declaration (review)	PPQ13_53DF_5614	820	855	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$5615	$5864	592	Native 2-bpp image record	ODD_ONE_OUT_IMG_02	863	912	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq13	0	$008C	$5865	$586E	10	Byte declaration (review)	PPQ13_5865_586E	913	913	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$586F	$588E	32	Uniform byte declaration (review)	PPQ13_586F_588E	914	915	Uniform 000 values; consumer review
+ppq13	0	$008C	$588F	$5AB3	549	Byte declaration (review)	PPQ13_588F_5AB3	916	950	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$5AB4	$5BFB	328	Native 2-bpp image record	ODD_ONE_OUT_IMG_03	958	994	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq13	0	$008C	$5BFC	$5D42	327	Byte declaration (review)	PPQ13_5BFC_5D42	995	1016	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$5D43	$5FF4	690	Native 2-bpp image record	ODD_ONE_OUT_IMG_04	1024	1073	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq13	0	$008C	$5FF5	$600E	26	Uniform byte declaration (review)	PPQ13_5FF5_600E	1074	1075	Uniform 000 values; consumer review
+ppq13	0	$008C	$600F	$62A5	663	Byte declaration (review)	PPQ13_600F_62A5	1076	1117	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$62A6	$6493	494	Native 2-bpp image record	ODD_ONE_OUT_IMG_05	1125	1160	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq13	0	$008C	$6494	$6496	3	Uniform byte declaration (review)	PPQ13_6494_6496	1161	1161	Uniform 000 values; consumer review
+ppq13	0	$008C	$6497	$663E	424	Native 2-bpp image record	ODD_ONE_OUT_IMG_06	1169	1204	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq13	0	$008C	$663F	$664E	16	Byte declaration (review)	PPQ13_663F_664E	1205	1205	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$664F	$666E	32	Uniform byte declaration (review)	PPQ13_664F_666E	1206	1207	Uniform 000 values; consumer review
+ppq13	0	$008C	$666F	$677E	272	Byte declaration (review)	PPQ13_666F_677E	1208	1224	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$677F	$67E5	103	Uniform byte declaration (review)	PPQ13_677F_67E5	1225	1231	Uniform 000 values; consumer review
+ppq13	0	$008C	$67E6	$6960	379	Native 2-bpp image record	ODD_ONE_OUT_IMG_07	1239	1264	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq13	0	$008C	$6961	$69BE	94	Uniform byte declaration (review)	PPQ13_6961_69BE	1265	1270	Uniform 000 values; consumer review
+ppq13	0	$008C	$69BF	$6A4E	144	Byte declaration (review)	PPQ13_69BF_6A4E	1271	1279	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$6A4F	$6A5E	16	Uniform byte declaration (review)	PPQ13_6A4F_6A5E	1280	1280	Uniform 000 values; consumer review
+ppq13	0	$008C	$6A5F	$6A6E	16	Byte declaration (review)	PPQ13_6A5F_6A6E	1281	1281	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$6A6F	$6A7E	16	Uniform byte declaration (review)	PPQ13_6A6F_6A7E	1282	1282	Uniform 000 values; consumer review
+ppq13	0	$008C	$6A7F	$6AAE	48	Byte declaration (review)	PPQ13_6A7F_6AAE	1283	1285	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$6AAF	$6ADA	44	Uniform byte declaration (review)	PPQ13_6AAF_6ADA	1286	1288	Uniform 000 values; consumer review
+ppq13	0	$008C	$6ADB	$6D27	589	Native 2-bpp image record	ODD_ONE_OUT_IMG_08	1296	1341	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq13	0	$008C	$6D28	$6D2A	3	Uniform byte declaration (review)	PPQ13_6D28_6D2A	1342	1342	Uniform 000 values; consumer review
+ppq13	0	$008C	$6D2B	$6E38	270	Native 2-bpp image record	ODD_ONE_OUT_IMG_09	1350	1369	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq13	0	$008C	$6E39	$6F2E	246	Byte declaration (review)	PPQ13_6E39_6F2E	1370	1385	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$6F2F	$6F45	23	Uniform byte declaration (review)	PPQ13_6F2F_6F45	1386	1387	Uniform 000 values; consumer review
+ppq13	0	$008C	$6F46	$70ED	424	Native 2-bpp image record	PPQ13_SHARED_IMG_01	1395	1423	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq13	0	$008C	$70EE	$70EE	1	Byte declaration (review)	PPQ13_70EE_70EE	1424	1424	Uniform 030 values; consumer review
+ppq13	0	$008C	$70EF	$70F0	2	Uniform byte declaration (review)	PPQ13_70EF_70F0	1425	1425	Uniform 000 values; consumer review
+ppq13	0	$008C	$70F1	$7384	660	Native 2-bpp image record	VISUAL_PROGRESSION_IMG_01	1433	1474	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq13	0	$008C	$7385	$7387	3	Uniform byte declaration (review)	PPQ13_7385_7387	1475	1475	Uniform 000 values; consumer review
+ppq13	0	$008C	$7388	$767F	760	Native 2-bpp image record	VISUAL_PROGRESSION_IMG_02	1483	1525	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq13	0	$008C	$7680	$7682	3	Byte declaration (review)	PPQ13_7680_7682	1526	1526	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$7683	$7926	676	Native 2-bpp image record	VISUAL_PROGRESSION_IMG_03	1534	1576	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq13	0	$008C	$7927	$7929	3	Uniform byte declaration (review)	PPQ13_7927_7929	1577	1577	Uniform 000 values; consumer review
+ppq13	0	$008C	$792A	$7939	16	Native 2-bpp image record	VISUAL_PROGRESSION_IMG_04	1585	1586	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq13	0	$008C	$793A	$79F7	190	Byte declaration (review)	PPQ13_793A_79F7	1587	1599	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$79F8	$7A1D	38	TERSE encoding or address word	ODD_ONE_OUT_SETUP_ACTION	1602	1621	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7A1E	$7A3D	32	TERSE encoding or address word	ODD_ONE_OUT_CORRECT_ACTION	1624	1640	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7A3E	$7A67	42	TERSE encoding or address word	ODD_ONE_OUT_SECOND_ACTION	1643	1664	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7A68	$7A91	42	TERSE encoding or address word	ODD_ONE_OUT_REMAINING_ACTION	1667	1688	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7A92	$7A92	1	Directory or action-list record	ODD_ONE_OUT_ACTIONS	1691	1691	Root, tier, initializer or action-list source annotation
+ppq13	0	$008C	$7A93	$7A9A	8	Word declaration (review)	PPQ13_7A93_7A9A	1692	1695	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$7A9B	$7A9D	3	TERSE encoding or address word	ODD_ONE_OUT_V0_1_T0_INIT	1699	1700	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7A9E	$7A9E	1	Byte declaration (review)	PPQ13_7A9E_7A9E	1701	1701	Uniform 002 values; consumer review
+ppq13	0	$008C	$7A9F	$7AA2	4	TERSE encoding or address word	ODD_ONE_OUT_V0_1_T0_INIT	1702	1703	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7AA3	$7AA4	2	Word declaration (review)	PPQ13_7AA3_7AA4	1704	1704	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$7AA5	$7AA8	4	TERSE encoding or address word	ODD_ONE_OUT_V0_1_T0_INIT	1705	1706	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7AA9	$7AAA	2	Word declaration (review)	PPQ13_7AA9_7AAA	1707	1707	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$7AAB	$7AAC	2	TERSE encoding or address word	ODD_ONE_OUT_V0_1_T0_INIT	1708	1708	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7AAD	$7AAF	3	TERSE encoding or address word	ODD_ONE_OUT_V2_3_T0_INIT	1712	1713	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7AB0	$7AB0	1	Byte declaration (review)	PPQ13_7AB0_7AB0	1714	1714	Uniform 002 values; consumer review
+ppq13	0	$008C	$7AB1	$7AB4	4	TERSE encoding or address word	ODD_ONE_OUT_V2_3_T0_INIT	1715	1716	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7AB5	$7AB5	1	Byte declaration (review)	PPQ13_7AB5_7AB5	1717	1717	Uniform 002 values; consumer review
+ppq13	0	$008C	$7AB6	$7AB9	4	TERSE encoding or address word	ODD_ONE_OUT_V2_3_T0_INIT	1718	1719	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7ABA	$7ABB	2	Word declaration (review)	PPQ13_7ABA_7ABB	1720	1720	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$7ABC	$7ABF	4	TERSE encoding or address word	ODD_ONE_OUT_V2_3_T0_INIT	1721	1722	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7AC0	$7AC1	2	Word declaration (review)	PPQ13_7AC0_7AC1	1723	1723	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$7AC2	$7AC3	2	TERSE encoding or address word	ODD_ONE_OUT_V2_3_T0_INIT	1724	1724	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7AC4	$7AC6	3	TERSE encoding or address word	ODD_ONE_OUT_V4_5_T1_INIT	1728	1729	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7AC7	$7AC7	1	Byte declaration (review)	PPQ13_7AC7_7AC7	1730	1730	Uniform 002 values; consumer review
+ppq13	0	$008C	$7AC8	$7ACB	4	TERSE encoding or address word	ODD_ONE_OUT_V4_5_T1_INIT	1731	1732	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7ACC	$7ACC	1	Byte declaration (review)	PPQ13_7ACC_7ACC	1733	1733	Uniform 004 values; consumer review
+ppq13	0	$008C	$7ACD	$7AD0	4	TERSE encoding or address word	ODD_ONE_OUT_V4_5_T1_INIT	1734	1735	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7AD1	$7AD2	2	Word declaration (review)	PPQ13_7AD1_7AD2	1736	1736	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$7AD3	$7AD6	4	TERSE encoding or address word	ODD_ONE_OUT_V4_5_T1_INIT	1737	1738	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7AD7	$7AD8	2	Word declaration (review)	PPQ13_7AD7_7AD8	1739	1739	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$7AD9	$7ADA	2	TERSE encoding or address word	ODD_ONE_OUT_V4_5_T1_INIT	1740	1740	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7ADB	$7ADD	3	TERSE encoding or address word	ODD_ONE_OUT_V6_7_T1_INIT	1744	1745	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7ADE	$7ADE	1	Byte declaration (review)	PPQ13_7ADE_7ADE	1746	1746	Uniform 002 values; consumer review
+ppq13	0	$008C	$7ADF	$7AE2	4	TERSE encoding or address word	ODD_ONE_OUT_V6_7_T1_INIT	1747	1748	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7AE3	$7AE3	1	Byte declaration (review)	PPQ13_7AE3_7AE3	1749	1749	Uniform 006 values; consumer review
+ppq13	0	$008C	$7AE4	$7AE7	4	TERSE encoding or address word	ODD_ONE_OUT_V6_7_T1_INIT	1750	1751	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7AE8	$7AE9	2	Word declaration (review)	PPQ13_7AE8_7AE9	1752	1752	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$7AEA	$7AED	4	TERSE encoding or address word	ODD_ONE_OUT_V6_7_T1_INIT	1753	1754	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7AEE	$7AEF	2	Word declaration (review)	PPQ13_7AEE_7AEF	1755	1755	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$7AF0	$7AF1	2	TERSE encoding or address word	ODD_ONE_OUT_V6_7_T1_INIT	1756	1756	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7AF2	$7AF4	3	TERSE encoding or address word	ODD_ONE_OUT_V8_9_T2_INIT	1760	1761	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7AF5	$7AF5	1	Byte declaration (review)	PPQ13_7AF5_7AF5	1762	1762	Uniform 002 values; consumer review
+ppq13	0	$008C	$7AF6	$7AF9	4	TERSE encoding or address word	ODD_ONE_OUT_V8_9_T2_INIT	1763	1764	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7AFA	$7AFA	1	Byte declaration (review)	PPQ13_7AFA_7AFA	1765	1765	Uniform 008 values; consumer review
+ppq13	0	$008C	$7AFB	$7AFE	4	TERSE encoding or address word	ODD_ONE_OUT_V8_9_T2_INIT	1766	1767	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7AFF	$7B00	2	Word declaration (review)	PPQ13_7AFF_7B00	1768	1768	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$7B01	$7B04	4	TERSE encoding or address word	ODD_ONE_OUT_V8_9_T2_INIT	1769	1770	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7B05	$7B06	2	Word declaration (review)	PPQ13_7B05_7B06	1771	1771	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$7B07	$7B08	2	TERSE encoding or address word	ODD_ONE_OUT_V8_9_T2_INIT	1772	1772	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7B09	$7B1A	18	TERSE encoding or address word	VISUAL_PROGRESSION_SETUP_LOOP_1	1774	1783	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7B1B	$7B57	61	TERSE encoding or address word	VISUAL_PROGRESSION_SETUP_LOOP_1_R	1785	1816	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7B58	$7B7C	37	TERSE encoding or address word	VISUAL_PROGRESSION_SETUP_LOOP_1_C	1818	1836	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7B7D	$7B8E	18	TERSE encoding or address word	VISUAL_PROGRESSION_SETUP_LOOP_2	1839	1848	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7B8F	$7BCB	61	TERSE encoding or address word	VISUAL_PROGRESSION_SETUP_LOOP_2_R	1850	1881	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7BCC	$7BF0	37	TERSE encoding or address word	VISUAL_PROGRESSION_SETUP_LOOP_2_C	1883	1901	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7BF1	$7BF7	7	TERSE encoding or address word	VISUAL_PROGRESSION_SETUP_THREAD_1	1904	1907	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7BF8	$7C37	64	TERSE encoding or address word	VISUAL_PROGRESSION_CORRECT_THREAD_1	1910	1946	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7C38	$7C5D	38	TERSE encoding or address word	VISUAL_PROGRESSION_CORRECT_THREAD_2	1949	1969	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7C5E	$7C91	52	TERSE encoding or address word	VISUAL_PROGRESSION_CORRECT_THREAD_3	1972	2000	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7C92	$7C98	7	TERSE encoding or address word	VISUAL_PROGRESSION_CORRECT_THREAD_4	2002	2005	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7C99	$7CD7	63	Byte declaration (review)	PPQ13_7C99_7CD7	2007	2011	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$7CD8	$7CDE	7	TERSE encoding or address word	VISUAL_PROGRESSION_SETUP_THREAD_2	2014	2017	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7CDF	$7D46	104	Byte declaration (review)	PPQ13_7CDF_7D46	2019	2026	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$7D47	$7DB1	107	TERSE encoding or address word	VISUAL_PROGRESSION_SETUP_ACTION	2029	2082	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7DB2	$7DF3	66	TERSE encoding or address word	VISUAL_PROGRESSION_CORRECT_ACTION	2084	2117	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7DF4	$7E1E	43	TERSE encoding or address word	VISUAL_PROGRESSION_DIST_RENDER	2120	2141	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7E1F	$7E3E	32	TERSE encoding or address word	VISUAL_PROGRESSION_SECOND_ACTION	2144	2160	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7E3F	$7E5E	32	TERSE encoding or address word	VISUAL_PROGRESSION_REMAINING_ACTION	2163	2179	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7E5F	$7E5F	1	Directory or action-list record	VISUAL_PROGRESSION_ACTIONS	2182	2182	Root, tier, initializer or action-list source annotation
+ppq13	0	$008C	$7E60	$7E67	8	Word declaration (review)	PPQ13_7E60_7E67	2183	2186	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$7E68	$7E6A	3	TERSE encoding or address word	VISUAL_PROGRESSION_T0_1_2_INIT	2190	2191	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7E6B	$7E6C	2	Word declaration (review)	PPQ13_7E6B_7E6C	2192	2192	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$7E6D	$7E6E	2	TERSE encoding or address word	VISUAL_PROGRESSION_T0_1_2_INIT	2193	2193	Explicit token, operand or symbolic address annotation
+ppq13	0	$008C	$7E6F	$7E75	7	Directory or action-list record	QUESTION_TIER_0_BUCKET	2197	2200	Root, tier, initializer or action-list source annotation
+ppq13	0	$008C	$7E76	$7E7E	9	Directory or action-list record	QUESTION_TIER_1_BUCKET	2204	2208	Root, tier, initializer or action-list source annotation
+ppq13	0	$008C	$7E7F	$7E85	7	Directory or action-list record	QUESTION_TIER_2_BUCKET	2212	2215	Root, tier, initializer or action-list source annotation
+ppq13	0	$008C	$7E86	$7E88	3	Directory or action-list record	QUESTION_TIER_3_BUCKET	2219	2220	Root, tier, initializer or action-list source annotation
+ppq13	0	$008C	$7E89	$7E8B	3	Directory or action-list record	QUESTION_TIER_4_BUCKET	2224	2225	Root, tier, initializer or action-list source annotation
+ppq13	0	$008C	$7E8C	$7E8E	3	Directory or action-list record	QUESTION_TIER_5_BUCKET	2229	2230	Root, tier, initializer or action-list source annotation
+ppq13	0	$008C	$7E8F	$7E91	3	Directory or action-list record	QUESTION_TIER_6_BUCKET	2234	2235	Root, tier, initializer or action-list source annotation
+ppq13	0	$008C	$7E92	$7E94	3	Directory or action-list record	QUESTION_TIER_7_BUCKET	2239	2240	Root, tier, initializer or action-list source annotation
+ppq13	0	$008C	$7E95	$7EA4	16	Directory or action-list record	QUESTION_ROOT_DIRECTORY	2244	2251	Root, tier, initializer or action-list source annotation
+ppq13	0	$008C	$7EA5	$7EB4	16	Byte declaration (review)	PPQ13_7EA5_7EB4	2252	2252	Physical boundary confirmed; format or consumer review
+ppq13	0	$008C	$7EB5	$7FFF	331	Uniform byte declaration (review)	PPQ13_7EB5_7FFF	2253	2273	Uniform 0FF values; consumer review
 ppq14	0	$008D	$4000	$4001	2	Directory or action-list record	QUESTION_BANK_HEADER	18	18	Root, tier, initializer or action-list source annotation
-ppq14	0	$008D	$4002	$41B1	432	Byte declaration (review)	PPQ14_4002_41B1	19	45	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$41B2	$41C1	16	Uniform byte declaration (review)	PPQ14_41B2_41C1	46	46	Uniform 000 values; consumer review
-ppq14	0	$008D	$41C2	$4846	1669	Byte declaration (review)	PPQ14_41C2_4846	47	151	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$4847	$4870	42	TERSE encoding or address word	VISUAL_PROGRESSION_CORRECT_LOOP_1	154	176	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$4871	$48FD	141	TERSE encoding or address word	VISUAL_PROGRESSION_CORRECT_LOOP_1_R	178	251	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$48FE	$4927	42	TERSE encoding or address word	VISUAL_PROGRESSION_CORRECT_LOOP_2	254	276	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$4928	$49B4	141	TERSE encoding or address word	VISUAL_PROGRESSION_CORRECT_LOOP_2_R	278	351	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$49B5	$49BB	7	TERSE encoding or address word	VISUAL_PROGRESSION_CORRECT_THREAD	354	357	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$49BC	$4AFA	319	Native 2-bpp image record	VISUAL_PROGRESSION_IMG_01	366	401	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq14	0	$008D	$4AFB	$4C39	319	Native 2-bpp image record	VISUAL_PROGRESSION_IMG_02	409	444	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq14	0	$008D	$4C3A	$4D81	328	Native 2-bpp image record	VISUAL_ANALOGY_IMG_01	452	488	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq14	0	$008D	$4D82	$4EC9	328	Native 2-bpp image record	VISUAL_ANALOGY_IMG_02	496	532	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq14	0	$008D	$4ECA	$503F	374	Native 2-bpp image record	VISUAL_ANALOGY_IMG_03	540	577	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq14	0	$008D	$5040	$51B5	374	Native 2-bpp image record	VISUAL_ANALOGY_IMG_04	585	622	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq14	0	$008D	$51B6	$52A3	238	Native 2-bpp image record	VISUAL_ANALOGY_IMG_05	630	656	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq14	0	$008D	$52A4	$5371	206	Byte declaration (review)	PPQ14_52A4_5371	657	669	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$5372	$5372	1	Uniform byte declaration (review)	PPQ14_5372_5372	670	670	Uniform 000 values; consumer review
-ppq14	0	$008D	$5373	$53B7	69	TERSE encoding or address word	VISUAL_PROGRESSION_SETUP_RENDER	673	708	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$53B8	$53DA	35	TERSE encoding or address word	VISUAL_PROGRESSION_PRESENT_THREAD	711	729	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$53DB	$53F9	31	Byte declaration (review)	PPQ14_53DB_53F9	731	733	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$53FA	$541D	36	TERSE encoding or address word	VISUAL_PROGRESSION_SETUP_ACTION	736	754	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$541E	$546C	79	TERSE encoding or address word	VISUAL_PROGRESSION_CORRECT_ACTION	757	797	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$546D	$54B8	76	TERSE encoding or address word	VISUAL_PROGRESSION_SECOND_ACTION	800	839	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$54B9	$5504	76	TERSE encoding or address word	VISUAL_PROGRESSION_REMAINING_ACTION	842	881	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$5505	$5505	1	Directory or action-list record	VISUAL_PROGRESSION_ACTIONS	884	884	Root, tier, initializer or action-list source annotation
-ppq14	0	$008D	$5506	$550D	8	Word declaration (review)	PPQ14_5506_550D	885	888	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$550E	$5510	3	TERSE encoding or address word	VISUAL_PROGRESSION_VFIXED_T2_6_INIT	892	893	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$5511	$5512	2	Word declaration (review)	PPQ14_5511_5512	894	894	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$5513	$5516	4	TERSE encoding or address word	VISUAL_PROGRESSION_VFIXED_T2_6_INIT	895	896	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$5517	$5518	2	Word declaration (review)	PPQ14_5517_5518	897	897	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$5519	$551A	2	TERSE encoding or address word	VISUAL_PROGRESSION_VFIXED_T2_6_INIT	898	898	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$551B	$551D	3	TERSE encoding or address word	VISUAL_PROGRESSION_VFIXED_T1_3_7_INIT	902	903	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$551E	$551F	2	Word declaration (review)	PPQ14_551E_551F	904	904	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$5520	$5523	4	TERSE encoding or address word	VISUAL_PROGRESSION_VFIXED_T1_3_7_INIT	905	906	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$5524	$5525	2	Word declaration (review)	PPQ14_5524_5525	907	907	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$5526	$5527	2	TERSE encoding or address word	VISUAL_PROGRESSION_VFIXED_T1_3_7_INIT	908	908	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$5528	$5590	105	Byte declaration (review)	PPQ14_5528_5590	909	916	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$5591	$559A	10	TERSE encoding or address word	VISUAL_ANALOGY_SETUP_THREAD_1	919	924	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$559B	$55B0	22	TERSE encoding or address word	VISUAL_ANALOGY_SETUP_THREAD_2	926	937	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$55B1	$55BD	13	Byte declaration (review)	PPQ14_55B1_55BD	939	940	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$55BE	$566E	177	TERSE encoding or address word	VISUAL_ANALOGY_SETUP_ACTION	943	1032	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$566F	$56BE	80	TERSE encoding or address word	VISUAL_ANALOGY_CORRECT_ACTION	1035	1076	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$56BF	$5707	73	TERSE encoding or address word	VISUAL_ANALOGY_SECOND_ACTION	1079	1116	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$5708	$5750	73	TERSE encoding or address word	VISUAL_ANALOGY_REMAINING_ACTION	1119	1156	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$5751	$5751	1	Directory or action-list record	VISUAL_ANALOGY_ACTIONS	1159	1159	Root, tier, initializer or action-list source annotation
-ppq14	0	$008D	$5752	$5759	8	Word declaration (review)	PPQ14_5752_5759	1160	1163	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$575A	$575C	3	TERSE encoding or address word	VISUAL_ANALOGY_VFIXED_T5_INIT	1167	1168	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$575D	$575E	2	Word declaration (review)	PPQ14_575D_575E	1169	1169	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$575F	$5762	4	TERSE encoding or address word	VISUAL_ANALOGY_VFIXED_T5_INIT	1170	1171	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$5763	$5764	2	Word declaration (review)	PPQ14_5763_5764	1172	1172	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$5765	$5766	2	TERSE encoding or address word	VISUAL_ANALOGY_VFIXED_T5_INIT	1173	1173	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$5767	$5769	3	TERSE encoding or address word	VISUAL_ANALOGY_VFIXED_T3_7_INIT	1177	1178	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$576A	$576B	2	Word declaration (review)	PPQ14_576A_576B	1179	1179	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$576C	$576F	4	TERSE encoding or address word	VISUAL_ANALOGY_VFIXED_T3_7_INIT	1180	1181	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$5770	$5771	2	Word declaration (review)	PPQ14_5770_5771	1182	1182	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$5772	$5773	2	TERSE encoding or address word	VISUAL_ANALOGY_VFIXED_T3_7_INIT	1183	1183	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$5774	$57C5	82	Byte declaration (review)	PPQ14_5774_57C5	1184	1189	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$57C6	$585F	154	TERSE encoding or address word	DOG_MIRROR_MATCH_SETUP_THREAD_1	1192	1279	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$5860	$5905	166	TERSE encoding or address word	DOG_MIRROR_MATCH_SETUP_THREAD_2	1282	1376	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$5906	$590C	7	TERSE encoding or address word	DOG_MIRROR_MATCH_SETUP_THREAD_3	1379	1382	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$590D	$5A53	327	Byte declaration (review)	PPQ14_590D_5A53	1384	1404	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$5A54	$5C5B	520	Native 2-bpp image record	DOG_MIRROR_MATCH_IMG_01	1412	1455	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq14	0	$008D	$5C5C	$61C6	1387	Byte declaration (review)	PPQ14_5C5C_61C6	1456	1542	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$61C7	$61CF	9	TERSE encoding or address word	PPQ14_SHARED_PRESENT_THREAD	1544	1548	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$61D0	$624F	128	Byte declaration (review)	PPQ14_61D0_624F	1550	1558	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$6250	$6293	68	TERSE encoding or address word	DOG_MIRROR_MATCH_SETUP_ACTION	1561	1596	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$6294	$62B5	34	TERSE encoding or address word	DOG_MIRROR_MATCH_CORRECT_ACTION	1599	1616	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$62B6	$6303	78	TERSE encoding or address word	DOG_MIRROR_MATCH_CORRECT_ACTION_C	1618	1657	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$6304	$6340	61	Byte declaration (review)	PPQ14_6304_6340	1659	1663	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$6341	$635A	26	TERSE encoding or address word	DOG_MIRROR_MATCH_SECOND_ACTION	1666	1679	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$635B	$6372	24	TERSE encoding or address word	DOG_MIRROR_MATCH_REMAINING_ACTION	1682	1694	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$6373	$6373	1	Directory or action-list record	DOG_MIRROR_MATCH_ACTIONS	1697	1697	Root, tier, initializer or action-list source annotation
-ppq14	0	$008D	$6374	$637B	8	Word declaration (review)	PPQ14_6374_637B	1698	1701	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$637C	$637E	3	TERSE encoding or address word	DOG_MIRROR_MATCH_V0_1_T0_2_4_INIT	1705	1706	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$637F	$637F	1	Byte declaration (review)	PPQ14_637F_637F	1707	1707	Uniform 002 values; consumer review
-ppq14	0	$008D	$6380	$6385	6	TERSE encoding or address word	DOG_MIRROR_MATCH_V0_1_T0_2_4_INIT	1708	1710	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$6386	$6387	2	Word declaration (review)	PPQ14_6386_6387	1711	1711	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$6388	$6389	2	TERSE encoding or address word	DOG_MIRROR_MATCH_V0_1_T0_2_4_INIT	1712	1712	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$638A	$647D	244	Native 2-bpp image record	DEER_MIRROR_MATCH_IMG_01	1720	1768	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq14	0	$008D	$647E	$6816	921	Byte declaration (review)	PPQ14_647E_6816	1769	1826	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$6817	$694A	308	Native 2-bpp image record	DEER_MIRROR_MATCH_IMG_02	1834	1872	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq14	0	$008D	$694B	$6AA4	346	Native 2-bpp image record	DEER_MIRROR_MATCH_IMG_03	1880	1918	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq14	0	$008D	$6AA5	$6B93	239	Native 2-bpp image record	DEER_MIRROR_MATCH_IMG_04	1926	1973	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq14	0	$008D	$6B94	$6CC4	305	Native 2-bpp image record	DEER_MIRROR_MATCH_IMG_05	1981	2024	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-ppq14	0	$008D	$6CC5	$6CDD	25	Byte declaration (review)	PPQ14_6CC5_6CDD	2025	2027	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$6CDE	$6CEA	13	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_THREAD_1	2030	2036	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$6CEB	$6D13	41	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_THREAD_2	2039	2059	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$6D14	$6D2E	27	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_THREAD_3	2062	2075	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$6D2F	$6D39	11	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_LOOP_1	2078	2083	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$6D3A	$6D3F	6	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_LOOP_1_R_1	2085	2087	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$6D40	$6D64	37	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_LOOP_1_R_2	2089	2107	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$6D65	$6D95	49	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_LOOP_1_C	2109	2134	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$6D96	$6DA2	13	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_THREAD_4	2137	2143	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$6DA3	$6DCB	41	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_THREAD_5	2146	2166	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$6DCC	$6DE6	27	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_THREAD_6	2168	2181	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$6DE7	$6DF8	18	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_LOOP_2	2184	2193	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$6DF9	$6DFE	6	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_LOOP_2_R_1	2195	2197	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$6DFF	$6E23	37	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_LOOP_2_R_2	2199	2217	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$6E24	$6E54	49	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_LOOP_2_C	2219	2244	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$6E55	$6E5B	7	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_THREAD_7	2247	2250	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$6E5C	$6ECA	111	TERSE encoding or address word	DEER_MIRROR_MATCH_SETUP_THREAD_1	2252	2314	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$6ECB	$6F40	118	TERSE encoding or address word	DEER_MIRROR_MATCH_SETUP_THREAD_2	2317	2383	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$6F41	$6F47	7	TERSE encoding or address word	DEER_MIRROR_MATCH_SETUP_THREAD_3	2386	2389	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$6F48	$7050	265	Byte declaration (review)	PPQ14_6F48_7050	2391	2408	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$7051	$70A5	85	TERSE encoding or address word	DEER_MIRROR_MATCH_SETUP_ACTION	2411	2454	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$70A6	$70C7	34	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_ACTION	2457	2474	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$70C8	$7128	97	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_ACTION_C	2476	2526	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$7129	$7178	80	TERSE encoding or address word	DEER_MIRROR_MATCH_SECOND_ACTION	2529	2570	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$7179	$71C4	76	TERSE encoding or address word	DEER_MIRROR_MATCH_REMAINING_ACTION	2573	2612	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$71C5	$71C5	1	Directory or action-list record	DEER_MIRROR_MATCH_ACTIONS	2615	2615	Root, tier, initializer or action-list source annotation
-ppq14	0	$008D	$71C6	$71CD	8	Word declaration (review)	PPQ14_71C6_71CD	2616	2619	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$71CE	$71D0	3	TERSE encoding or address word	DEER_MIRROR_MATCH_V0_1_T0_INIT	2623	2624	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$71D1	$71D1	1	Byte declaration (review)	PPQ14_71D1_71D1	2625	2625	Uniform 002 values; consumer review
-ppq14	0	$008D	$71D2	$71D7	6	TERSE encoding or address word	DEER_MIRROR_MATCH_V0_1_T0_INIT	2626	2628	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$71D8	$71D9	2	Word declaration (review)	PPQ14_71D8_71D9	2629	2629	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$71DA	$71DB	2	TERSE encoding or address word	DEER_MIRROR_MATCH_V0_1_T0_INIT	2630	2630	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$71DC	$71DE	3	TERSE encoding or address word	DEER_MIRROR_MATCH_V2_3_T1_INIT	2634	2635	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$71DF	$71DF	1	Byte declaration (review)	PPQ14_71DF_71DF	2636	2636	Uniform 002 values; consumer review
-ppq14	0	$008D	$71E0	$71E3	4	TERSE encoding or address word	DEER_MIRROR_MATCH_V2_3_T1_INIT	2637	2638	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$71E4	$71E4	1	Byte declaration (review)	PPQ14_71E4_71E4	2639	2639	Uniform 002 values; consumer review
-ppq14	0	$008D	$71E5	$71EA	6	TERSE encoding or address word	DEER_MIRROR_MATCH_V2_3_T1_INIT	2640	2642	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$71EB	$71EC	2	Word declaration (review)	PPQ14_71EB_71EC	2643	2643	Physical boundary confirmed; format or consumer review
-ppq14	0	$008D	$71ED	$71EE	2	TERSE encoding or address word	DEER_MIRROR_MATCH_V2_3_T1_INIT	2644	2644	Explicit token, operand or symbolic address annotation
-ppq14	0	$008D	$71EF	$71F3	5	Directory or action-list record	QUESTION_TIER_0_BUCKET	2648	2650	Root, tier, initializer or action-list source annotation
-ppq14	0	$008D	$71F4	$71F8	5	Directory or action-list record	QUESTION_TIER_1_BUCKET	2654	2656	Root, tier, initializer or action-list source annotation
-ppq14	0	$008D	$71F9	$71FD	5	Directory or action-list record	QUESTION_TIER_2_BUCKET	2660	2662	Root, tier, initializer or action-list source annotation
-ppq14	0	$008D	$71FE	$7202	5	Directory or action-list record	QUESTION_TIER_3_BUCKET	2666	2668	Root, tier, initializer or action-list source annotation
-ppq14	0	$008D	$7203	$7205	3	Directory or action-list record	QUESTION_TIER_4_BUCKET	2672	2673	Root, tier, initializer or action-list source annotation
-ppq14	0	$008D	$7206	$7208	3	Directory or action-list record	QUESTION_TIER_5_BUCKET	2677	2678	Root, tier, initializer or action-list source annotation
-ppq14	0	$008D	$7209	$720B	3	Directory or action-list record	QUESTION_TIER_6_BUCKET	2682	2683	Root, tier, initializer or action-list source annotation
-ppq14	0	$008D	$720C	$7210	5	Directory or action-list record	QUESTION_TIER_7_BUCKET	2687	2689	Root, tier, initializer or action-list source annotation
-ppq14	0	$008D	$7211	$7220	16	Directory or action-list record	QUESTION_ROOT_DIRECTORY	2693	2700	Root, tier, initializer or action-list source annotation
-ppq14	0	$008D	$7221	$733B	283	Byte declaration (review)	PPQ14_7221_733B	2701	2718	Complete byte-identical span: PPQ5:$7221; format/consumer review
-ppq14	0	$008D	$733C	$7369	46	Replicated question image record	REPLICATED_IMAGE_733C	2722	2725	Exact complete image record match PPQ5:$733C (NUMBER_PROGRESSION_IMG_05); local action ownership tracked separately
-ppq14	0	$008D	$736A	$73C9	96	Byte declaration (review)	PPQ14_736A_73C9	2727	2733	Complete byte-identical span: PPQ5:$736A; format/consumer review
-ppq14	0	$008D	$73CA	$7421	88	Replicated question image record	REPLICATED_IMAGE_73CA	2737	2743	Exact complete image record match PPQ5:$73CA (NUMBER_PROGRESSION_IMG_06); local action ownership tracked separately
-ppq14	0	$008D	$7422	$74D4	179	Replicated question image record	REPLICATED_IMAGE_7422	2748	2759	Exact complete image record match PPQ5:$7422 (NUMBER_PROGRESSION_IMG_07); local action ownership tracked separately
-ppq14	0	$008D	$74D5	$7587	179	Byte declaration (review)	PPQ14_74D5_7587	2761	2772	Complete byte-identical span: PPQ5:$74D5; format/consumer review
-ppq14	0	$008D	$7588	$7593	12	Replicated question image record	REPLICATED_IMAGE_7588	2776	2777	Exact complete image record match PPQ5:$7594 (NUMBER_PROGRESSION_IMG_08); local action ownership tracked separately
-ppq14	0	$008D	$7594	$759F	12	Replicated question image record	REPLICATED_IMAGE_7594	2782	2783	Exact complete image record match PPQ5:$7594 (NUMBER_PROGRESSION_IMG_08); local action ownership tracked separately
-ppq14	0	$008D	$75A0	$79A5	1030	Byte declaration (review)	PPQ14_75A0_79A5	2785	2850	Complete byte-identical span: PPQ5:$75A0; format/consumer review
-ppq14	0	$008D	$79A6	$7B70	459	Replicated question image record	REPLICATED_IMAGE_79A6	2854	2883	Exact complete image record match PPQ5:$79A6 (IMAGE_MIRROR_IMG_01); local action ownership tracked separately
-ppq14	0	$008D	$7B71	$7EC0	848	Byte declaration (review)	PPQ14_7B71_7EC0	2885	2937	Complete byte-identical span: PPQ5:$7B71; format/consumer review
-ppq14	0	$008D	$7EC1	$7FFF	319	Uniform byte declaration (review)	PPQ14_7EC1_7FFF	2938	2957	Uniform 0FF values; consumer review
+ppq14	0	$008D	$4002	$400A	9	Presentation pattern data	PRESENTATION_PATTERN_00	27	27	
+ppq14	0	$008D	$400B	$4013	9	Presentation pattern data	PRESENTATION_PATTERN_01	29	29	
+ppq14	0	$008D	$4014	$401C	9	Presentation pattern data	PRESENTATION_PATTERN_02	31	31	
+ppq14	0	$008D	$401D	$4025	9	Presentation pattern data	PRESENTATION_PATTERN_03	33	33	
+ppq14	0	$008D	$4026	$402E	9	Presentation pattern data	PRESENTATION_PATTERN_04	35	35	
+ppq14	0	$008D	$402F	$4037	9	Presentation pattern data	PRESENTATION_PATTERN_05	37	37	
+ppq14	0	$008D	$4038	$4040	9	Presentation pattern data	PRESENTATION_PATTERN_06	39	39	
+ppq14	0	$008D	$4041	$4049	9	Presentation pattern data	PRESENTATION_PATTERN_07	41	41	
+ppq14	0	$008D	$404A	$4052	9	Presentation pattern data	PRESENTATION_PATTERN_08	43	43	
+ppq14	0	$008D	$4053	$405B	9	Presentation pattern data	PRESENTATION_PATTERN_09	45	45	
+ppq14	0	$008D	$405C	$4064	9	Presentation pattern data	PRESENTATION_PATTERN_10	47	47	
+ppq14	0	$008D	$4065	$406D	9	Presentation pattern data	PRESENTATION_PATTERN_11	49	49	
+ppq14	0	$008D	$406E	$4076	9	Presentation pattern data	PRESENTATION_PATTERN_12	51	51	
+ppq14	0	$008D	$4077	$407F	9	Presentation pattern data	PRESENTATION_PATTERN_13	53	53	
+ppq14	0	$008D	$4080	$4091	18	Directory or action-list record	PRESENTATION_PATTERN_SEQUENCE	56	60	Root, tier, initializer or action-list source annotation
+ppq14	0	$008D	$4092	$40AC	27	TERSE encoding or address word	PRESENTATION_SOUND_FIRST_CHANNEL	69	83	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$40AD	$40D4	40	TERSE encoding or address word	PRESENTATION_SOUND_SECOND_CHANNEL	86	108	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$40D5	$40DB	7	TERSE encoding or address word	PRESENTATION_SOUND_BOTH_CHANNELS	111	114	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$40DC	$40E7	12	TERSE encoding or address word	PRESENTATION_PATTERN_TASK	124	130	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$40E8	$40EF	8	TERSE encoding or address word	PRESENTATION_PATTERN_RESTART	132	135	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$40F0	$4134	69	TERSE encoding or address word	PRESENTATION_PATTERN_NEXT	137	172	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$4135	$4137	3	Directory or action-list record	PRESENTATION_PATTERN_ACTIONS	176	177	Root, tier, initializer or action-list source annotation
+ppq14	0	$008D	$4138	$428E	343	Shared animation frame payload (review)	SHARED_ANIMATION_FRAME_1	190	212	Complete byte-identical span: PPQ1:$4138, PPQ2:$46C0, PPQ3:$4138, PPQ5:$43D2, PPQ6:$4604, PPQ7:$5118, PPQ8:$4138, PPQ9:$4249, PPQ10:$4E46, PPQ11:$45F4, PPQ12:$4E46, PPQ13:$4138; format/consumer review
+ppq14	0	$008D	$428F	$4401	371	Shared animation frame payload (review)	SHARED_ANIMATION_FRAME_2	215	238	Complete byte-identical span: PPQ1:$428F, PPQ2:$4817, PPQ3:$428F, PPQ5:$4529, PPQ6:$475B, PPQ7:$526F, PPQ8:$428F, PPQ9:$43A0, PPQ10:$4F9D, PPQ11:$474B, PPQ12:$4F9D, PPQ13:$428F; format/consumer review
+ppq14	0	$008D	$4402	$4566	357	Shared animation frame payload (review)	SHARED_ANIMATION_FRAME_3	241	264	Complete byte-identical span: PPQ1:$4402, PPQ2:$498A, PPQ3:$4402, PPQ5:$469C, PPQ6:$48CE, PPQ7:$53E2, PPQ8:$4402, PPQ9:$4513, PPQ10:$5110, PPQ11:$48BE, PPQ12:$5110, PPQ13:$4402; format/consumer review
+ppq14	0	$008D	$4567	$470D	423	Shared animation frame payload (review)	SHARED_ANIMATION_FRAME_4	267	294	Complete byte-identical span: PPQ1:$4567, PPQ2:$4AEF, PPQ3:$4567, PPQ5:$4801, PPQ6:$4A33, PPQ7:$5547, PPQ8:$4567, PPQ9:$4678, PPQ10:$5275, PPQ11:$4A23, PPQ12:$5275, PPQ13:$4567; format/consumer review
+ppq14	0	$008D	$470E	$4710	3	Extended descriptor prefix	SHARED_ANIMATION_DESCRIPTOR	299	299	Bit 7 of byte +2 selects variable descriptor; installer $1CB4
+ppq14	0	$008D	$4711	$471F	15	Shared animation frame list	SHARED_ANIMATION_FRAMES	301	310	
+ppq14	0	$008D	$4720	$4846	295	Byte declaration (review)	PPQ14_4720_4846	312	331	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$4847	$4870	42	TERSE encoding or address word	VISUAL_PROGRESSION_CORRECT_LOOP_1	334	356	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$4871	$48FD	141	TERSE encoding or address word	VISUAL_PROGRESSION_CORRECT_LOOP_1_R	358	431	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$48FE	$4927	42	TERSE encoding or address word	VISUAL_PROGRESSION_CORRECT_LOOP_2	434	456	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$4928	$49B4	141	TERSE encoding or address word	VISUAL_PROGRESSION_CORRECT_LOOP_2_R	458	531	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$49B5	$49BB	7	TERSE encoding or address word	VISUAL_PROGRESSION_CORRECT_THREAD	534	537	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$49BC	$4AFA	319	Native 2-bpp image record	VISUAL_PROGRESSION_IMG_01	546	581	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq14	0	$008D	$4AFB	$4C39	319	Native 2-bpp image record	VISUAL_PROGRESSION_IMG_02	589	624	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq14	0	$008D	$4C3A	$4D81	328	Native 2-bpp image record	VISUAL_ANALOGY_IMG_01	632	668	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq14	0	$008D	$4D82	$4EC9	328	Native 2-bpp image record	VISUAL_ANALOGY_IMG_02	676	712	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq14	0	$008D	$4ECA	$503F	374	Native 2-bpp image record	VISUAL_ANALOGY_IMG_03	720	757	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq14	0	$008D	$5040	$51B5	374	Native 2-bpp image record	VISUAL_ANALOGY_IMG_04	765	802	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq14	0	$008D	$51B6	$52A3	238	Native 2-bpp image record	VISUAL_ANALOGY_IMG_05	810	836	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq14	0	$008D	$52A4	$5371	206	Byte declaration (review)	PPQ14_52A4_5371	837	849	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$5372	$5372	1	Uniform byte declaration (review)	PPQ14_5372_5372	850	850	Uniform 000 values; consumer review
+ppq14	0	$008D	$5373	$53B7	69	TERSE encoding or address word	VISUAL_PROGRESSION_SETUP_RENDER	853	888	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$53B8	$53DA	35	TERSE encoding or address word	VISUAL_PROGRESSION_PRESENT_THREAD	891	909	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$53DB	$53F9	31	Byte declaration (review)	PPQ14_53DB_53F9	911	913	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$53FA	$541D	36	TERSE encoding or address word	VISUAL_PROGRESSION_SETUP_ACTION	916	934	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$541E	$546C	79	TERSE encoding or address word	VISUAL_PROGRESSION_CORRECT_ACTION	937	977	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$546D	$54B8	76	TERSE encoding or address word	VISUAL_PROGRESSION_SECOND_ACTION	980	1019	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$54B9	$5504	76	TERSE encoding or address word	VISUAL_PROGRESSION_REMAINING_ACTION	1022	1061	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$5505	$5505	1	Directory or action-list record	VISUAL_PROGRESSION_ACTIONS	1064	1064	Root, tier, initializer or action-list source annotation
+ppq14	0	$008D	$5506	$550D	8	Word declaration (review)	PPQ14_5506_550D	1065	1068	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$550E	$5510	3	TERSE encoding or address word	VISUAL_PROGRESSION_VFIXED_T2_6_INIT	1072	1073	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$5511	$5512	2	Word declaration (review)	PPQ14_5511_5512	1074	1074	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$5513	$5516	4	TERSE encoding or address word	VISUAL_PROGRESSION_VFIXED_T2_6_INIT	1075	1076	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$5517	$5518	2	Word declaration (review)	PPQ14_5517_5518	1077	1077	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$5519	$551A	2	TERSE encoding or address word	VISUAL_PROGRESSION_VFIXED_T2_6_INIT	1078	1078	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$551B	$551D	3	TERSE encoding or address word	VISUAL_PROGRESSION_VFIXED_T1_3_7_INIT	1082	1083	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$551E	$551F	2	Word declaration (review)	PPQ14_551E_551F	1084	1084	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$5520	$5523	4	TERSE encoding or address word	VISUAL_PROGRESSION_VFIXED_T1_3_7_INIT	1085	1086	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$5524	$5525	2	Word declaration (review)	PPQ14_5524_5525	1087	1087	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$5526	$5527	2	TERSE encoding or address word	VISUAL_PROGRESSION_VFIXED_T1_3_7_INIT	1088	1088	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$5528	$5590	105	Byte declaration (review)	PPQ14_5528_5590	1089	1096	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$5591	$559A	10	TERSE encoding or address word	VISUAL_ANALOGY_SETUP_THREAD_1	1099	1104	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$559B	$55B0	22	TERSE encoding or address word	VISUAL_ANALOGY_SETUP_THREAD_2	1106	1117	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$55B1	$55BD	13	Byte declaration (review)	PPQ14_55B1_55BD	1119	1120	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$55BE	$566E	177	TERSE encoding or address word	VISUAL_ANALOGY_SETUP_ACTION	1123	1212	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$566F	$56BE	80	TERSE encoding or address word	VISUAL_ANALOGY_CORRECT_ACTION	1215	1256	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$56BF	$5707	73	TERSE encoding or address word	VISUAL_ANALOGY_SECOND_ACTION	1259	1296	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$5708	$5750	73	TERSE encoding or address word	VISUAL_ANALOGY_REMAINING_ACTION	1299	1336	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$5751	$5751	1	Directory or action-list record	VISUAL_ANALOGY_ACTIONS	1339	1339	Root, tier, initializer or action-list source annotation
+ppq14	0	$008D	$5752	$5759	8	Word declaration (review)	PPQ14_5752_5759	1340	1343	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$575A	$575C	3	TERSE encoding or address word	VISUAL_ANALOGY_VFIXED_T5_INIT	1347	1348	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$575D	$575E	2	Word declaration (review)	PPQ14_575D_575E	1349	1349	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$575F	$5762	4	TERSE encoding or address word	VISUAL_ANALOGY_VFIXED_T5_INIT	1350	1351	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$5763	$5764	2	Word declaration (review)	PPQ14_5763_5764	1352	1352	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$5765	$5766	2	TERSE encoding or address word	VISUAL_ANALOGY_VFIXED_T5_INIT	1353	1353	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$5767	$5769	3	TERSE encoding or address word	VISUAL_ANALOGY_VFIXED_T3_7_INIT	1357	1358	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$576A	$576B	2	Word declaration (review)	PPQ14_576A_576B	1359	1359	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$576C	$576F	4	TERSE encoding or address word	VISUAL_ANALOGY_VFIXED_T3_7_INIT	1360	1361	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$5770	$5771	2	Word declaration (review)	PPQ14_5770_5771	1362	1362	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$5772	$5773	2	TERSE encoding or address word	VISUAL_ANALOGY_VFIXED_T3_7_INIT	1363	1363	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$5774	$57C5	82	Byte declaration (review)	PPQ14_5774_57C5	1364	1369	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$57C6	$585F	154	TERSE encoding or address word	DOG_MIRROR_MATCH_SETUP_THREAD_1	1372	1459	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$5860	$5905	166	TERSE encoding or address word	DOG_MIRROR_MATCH_SETUP_THREAD_2	1462	1556	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$5906	$590C	7	TERSE encoding or address word	DOG_MIRROR_MATCH_SETUP_THREAD_3	1559	1562	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$590D	$5A53	327	Byte declaration (review)	PPQ14_590D_5A53	1564	1584	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$5A54	$5C5B	520	Native 2-bpp image record	DOG_MIRROR_MATCH_IMG_01	1592	1635	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq14	0	$008D	$5C5C	$61C6	1387	Byte declaration (review)	PPQ14_5C5C_61C6	1636	1722	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$61C7	$61CF	9	TERSE encoding or address word	PPQ14_SHARED_PRESENT_THREAD	1724	1728	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$61D0	$624F	128	Byte declaration (review)	PPQ14_61D0_624F	1730	1738	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$6250	$6293	68	TERSE encoding or address word	DOG_MIRROR_MATCH_SETUP_ACTION	1741	1776	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$6294	$62B5	34	TERSE encoding or address word	DOG_MIRROR_MATCH_CORRECT_ACTION	1779	1796	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$62B6	$6303	78	TERSE encoding or address word	DOG_MIRROR_MATCH_CORRECT_ACTION_C	1798	1837	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$6304	$6340	61	Byte declaration (review)	PPQ14_6304_6340	1839	1843	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$6341	$635A	26	TERSE encoding or address word	DOG_MIRROR_MATCH_SECOND_ACTION	1846	1859	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$635B	$6372	24	TERSE encoding or address word	DOG_MIRROR_MATCH_REMAINING_ACTION	1862	1874	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$6373	$6373	1	Directory or action-list record	DOG_MIRROR_MATCH_ACTIONS	1877	1877	Root, tier, initializer or action-list source annotation
+ppq14	0	$008D	$6374	$637B	8	Word declaration (review)	PPQ14_6374_637B	1878	1881	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$637C	$637E	3	TERSE encoding or address word	DOG_MIRROR_MATCH_V0_1_T0_2_4_INIT	1885	1886	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$637F	$637F	1	Byte declaration (review)	PPQ14_637F_637F	1887	1887	Uniform 002 values; consumer review
+ppq14	0	$008D	$6380	$6385	6	TERSE encoding or address word	DOG_MIRROR_MATCH_V0_1_T0_2_4_INIT	1888	1890	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$6386	$6387	2	Word declaration (review)	PPQ14_6386_6387	1891	1891	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$6388	$6389	2	TERSE encoding or address word	DOG_MIRROR_MATCH_V0_1_T0_2_4_INIT	1892	1892	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$638A	$647D	244	Native 2-bpp image record	DEER_MIRROR_MATCH_IMG_01	1900	1948	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq14	0	$008D	$647E	$6816	921	Byte declaration (review)	PPQ14_647E_6816	1949	2006	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$6817	$694A	308	Native 2-bpp image record	DEER_MIRROR_MATCH_IMG_02	2014	2052	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq14	0	$008D	$694B	$6AA4	346	Native 2-bpp image record	DEER_MIRROR_MATCH_IMG_03	2060	2098	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq14	0	$008D	$6AA5	$6B93	239	Native 2-bpp image record	DEER_MIRROR_MATCH_IMG_04	2106	2153	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq14	0	$008D	$6B94	$6CC4	305	Native 2-bpp image record	DEER_MIRROR_MATCH_IMG_05	2161	2204	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+ppq14	0	$008D	$6CC5	$6CDD	25	Byte declaration (review)	PPQ14_6CC5_6CDD	2205	2207	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$6CDE	$6CEA	13	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_THREAD_1	2210	2216	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$6CEB	$6D13	41	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_THREAD_2	2219	2239	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$6D14	$6D2E	27	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_THREAD_3	2242	2255	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$6D2F	$6D39	11	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_LOOP_1	2258	2263	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$6D3A	$6D3F	6	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_LOOP_1_R_1	2265	2267	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$6D40	$6D64	37	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_LOOP_1_R_2	2269	2287	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$6D65	$6D95	49	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_LOOP_1_C	2289	2314	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$6D96	$6DA2	13	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_THREAD_4	2317	2323	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$6DA3	$6DCB	41	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_THREAD_5	2326	2346	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$6DCC	$6DE6	27	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_THREAD_6	2348	2361	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$6DE7	$6DF8	18	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_LOOP_2	2364	2373	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$6DF9	$6DFE	6	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_LOOP_2_R_1	2375	2377	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$6DFF	$6E23	37	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_LOOP_2_R_2	2379	2397	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$6E24	$6E54	49	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_LOOP_2_C	2399	2424	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$6E55	$6E5B	7	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_THREAD_7	2427	2430	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$6E5C	$6ECA	111	TERSE encoding or address word	DEER_MIRROR_MATCH_SETUP_THREAD_1	2432	2494	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$6ECB	$6F40	118	TERSE encoding or address word	DEER_MIRROR_MATCH_SETUP_THREAD_2	2497	2563	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$6F41	$6F47	7	TERSE encoding or address word	DEER_MIRROR_MATCH_SETUP_THREAD_3	2566	2569	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$6F48	$7050	265	Byte declaration (review)	PPQ14_6F48_7050	2571	2588	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$7051	$70A5	85	TERSE encoding or address word	DEER_MIRROR_MATCH_SETUP_ACTION	2591	2634	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$70A6	$70C7	34	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_ACTION	2637	2654	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$70C8	$7128	97	TERSE encoding or address word	DEER_MIRROR_MATCH_CORRECT_ACTION_C	2656	2706	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$7129	$7178	80	TERSE encoding or address word	DEER_MIRROR_MATCH_SECOND_ACTION	2709	2750	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$7179	$71C4	76	TERSE encoding or address word	DEER_MIRROR_MATCH_REMAINING_ACTION	2753	2792	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$71C5	$71C5	1	Directory or action-list record	DEER_MIRROR_MATCH_ACTIONS	2795	2795	Root, tier, initializer or action-list source annotation
+ppq14	0	$008D	$71C6	$71CD	8	Word declaration (review)	PPQ14_71C6_71CD	2796	2799	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$71CE	$71D0	3	TERSE encoding or address word	DEER_MIRROR_MATCH_V0_1_T0_INIT	2803	2804	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$71D1	$71D1	1	Byte declaration (review)	PPQ14_71D1_71D1	2805	2805	Uniform 002 values; consumer review
+ppq14	0	$008D	$71D2	$71D7	6	TERSE encoding or address word	DEER_MIRROR_MATCH_V0_1_T0_INIT	2806	2808	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$71D8	$71D9	2	Word declaration (review)	PPQ14_71D8_71D9	2809	2809	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$71DA	$71DB	2	TERSE encoding or address word	DEER_MIRROR_MATCH_V0_1_T0_INIT	2810	2810	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$71DC	$71DE	3	TERSE encoding or address word	DEER_MIRROR_MATCH_V2_3_T1_INIT	2814	2815	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$71DF	$71DF	1	Byte declaration (review)	PPQ14_71DF_71DF	2816	2816	Uniform 002 values; consumer review
+ppq14	0	$008D	$71E0	$71E3	4	TERSE encoding or address word	DEER_MIRROR_MATCH_V2_3_T1_INIT	2817	2818	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$71E4	$71E4	1	Byte declaration (review)	PPQ14_71E4_71E4	2819	2819	Uniform 002 values; consumer review
+ppq14	0	$008D	$71E5	$71EA	6	TERSE encoding or address word	DEER_MIRROR_MATCH_V2_3_T1_INIT	2820	2822	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$71EB	$71EC	2	Word declaration (review)	PPQ14_71EB_71EC	2823	2823	Physical boundary confirmed; format or consumer review
+ppq14	0	$008D	$71ED	$71EE	2	TERSE encoding or address word	DEER_MIRROR_MATCH_V2_3_T1_INIT	2824	2824	Explicit token, operand or symbolic address annotation
+ppq14	0	$008D	$71EF	$71F3	5	Directory or action-list record	QUESTION_TIER_0_BUCKET	2828	2830	Root, tier, initializer or action-list source annotation
+ppq14	0	$008D	$71F4	$71F8	5	Directory or action-list record	QUESTION_TIER_1_BUCKET	2834	2836	Root, tier, initializer or action-list source annotation
+ppq14	0	$008D	$71F9	$71FD	5	Directory or action-list record	QUESTION_TIER_2_BUCKET	2840	2842	Root, tier, initializer or action-list source annotation
+ppq14	0	$008D	$71FE	$7202	5	Directory or action-list record	QUESTION_TIER_3_BUCKET	2846	2848	Root, tier, initializer or action-list source annotation
+ppq14	0	$008D	$7203	$7205	3	Directory or action-list record	QUESTION_TIER_4_BUCKET	2852	2853	Root, tier, initializer or action-list source annotation
+ppq14	0	$008D	$7206	$7208	3	Directory or action-list record	QUESTION_TIER_5_BUCKET	2857	2858	Root, tier, initializer or action-list source annotation
+ppq14	0	$008D	$7209	$720B	3	Directory or action-list record	QUESTION_TIER_6_BUCKET	2862	2863	Root, tier, initializer or action-list source annotation
+ppq14	0	$008D	$720C	$7210	5	Directory or action-list record	QUESTION_TIER_7_BUCKET	2867	2869	Root, tier, initializer or action-list source annotation
+ppq14	0	$008D	$7211	$7220	16	Directory or action-list record	QUESTION_ROOT_DIRECTORY	2873	2880	Root, tier, initializer or action-list source annotation
+ppq14	0	$008D	$7221	$733B	283	Byte declaration (review)	PPQ14_7221_733B	2881	2898	Complete byte-identical span: PPQ5:$7221; format/consumer review
+ppq14	0	$008D	$733C	$7369	46	Replicated question image record	REPLICATED_IMAGE_733C	2902	2905	Exact complete image record match PPQ5:$733C (NUMBER_PROGRESSION_IMG_05); local action ownership tracked separately
+ppq14	0	$008D	$736A	$73C9	96	Byte declaration (review)	PPQ14_736A_73C9	2907	2913	Complete byte-identical span: PPQ5:$736A; format/consumer review
+ppq14	0	$008D	$73CA	$7421	88	Replicated question image record	REPLICATED_IMAGE_73CA	2917	2923	Exact complete image record match PPQ5:$73CA (NUMBER_PROGRESSION_IMG_06); local action ownership tracked separately
+ppq14	0	$008D	$7422	$74D4	179	Replicated question image record	REPLICATED_IMAGE_7422	2928	2939	Exact complete image record match PPQ5:$7422 (NUMBER_PROGRESSION_IMG_07); local action ownership tracked separately
+ppq14	0	$008D	$74D5	$7587	179	Byte declaration (review)	PPQ14_74D5_7587	2941	2952	Complete byte-identical span: PPQ5:$74D5; format/consumer review
+ppq14	0	$008D	$7588	$7593	12	Replicated question image record	REPLICATED_IMAGE_7588	2956	2957	Exact complete image record match PPQ5:$7594 (NUMBER_PROGRESSION_IMG_08); local action ownership tracked separately
+ppq14	0	$008D	$7594	$759F	12	Replicated question image record	REPLICATED_IMAGE_7594	2962	2963	Exact complete image record match PPQ5:$7594 (NUMBER_PROGRESSION_IMG_08); local action ownership tracked separately
+ppq14	0	$008D	$75A0	$79A5	1030	Byte declaration (review)	PPQ14_75A0_79A5	2965	3030	Complete byte-identical span: PPQ5:$75A0; format/consumer review
+ppq14	0	$008D	$79A6	$7B70	459	Replicated question image record	REPLICATED_IMAGE_79A6	3034	3063	Exact complete image record match PPQ5:$79A6 (IMAGE_MIRROR_IMG_01); local action ownership tracked separately
+ppq14	0	$008D	$7B71	$7EC0	848	Byte declaration (review)	PPQ14_7B71_7EC0	3065	3117	Complete byte-identical span: PPQ5:$7B71; format/consumer review
+ppq14	0	$008D	$7EC1	$7FFF	319	Uniform byte declaration (review)	PPQ14_7EC1_7FFF	3118	3137	Uniform 0FF values; consumer review

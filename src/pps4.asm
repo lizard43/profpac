@@ -41,7 +41,7 @@ PROGRAM_IMAGE_A017:
         db      $40,$00,$00,$01,$55,$55,$55,$55,$55,$55,$00,$00,$00,$00,$15,$55      ; $A170
         db      $55,$55,$55,$50,$00,$00,$00,$00,$05,$55,$55,$55,$55,$40,$00,$00      ; $A180
         db      $00,$00,$00,$55,$55,$55,$54,$00,$00,$00,$00,$00,$00,$01,$55,$55      ; $A190
-        db      $00                                                                  ; $A1A0
+        db      $00
 PROGRAM_IMAGE_A017_END:
         db      $00,$00,$00                                                          ; $A1A1
 ; Direct 2-bpp object image; four-byte geometry, 4 source bytes per row, 15 rows; descriptor operand pps9:$C115/$C16E; ROUND_STATUS_DISPLAY_TASK.
@@ -73,7 +73,7 @@ PROGRAM_IMAGE_A268_END:
         db      $AA,$AA,$AA                                                          ; $A2BC
 ; Animation frame with four-byte geometry, 4 source bytes per row, 17 rows; frame-list descriptor pps4:$BF3E.
 PROGRAM_IMAGE_A2BF:
-        db      $00                                                                  ; $A2BF
+        db      $00
         db      $11,$04,$11,$12,$20,$32,$AA,$AA,$A9,$AA,$AA,$AA,$69,$A6,$AA,$AA      ; $A2C0
         db      $69,$A6,$AA,$AA,$69,$A6,$AA,$AA,$69,$A6,$AA,$9A,$55,$66,$AA,$95      ; $A2D0
         db      $55,$56,$AA,$A5,$55,$56,$AA,$A9,$55,$5A,$AA,$A9,$55,$5A,$AA,$AA      ; $A2E0
@@ -148,7 +148,7 @@ PROGRAM_IMAGE_A4EA:
         db      $AA,$AA,$AA,$AA,$A6,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$AA              ; $A690
 PROGRAM_IMAGE_A4EA_END:
         db      $AA,$AA                                                              ; $A69E
-        db      $A9                                                                  ; $A6A0
+        db      $A9
 ; Direct 2-bpp object image; four-byte geometry, 8 source bytes per row, 7 rows; descriptor operand pps9:$C0B7; ROUND_STATUS_DISPLAY_TASK.
 PROGRAM_IMAGE_A6A1:
         db      $1B,$00,$08,$07,$12,$21,$31,$56,$99,$65,$95,$55,$55,$55,$55          ; $A6A1
@@ -166,7 +166,7 @@ PROGRAM_IMAGE_A6E0_END:
         db      $AA,$AA,$AA                                                          ; $A70C
 ; Direct 2-bpp object image; four-byte geometry, 12 source bytes per row, 17 rows; descriptor operand pps9:$C0A0; ROUND_STATUS_DISPLAY_TASK.
 PROGRAM_IMAGE_A70F:
-        db      $2F                                                                  ; $A70F
+        db      $2F
         db      $00,$0C,$11,$12,$21,$31,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55      ; $A710
         db      $55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55      ; $A720
         db      $55,$55,$55,$55,$55,$55,$55,$55,$95,$55,$55,$55,$55,$55,$55,$55      ; $A730
@@ -181,7 +181,7 @@ PROGRAM_IMAGE_A70F:
         db      $AA,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$AA      ; $A7C0
         db      $AA,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$AA          ; $A7D0
 PROGRAM_IMAGE_A70F_END:
-        db      $AA                                                                  ; $A7DF
+        db      $AA
         db      $AA,$AA                                                              ; $A7E0
 ; Direct 2-bpp object image; four-byte geometry, 12 source bytes per row, 48 rows; descriptor operand pps9:$C0D2; ROUND_STATUS_DISPLAY_TASK.
 PROGRAM_IMAGE_A7E2:
@@ -277,7 +277,7 @@ PROGRAM_IMAGE_AC70_END:
         db      $55,$55,$6A                                                          ; $ACCC
 ; Direct 2-bpp object image; four-byte geometry, 7 source bytes per row, 8 rows; descriptor operand pps9:$C0E4; ROUND_STATUS_DISPLAY_TASK.
 PROGRAM_IMAGE_ACCF:
-        db      $FF                                                                  ; $ACCF
+        db      $FF
         db      $08,$07,$08,$11,$22,$32,$AA,$AA,$AA,$AA,$AA,$95,$6A,$AA,$AA,$AA      ; $ACD0
         db      $A9,$55,$55,$6A,$AA,$AA,$A5,$55,$55,$55,$6A,$AA,$95,$55,$55,$55      ; $ACE0
         db      $55,$6A,$55,$55,$55,$55,$55,$55,$6A,$55,$55,$55,$55,$55,$55,$5A      ; $ACF0
@@ -591,13 +591,13 @@ PROGRAM_IMAGE_BA2A_END:
         db      $00,$00,$00                                                          ; $BAAC
 ; Direct 2-bpp object image; four-byte geometry, 4 source bytes per row, 15 rows; descriptor operand pps9:$CAB7; RESPONSE_DISPLAY_TASK.
 PROGRAM_IMAGE_BAAF:
-        db      $F4                                                                  ; $BAAF
+        db      $F4
         db      $FF,$04,$0F,$1D,$20,$30,$00,$05,$40,$00,$00,$55,$54,$00,$05,$40      ; $BAB0
         db      $55,$40,$05,$00,$55,$40,$14,$00,$00,$50,$10,$00,$00,$50,$50,$00      ; $BAC0
         db      $00,$54,$00,$00,$00,$54,$00,$00,$00,$54,$00,$00,$01,$50,$10,$00      ; $BAD0
         db      $01,$50,$05,$55,$55,$40,$05,$55,$55,$40,$00,$55,$54,$00,$00          ; $BAE0
 PROGRAM_IMAGE_BAAF_END:
-        db      $05                                                                  ; $BAEF
+        db      $05
         db      $40,$00                                                              ; $BAF0
 ; Direct 2-bpp object image; four-byte geometry, 8 source bytes per row, 25 rows; descriptor operand pps9:$CB05; RESPONSE_DISPLAY_TASK.
 PROGRAM_IMAGE_BAF2:
@@ -616,7 +616,7 @@ PROGRAM_IMAGE_BAF2:
         db      $00,$1C,$80,$03,$40,$00,$00,$00,$00,$00,$0C,$C0,$00,$00              ; $BBB0
 PROGRAM_IMAGE_BAF2_END:
         db      $00,$00                                                              ; $BBBE
-        db      $00                                                                  ; $BBC0
+        db      $00
 ; Direct 2-bpp object image; four-byte geometry, 4 source bytes per row, 13 rows; descriptor operand pps9:$CAC7; RESPONSE_DISPLAY_TASK.
 PROGRAM_IMAGE_BBC1:
         db      $F4,$FE,$04,$0D,$1D,$20,$30,$00,$15,$00,$00,$01,$55,$50,$00          ; $BBC1
@@ -646,7 +646,7 @@ PROGRAM_IMAGE_BC4A:
         db      $30,$01,$55,$40,$04,$01,$10,$15,$10,$00,$10,$10,$00,$05,$40,$00      ; $BC50
         db      $00,$00,$00,$02,$00,$00,$02,$00,$00,$02,$00,$00,$AA,$00,$00          ; $BC60
 PROGRAM_IMAGE_BC4A_END:
-        db      $00                                                                  ; $BC6F
+        db      $00
         db      $00,$00,$F6,$FA,$03,$07,$1D,$2F,$30,$00,$04,$00,$00,$04,$00,$00 ; $BC70
         db      $09,$40,$40,$10,$50,$11,$11,$50,$04,$10,$50,$00,$09,$40,$F6,$F9 ; $BC80
         db      $03,$07,$1F,$2D,$30,$00,$04,$00,$00,$00,$00,$80,$05,$40,$20,$20 ; $BC90
@@ -721,149 +721,149 @@ PROGRAM_FRAME_LIST_BD80:
 PROGRAM_FRAME_LIST_BD80_END:
 ; Reachable question-round TERSE word; decoded from original ROM bytes.
 ROUND_TERSE_BD98:
-        rst    $08                          ; $BD98 colon entry
-        dw     XT_LIT                       ; $BD99 execution token
-        dw     $4250                        ; $BD9B inline word
-        dw     XT_LITbyte                   ; $BD9D execution token
-        db     $10                          ; $BD9F inline byte
-        dw     XT_LITbyte                   ; $BDA0 execution token
-        db     $15                          ; $BDA2 inline byte
-        dw     XT_0                         ; $BDA3 execution token
-        dw     XT_SCREEN_INTERCEPT_DRAW_NATIVE_2D08; $BDA5 execution token
-        dw     XT_RETURN                    ; $BDA7 execution token
+        rst    $08
+        dw     XT_LIT
+        dw     $4250
+        dw     XT_LITbyte
+        db     $10
+        dw     XT_LITbyte
+        db     $15
+        dw     XT_0
+        dw     XT_SCREEN_INTERCEPT_DRAW_NATIVE_2D08
+        dw     XT_RETURN
 ; Reachable question-round TERSE word; decoded from original ROM bytes.
 ROUND_TERSE_BDA9:
-        rst    $08                          ; $BDA9 colon entry
-        dw     XT_ENTER_ACTION_TASK         ; $BDAA execution token
-        dw     XT_LIT                       ; $BDAC execution token
-        dw     $F6E7                        ; $BDAE inline word
-        dw     XT_BZERO                     ; $BDB0 execution token
-        dw     XT_0                         ; $BDB2 execution token
-        dw     XT_LITbyte                   ; $BDB4 execution token
-        db     $48                          ; $BDB6 inline byte
-        dw     XT_SET_CURRENT_OBJECT_VALUE_PAIR ; $BDB7 execution token
-        dw     XT_SET_OBJECT_MODE_2         ; $BDB9 execution token
-        dw     XT_LIT                       ; $BDBB execution token
-        dw     QUESTION_RESPONSE_READY_ADDR ; $BDBD inline word
-        dw     XT_Bat                       ; $BDBF execution token
-        dw     XT_NOT                       ; $BDC1 execution token
-        dw     XT_0BRANCH                   ; $BDC3 execution token
-        dw     ROUND_TERSE_BDA9_BR1         ; $BDC5 branch target
-        dw     XT_LIT                       ; $BDC7 execution token
-        dw     $BD4D                        ; $BDC9 inline word
-        dw     XT_APPLY_OBJECT_DESCRIPTOR   ; $BDCB execution token
-        dw     XT_LIT                       ; $BDCD execution token
-        dw     $F6E7                        ; $BDCF inline word
-        dw     XT_SET_OBJ_WORD_13_AND_FLAG1 ; $BDD1 execution token
-        dw     XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5; $BDD3 execution token
+        rst    $08
+        dw     XT_ENTER_ACTION_TASK
+        dw     XT_LIT
+        dw     $F6E7
+        dw     XT_BZERO
+        dw     XT_0
+        dw     XT_LITbyte
+        db     $48
+        dw     XT_SET_CURRENT_OBJECT_VALUE_PAIR
+        dw     XT_SET_OBJECT_MODE_2
+        dw     XT_LIT
+        dw     QUESTION_RESPONSE_READY_ADDR
+        dw     XT_Bat
+        dw     XT_NOT
+        dw     XT_0BRANCH
+        dw     ROUND_TERSE_BDA9_BR1
+        dw     XT_LIT
+        dw     $BD4D
+        dw     XT_APPLY_OBJECT_DESCRIPTOR
+        dw     XT_LIT
+        dw     $F6E7
+        dw     XT_SET_OBJ_WORD_13_AND_FLAG1
+        dw     XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5
 ROUND_TERSE_BDA9_BR1:
-        dw     XT_LIT                       ; $BDD5 execution token
-        dw     QUESTION_RESPONSE_LATCH_ADDR ; $BDD7 inline word
-        dw     XT_Bat                       ; $BDD9 execution token
-        dw     XT_NOT                       ; $BDDB execution token
-        dw     XT_0BRANCH                   ; $BDDD execution token
-        dw     ROUND_TERSE_BDA9_BR2         ; $BDDF branch target
-        dw     ROUND_TERSE_BD98             ; $BDE1 execution token
-        dw     XT_MARK_CURRENT_OBJECT_FOR_UPDATE ; $BDE3 execution token
+        dw     XT_LIT
+        dw     QUESTION_RESPONSE_LATCH_ADDR
+        dw     XT_Bat
+        dw     XT_NOT
+        dw     XT_0BRANCH
+        dw     ROUND_TERSE_BDA9_BR2
+        dw     ROUND_TERSE_BD98
+        dw     XT_MARK_CURRENT_OBJECT_FOR_UPDATE
 ROUND_TERSE_BDA9_BR2:
-        dw     XT_LIT                       ; $BDE5 execution token
-        dw     $F6E6                        ; $BDE7 inline word
-        dw     XT_Bat                       ; $BDE9 execution token
-        dw     XT_QUESTION_MINUS_DUP        ; $BDEB execution token
-        dw     XT_0BRANCH                   ; $BDED execution token
-        dw     ROUND_TERSE_BDA9_BR7         ; $BDEF branch target
-        dw     XT_1                         ; $BDF1 execution token
-        dw     XT_equal                     ; $BDF3 execution token
-        dw     XT_0BRANCH                   ; $BDF5 execution token
-        dw     ROUND_TERSE_BDA9_BR3         ; $BDF7 branch target
-        dw     XT_SET_OBJECT_MODE_1         ; $BDF9 execution token
+        dw     XT_LIT
+        dw     $F6E6
+        dw     XT_Bat
+        dw     XT_QUESTION_MINUS_DUP
+        dw     XT_0BRANCH
+        dw     ROUND_TERSE_BDA9_BR7
+        dw     XT_1
+        dw     XT_equal
+        dw     XT_0BRANCH
+        dw     ROUND_TERSE_BDA9_BR3
+        dw     XT_SET_OBJECT_MODE_1
 ROUND_TERSE_BDA9_BR3:
-        dw     XT_LIT                       ; $BDFB execution token
-        dw     QUESTION_RESPONSE_LATCH_ADDR ; $BDFD inline word
-        dw     XT_Bat                       ; $BDFF execution token
-        dw     XT_NOT                       ; $BE01 execution token
-        dw     XT_0BRANCH                   ; $BE03 execution token
-        dw     ROUND_TERSE_BDA9_BR4         ; $BE05 branch target
-        dw     ROUND_TERSE_BD98             ; $BE07 execution token
+        dw     XT_LIT
+        dw     QUESTION_RESPONSE_LATCH_ADDR
+        dw     XT_Bat
+        dw     XT_NOT
+        dw     XT_0BRANCH
+        dw     ROUND_TERSE_BDA9_BR4
+        dw     ROUND_TERSE_BD98
 ROUND_TERSE_BDA9_BR4:
-        dw     XT_IS_SELECTED_ANSWER_CORRECT ; $BE09 execution token
-        dw     XT_0BRANCH                   ; $BE0B execution token
-        dw     ROUND_TERSE_BDA9_BR5         ; $BE0D branch target
-        dw     XT_LIT                       ; $BE0F execution token
-        dw     $BD74                        ; $BE11 inline word
-        dw     XT_BRANCH                    ; $BE13 execution token
-        dw     ROUND_TERSE_BDA9_BR6         ; $BE15 branch target
+        dw     XT_IS_SELECTED_ANSWER_CORRECT
+        dw     XT_0BRANCH
+        dw     ROUND_TERSE_BDA9_BR5
+        dw     XT_LIT
+        dw     $BD74
+        dw     XT_BRANCH
+        dw     ROUND_TERSE_BDA9_BR6
 ROUND_TERSE_BDA9_BR5:
-        dw     XT_LIT                       ; $BE17 execution token
-        dw     $BD80                        ; $BE19 inline word
+        dw     XT_LIT
+        dw     $BD80
 ROUND_TERSE_BDA9_BR6:
-        dw     XT_APPLY_OBJECT_DESCRIPTOR   ; $BE1B execution token
-        dw     XT_LIT                       ; $BE1D execution token
-        dw     $F6E7                        ; $BE1F inline word
-        dw     XT_SET_OBJ_WORD_13_AND_FLAG1 ; $BE21 execution token
-        dw     XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5; $BE23 execution token
+        dw     XT_APPLY_OBJECT_DESCRIPTOR
+        dw     XT_LIT
+        dw     $F6E7
+        dw     XT_SET_OBJ_WORD_13_AND_FLAG1
+        dw     XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5
 ROUND_TERSE_BDA9_BR7:
-        dw     XT_CLEAR_TASK_ACTIVE_BIT     ; $BE25 execution token
-        dw     XT_RETURN                    ; $BE27 execution token
+        dw     XT_CLEAR_TASK_ACTIVE_BIT
+        dw     XT_RETURN
         db     $09,$67,$65,$74,$20,$72,$65  ; $BE29 original bytes
         db      $61,$64,$79,$02,$74,$6F,$10,$61,$6E,$73,$77,$65,$72,$20,$71,$75 ; $BE30
         db     $65,$73,$74,$69,$6F,$6E,$73  ; $BE40 original bytes
 ; Reachable question-round TERSE word; decoded from original ROM bytes.
 ROUND_TERSE_BE47:
-        rst    $08                          ; $BE47 colon entry
-        dw     XT_ENTER_ACTION_TASK         ; $BE48 execution token
-        dw     XT_SCREEN_INTERCEPT_FIXED_ARGS; $BE4A execution token
-        dw     XT_LITbyte                   ; $BE4C execution token
-        db     $0E                          ; $BE4E inline byte
-        dw     XT_LITbyte                   ; $BE4F execution token
-        db     $40                          ; $BE51 inline byte
-        dw     XT_OR                        ; $BE52 execution token
-        dw     XT_SET_CURRENT_OBJECT_BYTE_18 ; $BE54 execution token
-        dw     $8B24                        ; $BE56 execution token
-        dw     XT_LIT                       ; $BE58 execution token
-        dw     $FFC8                        ; $BE5A inline word
-        dw     XT_LITbyte                   ; $BE5C execution token
-        db     $05                          ; $BE5E inline byte
-        dw     XT_SET_CURRENT_OBJECT_VALUE_PAIR ; $BE5F execution token
-        dw     XT_LIT                       ; $BE61 execution token
-        dw     $BE29                        ; $BE63 inline word
-        dw     XT_SET_OBJ_WORD_1D_INIT_DRAW ; $BE65 execution token
-        dw     XT_LITbyte                   ; $BE67 execution token
-        db     $09                          ; $BE69 inline byte
-        dw     XT_LITbyte                   ; $BE6A execution token
-        db     $40                          ; $BE6C inline byte
-        dw     XT_OR                        ; $BE6D execution token
-        dw     XT_STORE_CURRENT_OBJECT_BYTE_18; $BE6F execution token
-        dw     XT_LIT                       ; $BE71 execution token
-        dw     $FFF3                        ; $BE73 inline word
-        dw     XT_LIT                       ; $BE75 execution token
-        dw     $FFEC                        ; $BE77 inline word
-        dw     XT_SET_CURRENT_OBJECT_VALUE_PAIR ; $BE79 execution token
-        dw     XT_LIT                       ; $BE7B execution token
-        dw     $BE33                        ; $BE7D inline word
-        dw     XT_SET_OBJ_WORD_1D_INIT_DRAW ; $BE7F execution token
-        dw     XT_LITbyte                   ; $BE81 execution token
-        db     $0D                          ; $BE83 inline byte
-        dw     XT_LITbyte                   ; $BE84 execution token
-        db     $40                          ; $BE86 inline byte
-        dw     XT_OR                        ; $BE87 execution token
-        dw     XT_STORE_CURRENT_OBJECT_BYTE_18; $BE89 execution token
-        dw     XT_LIT                       ; $BE8B execution token
-        dw     $FF9E                        ; $BE8D inline word
-        dw     XT_LIT                       ; $BE8F execution token
-        dw     $FFCE                        ; $BE91 inline word
-        dw     XT_SET_CURRENT_OBJECT_VALUE_PAIR ; $BE93 execution token
-        dw     XT_LIT                       ; $BE95 execution token
-        dw     $BE36                        ; $BE97 inline word
-        dw     XT_SET_OBJ_WORD_1D_INIT_DRAW ; $BE99 execution token
-        dw     XT_LIT                       ; $BE9B execution token
-        dw     $F5F0                        ; $BE9D inline word
-        dw     XT_SET_OBJ_WORD_13_AND_FLAG1 ; $BE9F execution token
-        dw     XT_INSTALL_OBJECT_UPDATE_SET_FLAG5; $BEA1 execution token
-        dw     XT_SCREEN_INTERCEPT_FIXED_ARGS; $BEA3 execution token
-        dw     XT_WAIT_FOR_CHILD_ACTIONS    ; $BEA5 execution token
-        dw     XT_CLEAR_TASK_ACTIVE_BIT     ; $BEA7 execution token
-        dw     XT_RETURN                    ; $BEA9 execution token
+        rst    $08
+        dw     XT_ENTER_ACTION_TASK
+        dw     XT_SCREEN_INTERCEPT_FIXED_ARGS
+        dw     XT_LITbyte
+        db     $0E
+        dw     XT_LITbyte
+        db     $40
+        dw     XT_OR
+        dw     XT_SET_CURRENT_OBJECT_BYTE_18
+        dw     $8B24
+        dw     XT_LIT
+        dw     $FFC8
+        dw     XT_LITbyte
+        db     $05
+        dw     XT_SET_CURRENT_OBJECT_VALUE_PAIR
+        dw     XT_LIT
+        dw     $BE29
+        dw     XT_SET_OBJ_WORD_1D_INIT_DRAW
+        dw     XT_LITbyte
+        db     $09
+        dw     XT_LITbyte
+        db     $40
+        dw     XT_OR
+        dw     XT_STORE_CURRENT_OBJECT_BYTE_18
+        dw     XT_LIT
+        dw     $FFF3
+        dw     XT_LIT
+        dw     $FFEC
+        dw     XT_SET_CURRENT_OBJECT_VALUE_PAIR
+        dw     XT_LIT
+        dw     $BE33
+        dw     XT_SET_OBJ_WORD_1D_INIT_DRAW
+        dw     XT_LITbyte
+        db     $0D
+        dw     XT_LITbyte
+        db     $40
+        dw     XT_OR
+        dw     XT_STORE_CURRENT_OBJECT_BYTE_18
+        dw     XT_LIT
+        dw     $FF9E
+        dw     XT_LIT
+        dw     $FFCE
+        dw     XT_SET_CURRENT_OBJECT_VALUE_PAIR
+        dw     XT_LIT
+        dw     $BE36
+        dw     XT_SET_OBJ_WORD_1D_INIT_DRAW
+        dw     XT_LIT
+        dw     $F5F0
+        dw     XT_SET_OBJ_WORD_13_AND_FLAG1
+        dw     XT_INSTALL_OBJECT_UPDATE_SET_FLAG5
+        dw     XT_SCREEN_INTERCEPT_FIXED_ARGS
+        dw     XT_WAIT_FOR_CHILD_ACTIONS
+        dw     XT_CLEAR_TASK_ACTIVE_BIT
+        dw     XT_RETURN
 ROUND_INTRO_ANIMATION_ACTIONS:
         db      $01 ; $BEAB action count
         dw      $BE47 ; $BEAC action task
@@ -873,54 +873,54 @@ ROUND_INTRO_ANIMATION_ACTIONS:
         db     $0A,$00,$00,$00,$0B,$0F,$0D,$00,$0F,$07,$00,$0F,$0F,$0F ; $BED0 original bytes
 ; Reachable question-round TERSE word; decoded from original ROM bytes.
 ROUND_TERSE_BEDE:
-        rst    $08                          ; $BEDE colon entry
-        dw     XT_ENTER_ACTION_TASK         ; $BEDF execution token
-        dw     XT_LIT                       ; $BEE1 execution token
-        dw     $00E1                        ; $BEE3 inline word
-        dw     XT_SET_TASK_VECTOR_0D        ; $BEE5 execution token
-        dw     XT_INSTALL_OBJECT_UPDATE_SET_FLAG5; $BEE7 execution token
-        dw     XT_SET_OBJ_DELAY_FROM_FEA0   ; $BEE9 execution token
-        dw     XT_LITbyte                   ; $BEEB execution token
-        db     $0F                          ; $BEED inline byte
-        dw     XT_LIT                       ; $BEEE execution token
-        dw     $F6EA                        ; $BEF0 inline word
-        dw     XT_SBbang                    ; $BEF2 execution token
+        rst    $08
+        dw     XT_ENTER_ACTION_TASK
+        dw     XT_LIT
+        dw     $00E1
+        dw     XT_SET_TASK_VECTOR_0D
+        dw     XT_INSTALL_OBJECT_UPDATE_SET_FLAG5
+        dw     XT_SET_OBJ_DELAY_FROM_FEA0
+        dw     XT_LITbyte
+        db     $0F
+        dw     XT_LIT
+        dw     $F6EA
+        dw     XT_SBbang
 ROUND_TERSE_BEDE_BR1:
-        dw     XT_LIT                       ; $BEF4 execution token
-        dw     $F6EA                        ; $BEF6 inline word
-        dw     XT_Bat                       ; $BEF8 execution token
-        dw     XT_LITbyte                   ; $BEFA execution token
-        db     $20                          ; $BEFC inline byte
-        dw     XT_OR                        ; $BEFD execution token
-        dw     XT_LIT                       ; $BEFF execution token
-        dw     $FDB8                        ; $BF01 inline word
-        dw     XT_SBbang                    ; $BF03 execution token
-        dw     XT_LIT                       ; $BF05 execution token
-        dw     $FDAF                        ; $BF07 inline word
-        dw     XT_BONE                      ; $BF09 execution token
-        dw     XT_LITbyte                   ; $BF0B execution token
-        db     $10                          ; $BF0D inline byte
-        dw     XT_SET_TASK_VECTOR_0D        ; $BF0E execution token
-        dw     XT_INSTALL_OBJECT_UPDATE_SET_FLAG5; $BF10 execution token
-        dw     XT_LIT                       ; $BF12 execution token
-        dw     $F6EA                        ; $BF14 inline word
-        dw     XT_DUP                       ; $BF16 execution token
-        dw     XT_1minusBbang               ; $BF18 execution token
-        dw     XT_Bat                       ; $BF1A execution token
-        dw     XT_LIT                       ; $BF1C execution token
-        dw     $00FF                        ; $BF1E inline word
-        dw     XT_equal                     ; $BF20 execution token
-        dw     XT_0BRANCH                   ; $BF22 execution token
-        dw     ROUND_TERSE_BEDE_BR1         ; $BF24 branch target
-        dw     XT_WAIT_FOR_CHILD_ACTIONS    ; $BF26 execution token
-        dw     XT_CLEAR_TASK_ACTIVE_BIT     ; $BF28 execution token
-        dw     XT_RETURN                    ; $BF2A execution token
+        dw     XT_LIT
+        dw     $F6EA
+        dw     XT_Bat
+        dw     XT_LITbyte
+        db     $20
+        dw     XT_OR
+        dw     XT_LIT
+        dw     $FDB8
+        dw     XT_SBbang
+        dw     XT_LIT
+        dw     $FDAF
+        dw     XT_BONE
+        dw     XT_LITbyte
+        db     $10
+        dw     XT_SET_TASK_VECTOR_0D
+        dw     XT_INSTALL_OBJECT_UPDATE_SET_FLAG5
+        dw     XT_LIT
+        dw     $F6EA
+        dw     XT_DUP
+        dw     XT_1minusBbang
+        dw     XT_Bat
+        dw     XT_LIT
+        dw     $00FF
+        dw     XT_equal
+        dw     XT_0BRANCH
+        dw     ROUND_TERSE_BEDE_BR1
+        dw     XT_WAIT_FOR_CHILD_ACTIONS
+        dw     XT_CLEAR_TASK_ACTIVE_BIT
+        dw     XT_RETURN
         db     $01,$DE,$BE,$03              ; $BF2C original bytes
         db      $00,$81,$28,$A4,$A1,$0F,$E7,$A1,$14,$1B,$A2,$00,$32,$BF              ; $BF30
 ; Extended descriptor prefix; flag bit 7 set; operand pps9:$C178. Variable payload begins at +3 and remains separately reviewed.
 PROGRAM_DESCRIPTOR_HEADER_BF3E:
         db      $02,$00                                                              ; $BF3E
-        db      $81                                                                  ; $BF40
+        db      $81
 PROGRAM_DESCRIPTOR_HEADER_BF3E_END:
 ; Animation duration / little-endian frame pointer records, configuration 0; zero duration redirects to list start. Native consumer PPS1:$1708-$17CF.
 PROGRAM_FRAME_LIST_BF3E:
@@ -950,88 +950,88 @@ PROGRAM_FRAME_LIST_BF4A:
 PROGRAM_FRAME_LIST_BF4A_END:
 ; Reachable question-round TERSE word; decoded from original ROM bytes.
 ROUND_TERSE_BF5C:
-        rst    $08                          ; $BF5C colon entry
-        dw     XT_ENTER_ACTION_TASK         ; $BF5D execution token
-        dw     XT_SET_OBJECT_MODE_2         ; $BF5F execution token
-        dw     XT_LIT                       ; $BF61 execution token
-        dw     $FFF5                        ; $BF63 inline word
-        dw     XT_LITbyte                   ; $BF65 execution token
-        db     $4B                          ; $BF67 inline byte
-        dw     XT_SET_CURRENT_OBJECT_VALUE_PAIR ; $BF68 execution token
-        dw     XT_LIT                       ; $BF6A execution token
-        dw     $A017                        ; $BF6C inline word
-        dw     XT_APPLY_OBJECT_DESCRIPTOR   ; $BF6E execution token
-        dw     XT_MARK_CURRENT_OBJECT_FOR_UPDATE ; $BF70 execution token
-        dw     XT_DRAW_CURRENT_OBJECT       ; $BF72 execution token
-        dw     XT_LIT                       ; $BF74 execution token
-        dw     $FFC4                        ; $BF76 inline word
-        dw     $1D6B                        ; $BF78 execution token
-        dw     XT_LIT                       ; $BF7A execution token
-        dw     $FFBC                        ; $BF7C inline word
-        dw     XT_STORE_CONVERTED_OBJ_WORD_23; $BF7E execution token
-        dw     XT_LIT                       ; $BF80 execution token
-        dw     $FFE2                        ; $BF82 inline word
-        dw     XT_SET_CURRENT_OBJECT_AXIS_B ; $BF84 execution token
-        dw     XT_0                         ; $BF86 execution token
-        dw     $1C51                        ; $BF88 execution token
-        dw     XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5; $BF8A execution token
-        dw     XT_CLEAR_OBJ_WORDS_23_25_27_29; $BF8C execution token
-        dw     XT_WAIT_FOR_CHILD_ACTIONS    ; $BF8E execution token
-        dw     XT_CLEAR_TASK_ACTIVE_BIT     ; $BF90 execution token
-        dw     XT_RETURN                    ; $BF92 execution token
+        rst    $08
+        dw     XT_ENTER_ACTION_TASK
+        dw     XT_SET_OBJECT_MODE_2
+        dw     XT_LIT
+        dw     $FFF5
+        dw     XT_LITbyte
+        db     $4B
+        dw     XT_SET_CURRENT_OBJECT_VALUE_PAIR
+        dw     XT_LIT
+        dw     $A017
+        dw     XT_APPLY_OBJECT_DESCRIPTOR
+        dw     XT_MARK_CURRENT_OBJECT_FOR_UPDATE
+        dw     XT_DRAW_CURRENT_OBJECT
+        dw     XT_LIT
+        dw     $FFC4
+        dw     $1D6B
+        dw     XT_LIT
+        dw     $FFBC
+        dw     XT_STORE_CONVERTED_OBJ_WORD_23
+        dw     XT_LIT
+        dw     $FFE2
+        dw     XT_SET_CURRENT_OBJECT_AXIS_B
+        dw     XT_0
+        dw     $1C51
+        dw     XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5
+        dw     XT_CLEAR_OBJ_WORDS_23_25_27_29
+        dw     XT_WAIT_FOR_CHILD_ACTIONS
+        dw     XT_CLEAR_TASK_ACTIVE_BIT
+        dw     XT_RETURN
 ; Reachable question-round TERSE word; decoded from original ROM bytes.
 ROUND_TERSE_BF94:
-        rst    $08                          ; $BF94 colon entry
-        dw     XT_ENTER_ACTION_TASK         ; $BF95 execution token
-        dw     XT_SET_OBJECT_MODE_2         ; $BF97 execution token
-        dw     XT_LIT                       ; $BF99 execution token
-        dw     $FFA0                        ; $BF9B inline word
-        dw     XT_LITbyte                   ; $BF9D execution token
-        db     $4F                          ; $BF9F inline byte
-        dw     XT_SET_CURRENT_OBJECT_VALUE_PAIR ; $BFA0 execution token
-        dw     XT_LIT                       ; $BFA2 execution token
-        dw     $BF4A                        ; $BFA4 inline word
-        dw     XT_APPLY_OBJECT_DESCRIPTOR   ; $BFA6 execution token
-        dw     XT_LIT                       ; $BFA8 execution token
-        dw     $00BE                        ; $BFAA inline word
-        dw     XT_STORE_CONVERTED_OBJ_WORD_23; $BFAC execution token
-        dw     XT_LIT                       ; $BFAE execution token
-        dw     $0090                        ; $BFB0 inline word
-        dw     XT_SET_CURRENT_OBJECT_AXIS_A ; $BFB2 execution token
-        dw     XT_0                         ; $BFB4 execution token
-        dw     XT_SET_OBJECT_FLAGS_0F_10_BIT3; $BFB6 execution token
-        dw     XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5; $BFB8 execution token
-        dw     XT_RENDER_CURRENT_OBJECT     ; $BFBA execution token
-        dw     XT_WAIT_FOR_CHILD_ACTIONS    ; $BFBC execution token
-        dw     XT_CLEAR_TASK_ACTIVE_BIT     ; $BFBE execution token
-        dw     XT_RETURN                    ; $BFC0 execution token
+        rst    $08
+        dw     XT_ENTER_ACTION_TASK
+        dw     XT_SET_OBJECT_MODE_2
+        dw     XT_LIT
+        dw     $FFA0
+        dw     XT_LITbyte
+        db     $4F
+        dw     XT_SET_CURRENT_OBJECT_VALUE_PAIR
+        dw     XT_LIT
+        dw     $BF4A
+        dw     XT_APPLY_OBJECT_DESCRIPTOR
+        dw     XT_LIT
+        dw     $00BE
+        dw     XT_STORE_CONVERTED_OBJ_WORD_23
+        dw     XT_LIT
+        dw     $0090
+        dw     XT_SET_CURRENT_OBJECT_AXIS_A
+        dw     XT_0
+        dw     XT_SET_OBJECT_FLAGS_0F_10_BIT3
+        dw     XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5
+        dw     XT_RENDER_CURRENT_OBJECT
+        dw     XT_WAIT_FOR_CHILD_ACTIONS
+        dw     XT_CLEAR_TASK_ACTIVE_BIT
+        dw     XT_RETURN
 ROUND_MESSAGE_ANIMATION_ACTIONS:
         db      $03 ; $BFC2 action count
         dw      $BF5C ; $BFC3 action task
         dw      $BF94 ; $BFC5 action task
         dw      $BEDE ; $BFC7 action task
 TERSE_COLON_BFC9:
-        rst     $08                             ; $BFC9 colon entry
-        dw      XT_LIT                  ; $BFCA _LIT
-        dw      $0324                ; $BFCC inline word
-        dw      XT_LITbyte              ; $BFCE _LITbyte
-        db      $47                  ; $BFD0 inline byte
-        dw      XT_LITbyte              ; $BFD1 _LITbyte
-        db      $56                  ; $BFD3 inline byte
-        dw      XT_LITbyte              ; $BFD4 _LITbyte
-        db      $02                  ; $BFD6 inline byte
-        dw      XT_SCREEN_INTERCEPT_DRAW_ACTION; $BFD7 execution token
-        dw      XT_RETURN               ; $BFD9 _RETURN
+        rst     $08
+        dw      XT_LIT
+        dw      $0324
+        dw      XT_LITbyte
+        db      $47
+        dw      XT_LITbyte
+        db      $56
+        dw      XT_LITbyte
+        db      $02
+        dw      XT_SCREEN_INTERCEPT_DRAW_ACTION
+        dw      XT_RETURN
 TERSE_COLON_BFDB:
-        rst     $08                             ; $BFDB colon entry
-        dw      XT_0                    ; $BFDC _0
-        dw      XT_LITbyte              ; $BFDE _LITbyte
-        db      $4F                  ; $BFE0 inline byte
-        dw      XT_LIT                  ; $BFE1 _LIT
-        dw      $00C8                ; $BFE3 inline word
-        dw      XT_LITbyte              ; $BFE5 _LITbyte
-        db      $01                  ; $BFE7 inline byte
-        dw      XT_SCREEN_INTERCEPT_DRAW_ACTION; $BFE8 execution token
-        dw      XT_RETURN               ; $BFEA _RETURN
+        rst     $08
+        dw      XT_0
+        dw      XT_LITbyte
+        db      $4F
+        dw      XT_LIT
+        dw      $00C8
+        dw      XT_LITbyte
+        db      $01
+        dw      XT_SCREEN_INTERCEPT_DRAW_ACTION
+        dw      XT_RETURN
         db      $B6,$81,$B6,$81,$80,$80,$70,$80,$F6,$81,$C0,$80,$80,$80,$C0,$80 ; $BFEC
         db      $40,$81,$40,$81                                                 ; $BFFC

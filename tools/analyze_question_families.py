@@ -1284,70 +1284,61 @@ def rewrite_sources(root: Path, archive_path: Path, families: list[Family]) -> N
             path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def native_source_rows(root: Path, rom: str) -> tuple[dict[int, str], dict[int, str]]:
+    """Read addresses and statements resolved by zmac, rather than source comments."""
+    listing = (root / "build" / f"professor_pacman_{rom}.lst").read_text()
+    marker = f"**** src/{rom}.asm ****"
+    body = listing.split(marker, 1)[1]
+    statements, labels = {}, {}
+    for line in body.splitlines():
+        row = re.match(r"^\s*\d+:\t([0-9A-Fa-f]{4})[ ]+([0-9A-Fa-f]*)[ ]*\t(.*)$", line)
+        if row is None:
+            continue
+        address, emitted, statement = row.groups()
+        address = int(address, 16)
+        statement = statement.split(";", 1)[0].strip()
+        if statement.endswith(":"):
+            labels[address] = statement[:-1]
+        elif emitted:
+            statements[address] = statement
+    return statements, labels
+
+
 def check_sources(root: Path, families: list[Family]) -> None:
     by_bank: dict[int, list[Family]] = {}
     for family in families:
         by_bank.setdefault(family.bank, []).append(family)
-
     for bank, bank_families in sorted(by_bank.items()):
-        text = (root / "src" / f"ppq{bank}.asm").read_text(encoding="utf-8")
-        lines = text.splitlines()
-        local_names = definition_names(bank, bank_families, lines)
+        rom = f"ppq{bank}"
+        text = (root / f"src/{rom}.asm").read_text()
+        statements, labels = native_source_rows(root, rom)
+        local_names = definition_names(bank, bank_families, text.splitlines())
         initializer_name_map = initializer_names(bank_families)
         legacy = sorted(set(re.findall(
             r"\b(?:(?:PPQ\d+_TERSE|QUESTION_INITIALIZER|QUESTION_BUCKET)_[0-9A-F]{4}|L[0-9A-F]{4}|[A-Z0-9_]+_WRONG_[12])\b",
             text,
         )))
         if legacy:
-            raise ValueError(
-                f"src/ppq{bank}.asm retains legacy address labels: "
-                + ", ".join(legacy[:5])
-            )
-        word_addresses = {
-            int(match.group(1), 16)
-            for line in lines
-            if re.match(r"\s+dw\s+", line, re.IGNORECASE)
-            and (match := re.search(r"; \$([0-9A-Fa-f]{4})", line)) is not None
-        }
-        checked_definitions: set[int] = set()
+            raise ValueError(f"src/{rom}.asm retains legacy labels: " + ", ".join(legacy[:5]))
+        def expect(address, mnemonic):
+            if statements.get(address, "").split()[:1] != [mnemonic]:
+                raise ValueError(f"{rom}:${address:04X} expected {mnemonic} statement")
+        def check_definition(definition, name):
+            expect(definition.address, "rst")
+            if labels.get(definition.address) != name:
+                raise ValueError(f"{rom}:${definition.address:04X} lacks {name}")
+            for cell in definition.cells:
+                expect(cell.address, "dw")
         for family in bank_families:
             for initializer in family.initializers:
-                expected = render_initializer(
-                    initializer,
-                    family_symbol(family),
-                    initializer_name_map[initializer.address],
-                )
-                if expected not in text:
-                    raise ValueError(
-                        f"src/ppq{bank}.asm:${initializer.address:04X} is not promoted"
-                    )
-            if not action_list_is_promoted(lines, family.action_list):
-                raise ValueError(
-                    f"src/ppq{bank}.asm:${family.action_list:04X} action list is not promoted"
-                )
+                check_definition(initializer, initializer_name_map[initializer.address])
+                for cell in initializer.cells:
+                    if cell.operand is not None:
+                        expect(cell.address + 2, "db" if cell.token == 0x0112 else "dw")
+            for index in range(4):
+                expect(family.action_list + 1 + 2 * index, "dw")
             for definition in family.definitions:
-                if definition.address in checked_definitions:
-                    continue
-                checked_definitions.add(definition.address)
-                if not definition_is_promoted(lines, definition.address):
-                    raise ValueError(
-                        f"src/ppq{bank}.asm:${definition.address:04X} definition is not promoted"
-                    )
-                expected_name = local_names[definition.address]
-                if f"{expected_name}:" not in text:
-                    raise ValueError(
-                        f"src/ppq{bank}.asm:${definition.address:04X} lacks semantic label "
-                        f"{expected_name}"
-                    )
-                missing = {
-                    cell.address for cell in definition.cells
-                    if cell.address not in word_addresses
-                }
-                if missing:
-                    address = min(missing)
-                    raise ValueError(
-                        f"src/ppq{bank}.asm:${address:04X} token remains unstructured"
-                    )
+                check_definition(definition, local_names[definition.address])
 
 
 def main() -> None:

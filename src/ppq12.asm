@@ -241,101 +241,140 @@ QUESTION_BANK_HEADER:
         db      $01,$12,$01,$02,$1C,$02,$EA,$03,$EE,$4D,$8C,$2B,$FD,$00,$CF,$C2 ; $4E12
         db      $4D,$64,$4D,$FD,$00,$CF,$99,$15,$34,$8B,$A8,$1E,$20,$4E,$09,$01 ; $4E22
         db      $4F,$4D,$B4,$1C,$12,$01,$4F,$DF,$1B,$E9,$19,$02,$23,$54,$22,$FD ; $4E32
-        db      $00,$01,$27,$4E,$08,$07,$07,$18,$AF,$A8,$00,$00,$04,$00,$00,$00 ; $4E42
-        db      $00,$80,$00,$09,$00,$00,$00,$00,$00,$00,$02,$00,$00,$00,$00,$00 ; $4E52
-        db      $00,$02,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$40 ; $4E62
-        db      $00,$22,$90,$00,$80,$00,$00,$11,$28,$50,$00,$00,$C0,$00,$00,$58 ; $4E72
-        db      $80,$00,$00,$00,$0E,$2F,$8A,$80,$00,$0C,$00,$00,$0E,$8A,$8A,$00 ; $4E82
-        db      $00,$00,$00,$2A,$C8,$3A,$00,$00,$00,$03,$A0,$A8,$00,$00,$00,$00 ; $4E92
-        db      $02,$A4,$A8,$02,$A0,$20,$00,$03,$84,$28,$02,$00,$00,$00,$00,$20 ; $4EA2
-        db      $2A,$00,$00,$00,$00,$00,$A0,$AA,$0C,$00,$00,$0C,$00,$00,$00,$00 ; $4EB2
-        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$0C,$00 ; $4EC2
-        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$08,$01 ; $4ED2
-        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$04,$00,$00,$00,$00,$00,$00 ; $4EE2
-        db      $01,$00,$00,$00,$0C,$00,$00,$00,$00,$80,$00,$0F,$0C,$00,$00,$00 ; $4EF2
-        db      $00,$00,$03,$00,$00,$00,$00,$00,$00,$03,$00,$00,$0C,$00,$00,$00 ; $4F02
-        db      $00,$00,$00,$33,$00,$00,$00,$C0,$00,$33,$F0,$C0,$80,$00,$00,$33 ; $4F12
-        db      $FC,$F0,$00,$00,$C0,$00,$00,$FC,$83,$C0,$00,$00,$0E,$2F,$FA,$83 ; $4F22
-        db      $C0,$0C,$00,$00,$0F,$CA,$BA,$00,$00,$00,$00,$3F,$C8,$FA,$00,$00 ; $4F32
-        db      $00,$02,$F0,$FC,$FC,$00,$00,$00,$03,$FC,$FC,$FE,$A0,$2C,$00,$02 ; $4F42
-        db      $CC,$3C,$F2,$00,$00,$00,$00,$3C,$2A,$00,$00,$00,$00,$00,$FC,$AA ; $4F52
-        db      $0C,$00,$00,$0C,$00,$3C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00 ; $4F62
-        db      $00,$00,$00,$00,$00,$00,$0C,$00,$00,$00,$03,$00,$00,$C0,$00,$00 ; $4F72
-        db      $00,$00,$00,$00,$00,$00,$08,$03,$00,$00,$00,$00,$00,$00,$00,$00 ; $4F82
-        db      $00,$0C,$00,$00,$00,$00,$00,$00,$03,$00,$00,$06,$0A,$07,$1A,$AF ; $4F92
-        db      $B6,$00,$00,$00,$00,$40,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00 ; $4FA2
-        db      $00,$00,$00,$00,$01,$00,$00,$00,$40,$03,$C0,$04,$28,$00,$20,$10 ; $4FB2
-        db      $0B,$80,$04,$80,$00,$08,$04,$00,$00,$01,$A0,$80,$02,$04,$02,$40 ; $4FC2
-        db      $54,$0A,$00,$00,$5C,$02,$40,$08,$20,$00,$05,$FF,$02,$80,$64,$88 ; $4FD2
-        db      $00,$17,$FC,$12,$47,$55,$80,$00,$9F,$C2,$76,$4C,$35,$00,$00,$3F ; $4FE2
-        db      $05,$FE,$4C,$F4,$03,$00,$0C,$17,$C0,$63,$C0,$00,$00,$C0,$F7,$08 ; $4FF2
-        db      $00,$13,$00,$00,$00,$3C,$00,$00,$00,$15,$40,$28,$00,$44,$00,$2A ; $5002
-        db      $A2,$00,$50,$34,$00,$2B,$00,$00,$00,$00,$00,$00,$0B,$14,$00,$00 ; $5012
-        db      $00,$3C,$8C,$C3,$D5,$40,$00,$00,$3C,$1C,$70,$00,$00,$00,$00,$01 ; $5022
-        db      $20,$F0,$10,$00,$00,$00,$80,$F7,$5C,$04,$03,$00,$08,$04,$3F,$F0 ; $5032
-        db      $00,$00,$00,$20,$14,$0D,$41,$00,$2A,$00,$80,$10,$01,$60,$40,$AA ; $5042
-        db      $00,$00,$00,$00,$20,$40,$08,$00,$00,$00,$00,$C0,$00,$00,$00,$00 ; $5052
-        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$03,$00,$00,$00,$C0,$03 ; $5062
-        db      $C0,$0C,$28,$00,$20,$30,$CB,$80,$0C,$80,$00,$08,$0C,$00,$00,$33 ; $5072
-        db      $A0,$80,$02,$0C,$02,$C0,$FC,$0A,$00,$00,$AC,$32,$C0,$08,$20,$00 ; $5082
-        db      $0A,$FF,$32,$80,$A8,$88,$00,$2B,$FC,$3E,$CF,$EA,$80,$00,$AF,$C2 ; $5092
-        db      $BE,$CC,$3A,$00,$00,$3F,$0A,$FE,$CC,$F8,$03,$00,$0C,$3B,$C0,$E3 ; $50A2
-        db      $C0,$00,$00,$C0,$FB,$0C,$00,$33,$00,$00,$00,$3C,$00,$00,$0C,$FF ; $50B2
-        db      $C0,$28,$00,$CC,$00,$2A,$AE,$C0,$F0,$3C,$00,$3B,$00,$00,$00,$00 ; $50C2
-        db      $C0,$00,$0B,$38,$00,$00,$0F,$3C,$8C,$C3,$EB,$F0,$00,$C0,$3C,$3C ; $50D2
-        db      $F0,$30,$00,$00,$00,$03,$20,$F0,$33,$00,$00,$00,$80,$FB,$AC,$0C ; $50E2
-        db      $C3,$00,$08,$0C,$3F,$F0,$00,$00,$00,$20,$3C,$0F,$C3,$00,$3F,$00 ; $50F2
-        db      $80,$30,$03,$E0,$C0,$FF,$00,$00,$00,$00,$20,$C0,$0C,$00,$08,$08 ; $5102
-        db      $07,$19,$AF,$AF,$00,$02,$A0,$5F,$40,$01,$43,$F0,$00,$81,$1F,$C7 ; $5112
-        db      $D1,$41,$70,$00,$00,$05,$17,$FD,$00,$00,$02,$10,$00,$DF,$D0,$08 ; $5122
-        db      $00,$07,$D0,$03,$97,$90,$40,$08,$0D,$33,$00,$3B,$00,$00,$20,$0C ; $5132
-        db      $4A,$00,$14,$00,$BE,$00,$3F,$FE,$00,$9A,$02,$CF,$C0,$0E,$BF,$20 ; $5142
-        db      $97,$00,$FF,$F0,$00,$33,$28,$14,$08,$B5,$C0,$0C,$1E,$A4,$00,$1A ; $5152
-        db      $B7,$C4,$00,$08,$00,$00,$18,$B7,$C4,$00,$00,$00,$00,$5A,$B7,$D0 ; $5162
-        db      $0D,$89,$40,$00,$00,$A7,$40,$01,$62,$70,$00,$00,$2A,$00,$3F,$5A ; $5172
-        db      $40,$42,$54,$00,$00,$FD,$58,$00,$40,$45,$CC,$00,$3F,$40,$0A,$61 ; $5182
-        db      $6B,$D3,$00,$07,$00,$08,$A0,$23,$53,$00,$00,$00,$A2,$80,$2D,$4F ; $5192
-        db      $00,$00,$80,$07,$B0,$0C,$03,$00,$00,$0F,$1A,$FC,$10,$FC,$00,$08 ; $51A2
-        db      $0C,$FF,$FF,$00,$00,$00,$00,$03,$C5,$D3,$C4,$00,$00,$00,$10,$F1 ; $51B2
-        db      $50,$C1,$00,$00,$03,$F0,$AF,$83,$02,$82,$A0,$00,$C3,$2F,$CB,$E2 ; $51C2
-        db      $83,$E0,$00,$00,$0A,$2B,$FE,$00,$00,$02,$20,$0C,$EF,$E0,$08,$00 ; $51D2
-        db      $0B,$E0,$03,$AB,$A0,$C0,$08,$0E,$33,$00,$3B,$00,$00,$20,$0C,$8A ; $51E2
-        db      $00,$28,$00,$BE,$00,$3F,$FE,$03,$EF,$02,$CF,$C0,$0E,$BF,$30,$FF ; $51F2
-        db      $00,$FF,$F0,$00,$33,$3C,$3C,$0C,$BA,$C0,$0C,$2E,$BC,$00,$3E,$BB ; $5202
-        db      $C8,$00,$08,$00,$00,$3C,$BB,$C8,$00,$00,$00,$00,$FF,$BB,$E0,$0E ; $5212
-        db      $8F,$C0,$00,$00,$AB,$80,$02,$A3,$F0,$00,$00,$2A,$00,$3F,$AB,$C0 ; $5222
-        db      $C3,$FC,$00,$00,$FE,$A8,$00,$C0,$CF,$FF,$00,$3F,$80,$0F,$F3,$EB ; $5232
-        db      $EF,$30,$0B,$00,$08,$F0,$23,$AF,$0C,$00,$00,$A2,$80,$2E,$BF,$00 ; $5242
-        db      $00,$80,$0B,$B0,$0F,$FF,$00,$00,$0F,$2A,$FC,$30,$FC,$00,$08,$0C ; $5252
-        db      $FF,$FF,$00,$00,$00,$00,$03,$CA,$E3,$CC,$00,$00,$00,$30,$F2,$A0 ; $5262
-        db      $C3,$00,$00,$08,$0A,$08,$1A,$AF,$D0,$00,$00,$03,$FF,$03,$C0,$00 ; $5272
-        db      $0C,$00,$00,$0F,$00,$03,$03,$00,$FF,$00,$00,$00,$0C,$D0,$0F,$30 ; $5282
-        db      $0C,$00,$00,$00,$5F,$F4,$15,$00,$00,$00,$00,$01,$73,$FC,$3D,$C0 ; $5292
-        db      $10,$00,$00,$00,$3C,$33,$3F,$00,$54,$00,$00,$C0,$F0,$00,$00,$00 ; $52A2
-        db      $FF,$00,$01,$F0,$00,$03,$00,$03,$C0,$00,$3F,$F0,$03,$00,$30,$00 ; $52B2
-        db      $15,$00,$5F,$F0,$0C,$00,$00,$03,$01,$40,$17,$C0,$00,$00,$00,$00 ; $52C2
-        db      $00,$00,$1F,$00,$00,$00,$00,$00,$01,$00,$1C,$40,$0C,$00,$00,$00 ; $52D2
-        db      $15,$00,$1C,$03,$3C,$00,$00,$00,$FD,$00,$30,$00,$C0,$00,$00,$00 ; $52E2
-        db      $00,$C0,$01,$00,$00,$00,$00,$00,$0F,$00,$00,$30,$00,$00,$00,$00 ; $52F2
-        db      $CF,$00,$04,$F0,$00,$00,$00,$00,$0C,$00,$05,$57,$00,$00,$00,$00 ; $5302
-        db      $00,$00,$05,$40,$00,$00,$00,$00,$00,$00,$00,$00,$00,$C0,$30,$0F ; $5312
-        db      $14,$00,$00,$01,$10,$C0,$C0,$3F,$54,$00,$00,$03,$F3,$F0,$C3,$0D ; $5322
-        db      $10,$00,$00,$03,$3F,$3C,$CC,$05,$00,$00,$00,$00,$35,$40,$15,$04 ; $5332
-        db      $00,$00,$00,$00,$03,$C0,$0D,$C0,$00,$00,$00,$03,$FF,$03,$C0,$00 ; $5342
-        db      $0C,$00,$00,$0F,$00,$03,$03,$00,$FF,$00,$00,$00,$0C,$E0,$0F,$30 ; $5352
-        db      $0C,$00,$00,$00,$AF,$F8,$2A,$00,$00,$00,$00,$02,$B3,$FC,$3E,$C0 ; $5362
-        db      $20,$00,$00,$00,$3C,$33,$3F,$00,$A8,$00,$00,$C0,$F0,$00,$00,$00 ; $5372
-        db      $FF,$00,$02,$F0,$00,$03,$00,$03,$C0,$00,$3F,$F0,$03,$00,$30,$00 ; $5382
-        db      $2A,$00,$AF,$F0,$0C,$00,$00,$03,$02,$80,$2B,$C0,$00,$00,$00,$00 ; $5392
-        db      $00,$00,$2F,$00,$00,$00,$00,$00,$02,$00,$2C,$80,$0C,$00,$00,$00 ; $53A2
-        db      $2A,$00,$2C,$03,$3C,$00,$00,$00,$FE,$00,$30,$00,$C0,$00,$00,$00 ; $53B2
-        db      $00,$C0,$02,$00,$00,$00,$00,$00,$0F,$00,$00,$30,$00,$00,$00,$00 ; $53C2
-        db      $CF,$00,$08,$F0,$00,$00,$00,$00,$0C,$00,$0A,$AB,$00,$00,$00,$00 ; $53D2
-        db      $00,$00,$0A,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$C0,$30,$0F ; $53E2
-        db      $28,$00,$00,$02,$20,$C0,$C0,$3F,$A8,$00,$00,$03,$F3,$F0,$C3,$0E ; $53F2
-        db      $20,$00,$00,$03,$3F,$3C,$CC,$0A,$00,$00,$00,$00,$3A,$80,$2A,$08 ; $5402
-        db      $00,$00,$00,$00,$03,$C0,$0E,$C0,$00,$00,$04,$00,$81,$10,$46,$4E ; $5412
-        db      $12,$9D,$4F,$14,$10,$51,$12,$75,$52,$00,$1F,$54,$CF,$12,$01,$10 ; $5422
+        db      $00,$01,$27,$4E ; $4E42
+
+;*****************************************************************************
+; SHARED FOUR-FRAME ANIMATION
+;
+; Four frame records are referenced by the timed descriptor below. Each
+; starts with the X/Y reference and geometry bytes. The interval between
+; frame pointers contains the complete original frame payload; its packing
+; still requires a renderer-level review.
+;*****************************************************************************
+SHARED_ANIMATION_FRAME_1:
+        db      $08,$07,$07,$18 ; X reference, Y reference, row width, height
+        db      $AF,$A8,$00,$00,$04,$00,$00,$00,$00,$80,$00,$09,$00,$00,$00,$00
+        db      $00,$00,$02,$00,$00,$00,$00,$00,$00,$02,$00,$00,$00,$00,$00,$00
+        db      $00,$00,$00,$00,$00,$00,$00,$40,$00,$22,$90,$00,$80,$00,$00,$11
+        db      $28,$50,$00,$00,$C0,$00,$00,$58,$80,$00,$00,$00,$0E,$2F,$8A,$80
+        db      $00,$0C,$00,$00,$0E,$8A,$8A,$00,$00,$00,$00,$2A,$C8,$3A,$00,$00
+        db      $00,$03,$A0,$A8,$00,$00,$00,$00,$02,$A4,$A8,$02,$A0,$20,$00,$03
+        db      $84,$28,$02,$00,$00,$00,$00,$20,$2A,$00,$00,$00,$00,$00,$A0,$AA
+        db      $0C,$00,$00,$0C,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        db      $00,$00,$00,$00,$00,$00,$0C,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        db      $00,$00,$00,$00,$00,$00,$08,$01,$00,$00,$00,$00,$00,$00,$00,$00
+        db      $00,$04,$00,$00,$00,$00,$00,$00,$01,$00,$00,$00,$0C,$00,$00,$00
+        db      $00,$80,$00,$0F,$0C,$00,$00,$00,$00,$00,$03,$00,$00,$00,$00,$00
+        db      $00,$03,$00,$00,$0C,$00,$00,$00,$00,$00,$00,$33,$00,$00,$00,$C0
+        db      $00,$33,$F0,$C0,$80,$00,$00,$33,$FC,$F0,$00,$00,$C0,$00,$00,$FC
+        db      $83,$C0,$00,$00,$0E,$2F,$FA,$83,$C0,$0C,$00,$00,$0F,$CA,$BA,$00
+        db      $00,$00,$00,$3F,$C8,$FA,$00,$00,$00,$02,$F0,$FC,$FC,$00,$00,$00
+        db      $03,$FC,$FC,$FE,$A0,$2C,$00,$02,$CC,$3C,$F2,$00,$00,$00,$00,$3C
+        db      $2A,$00,$00,$00,$00,$00,$FC,$AA,$0C,$00,$00,$0C,$00,$3C,$00,$00
+        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$0C,$00
+        db      $00,$00,$03,$00,$00,$C0,$00,$00,$00,$00,$00,$00,$00,$00,$08,$03
+        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$0C,$00,$00,$00,$00,$00,$00
+        db      $03,$00,$00
+
+SHARED_ANIMATION_FRAME_2:
+        db      $06,$0A,$07,$1A ; X reference, Y reference, row width, height
+        db      $AF,$B6,$00,$00,$00,$00,$40,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        db      $00,$00,$00,$00,$00,$01,$00,$00,$00,$40,$03,$C0,$04,$28,$00,$20
+        db      $10,$0B,$80,$04,$80,$00,$08,$04,$00,$00,$01,$A0,$80,$02,$04,$02
+        db      $40,$54,$0A,$00,$00,$5C,$02,$40,$08,$20,$00,$05,$FF,$02,$80,$64
+        db      $88,$00,$17,$FC,$12,$47,$55,$80,$00,$9F,$C2,$76,$4C,$35,$00,$00
+        db      $3F,$05,$FE,$4C,$F4,$03,$00,$0C,$17,$C0,$63,$C0,$00,$00,$C0,$F7
+        db      $08,$00,$13,$00,$00,$00,$3C,$00,$00,$00,$15,$40,$28,$00,$44,$00
+        db      $2A,$A2,$00,$50,$34,$00,$2B,$00,$00,$00,$00,$00,$00,$0B,$14,$00
+        db      $00,$00,$3C,$8C,$C3,$D5,$40,$00,$00,$3C,$1C,$70,$00,$00,$00,$00
+        db      $01,$20,$F0,$10,$00,$00,$00,$80,$F7,$5C,$04,$03,$00,$08,$04,$3F
+        db      $F0,$00,$00,$00,$20,$14,$0D,$41,$00,$2A,$00,$80,$10,$01,$60,$40
+        db      $AA,$00,$00,$00,$00,$20,$40,$08,$00,$00,$00,$00,$C0,$00,$00,$00
+        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$03,$00,$00,$00,$C0
+        db      $03,$C0,$0C,$28,$00,$20,$30,$CB,$80,$0C,$80,$00,$08,$0C,$00,$00
+        db      $33,$A0,$80,$02,$0C,$02,$C0,$FC,$0A,$00,$00,$AC,$32,$C0,$08,$20
+        db      $00,$0A,$FF,$32,$80,$A8,$88,$00,$2B,$FC,$3E,$CF,$EA,$80,$00,$AF
+        db      $C2,$BE,$CC,$3A,$00,$00,$3F,$0A,$FE,$CC,$F8,$03,$00,$0C,$3B,$C0
+        db      $E3,$C0,$00,$00,$C0,$FB,$0C,$00,$33,$00,$00,$00,$3C,$00,$00,$0C
+        db      $FF,$C0,$28,$00,$CC,$00,$2A,$AE,$C0,$F0,$3C,$00,$3B,$00,$00,$00
+        db      $00,$C0,$00,$0B,$38,$00,$00,$0F,$3C,$8C,$C3,$EB,$F0,$00,$C0,$3C
+        db      $3C,$F0,$30,$00,$00,$00,$03,$20,$F0,$33,$00,$00,$00,$80,$FB,$AC
+        db      $0C,$C3,$00,$08,$0C,$3F,$F0,$00,$00,$00,$20,$3C,$0F,$C3,$00,$3F
+        db      $00,$80,$30,$03,$E0,$C0,$FF,$00,$00,$00,$00,$20,$C0,$0C,$00
+
+SHARED_ANIMATION_FRAME_3:
+        db      $08,$08,$07,$19 ; X reference, Y reference, row width, height
+        db      $AF,$AF,$00,$02,$A0,$5F,$40,$01,$43,$F0,$00,$81,$1F,$C7,$D1,$41
+        db      $70,$00,$00,$05,$17,$FD,$00,$00,$02,$10,$00,$DF,$D0,$08,$00,$07
+        db      $D0,$03,$97,$90,$40,$08,$0D,$33,$00,$3B,$00,$00,$20,$0C,$4A,$00
+        db      $14,$00,$BE,$00,$3F,$FE,$00,$9A,$02,$CF,$C0,$0E,$BF,$20,$97,$00
+        db      $FF,$F0,$00,$33,$28,$14,$08,$B5,$C0,$0C,$1E,$A4,$00,$1A,$B7,$C4
+        db      $00,$08,$00,$00,$18,$B7,$C4,$00,$00,$00,$00,$5A,$B7,$D0,$0D,$89
+        db      $40,$00,$00,$A7,$40,$01,$62,$70,$00,$00,$2A,$00,$3F,$5A,$40,$42
+        db      $54,$00,$00,$FD,$58,$00,$40,$45,$CC,$00,$3F,$40,$0A,$61,$6B,$D3
+        db      $00,$07,$00,$08,$A0,$23,$53,$00,$00,$00,$A2,$80,$2D,$4F,$00,$00
+        db      $80,$07,$B0,$0C,$03,$00,$00,$0F,$1A,$FC,$10,$FC,$00,$08,$0C,$FF
+        db      $FF,$00,$00,$00,$00,$03,$C5,$D3,$C4,$00,$00,$00,$10,$F1,$50,$C1
+        db      $00,$00,$03,$F0,$AF,$83,$02,$82,$A0,$00,$C3,$2F,$CB,$E2,$83,$E0
+        db      $00,$00,$0A,$2B,$FE,$00,$00,$02,$20,$0C,$EF,$E0,$08,$00,$0B,$E0
+        db      $03,$AB,$A0,$C0,$08,$0E,$33,$00,$3B,$00,$00,$20,$0C,$8A,$00,$28
+        db      $00,$BE,$00,$3F,$FE,$03,$EF,$02,$CF,$C0,$0E,$BF,$30,$FF,$00,$FF
+        db      $F0,$00,$33,$3C,$3C,$0C,$BA,$C0,$0C,$2E,$BC,$00,$3E,$BB,$C8,$00
+        db      $08,$00,$00,$3C,$BB,$C8,$00,$00,$00,$00,$FF,$BB,$E0,$0E,$8F,$C0
+        db      $00,$00,$AB,$80,$02,$A3,$F0,$00,$00,$2A,$00,$3F,$AB,$C0,$C3,$FC
+        db      $00,$00,$FE,$A8,$00,$C0,$CF,$FF,$00,$3F,$80,$0F,$F3,$EB,$EF,$30
+        db      $0B,$00,$08,$F0,$23,$AF,$0C,$00,$00,$A2,$80,$2E,$BF,$00,$00,$80
+        db      $0B,$B0,$0F,$FF,$00,$00,$0F,$2A,$FC,$30,$FC,$00,$08,$0C,$FF,$FF
+        db      $00,$00,$00,$00,$03,$CA,$E3,$CC,$00,$00,$00,$30,$F2,$A0,$C3,$00
+        db      $00
+
+SHARED_ANIMATION_FRAME_4:
+        db      $08,$0A,$08,$1A ; X reference, Y reference, row width, height
+        db      $AF,$D0,$00,$00,$03,$FF,$03,$C0,$00,$0C,$00,$00,$0F,$00,$03,$03
+        db      $00,$FF,$00,$00,$00,$0C,$D0,$0F,$30,$0C,$00,$00,$00,$5F,$F4,$15
+        db      $00,$00,$00,$00,$01,$73,$FC,$3D,$C0,$10,$00,$00,$00,$3C,$33,$3F
+        db      $00,$54,$00,$00,$C0,$F0,$00,$00,$00,$FF,$00,$01,$F0,$00,$03,$00
+        db      $03,$C0,$00,$3F,$F0,$03,$00,$30,$00,$15,$00,$5F,$F0,$0C,$00,$00
+        db      $03,$01,$40,$17,$C0,$00,$00,$00,$00,$00,$00,$1F,$00,$00,$00,$00
+        db      $00,$01,$00,$1C,$40,$0C,$00,$00,$00,$15,$00,$1C,$03,$3C,$00,$00
+        db      $00,$FD,$00,$30,$00,$C0,$00,$00,$00,$00,$C0,$01,$00,$00,$00,$00
+        db      $00,$0F,$00,$00,$30,$00,$00,$00,$00,$CF,$00,$04,$F0,$00,$00,$00
+        db      $00,$0C,$00,$05,$57,$00,$00,$00,$00,$00,$00,$05,$40,$00,$00,$00
+        db      $00,$00,$00,$00,$00,$00,$C0,$30,$0F,$14,$00,$00,$01,$10,$C0,$C0
+        db      $3F,$54,$00,$00,$03,$F3,$F0,$C3,$0D,$10,$00,$00,$03,$3F,$3C,$CC
+        db      $05,$00,$00,$00,$00,$35,$40,$15,$04,$00,$00,$00,$00,$03,$C0,$0D
+        db      $C0,$00,$00,$00,$03,$FF,$03,$C0,$00,$0C,$00,$00,$0F,$00,$03,$03
+        db      $00,$FF,$00,$00,$00,$0C,$E0,$0F,$30,$0C,$00,$00,$00,$AF,$F8,$2A
+        db      $00,$00,$00,$00,$02,$B3,$FC,$3E,$C0,$20,$00,$00,$00,$3C,$33,$3F
+        db      $00,$A8,$00,$00,$C0,$F0,$00,$00,$00,$FF,$00,$02,$F0,$00,$03,$00
+        db      $03,$C0,$00,$3F,$F0,$03,$00,$30,$00,$2A,$00,$AF,$F0,$0C,$00,$00
+        db      $03,$02,$80,$2B,$C0,$00,$00,$00,$00,$00,$00,$2F,$00,$00,$00,$00
+        db      $00,$02,$00,$2C,$80,$0C,$00,$00,$00,$2A,$00,$2C,$03,$3C,$00,$00
+        db      $00,$FE,$00,$30,$00,$C0,$00,$00,$00,$00,$C0,$02,$00,$00,$00,$00
+        db      $00,$0F,$00,$00,$30,$00,$00,$00,$00,$CF,$00,$08,$F0,$00,$00,$00
+        db      $00,$0C,$00,$0A,$AB,$00,$00,$00,$00,$00,$00,$0A,$80,$00,$00,$00
+        db      $00,$00,$00,$00,$00,$00,$C0,$30,$0F,$28,$00,$00,$02,$20,$C0,$C0
+        db      $3F,$A8,$00,$00,$03,$F3,$F0,$C3,$0E,$20,$00,$00,$03,$3F,$3C,$CC
+        db      $0A,$00,$00,$00,$00,$3A,$80,$2A,$08,$00,$00,$00,$00,$03,$C0,$0E
+        db      $C0,$00,$00
+
+; Extended timed descriptor: duration and frame pointer, with a zero-time
+; redirect to the first entry for continuous animation.
+SHARED_ANIMATION_DESCRIPTOR:
+        db      $04,$00,$81
+SHARED_ANIMATION_FRAMES:
+        db      $10
+        dw      SHARED_ANIMATION_FRAME_1
+        db      $12
+        dw      SHARED_ANIMATION_FRAME_2
+        db      $14
+        dw      SHARED_ANIMATION_FRAME_3
+        db      $12
+        dw      SHARED_ANIMATION_FRAME_4
+        db      $00
+        dw      SHARED_ANIMATION_FRAMES
+
+        db      $CF,$12,$01,$10 ; $542E
         db      $09,$01,$3D,$FD,$EF,$2B,$12,$01,$00,$12,$01,$00,$2E,$2B,$12,$01 ; $5432
         db      $06,$A8,$2B,$12,$01,$14,$12,$01,$26,$12,$01,$28,$71,$2B,$12,$01 ; $5442
         db      $16,$09,$01,$66,$00,$2E,$2B,$12,$01,$38,$F2,$2A,$12,$01,$03,$12 ; $5452
@@ -1061,74 +1100,74 @@ GROUP_MEMBERSHIP_IMG_07:
         db      $AE,$6A,$D4,$5E,$D5,$6E,$6B,$5A,$3F,$55,$E5,$66,$EE,$70,$6B,$5A ; $7732
         db      $D4,$5E,$01,$74,$AE,$6A,$D5,$6E,$A4,$56,$00,$01,$01,$00,$02,$02 ; $7742
 GROUP_MEMBERSHIP_SETUP_RENDER:
-        rst     $08                                                             ; $7752 colon entry
-        dw      XT_0                                                            ; $7753 execution token
-        dw      XT_DO                                                           ; $7755 execution token
-        dw      XT_DUP                                                          ; $7757 execution token
-        dw      XT_I                                                            ; $7759 execution token
-        dw      XT_2splat                                                       ; $775B execution token
-        dw      XT_plus                                                         ; $775D execution token
-        dw      XT_at                                                           ; $775F execution token
-        dw      XT_APPLY_OBJECT_DESCRIPTOR                                      ; $7761 execution token
-        dw      XT_DRAW_CURRENT_OBJECT                                          ; $7763 execution token
-        dw      XT_GET_CURRENT_TASK                                             ; $7765 execution token
-        dw      XT_GET_CURRENT_OBJECT_VALUE_1                                   ; $7767 execution token
-        dw      XT_LITbyte                                                      ; $7769 execution token
-        db      $4E                                                             ; $776B inline byte
-        dw      XT_plus                                                         ; $776C execution token
-        dw      XT_SET_CURRENT_OBJECT_VALUE_1                                   ; $776E execution token
-        dw      XT_LOOP                                                         ; $7770 execution token
-        dw      XT_DROP                                                         ; $7772 execution token
-        dw      XT_RETURN                                                       ; $7774 execution token
+        rst     $08
+        dw      XT_0
+        dw      XT_DO
+        dw      XT_DUP
+        dw      XT_I
+        dw      XT_2splat
+        dw      XT_plus
+        dw      XT_at
+        dw      XT_APPLY_OBJECT_DESCRIPTOR
+        dw      XT_DRAW_CURRENT_OBJECT
+        dw      XT_GET_CURRENT_TASK
+        dw      XT_GET_CURRENT_OBJECT_VALUE_1
+        dw      XT_LITbyte
+        db      $4E
+        dw      XT_plus
+        dw      XT_SET_CURRENT_OBJECT_VALUE_1
+        dw      XT_LOOP
+        dw      XT_DROP
+        dw      XT_RETURN
 
 GROUP_MEMBERSHIP_PRESENT_THREAD:
-        rst     $08                                                             ; $7776 colon entry
-        dw      XT_LIT                                                          ; $7777 execution token
-        dw      $F2FD                                                           ; $7779 inline word
-        dw      XT_Bat                                                          ; $777B execution token
-        dw      XT_RETURN                                                       ; $777D execution token
+        rst     $08
+        dw      XT_LIT
+        dw      $F2FD
+        dw      XT_Bat
+        dw      XT_RETURN
 
 GROUP_MEMBERSHIP_SETUP_THREAD_1:
-        rst     $08                                                             ; $777F colon entry
-        dw      XT_GET_QUESTION_VARIANT_BYTE                                    ; $7780 execution token
-        dw      XT_2splat                                                       ; $7782 execution token
-        dw      XT_plus                                                         ; $7784 execution token
-        dw      XT_at                                                           ; $7786 execution token
-        dw      XT_RETURN                                                       ; $7788 execution token
+        rst     $08
+        dw      XT_GET_QUESTION_VARIANT_BYTE
+        dw      XT_2splat
+        dw      XT_plus
+        dw      XT_at
+        dw      XT_RETURN
 
 GROUP_MEMBERSHIP_SETUP_THREAD_2:
-        rst     $08                                                             ; $778A colon entry
-        dw      GROUP_MEMBERSHIP_PRESENT_THREAD                                 ; $778B execution token
-        dw      XT_0BRANCH                                                      ; $778D execution token
-        dw      GROUP_MEMBERSHIP_SETUP_THREAD_2_C_1                             ; $778F branch target
-        dw      XT_LIT                                                          ; $7791 execution token
-        dw      $FFCE                                                           ; $7793 inline word
-        dw      XT_BRANCH                                                       ; $7795 execution token
-        dw      GROUP_MEMBERSHIP_SETUP_THREAD_2_C_2                             ; $7797 branch target
+        rst     $08
+        dw      GROUP_MEMBERSHIP_PRESENT_THREAD
+        dw      XT_0BRANCH
+        dw      GROUP_MEMBERSHIP_SETUP_THREAD_2_C_1
+        dw      XT_LIT
+        dw      $FFCE
+        dw      XT_BRANCH
+        dw      GROUP_MEMBERSHIP_SETUP_THREAD_2_C_2
 GROUP_MEMBERSHIP_SETUP_THREAD_2_C_1:
-        dw      XT_LIT                                                          ; $7799 execution token
-        dw      $FF83                                                           ; $779B inline word
+        dw      XT_LIT
+        dw      $FF83
 GROUP_MEMBERSHIP_SETUP_THREAD_2_C_2:
-        dw      XT_LITbyte                                                      ; $779D execution token
-        db      $06                                                             ; $779F inline byte
-        dw      XT_SET_CURRENT_OBJECT_VALUE_PAIR                                ; $77A0 execution token
-        dw      XT_SET_OBJECT_MODE_2                                            ; $77A2 execution token
-        dw      XT_LIT                                                          ; $77A4 execution token
-        dw      $7710                                                           ; $77A6 inline word
-        dw      GROUP_MEMBERSHIP_SETUP_THREAD_1                                 ; $77A8 execution token
-        dw      GROUP_MEMBERSHIP_PRESENT_THREAD                                 ; $77AA execution token
-        dw      XT_0BRANCH                                                      ; $77AC execution token
-        dw      GROUP_MEMBERSHIP_SETUP_THREAD_2_C_3                             ; $77AE branch target
-        dw      XT_LITbyte                                                      ; $77B0 execution token
-        db      $02                                                             ; $77B2 inline byte
-        dw      XT_BRANCH                                                       ; $77B3 execution token
-        dw      GROUP_MEMBERSHIP_SETUP_THREAD_2_C_4                             ; $77B5 branch target
+        dw      XT_LITbyte
+        db      $06
+        dw      XT_SET_CURRENT_OBJECT_VALUE_PAIR
+        dw      XT_SET_OBJECT_MODE_2
+        dw      XT_LIT
+        dw      $7710
+        dw      GROUP_MEMBERSHIP_SETUP_THREAD_1
+        dw      GROUP_MEMBERSHIP_PRESENT_THREAD
+        dw      XT_0BRANCH
+        dw      GROUP_MEMBERSHIP_SETUP_THREAD_2_C_3
+        dw      XT_LITbyte
+        db      $02
+        dw      XT_BRANCH
+        dw      GROUP_MEMBERSHIP_SETUP_THREAD_2_C_4
 GROUP_MEMBERSHIP_SETUP_THREAD_2_C_3:
-        dw      XT_LITbyte                                                      ; $77B7 execution token
-        db      $04                                                             ; $77B9 inline byte
+        dw      XT_LITbyte
+        db      $04
 GROUP_MEMBERSHIP_SETUP_THREAD_2_C_4:
-        dw      GROUP_MEMBERSHIP_SETUP_RENDER                                   ; $77BA execution token
-        dw      XT_RETURN                                                       ; $77BC execution token
+        dw      GROUP_MEMBERSHIP_SETUP_RENDER
+        dw      XT_RETURN
 
         db      $CF,$54,$1D,$09                                                 ; $77BE preserved bytes
         db      $01,$4F,$4D,$B4,$1C,$12,$01,$4B,$DF,$1B,$FD,$00,$CF,$99,$15,$20 ; $77C2
@@ -1144,234 +1183,234 @@ GROUP_MEMBERSHIP_SETUP_THREAD_2_C_4:
         db      $FD,$00,$01,$31,$78                                             ; $7862 preserved bytes
 
 GROUP_MEMBERSHIP_SETUP_ACTION:
-        rst     $08                                                             ; $7867 colon entry
-        dw      XT_ENTER_ACTION_TASK                                            ; $7868 execution token
-        dw      XT_LIT                                                          ; $786A execution token
-        dw      $F2FD                                                           ; $786C inline word
-        dw      XT_GET_QUESTION_VARIANT_BYTE                                    ; $786E execution token
-        dw      XT_LITbyte                                                      ; $7870 execution token
-        db      $05                                                             ; $7872 inline byte
-        dw      XT_gt                                                           ; $7873 execution token
-        dw      XT_0BRANCH                                                      ; $7875 execution token
-        dw      GROUP_MEMBERSHIP_SETUP_ACTION_C_1                               ; $7877 branch target
-        dw      XT_BONE                                                         ; $7879 execution token
-        dw      XT_BRANCH                                                       ; $787B execution token
-        dw      GROUP_MEMBERSHIP_SETUP_ACTION_C_2                               ; $787D branch target
+        rst     $08
+        dw      XT_ENTER_ACTION_TASK
+        dw      XT_LIT
+        dw      $F2FD
+        dw      XT_GET_QUESTION_VARIANT_BYTE
+        dw      XT_LITbyte
+        db      $05
+        dw      XT_gt
+        dw      XT_0BRANCH
+        dw      GROUP_MEMBERSHIP_SETUP_ACTION_C_1
+        dw      XT_BONE
+        dw      XT_BRANCH
+        dw      GROUP_MEMBERSHIP_SETUP_ACTION_C_2
 GROUP_MEMBERSHIP_SETUP_ACTION_C_1:
-        dw      XT_BZERO                                                        ; $787F execution token
+        dw      XT_BZERO
 GROUP_MEMBERSHIP_SETUP_ACTION_C_2:
-        dw      XT_GET_QUESTION_VARIANT_BYTE                                    ; $7881 execution token
-        dw      XT_LITbyte                                                      ; $7883 execution token
-        db      $06                                                             ; $7885 inline byte
-        dw      XT_minussign                                                    ; $7886 execution token
-        dw      XT_LIT                                                          ; $7888 execution token
-        dw      $F2FC                                                           ; $788A inline word
-        dw      XT_SBbang                                                       ; $788C execution token
-        dw      XT_LIT                                                          ; $788E execution token
-        dw      $FF9C                                                           ; $7890 inline word
-        dw      XT_LIT                                                          ; $7892 execution token
-        dw      $FFD8                                                           ; $7894 inline word
-        dw      XT_LIT                                                          ; $7896 execution token
-        dw      $7665                                                           ; $7898 inline word
-        dw      XT_LIT                                                          ; $789A execution token
-        dw      $76C2                                                           ; $789C inline word
-        dw      XT_LIT                                                          ; $789E execution token
-        dw      $769B                                                           ; $78A0 inline word
-        dw      CFG0_XT_CONFIGURE_QUESTION_SCENE                                ; $78A2 execution token
-        dw      XT_LIT                                                          ; $78A4 execution token
-        dw      $766B                                                           ; $78A6 inline word
-        dw      XT_LOAD_PRESENTATION_30_AND_SET_FDAF                            ; $78A8 execution token
-        dw      XT_LIT                                                          ; $78AA execution token
-        dw      $F6DD                                                           ; $78AC inline word
-        dw      XT_BZERO                                                        ; $78AE execution token
-        dw      GROUP_MEMBERSHIP_SETUP_THREAD_2                                 ; $78B0 execution token
-        dw      XT_LIT                                                          ; $78B2 execution token
-        dw      $761A                                                           ; $78B4 inline word
-        dw      XT_SOUND_UPDATE_STATE_F6E2                                      ; $78B6 execution token
-        dw      XT_LIT                                                          ; $78B8 execution token
-        dw      $F6DD                                                           ; $78BA inline word
-        dw      XT_SET_OBJ_WORD_13_AND_FLAG1                                    ; $78BC execution token
-        dw      XT_INSTALL_OBJECT_UPDATE_SET_FLAG5                              ; $78BE execution token
-        dw      XT_LITbyte                                                      ; $78C0 execution token
-        db      $03                                                             ; $78C2 inline byte
-        dw      XT_0                                                            ; $78C3 execution token
-        dw      XT_DO                                                           ; $78C5 execution token
-        dw      XT_I                                                            ; $78C7 execution token
-        dw      XT_ARRAY                                                        ; $78C9 execution token
-        dw      QUESTION_SLOT_TASK_TABLE_ADDR                                   ; $78CB inline word
-        dw      XT_at                                                           ; $78CD execution token
-        dw      XT_REFRESH_TASK_DELAY                                                           ; $78CF execution token
-        dw      XT_LOOP                                                         ; $78D1 execution token
-        dw      XT_LIT                                                          ; $78D3 execution token
-        dw      $FFAB                                                           ; $78D5 inline word
-        dw      GROUP_MEMBERSHIP_PRESENT_THREAD                                 ; $78D7 execution token
-        dw      XT_0BRANCH                                                      ; $78D9 execution token
-        dw      GROUP_MEMBERSHIP_SETUP_ACTION_C_3                               ; $78DB branch target
-        dw      XT_LIT                                                          ; $78DD execution token
-        dw      $FFDD                                                           ; $78DF inline word
-        dw      XT_BRANCH                                                       ; $78E1 execution token
-        dw      GROUP_MEMBERSHIP_SETUP_ACTION_C_4                               ; $78E3 branch target
+        dw      XT_GET_QUESTION_VARIANT_BYTE
+        dw      XT_LITbyte
+        db      $06
+        dw      XT_minussign
+        dw      XT_LIT
+        dw      $F2FC
+        dw      XT_SBbang
+        dw      XT_LIT
+        dw      $FF9C
+        dw      XT_LIT
+        dw      $FFD8
+        dw      XT_LIT
+        dw      $7665
+        dw      XT_LIT
+        dw      $76C2
+        dw      XT_LIT
+        dw      $769B
+        dw      CFG0_XT_CONFIGURE_QUESTION_SCENE
+        dw      XT_LIT
+        dw      $766B
+        dw      XT_LOAD_PRESENTATION_30_AND_SET_FDAF
+        dw      XT_LIT
+        dw      $F6DD
+        dw      XT_BZERO
+        dw      GROUP_MEMBERSHIP_SETUP_THREAD_2
+        dw      XT_LIT
+        dw      $761A
+        dw      XT_SOUND_UPDATE_STATE_F6E2
+        dw      XT_LIT
+        dw      $F6DD
+        dw      XT_SET_OBJ_WORD_13_AND_FLAG1
+        dw      XT_INSTALL_OBJECT_UPDATE_SET_FLAG5
+        dw      XT_LITbyte
+        db      $03
+        dw      XT_0
+        dw      XT_DO
+        dw      XT_I
+        dw      XT_ARRAY
+        dw      QUESTION_SLOT_TASK_TABLE_ADDR
+        dw      XT_at
+        dw      XT_REFRESH_TASK_DELAY
+        dw      XT_LOOP
+        dw      XT_LIT
+        dw      $FFAB
+        dw      GROUP_MEMBERSHIP_PRESENT_THREAD
+        dw      XT_0BRANCH
+        dw      GROUP_MEMBERSHIP_SETUP_ACTION_C_3
+        dw      XT_LIT
+        dw      $FFDD
+        dw      XT_BRANCH
+        dw      GROUP_MEMBERSHIP_SETUP_ACTION_C_4
 GROUP_MEMBERSHIP_SETUP_ACTION_C_3:
-        dw      XT_LIT                                                          ; $78E5 execution token
-        dw      $FFC0                                                           ; $78E7 inline word
+        dw      XT_LIT
+        dw      $FFC0
 GROUP_MEMBERSHIP_SETUP_ACTION_C_4:
-        dw      GROUP_MEMBERSHIP_PRESENT_THREAD                                 ; $78E9 execution token
-        dw      XT_ARRAY                                                        ; $78EB execution token
-        dw      $7667                                                           ; $78ED inline word
-        dw      XT_at                                                           ; $78EF execution token
-        dw      CFG0_XT_CACHE_AND_APPLY_OBJECT_SETUP                            ; $78F1 execution token
-        dw      XT_WAIT_FOR_CHILD_ACTIONS                                       ; $78F3 execution token
-        dw      XT_YIELD_ACTION_TASK                                            ; $78F5 execution token
-        dw      CFG0_XT_COMPLETE_QUESTION_ACTION                                ; $78F7 execution token
-        dw      XT_RETURN                                                       ; $78F9 execution token
+        dw      GROUP_MEMBERSHIP_PRESENT_THREAD
+        dw      XT_ARRAY
+        dw      $7667
+        dw      XT_at
+        dw      CFG0_XT_CACHE_AND_APPLY_OBJECT_SETUP
+        dw      XT_WAIT_FOR_CHILD_ACTIONS
+        dw      XT_YIELD_ACTION_TASK
+        dw      CFG0_XT_COMPLETE_QUESTION_ACTION
+        dw      XT_RETURN
 
 GROUP_MEMBERSHIP_CORRECT_ACTION:
-        rst     $08                                                             ; $78FB colon entry
-        dw      XT_ENTER_ACTION_TASK                                            ; $78FC execution token
-        dw      CFG0_XT_PLACE_CORRECT_RANDOM_SLOT                               ; $78FE execution token
-        dw      XT_YIELD_ACTION_TASK                                            ; $7900 execution token
-        dw      GROUP_MEMBERSHIP_PRESENT_THREAD                                 ; $7902 execution token
-        dw      XT_0BRANCH                                                      ; $7904 execution token
-        dw      GROUP_MEMBERSHIP_CORRECT_ACTION_C_1                             ; $7906 branch target
-        dw      XT_LIT                                                          ; $7908 execution token
-        dw      $FFD0                                                           ; $790A inline word
-        dw      XT_LITbyte                                                      ; $790C execution token
-        db      $05                                                             ; $790E inline byte
-        dw      XT_BRANCH                                                       ; $790F execution token
-        dw      GROUP_MEMBERSHIP_CORRECT_ACTION_C_2                             ; $7911 branch target
+        rst     $08
+        dw      XT_ENTER_ACTION_TASK
+        dw      CFG0_XT_PLACE_CORRECT_RANDOM_SLOT
+        dw      XT_YIELD_ACTION_TASK
+        dw      GROUP_MEMBERSHIP_PRESENT_THREAD
+        dw      XT_0BRANCH
+        dw      GROUP_MEMBERSHIP_CORRECT_ACTION_C_1
+        dw      XT_LIT
+        dw      $FFD0
+        dw      XT_LITbyte
+        db      $05
+        dw      XT_BRANCH
+        dw      GROUP_MEMBERSHIP_CORRECT_ACTION_C_2
 GROUP_MEMBERSHIP_CORRECT_ACTION_C_1:
-        dw      XT_LITbyte                                                      ; $7913 execution token
-        db      $0F                                                             ; $7915 inline byte
-        dw      XT_LITbyte                                                      ; $7916 execution token
-        db      $28                                                             ; $7918 inline byte
+        dw      XT_LITbyte
+        db      $0F
+        dw      XT_LITbyte
+        db      $28
 GROUP_MEMBERSHIP_CORRECT_ACTION_C_2:
-        dw      CFG0_XT_UPDATE_OTHER_SLOT_OBJECTS                               ; $7919 execution token
-        dw      XT_GET_QUESTION_VARIANT_BYTE                                    ; $791B execution token
-        dw      XT_LITbyte                                                      ; $791D execution token
-        db      $05                                                             ; $791F inline byte
-        dw      XT_gt                                                           ; $7920 execution token
-        dw      XT_0BRANCH                                                      ; $7922 execution token
-        dw      GROUP_MEMBERSHIP_CORRECT_ACTION_C_3                             ; $7924 branch target
-        dw      XT_LIT                                                          ; $7926 execution token
-        dw      $F2FC                                                           ; $7928 inline word
-        dw      XT_Bat                                                          ; $792A execution token
-        dw      XT_ARRAY                                                        ; $792C execution token
-        dw      $7728                                                           ; $792E inline word
-        dw      XT_at                                                           ; $7930 execution token
-        dw      XT_APPLY_AND_DRAW_OBJECT                                        ; $7932 execution token
-        dw      XT_BRANCH                                                       ; $7934 execution token
-        dw      GROUP_MEMBERSHIP_CORRECT_ACTION_C_4                             ; $7936 branch target
+        dw      CFG0_XT_UPDATE_OTHER_SLOT_OBJECTS
+        dw      XT_GET_QUESTION_VARIANT_BYTE
+        dw      XT_LITbyte
+        db      $05
+        dw      XT_gt
+        dw      XT_0BRANCH
+        dw      GROUP_MEMBERSHIP_CORRECT_ACTION_C_3
+        dw      XT_LIT
+        dw      $F2FC
+        dw      XT_Bat
+        dw      XT_ARRAY
+        dw      $7728
+        dw      XT_at
+        dw      XT_APPLY_AND_DRAW_OBJECT
+        dw      XT_BRANCH
+        dw      GROUP_MEMBERSHIP_CORRECT_ACTION_C_4
 GROUP_MEMBERSHIP_CORRECT_ACTION_C_3:
-        dw      XT_GET_QUESTION_VARIANT_BYTE                                    ; $7938 execution token
-        dw      XT_BARRAY                                                       ; $793A execution token
-        dw      $774C                                                           ; $793C inline word
-        dw      XT_Bat                                                          ; $793E execution token
-        dw      XT_LIT                                                          ; $7940 execution token
-        dw      QUESTION_CORRECT_SLOT_ADDR                                      ; $7942 inline word
-        dw      XT_SBbang                                                       ; $7944 execution token
+        dw      XT_GET_QUESTION_VARIANT_BYTE
+        dw      XT_BARRAY
+        dw      $774C
+        dw      XT_Bat
+        dw      XT_LIT
+        dw      QUESTION_CORRECT_SLOT_ADDR
+        dw      XT_SBbang
 GROUP_MEMBERSHIP_CORRECT_ACTION_C_4:
-        dw      XT_WAIT_FOR_CHILD_ACTIONS                                       ; $7946 execution token
-        dw      XT_YIELD_ACTION_TASK                                            ; $7948 execution token
-        dw      XT_LIT                                                          ; $794A execution token
-        dw      $7864                                                           ; $794C inline word
-        dw      XT_START_COUNTED_ACTION_LIST                                    ; $794E execution token
-        dw      XT_YIELD_ACTION_TASK                                            ; $7950 execution token
-        dw      CFG0_XT_COMPLETE_QUESTION_ACTION                                ; $7952 execution token
-        dw      XT_RETURN                                                       ; $7954 execution token
+        dw      XT_WAIT_FOR_CHILD_ACTIONS
+        dw      XT_YIELD_ACTION_TASK
+        dw      XT_LIT
+        dw      $7864
+        dw      XT_START_COUNTED_ACTION_LIST
+        dw      XT_YIELD_ACTION_TASK
+        dw      CFG0_XT_COMPLETE_QUESTION_ACTION
+        dw      XT_RETURN
 
 GROUP_MEMBERSHIP_SECOND_ACTION:
-        rst     $08                                                             ; $7956 colon entry
-        dw      XT_ENTER_ACTION_TASK                                            ; $7957 execution token
-        dw      CFG0_XT_PLACE_DISTRACTOR_SECOND_SLOT                            ; $7959 execution token
-        dw      XT_YIELD_ACTION_TASK                                            ; $795B execution token
-        dw      GROUP_MEMBERSHIP_PRESENT_THREAD                                 ; $795D execution token
-        dw      XT_0BRANCH                                                      ; $795F execution token
-        dw      GROUP_MEMBERSHIP_SECOND_ACTION_C_1                              ; $7961 branch target
-        dw      XT_LIT                                                          ; $7963 execution token
-        dw      $FFD0                                                           ; $7965 inline word
-        dw      XT_LITbyte                                                      ; $7967 execution token
-        db      $05                                                             ; $7969 inline byte
-        dw      XT_BRANCH                                                       ; $796A execution token
-        dw      GROUP_MEMBERSHIP_SECOND_ACTION_C_2                              ; $796C branch target
+        rst     $08
+        dw      XT_ENTER_ACTION_TASK
+        dw      CFG0_XT_PLACE_DISTRACTOR_SECOND_SLOT
+        dw      XT_YIELD_ACTION_TASK
+        dw      GROUP_MEMBERSHIP_PRESENT_THREAD
+        dw      XT_0BRANCH
+        dw      GROUP_MEMBERSHIP_SECOND_ACTION_C_1
+        dw      XT_LIT
+        dw      $FFD0
+        dw      XT_LITbyte
+        db      $05
+        dw      XT_BRANCH
+        dw      GROUP_MEMBERSHIP_SECOND_ACTION_C_2
 GROUP_MEMBERSHIP_SECOND_ACTION_C_1:
-        dw      XT_LITbyte                                                      ; $796E execution token
-        db      $0F                                                             ; $7970 inline byte
-        dw      XT_LITbyte                                                      ; $7971 execution token
-        db      $28                                                             ; $7973 inline byte
+        dw      XT_LITbyte
+        db      $0F
+        dw      XT_LITbyte
+        db      $28
 GROUP_MEMBERSHIP_SECOND_ACTION_C_2:
-        dw      CFG0_XT_UPDATE_OTHER_SLOT_OBJECTS                               ; $7974 execution token
-        dw      XT_GET_QUESTION_VARIANT_BYTE                                    ; $7976 execution token
-        dw      XT_LITbyte                                                      ; $7978 execution token
-        db      $05                                                             ; $797A inline byte
-        dw      XT_gt                                                           ; $797B execution token
-        dw      XT_0BRANCH                                                      ; $797D execution token
-        dw      GROUP_MEMBERSHIP_SECOND_ACTION_C_3                              ; $797F branch target
-        dw      XT_LIT                                                          ; $7981 execution token
-        dw      $F2FC                                                           ; $7983 inline word
-        dw      XT_Bat                                                          ; $7985 execution token
-        dw      XT_ARRAY                                                        ; $7987 execution token
-        dw      $7734                                                           ; $7989 inline word
-        dw      XT_at                                                           ; $798B execution token
-        dw      XT_APPLY_AND_DRAW_OBJECT                                        ; $798D execution token
-        dw      XT_BRANCH                                                       ; $798F execution token
-        dw      GROUP_MEMBERSHIP_SECOND_ACTION_C_3                              ; $7991 branch target
+        dw      CFG0_XT_UPDATE_OTHER_SLOT_OBJECTS
+        dw      XT_GET_QUESTION_VARIANT_BYTE
+        dw      XT_LITbyte
+        db      $05
+        dw      XT_gt
+        dw      XT_0BRANCH
+        dw      GROUP_MEMBERSHIP_SECOND_ACTION_C_3
+        dw      XT_LIT
+        dw      $F2FC
+        dw      XT_Bat
+        dw      XT_ARRAY
+        dw      $7734
+        dw      XT_at
+        dw      XT_APPLY_AND_DRAW_OBJECT
+        dw      XT_BRANCH
+        dw      GROUP_MEMBERSHIP_SECOND_ACTION_C_3
 GROUP_MEMBERSHIP_SECOND_ACTION_C_3:
-        dw      XT_WAIT_FOR_CHILD_ACTIONS                                       ; $7993 execution token
-        dw      XT_YIELD_ACTION_TASK                                            ; $7995 execution token
-        dw      XT_RENDER_CURRENT_OBJECT                                        ; $7997 execution token
-        dw      XT_LIT                                                          ; $7999 execution token
-        dw      $7864                                                           ; $799B inline word
-        dw      XT_START_COUNTED_ACTION_LIST                                    ; $799D execution token
-        dw      XT_YIELD_ACTION_TASK                                            ; $799F execution token
-        dw      CFG0_XT_COMPLETE_QUESTION_ACTION                                ; $79A1 execution token
-        dw      XT_RETURN                                                       ; $79A3 execution token
+        dw      XT_WAIT_FOR_CHILD_ACTIONS
+        dw      XT_YIELD_ACTION_TASK
+        dw      XT_RENDER_CURRENT_OBJECT
+        dw      XT_LIT
+        dw      $7864
+        dw      XT_START_COUNTED_ACTION_LIST
+        dw      XT_YIELD_ACTION_TASK
+        dw      CFG0_XT_COMPLETE_QUESTION_ACTION
+        dw      XT_RETURN
 
 GROUP_MEMBERSHIP_REMAINING_ACTION:
-        rst     $08                                                             ; $79A5 colon entry
-        dw      XT_ENTER_ACTION_TASK                                            ; $79A6 execution token
-        dw      CFG0_XT_PLACE_DISTRACTOR_REMAINING_SLOT                         ; $79A8 execution token
-        dw      XT_YIELD_ACTION_TASK                                            ; $79AA execution token
-        dw      GROUP_MEMBERSHIP_PRESENT_THREAD                                 ; $79AC execution token
-        dw      XT_0BRANCH                                                      ; $79AE execution token
-        dw      GROUP_MEMBERSHIP_REMAINING_ACTION_C_1                           ; $79B0 branch target
-        dw      XT_LIT                                                          ; $79B2 execution token
-        dw      $FFD0                                                           ; $79B4 inline word
-        dw      XT_LITbyte                                                      ; $79B6 execution token
-        db      $05                                                             ; $79B8 inline byte
-        dw      XT_BRANCH                                                       ; $79B9 execution token
-        dw      GROUP_MEMBERSHIP_REMAINING_ACTION_C_2                           ; $79BB branch target
+        rst     $08
+        dw      XT_ENTER_ACTION_TASK
+        dw      CFG0_XT_PLACE_DISTRACTOR_REMAINING_SLOT
+        dw      XT_YIELD_ACTION_TASK
+        dw      GROUP_MEMBERSHIP_PRESENT_THREAD
+        dw      XT_0BRANCH
+        dw      GROUP_MEMBERSHIP_REMAINING_ACTION_C_1
+        dw      XT_LIT
+        dw      $FFD0
+        dw      XT_LITbyte
+        db      $05
+        dw      XT_BRANCH
+        dw      GROUP_MEMBERSHIP_REMAINING_ACTION_C_2
 GROUP_MEMBERSHIP_REMAINING_ACTION_C_1:
-        dw      XT_LITbyte                                                      ; $79BD execution token
-        db      $0F                                                             ; $79BF inline byte
-        dw      XT_LITbyte                                                      ; $79C0 execution token
-        db      $28                                                             ; $79C2 inline byte
+        dw      XT_LITbyte
+        db      $0F
+        dw      XT_LITbyte
+        db      $28
 GROUP_MEMBERSHIP_REMAINING_ACTION_C_2:
-        dw      CFG0_XT_UPDATE_OTHER_SLOT_OBJECTS                               ; $79C3 execution token
-        dw      XT_GET_QUESTION_VARIANT_BYTE                                    ; $79C5 execution token
-        dw      XT_LITbyte                                                      ; $79C7 execution token
-        db      $05                                                             ; $79C9 inline byte
-        dw      XT_gt                                                           ; $79CA execution token
-        dw      XT_0BRANCH                                                      ; $79CC execution token
-        dw      GROUP_MEMBERSHIP_REMAINING_ACTION_C_3                           ; $79CE branch target
-        dw      XT_LIT                                                          ; $79D0 execution token
-        dw      $F2FC                                                           ; $79D2 inline word
-        dw      XT_Bat                                                          ; $79D4 execution token
-        dw      XT_ARRAY                                                        ; $79D6 execution token
-        dw      $7740                                                           ; $79D8 inline word
-        dw      XT_at                                                           ; $79DA execution token
-        dw      XT_APPLY_AND_DRAW_OBJECT                                        ; $79DC execution token
-        dw      XT_BRANCH                                                       ; $79DE execution token
-        dw      GROUP_MEMBERSHIP_REMAINING_ACTION_C_3                           ; $79E0 branch target
+        dw      CFG0_XT_UPDATE_OTHER_SLOT_OBJECTS
+        dw      XT_GET_QUESTION_VARIANT_BYTE
+        dw      XT_LITbyte
+        db      $05
+        dw      XT_gt
+        dw      XT_0BRANCH
+        dw      GROUP_MEMBERSHIP_REMAINING_ACTION_C_3
+        dw      XT_LIT
+        dw      $F2FC
+        dw      XT_Bat
+        dw      XT_ARRAY
+        dw      $7740
+        dw      XT_at
+        dw      XT_APPLY_AND_DRAW_OBJECT
+        dw      XT_BRANCH
+        dw      GROUP_MEMBERSHIP_REMAINING_ACTION_C_3
 GROUP_MEMBERSHIP_REMAINING_ACTION_C_3:
-        dw      XT_WAIT_FOR_CHILD_ACTIONS                                       ; $79E2 execution token
-        dw      XT_YIELD_ACTION_TASK                                            ; $79E4 execution token
-        dw      XT_RENDER_CURRENT_OBJECT                                        ; $79E6 execution token
-        dw      XT_LIT                                                          ; $79E8 execution token
-        dw      $7864                                                           ; $79EA inline word
-        dw      XT_START_COUNTED_ACTION_LIST                                    ; $79EC execution token
-        dw      XT_YIELD_ACTION_TASK                                            ; $79EE execution token
-        dw      CFG0_XT_COMPLETE_QUESTION_ACTION                                ; $79F0 execution token
-        dw      XT_RETURN                                                       ; $79F2 execution token
+        dw      XT_WAIT_FOR_CHILD_ACTIONS
+        dw      XT_YIELD_ACTION_TASK
+        dw      XT_RENDER_CURRENT_OBJECT
+        dw      XT_LIT
+        dw      $7864
+        dw      XT_START_COUNTED_ACTION_LIST
+        dw      XT_YIELD_ACTION_TASK
+        dw      CFG0_XT_COMPLETE_QUESTION_ACTION
+        dw      XT_RETURN
 
 GROUP_MEMBERSHIP_ACTIONS:
         db      $04                                                             ; $79F4 action count
@@ -1382,32 +1421,32 @@ GROUP_MEMBERSHIP_ACTIONS:
 
 ; Rooted by tier slots 0, 2, 4, 6.
 GROUP_MEMBERSHIP_V0_5_T0_2_4_6_INIT:
-        rst     $08                                                          ; $79FD
-        dw      XT_LITbyte                                                      ; $79FE
-        db      $06                                                              ; $7A00
-        dw      XT_RANDOM_BELOW                                                 ; $7A01
-        dw      XT_LIT                                                          ; $7A03
-        dw      QUESTION_VARIANT_ADDR                                           ; $7A05
-        dw      XT_SBbang                                                       ; $7A07
-        dw      XT_LIT                                                          ; $7A09
-        dw      PPQ12_GROUP_MEMBERSHIP_ACTIONS                                  ; $7A0B
-        dw      XT_RETURN                                                       ; $7A0D
+        rst     $08
+        dw      XT_LITbyte
+        db      $06
+        dw      XT_RANDOM_BELOW
+        dw      XT_LIT
+        dw      QUESTION_VARIANT_ADDR
+        dw      XT_SBbang
+        dw      XT_LIT
+        dw      PPQ12_GROUP_MEMBERSHIP_ACTIONS
+        dw      XT_RETURN
 
 ; Rooted by tier slots 1, 3, 5, 7.
 GROUP_MEMBERSHIP_V6_11_T1_3_5_7_INIT:
-        rst     $08                                                          ; $7A0F
-        dw      XT_LITbyte                                                      ; $7A10
-        db      $06                                                              ; $7A12
-        dw      XT_RANDOM_BELOW                                                 ; $7A13
-        dw      XT_LITbyte                                                      ; $7A15
-        db      $06                                                              ; $7A17
-        dw      XT_plus                                                         ; $7A18
-        dw      XT_LIT                                                          ; $7A1A
-        dw      QUESTION_VARIANT_ADDR                                           ; $7A1C
-        dw      XT_SBbang                                                       ; $7A1E
-        dw      XT_LIT                                                          ; $7A20
-        dw      PPQ12_GROUP_MEMBERSHIP_ACTIONS                                  ; $7A22
-        dw      XT_RETURN                                                       ; $7A24
+        rst     $08
+        dw      XT_LITbyte
+        db      $06
+        dw      XT_RANDOM_BELOW
+        dw      XT_LITbyte
+        db      $06
+        dw      XT_plus
+        dw      XT_LIT
+        dw      QUESTION_VARIANT_ADDR
+        dw      XT_SBbang
+        dw      XT_LIT
+        dw      PPQ12_GROUP_MEMBERSHIP_ACTIONS
+        dw      XT_RETURN
 
 ; Root tier slots 0, 2, 4, 6.
 QUESTION_TIER_0_2_4_6_BUCKET:
