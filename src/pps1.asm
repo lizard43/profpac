@@ -1557,18 +1557,21 @@ L08A9:
 READ_SCREEN_WINDOW_MODE_10:
         ld a,$10                        ; $08BB
         jp L08A9                        ; $08BD
-        db      $BD,$0B,$45,$34,$66,$34,$07,$0C,$00,$00,$36,$34,$6E,$34,$7D,$34 ; $08C0
-        db      $00,$00,$00,$00,$00,$00,$DB,$0B,$5E,$34,$24,$0C,$CC,$0B,$EA,$0B ; $08D0
-        db      $9F,$0B,$27,$0B,$36,$0B,$45,$0B,$54,$0B,$63,$0B,$72,$0B,$81,$0B ; $08E0
-        db      $AE,$0B,$90,$0B,$54,$34,$94,$34,$00,$00,$85,$34,$F9,$0B,$27,$34 ; $08F0
-        db      $00,$00,$A4,$40,$B3,$40,$C2,$40,$D1,$40,$E0,$40,$EF,$40,$26,$33 ; $0900
-        db      $30,$33,$3A,$33,$44,$33,$4E,$33,$58,$33,$62,$33,$6C,$33,$76,$33 ; $0910
-        db      $80,$33,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00 ; $0920
-        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$45,$34,$24,$0C,$CC,$0B ; $0930
-        db      $BD,$0B,$B7,$09,$C3,$09,$D2,$09,$DE,$09,$ED,$09,$F9,$09,$08,$0A ; $0940
-        db      $17,$0A,$26,$0A,$35,$0A,$47,$0A,$56,$0A,$65,$0A,$78,$0A,$84,$0A ; $0950
-        db      $90,$0A,$9F,$0A,$AE,$0A,$BA,$0A,$C6,$0A,$D5,$0A,$E1,$0A,$ED,$0A ; $0960
-        db      $00,$0B,$0C,$0B,$1B,$0B,$00,$00,$15,$0C,$00,$00,$D3,$0B,$00,$00 ; $0970
+; 96 little-endian words indexed by character code minus $20; zero entries retained. Consumers $09A0/$09AE and $1FDD.
+GLYPH_POINTER_TABLE:
+        db      $BD,$0B,$45,$34,$66,$34,$07,$0C,$00,$00,$36,$34,$6E,$34,$7D,$34      ; $08C0
+        db      $00,$00,$00,$00,$00,$00,$DB,$0B,$5E,$34,$24,$0C,$CC,$0B,$EA,$0B      ; $08D0
+        db      $9F,$0B,$27,$0B,$36,$0B,$45,$0B,$54,$0B,$63,$0B,$72,$0B,$81,$0B      ; $08E0
+        db      $AE,$0B,$90,$0B,$54,$34,$94,$34,$00,$00,$85,$34,$F9,$0B,$27,$34      ; $08F0
+        db      $00,$00,$A4,$40,$B3,$40,$C2,$40,$D1,$40,$E0,$40,$EF,$40,$26,$33      ; $0900
+        db      $30,$33,$3A,$33,$44,$33,$4E,$33,$58,$33,$62,$33,$6C,$33,$76,$33      ; $0910
+        db      $80,$33,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00      ; $0920
+        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$45,$34,$24,$0C,$CC,$0B      ; $0930
+        db      $BD,$0B,$B7,$09,$C3,$09,$D2,$09,$DE,$09,$ED,$09,$F9,$09,$08,$0A      ; $0940
+        db      $17,$0A,$26,$0A,$35,$0A,$47,$0A,$56,$0A,$65,$0A,$78,$0A,$84,$0A      ; $0950
+        db      $90,$0A,$9F,$0A,$AE,$0A,$BA,$0A,$C6,$0A,$D5,$0A,$E1,$0A,$ED,$0A      ; $0960
+        db      $00,$0B,$0C,$0B,$1B,$0B,$00,$00,$15,$0C,$00,$00,$D3,$0B,$00,$00      ; $0970
+GLYPH_POINTER_TABLE_END:
 TERSE_COLON_0980:
         rst     $08                             ; $0980 colon entry
         dw      _DUP                 ; $0981 _DUP
@@ -1590,57 +1593,233 @@ L099B:
         db      $20                  ; $099D inline byte
         dw      _minussign           ; $099E _minussign
         dw      _ARRAY               ; $09A0 _ARRAY
-        dw      $08C0                ; $09A2 inline word
+        dw      GLYPH_POINTER_TABLE                ; $09A2 inline word
         dw      _at                  ; $09A4 _at
         dw      _DUP                 ; $09A6 _DUP
         dw      _NOT                 ; $09A8 _NOT
         dw      _0BRANCH             ; $09AA _0BRANCH
         dw      L09B4                ; $09AC branch target
         dw      _ARRAY               ; $09AE _ARRAY
-        dw      $08C0                ; $09B0 inline word
+        dw      GLYPH_POINTER_TABLE                ; $09B0 inline word
         dw      _at                  ; $09B2 _at
 L09B4:
         dw      _RETURN              ; $09B4 _RETURN
-        db      $06,$00,$00,$01,$07,$78,$CC,$0C,$FC,$CC,$CC,$7C,$06,$00,$00,$01 ; $09B6
-        db      $0A,$C0,$C0,$C0,$F8,$CC,$CC,$CC,$CC,$CC,$F8,$06,$00,$00,$01,$07 ; $09C6
-        db      $78,$CC,$C0,$C0,$C0,$CC,$78,$06,$00,$00,$01,$0A,$0C,$0C,$0C,$7C ; $09D6
-        db      $CC,$CC,$CC,$CC,$CC,$7C,$06,$00,$00,$01,$07,$78,$CC,$CC,$F8,$C0 ; $09E6
-        db      $CC,$78,$05,$00,$00,$01,$0A,$38,$68,$60,$F8,$60,$60,$60,$60,$60 ; $09F6
-        db      $60,$06,$00,$FD,$01,$0A,$78,$CC,$CC,$CC,$CC,$CC,$7C,$0C,$CC,$78 ; $0A06
-        db      $06,$00,$00,$01,$0A,$C0,$C0,$C0,$F8,$CC,$CC,$CC,$CC,$CC,$CC,$02 ; $0A16
-        db      $00,$00,$01,$0A,$C0,$C0,$00,$C0,$C0,$C0,$C0,$C0,$C0,$C0,$04,$00 ; $0A26
-        db      $FD,$01,$0D,$30,$30,$00,$30,$30,$30,$30,$30,$30,$30,$30,$30,$E0 ; $0A36
-        db      $06,$00,$00,$01,$0A,$C0,$C0,$C0,$CC,$CC,$D8,$F0,$D8,$CC,$CC,$02 ; $0A46
-        db      $00,$00,$01,$0A,$C0,$C0,$C0,$C0,$C0,$C0,$C0,$C0,$C0,$C0,$0A,$00 ; $0A56
-        db      $00,$02,$07,$FB,$80,$CC,$C0,$CC,$C0,$CC,$C0,$CC,$C0,$CC,$C0,$CC ; $0A66
-        db      $C0,$06,$00,$00,$01,$07,$F8,$CC,$CC,$CC,$CC,$CC,$CC,$06,$00,$00 ; $0A76
-        db      $01,$07,$78,$CC,$CC,$CC,$CC,$CC,$78,$06,$00,$FD,$01,$0A,$F8,$CC ; $0A86
-        db      $CC,$CC,$CC,$CC,$F8,$C0,$C0,$C0,$06,$00,$FD,$01,$0A,$7C,$CC,$CC ; $0A96
-        db      $CC,$CC,$CC,$7C,$0C,$0C,$0C,$05,$00,$00,$01,$07,$D8,$F8,$C0,$C0 ; $0AA6
-        db      $C0,$C0,$C0,$06,$00,$00,$01,$07,$78,$CC,$C0,$78,$0C,$CC,$F8,$06 ; $0AB6
-        db      $00,$00,$01,$0A,$20,$60,$60,$FC,$60,$60,$60,$60,$64,$38,$06,$00 ; $0AC6
-        db      $00,$01,$07,$CC,$CC,$CC,$CC,$CC,$CC,$7C,$06,$00,$00,$01,$07,$CC ; $0AD6
-        db      $CC,$CC,$CC,$CC,$78,$30,$0A,$00,$00,$02,$07,$CC,$C0,$CC,$C0,$CC ; $0AE6
-        db      $C0,$CC,$C0,$CC,$C0,$CC,$C0,$73,$80,$06,$00,$00,$01,$07,$CC,$CC ; $0AF6
-        db      $78,$30,$78,$CC,$CC,$06,$00,$FD,$01,$0A,$CC,$CC,$CC,$CC,$CC,$CC ; $0B06
-        db      $7C,$0C,$CC,$78,$06,$00,$00,$01,$07,$FC,$0C,$18,$30,$60,$C0,$FC ; $0B16
-        db      $03,$00,$00,$01,$0A,$60,$E0,$60,$60,$60,$60,$60,$60,$60,$60,$06 ; $0B26
-        db      $00,$00,$01,$0A,$78,$CC,$CC,$0C,$0C,$78,$C0,$C0,$C0,$FC,$06,$00 ; $0B36
-        db      $00,$01,$0A,$78,$CC,$CC,$0C,$78,$0C,$0C,$CC,$CC,$78,$06,$00,$00 ; $0B46
-        db      $01,$0A,$CC,$CC,$CC,$CC,$CC,$FC,$0C,$0C,$0C,$0C,$06,$00,$00,$01 ; $0B56
-        db      $0A,$FC,$C0,$C0,$C0,$F8,$0C,$0C,$CC,$CC,$78,$06,$00,$00,$01,$0A ; $0B66
-        db      $78,$CC,$CC,$C0,$F8,$CC,$CC,$CC,$CC,$78,$06,$00,$00,$01,$0A,$FC ; $0B76
-        db      $0C,$0C,$0C,$18,$30,$60,$60,$60,$60,$06,$00,$00,$01,$0A,$78,$CC ; $0B86
-        db      $CC,$CC,$CC,$7C,$0C,$CC,$CC,$78,$06,$00,$00,$01,$0A,$78,$CC,$CC ; $0B96
-        db      $CC,$CC,$CC,$CC,$CC,$CC,$78,$06,$00,$00,$01,$0A,$78,$CC,$CC,$CC ; $0BA6
-        db      $78,$CC,$CC,$CC,$CC,$78,$03,$00,$00,$01,$0A,$00,$00,$00,$00,$00 ; $0BB6
-        db      $00,$00,$00,$00,$00,$02,$00,$02,$01,$02,$C0,$C0,$07,$00,$03,$01 ; $0BC6
-        db      $03,$60,$92,$0C,$06,$00,$00,$01,$0A,$00,$00,$00,$00,$30,$30,$FC ; $0BD6
-        db      $FC,$30,$30,$06,$00,$00,$01,$0A,$0C,$0C,$18,$18,$30,$30,$60,$60 ; $0BE6
-        db      $C0,$C0,$06,$00,$00,$01,$09,$C0,$60,$30,$18,$0C,$18,$30,$60,$C0 ; $0BF6
-        db      $08,$00,$00,$01,$09,$24,$24,$FF,$24,$24,$24,$FF,$24,$24,$06,$00 ; $0C06
-        db      $00,$01,$0A,$00,$00,$20,$10,$08,$FC,$08,$10,$20,$00,$06,$00,$04 ; $0C16
-        db      $01,$01,$FC,$04,$00,$04,$01,$01,$FF                             ; $0C26
+; Advance byte at pointer - 1; image geometry at pointer; character codes $61. Consumer $1FC4 and $2034.
+GLYPH_RECORD_09B7:
+        db      $06,$00,$00,$01,$07,$78,$CC,$0C,$FC,$CC,$CC,$7C                      ; $09B6
+GLYPH_RECORD_09B7_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $62. Consumer $1FC4 and $2034.
+GLYPH_RECORD_09C3:
+        db      $06,$00,$00,$01                                                      ; $09C2
+        db      $0A,$C0,$C0,$C0,$F8,$CC,$CC,$CC,$CC,$CC,$F8                          ; $09C6
+GLYPH_RECORD_09C3_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $63. Consumer $1FC4 and $2034.
+GLYPH_RECORD_09D2:
+        db      $06,$00,$00,$01,$07                                                  ; $09D1
+        db      $78,$CC,$C0,$C0,$C0,$CC,$78                                          ; $09D6
+GLYPH_RECORD_09D2_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $64. Consumer $1FC4 and $2034.
+GLYPH_RECORD_09DE:
+        db      $06,$00,$00,$01,$0A,$0C,$0C,$0C,$7C                                  ; $09DD
+        db      $CC,$CC,$CC,$CC,$CC,$7C                                              ; $09E6
+GLYPH_RECORD_09DE_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $65. Consumer $1FC4 and $2034.
+GLYPH_RECORD_09ED:
+        db      $06,$00,$00,$01,$07,$78,$CC,$CC,$F8,$C0                              ; $09EC
+        db      $CC,$78                                                              ; $09F6
+GLYPH_RECORD_09ED_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $66. Consumer $1FC4 and $2034.
+GLYPH_RECORD_09F9:
+        db      $05,$00,$00,$01,$0A,$38,$68,$60,$F8,$60,$60,$60,$60,$60              ; $09F8
+        db      $60                                                                  ; $0A06
+GLYPH_RECORD_09F9_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $67. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0A08:
+        db      $06,$00,$FD,$01,$0A,$78,$CC,$CC,$CC,$CC,$CC,$7C,$0C,$CC,$78          ; $0A07
+GLYPH_RECORD_0A08_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $68. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0A17:
+        db      $06,$00,$00,$01,$0A,$C0,$C0,$C0,$F8,$CC,$CC,$CC,$CC,$CC,$CC          ; $0A16
+GLYPH_RECORD_0A17_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $69. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0A26:
+        db      $02                                                                  ; $0A25
+        db      $00,$00,$01,$0A,$C0,$C0,$00,$C0,$C0,$C0,$C0,$C0,$C0,$C0              ; $0A26
+GLYPH_RECORD_0A26_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $6A. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0A35:
+        db      $04,$00                                                              ; $0A34
+        db      $FD,$01,$0D,$30,$30,$00,$30,$30,$30,$30,$30,$30,$30,$30,$30,$E0      ; $0A36
+GLYPH_RECORD_0A35_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $6B. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0A47:
+        db      $06,$00,$00,$01,$0A,$C0,$C0,$C0,$CC,$CC,$D8,$F0,$D8,$CC,$CC          ; $0A46
+GLYPH_RECORD_0A47_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $6C. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0A56:
+        db      $02                                                                  ; $0A55
+        db      $00,$00,$01,$0A,$C0,$C0,$C0,$C0,$C0,$C0,$C0,$C0,$C0,$C0              ; $0A56
+GLYPH_RECORD_0A56_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $6D. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0A65:
+        db      $0A,$00                                                              ; $0A64
+        db      $00,$02,$07,$FB,$80,$CC,$C0,$CC,$C0,$CC,$C0,$CC,$C0,$CC,$C0,$CC      ; $0A66
+        db      $C0                                                                  ; $0A76
+GLYPH_RECORD_0A65_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $6E. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0A78:
+        db      $06,$00,$00,$01,$07,$F8,$CC,$CC,$CC,$CC,$CC,$CC                      ; $0A77
+GLYPH_RECORD_0A78_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $6F. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0A84:
+        db      $06,$00,$00                                                          ; $0A83
+        db      $01,$07,$78,$CC,$CC,$CC,$CC,$CC,$78                                  ; $0A86
+GLYPH_RECORD_0A84_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $70. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0A90:
+        db      $06,$00,$FD,$01,$0A,$F8,$CC                                          ; $0A8F
+        db      $CC,$CC,$CC,$CC,$F8,$C0,$C0,$C0                                      ; $0A96
+GLYPH_RECORD_0A90_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $71. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0A9F:
+        db      $06,$00,$FD,$01,$0A,$7C,$CC,$CC                                      ; $0A9E
+        db      $CC,$CC,$CC,$7C,$0C,$0C,$0C                                          ; $0AA6
+GLYPH_RECORD_0A9F_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $72. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0AAE:
+        db      $05,$00,$00,$01,$07,$D8,$F8,$C0,$C0                                  ; $0AAD
+        db      $C0,$C0,$C0                                                          ; $0AB6
+GLYPH_RECORD_0AAE_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $73. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0ABA:
+        db      $06,$00,$00,$01,$07,$78,$CC,$C0,$78,$0C,$CC,$F8                      ; $0AB9
+GLYPH_RECORD_0ABA_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $74. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0AC6:
+        db      $06                                                                  ; $0AC5
+        db      $00,$00,$01,$0A,$20,$60,$60,$FC,$60,$60,$60,$60,$64,$38              ; $0AC6
+GLYPH_RECORD_0AC6_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $75. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0AD5:
+        db      $06,$00                                                              ; $0AD4
+        db      $00,$01,$07,$CC,$CC,$CC,$CC,$CC,$CC,$7C                              ; $0AD6
+GLYPH_RECORD_0AD5_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $76. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0AE1:
+        db      $06,$00,$00,$01,$07,$CC                                              ; $0AE0
+        db      $CC,$CC,$CC,$CC,$78,$30                                              ; $0AE6
+GLYPH_RECORD_0AE1_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $77. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0AED:
+        db      $0A,$00,$00,$02,$07,$CC,$C0,$CC,$C0,$CC                              ; $0AEC
+        db      $C0,$CC,$C0,$CC,$C0,$CC,$C0,$73,$80                                  ; $0AF6
+GLYPH_RECORD_0AED_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $78. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0B00:
+        db      $06,$00,$00,$01,$07,$CC,$CC                                          ; $0AFF
+        db      $78,$30,$78,$CC,$CC                                                  ; $0B06
+GLYPH_RECORD_0B00_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $79. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0B0C:
+        db      $06,$00,$FD,$01,$0A,$CC,$CC,$CC,$CC,$CC,$CC                          ; $0B0B
+        db      $7C,$0C,$CC,$78                                                      ; $0B16
+GLYPH_RECORD_0B0C_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $7A. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0B1B:
+        db      $06,$00,$00,$01,$07,$FC,$0C,$18,$30,$60,$C0,$FC                      ; $0B1A
+GLYPH_RECORD_0B1B_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $31. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0B27:
+        db      $03,$00,$00,$01,$0A,$60,$E0,$60,$60,$60,$60,$60,$60,$60,$60          ; $0B26
+GLYPH_RECORD_0B27_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $32. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0B36:
+        db      $06                                                                  ; $0B35
+        db      $00,$00,$01,$0A,$78,$CC,$CC,$0C,$0C,$78,$C0,$C0,$C0,$FC              ; $0B36
+GLYPH_RECORD_0B36_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $33. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0B45:
+        db      $06,$00                                                              ; $0B44
+        db      $00,$01,$0A,$78,$CC,$CC,$0C,$78,$0C,$0C,$CC,$CC,$78                  ; $0B46
+GLYPH_RECORD_0B45_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $34. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0B54:
+        db      $06,$00,$00                                                          ; $0B53
+        db      $01,$0A,$CC,$CC,$CC,$CC,$CC,$FC,$0C,$0C,$0C,$0C                      ; $0B56
+GLYPH_RECORD_0B54_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $35. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0B63:
+        db      $06,$00,$00,$01                                                      ; $0B62
+        db      $0A,$FC,$C0,$C0,$C0,$F8,$0C,$0C,$CC,$CC,$78                          ; $0B66
+GLYPH_RECORD_0B63_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $36. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0B72:
+        db      $06,$00,$00,$01,$0A                                                  ; $0B71
+        db      $78,$CC,$CC,$C0,$F8,$CC,$CC,$CC,$CC,$78                              ; $0B76
+GLYPH_RECORD_0B72_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $37. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0B81:
+        db      $06,$00,$00,$01,$0A,$FC                                              ; $0B80
+        db      $0C,$0C,$0C,$18,$30,$60,$60,$60,$60                                  ; $0B86
+GLYPH_RECORD_0B81_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $39. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0B90:
+        db      $06,$00,$00,$01,$0A,$78,$CC                                          ; $0B8F
+        db      $CC,$CC,$CC,$7C,$0C,$CC,$CC,$78                                      ; $0B96
+GLYPH_RECORD_0B90_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $30. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0B9F:
+        db      $06,$00,$00,$01,$0A,$78,$CC,$CC                                      ; $0B9E
+        db      $CC,$CC,$CC,$CC,$CC,$CC,$78                                          ; $0BA6
+GLYPH_RECORD_0B9F_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $38. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0BAE:
+        db      $06,$00,$00,$01,$0A,$78,$CC,$CC,$CC                                  ; $0BAD
+        db      $78,$CC,$CC,$CC,$CC,$78                                              ; $0BB6
+GLYPH_RECORD_0BAE_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $20, $60. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0BBD:
+        db      $03,$00,$00,$01,$0A,$00,$00,$00,$00,$00                              ; $0BBC
+        db      $00,$00,$00,$00,$00                                                  ; $0BC6
+GLYPH_RECORD_0BBD_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $2E, $5F. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0BCC:
+        db      $02,$00,$02,$01,$02,$C0,$C0                                          ; $0BCB
+GLYPH_RECORD_0BCC_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $7E. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0BD3:
+        db      $07,$00,$03,$01                                                      ; $0BD2
+        db      $03,$60,$92,$0C                                                      ; $0BD6
+GLYPH_RECORD_0BD3_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $2B. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0BDB:
+        db      $06,$00,$00,$01,$0A,$00,$00,$00,$00,$30,$30,$FC                      ; $0BDA
+        db      $FC,$30,$30                                                          ; $0BE6
+GLYPH_RECORD_0BDB_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $2F. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0BEA:
+        db      $06,$00,$00,$01,$0A,$0C,$0C,$18,$18,$30,$30,$60,$60                  ; $0BE9
+        db      $C0,$C0                                                              ; $0BF6
+GLYPH_RECORD_0BEA_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $3E. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0BF9:
+        db      $06,$00,$00,$01,$09,$C0,$60,$30,$18,$0C,$18,$30,$60,$C0              ; $0BF8
+GLYPH_RECORD_0BF9_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $23. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0C07:
+        db      $08,$00,$00,$01,$09,$24,$24,$FF,$24,$24,$24,$FF,$24,$24              ; $0C06
+GLYPH_RECORD_0C07_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $7C. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0C15:
+        db      $06,$00                                                              ; $0C14
+        db      $00,$01,$0A,$00,$00,$20,$10,$08,$FC,$08,$10,$20,$00                  ; $0C16
+GLYPH_RECORD_0C15_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $2D, $5E. Consumer $1FC4 and $2034.
+GLYPH_RECORD_0C24:
+        db      $06,$00,$04                                                          ; $0C23
+        db      $01,$01,$FC                                                          ; $0C26
+GLYPH_RECORD_0C24_END:
+        db      $04,$00,$04,$01,$01,$FF                                              ; $0C29
 TERSE_DISABLE_INTERRUPTS:
         di                              ; $0C2F
         jp (iy)                         ; $0C30
@@ -3861,7 +4040,7 @@ GLYPH_NEXT_CHARACTER:
         push hl                         ; $1FD8
         sub $20                         ; $1FD9
         sla a                           ; $1FDB
-        ld hl,$08c0                     ; $1FDD
+        ld hl,GLYPH_POINTER_TABLE                     ; $1FDD
         ld e,a                          ; $1FE0
         ld d,$00                        ; $1FE1
         add hl,de                       ; $1FE3

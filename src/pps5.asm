@@ -48,12 +48,35 @@ ALIAS_minusbang:
         jp XT_minusbang                 ; $409D
 ALIAS_Sbang:
         jp XT_Sbang                     ; $40A0
-        db      $06,$00,$00,$01,$0A,$78,$CC,$CC,$CC,$CC,$FC,$CC,$CC,$CC,$CC,$06 ; $40A3
-        db      $00,$00,$01,$0A,$F8,$CC,$CC,$CC,$F8,$CC,$CC,$CC,$CC,$F8,$06,$00 ; $40B3
-        db      $00,$01,$0A,$78,$CC,$CC,$C0,$C0,$C0,$C0,$CC,$CC,$78,$06,$00,$00 ; $40C3
-        db      $01,$0A,$F8,$CC,$CC,$CC,$CC,$CC,$CC,$CC,$CC,$F8,$06,$00,$00,$01 ; $40D3
-        db      $0A,$FC,$C0,$C0,$C0,$FC,$C0,$C0,$C0,$C0,$FC,$06,$00,$00,$01,$0A ; $40E3
-        db      $FC,$C0,$C0,$C0,$FC,$C0,$C0,$C0,$C0,$C0                         ; $40F3
+; Advance byte at pointer - 1; image geometry at pointer; character codes $41. Consumer $1FC4 and $2034.
+GLYPH_RECORD_40A4:
+        db      $06,$00,$00,$01,$0A,$78,$CC,$CC,$CC,$CC,$FC,$CC,$CC,$CC,$CC          ; $40A3
+GLYPH_RECORD_40A4_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $42. Consumer $1FC4 and $2034.
+GLYPH_RECORD_40B3:
+        db      $06                                                                  ; $40B2
+        db      $00,$00,$01,$0A,$F8,$CC,$CC,$CC,$F8,$CC,$CC,$CC,$CC,$F8              ; $40B3
+GLYPH_RECORD_40B3_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $43. Consumer $1FC4 and $2034.
+GLYPH_RECORD_40C2:
+        db      $06,$00                                                              ; $40C1
+        db      $00,$01,$0A,$78,$CC,$CC,$C0,$C0,$C0,$C0,$CC,$CC,$78                  ; $40C3
+GLYPH_RECORD_40C2_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $44. Consumer $1FC4 and $2034.
+GLYPH_RECORD_40D1:
+        db      $06,$00,$00                                                          ; $40D0
+        db      $01,$0A,$F8,$CC,$CC,$CC,$CC,$CC,$CC,$CC,$CC,$F8                      ; $40D3
+GLYPH_RECORD_40D1_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $45. Consumer $1FC4 and $2034.
+GLYPH_RECORD_40E0:
+        db      $06,$00,$00,$01                                                      ; $40DF
+        db      $0A,$FC,$C0,$C0,$C0,$FC,$C0,$C0,$C0,$C0,$FC                          ; $40E3
+GLYPH_RECORD_40E0_END:
+; Advance byte at pointer - 1; image geometry at pointer; character codes $46. Consumer $1FC4 and $2034.
+GLYPH_RECORD_40EF:
+        db      $06,$00,$00,$01,$0A                                                  ; $40EE
+        db      $FC,$C0,$C0,$C0,$FC,$C0,$C0,$C0,$C0,$C0                              ; $40F3
+GLYPH_RECORD_40EF_END:
 ; Native pattern-mover setup and transfer. B/C select mode, IX supplies
 ; source, HL destination, D/E size/stride. Drives $19, $C3, $C5,
 ; $0C, and pattern ports $7A-$7E. Returns through RET.

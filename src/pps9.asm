@@ -661,11 +661,15 @@ QUESTION_ROUND_OPEN_TASK_BR7:
         dw     XT_WAIT_FOR_CHILD_ACTIONS    ; $C5A0 execution token
         dw     XT_CLEAR_TASK_ACTIVE_BIT     ; $C5A2 execution token
         dw     XT_RETURN                    ; $C5A4 execution token
-        db     $0F,$00,$04,$10,$19,$2F      ; $C5A6 original data
-        db      $30,$00,$00,$00,$10,$00,$00,$00,$64,$00,$00,$01,$A9,$00,$00,$06 ; $C5AC
-        db      $A4,$00,$00,$1A,$90,$00,$00,$6A,$40,$40,$01,$A9,$00,$50,$06,$A4 ; $C5BC
-        db      $00,$64,$1A,$90,$00,$69,$6A,$40,$00,$6A,$A9,$00,$00,$6A,$A4,$00 ; $C5CC
-        db      $00,$6A,$A4,$00,$00,$6A,$A9,$00,$00,$6A,$AA,$40,$00,$55,$55,$50 ; $C5DC
+; Direct 2-bpp object image; four-byte geometry, 4 source bytes per row, 16 rows; descriptor operand $C70C.
+PROGRAM_IMAGE_C5A6:
+        db      $0F,$00,$04,$10,$19,$2F                                              ; $C5A6
+        db      $30,$00,$00,$00,$10,$00,$00,$00,$64,$00,$00,$01,$A9,$00,$00,$06      ; $C5AC
+        db      $A4,$00,$00,$1A,$90,$00,$00,$6A,$40,$40,$01,$A9,$00,$50,$06,$A4      ; $C5BC
+        db      $00,$64,$1A,$90,$00,$69,$6A,$40,$00,$6A,$A9,$00,$00,$6A,$A4,$00      ; $C5CC
+        db      $00,$6A,$A4,$00,$00,$6A,$A9,$00,$00,$6A,$AA,$40,$00,$55              ; $C5DC
+PROGRAM_IMAGE_C5A6_END:
+        db      $55,$50                                                              ; $C5EA
         db     $00                          ; $C5EC original data
 ; Recovered reachable question-round TERSE word.
 ROUND_TERSE_C5ED:
@@ -1031,13 +1035,25 @@ RESPONSE_CONTROL_TASK_BR2:
         dw     XT_CLEAR_TASK_ACTIVE_BIT     ; $C906 execution token
 RESPONSE_CONTROL_TASK_BR3:
         dw     XT_RETURN                    ; $C908 execution token
-        db     $10,$00,$81                  ; $C90A original data
+; Extended descriptor prefix; flag bit 7 set; operand $C9FA. Variable payload begins at +3 and remains separately reviewed.
+PROGRAM_DESCRIPTOR_HEADER_C90A:
+        db      $10,$00,$81                                                          ; $C90A
+PROGRAM_DESCRIPTOR_HEADER_C90A_END:
         db      $07,$FC,$BB,$07,$4A,$BC,$07,$FC,$BB,$07,$4A,$BC,$07,$FC,$BB,$07 ; $C90D
         db      $4A,$BC,$07,$FC,$BB,$07,$1B,$BC,$07,$FC,$BB,$07,$1B,$BC,$07,$FC ; $C91D
         db      $BB,$07,$1B,$BC,$07,$4A,$BC,$07,$FC,$BB,$07,$4A,$BC,$0F,$FC,$BB ; $C92D
-        db      $00,$0D,$C9,$0C,$00,$81,$04,$9A,$B6,$04,$3D,$B7,$04,$D3,$B3,$04 ; $C93D
+        db      $00,$0D,$C9                                                          ; $C93D
+; Extended descriptor prefix; flag bit 7 set; operand $CA1F. Variable payload begins at +3 and remains separately reviewed.
+PROGRAM_DESCRIPTOR_HEADER_C940:
+        db      $0C,$00,$81                                                          ; $C940
+PROGRAM_DESCRIPTOR_HEADER_C940_END:
+        db      $04,$9A,$B6,$04,$3D,$B7,$04,$D3,$B3,$04                              ; $C943
         db      $97,$B4,$04,$20,$B5,$04,$DD,$B5,$04,$9A,$B6,$04,$3D,$B7,$04,$D3 ; $C94D
-        db      $B3,$04,$97,$B4,$04,$20,$B5,$04,$DD,$B5,$00,$43,$C9,$05,$00,$81 ; $C95D
+        db      $B3,$04,$97,$B4,$04,$20,$B5,$04,$DD,$B5,$00,$43,$C9                  ; $C95D
+; Extended descriptor prefix; flag bit 7 set; operand $CA9B. Variable payload begins at +3 and remains separately reviewed.
+PROGRAM_DESCRIPTOR_HEADER_C96A:
+        db      $05,$00,$81                                                          ; $C96A
+PROGRAM_DESCRIPTOR_HEADER_C96A_END:
         db      $07,$D3,$B3,$0C,$C6,$B7,$0E,$69,$B8,$0C,$ED,$B8,$46,$7B,$B9,$00 ; $C96D
         db      $6D,$C9,$00,$00,$90,$7A,$FF,$4E,$00,$40,$07,$00,$00,$40,$00,$00 ; $C97D
         db      $F0,$FF,$00,$00,$18,$FC,$00,$00,$C0,$00,$00,$07,$00,$00,$00,$E8 ; $C98D
@@ -1446,7 +1462,12 @@ ROUND_TERSE_CB75_BR11:
         db      $00,$00,$05,$01,$02,$0B,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00 ; $CCB5
         db      $00,$00,$08,$00,$3E,$00,$FF,$80,$7F,$00,$1C,$00,$00,$00,$05,$01 ; $CCC5
         db      $02,$0C,$04,$00,$04,$00,$20,$80,$00,$00,$00,$00,$C0,$60,$00,$00 ; $CCD5
-        db      $00,$00,$20,$80,$04,$00,$04,$00,$00,$00,$04,$00,$81,$05,$32,$37 ; $CCE5
+        db      $00,$00,$20,$80,$04,$00,$04,$00,$00,$00                              ; $CCE5
+; Extended descriptor prefix; flag bit 7 set; operand $CE2F. Variable payload begins at +3 and remains separately reviewed.
+PROGRAM_DESCRIPTOR_HEADER_CCEF:
+        db      $04,$00,$81                                                          ; $CCEF
+PROGRAM_DESCRIPTOR_HEADER_CCEF_END:
+        db      $05,$32,$37                                                          ; $CCF2
         db     $15,$99,$CC,$15,$B7,$CC,$20,$D3,$CC,$00,$F2,$CC ; $CCF5 original data
 ; Recovered reachable question-round TERSE word.
 ANSWER_CURSOR_TASK:
@@ -4060,12 +4081,22 @@ CREDIT_START_PROMPT_ACTIONS:
         dw      $B8B4 ; $DEDF action task
         db      $01,$CB,$F6,$53,$01,$12,$01,$03,$08,$02 ; $DEE1 remaining data
         db      $EA,$03,$0D,$DF,$93,$D8,$12,$01,$61,$36,$01,$09,$01,$DA,$F6,$61 ; $DEEB
-        db      $05,$E2,$D6,$80,$09,$00,$00,$6E,$00,$92,$5A,$00,$E7,$CC,$00,$07 ; $DEFB
-        db      $19,$20,$36,$BB,$20,$9A,$99,$20,$9E,$E8,$20,$13,$B4,$00,$2A,$D1 ; $DF0B
-        db      $40,$FF,$1F,$40,$FF,$1F,$40,$FF,$1F,$40,$FF,$1F,$60,$FF,$1F,$60 ; $DF1B
-        db      $FF,$1F,$60,$FF,$1F,$60,$FF,$1F,$01,$00,$0E,$00,$00,$3B,$43,$51 ; $DF2B
-        db      $17,$CC,$80,$D5,$47,$7F,$69,$01,$F2,$55,$1A,$12,$8F,$EA,$52,$82 ; $DF3B
-        db      $4D,$F3,$96,$6B,$72,$DA,$EE,$C1,$4F,$00,$00,$00,$00,$00,$00,$00 ; $DF4B
+        db      $05,$E2,$D6,$80,$09                                                  ; $DEFB
+; 17 entries, configuration byte and little-endian checksum complement; consumer pps5:$499D.
+PROGRAM_ROM_CHECKSUM_TABLE:
+        db      $00,$00,$6E,$00,$92,$5A,$00,$E7,$CC,$00,$07                          ; $DF00
+        db      $19,$20,$36,$BB,$20,$9A,$99,$20,$9E,$E8,$20,$13,$B4,$00,$2A,$D1      ; $DF0B
+        db      $40,$FF,$1F,$40,$FF,$1F,$40,$FF,$1F,$40,$FF,$1F,$60,$FF,$1F,$60      ; $DF1B
+        db      $FF,$1F,$60,$FF,$1F,$60,$FF,$1F                                      ; $DF2B
+PROGRAM_ROM_CHECKSUM_TABLE_END:
+        db      $01,$00,$0E,$00,$00                                                  ; $DF33
+; 14 little-endian checksum complements; consumer pps5:$49B5.
+QUESTION_ROM_CHECKSUM_TABLE:
+        db      $3B,$43,$51                                                          ; $DF38
+        db      $17,$CC,$80,$D5,$47,$7F,$69,$01,$F2,$55,$1A,$12,$8F,$EA,$52,$82      ; $DF3B
+        db      $4D,$F3,$96,$6B,$72,$DA,$EE,$C1,$4F                                  ; $DF4B
+QUESTION_ROM_CHECKSUM_TABLE_END:
+        db      $00,$00,$00,$00,$00,$00,$00                                          ; $DF54
         db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00 ; $DF5B
         db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00 ; $DF6B
         db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$11,$50,$52 ; $DF7B

@@ -94,3 +94,19 @@ lists, counted text, then repeated declarations. Each reviewed block receives
 a meaningful source name and format where established; remaining ranges carry
 precise bounds and a follow-up. WP2 closes after the bounded family passes,
 with the resulting range report and original assembly qualification.
+
+### WP2 Program Data Increment 1
+
+- Native glyph ABI: 96 pointer cells, 71 distinct glyph records, 938 record
+  bytes and 192 table bytes, with physical ROM and character-code labels.
+- Fifteen direct program images (2,655 bytes), three counted strings (52
+  bytes), twelve extended descriptor prefixes (36 bytes) and two checksum
+  tables (79 bytes).
+- PPS6's 4,557-byte uniform FF tail has a named physical boundary and remains
+  in consumer review.
+- Program review bytes: 43,000 → 39,048. Overall source-typed bytes:
+  111,637 → 115,589; physical inventory: all 303,104 bytes in 5,666 ranges.
+- Native build and all audits pass; the original ROMs and ZIP are byte-exact.
+
+See [program ROM data structures](program-rom-data.md). The next bounded
+pass targets verified table consumers and the large banked data ranges.

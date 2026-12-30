@@ -32,6 +32,14 @@ function classify(layout, address, statement, label, bytes) {
         return 'TERSE colon entry';
     }
     if (!['db','dw','ds','defb','defw','defs'].includes(op)) return 'Native Z80 mnemonic';
+    // Explicit program data boundaries established from native consumers.
+    if (label === 'GLYPH_POINTER_TABLE') return 'Glyph pointer table';
+    if (/^GLYPH_RECORD_[0-9A-F]{4}$/.test(label)) return 'Glyph record';
+    if (/^PROGRAM_IMAGE_[0-9A-F]{4}$/.test(label)) return 'Native 2-bpp image record';
+    if (/^PROGRAM_TEXT_[0-9A-F]{4}$/.test(label)) return 'Counted text';
+    if (/^PROGRAM_DESCRIPTOR_HEADER_[0-9A-F]{4}$/.test(label)) return 'Extended descriptor prefix';
+    if (/^(PROGRAM|QUESTION)_ROM_CHECKSUM_TABLE$/.test(label)) return 'ROM checksum table';
+    if (/^PROGRAM_FF_TAIL_[0-9A-F]{4}$/.test(label)) return 'Uniform FF tail (review)';
     if (/X reference, Y reference, source-byte width, height|\brow\s+\d+:\s*[.123]/i.test(comment)) return 'Native 2-bpp image record';
     if (/counted string|counted ASCII/i.test(comment)) return 'Counted text';
     if (/execution token/i.test(comment)) return 'TERSE execution token';
@@ -64,7 +72,7 @@ for (const layout of layouts) {
         const kind=/^(?:TERSE colon entry|TERSE execution token|TERSE inline operand|Symbolic execution-address word)$/.test(detail)? "TERSE encoding or address word":detail;
         // Keep evidence-backed labels with structured regions. Review ranges
         // use physical boundaries so preceding code labels do not imply ownership.
-        const name=/review\)$/.test(kind)?'':anchor;
+        const name=/review\)$/.test(kind)&&kind!=='Uniform FF tail (review)'?'':anchor;
         const prev=local.at(-1);
         if(prev&&prev.end+1===address&&prev.kind===kind&&prev.anchor===name){
             prev.end=address+bytes.length-1;prev.bytes+=bytes.length;prev.lastLine=sourceLine;
@@ -89,11 +97,50 @@ for (const layout of layouts) {
     flush();assert.equal(cursor,layout.end+1,layout.rom+' coverage end');
     for(const r of local){if(!r.anchor)r.anchor=layout.rom.toUpperCase()+'_'+hex(r.start).slice(1)+'_'+hex(r.end).slice(1);ranges.push(r);}
 }
+// Independent geometry and pointer checks on the native output.
+const records = ranges.filter(r => r.kind === 'Glyph record');
+assert.equal(records.length,71);
+const table = ranges.find(r => r.kind === 'Glyph pointer table');
+assert.equal(table.bytes,192);
+const pointers = read('roms/pps1').subarray(table.start,table.end+1);
+const targets = new Set();
+for(let i=0;i<pointers.length;i+=2) {
+    const address=pointers.readUInt16LE(i);
+    if(address) targets.add(address);
+}
+assert.equal(targets.size,records.length);
+function recordBytes(r) {
+    const layout=layouts.find(l=>l.rom===r.rom);
+    return read('roms/'+r.rom).subarray(r.start-layout.start,r.end-layout.start+1);
+}
+for(const r of records){
+    const b=recordBytes(r);
+    assert.ok(targets.delete(r.start+1),r.anchor);
+    assert.equal(b.length,5+b[3]*b[4],r.anchor+' glyph geometry');
+}
+assert.equal(targets.size,0);
+for(const r of ranges) {
+    const b=recordBytes(r);
+    if(/^PROGRAM_IMAGE_[0-9A-F]{4}$/.test(r.anchor)) assert.equal(b.length,4+b[2]*b[3],r.anchor+' image geometry');
+    if(/^PROGRAM_TEXT_[0-9A-F]{4}$/.test(r.anchor)) {
+        assert.equal(b.length,b[0]+1,r.anchor+' string length');
+        assert.ok(b.subarray(1).every(v=>v>=32&&v<=126),r.anchor+' printable text');
+    }
+    if(r.kind==='Extended descriptor prefix') assert.ok(b.length===3&&(b[2]&0x80),r.anchor+' descriptor prefix');
+    if(r.kind==='Uniform FF tail (review)') assert.ok(b.every(v=>v===0xff),r.anchor+' fill value');
+}
+assert.equal(ranges.find(r=>r.anchor==='PROGRAM_ROM_CHECKSUM_TABLE').bytes,17*3);
+assert.equal(ranges.find(r=>r.anchor==='QUESTION_ROM_CHECKSUM_TABLE').bytes,14*2);
 const total=ranges.reduce((n,r)=>n+r.bytes,0);assert.equal(total,303104);
 const perRom={};
 for(const r of ranges){const p=perRom[r.rom]||={bytes:0,reviewBytes:0,ranges:0};p.bytes+=r.bytes;p.ranges++;if(/review\)$/.test(r.kind))p.reviewBytes+=r.bytes;}
 function evidence(r) {
     switch(r.kind) {
+    case 'Glyph pointer table': return 'Character code minus $20; $09A0/$09AE and native renderer $1FDD';
+    case 'Glyph record': return 'Advance byte, geometry and raster; native renderer $1FC4/$2034';
+    case 'Extended descriptor prefix': return 'Bit 7 of byte +2 selects variable descriptor; installer $1CB4';
+    case 'ROM checksum table': return 'Native diagnostic consumers pps5:$499D/$49B5';
+    case 'Uniform FF tail (review)': return 'Observed contiguous $FF values; consumer review retained';
     case 'Native 2-bpp image record': return 'Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path';
     case 'Sound pattern data': return 'SOUND_APPLY_PATTERN_* and paired sound-state update words';
     case 'Directory or action-list record': return 'Root, tier, initializer or action-list source annotation';

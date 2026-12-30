@@ -1,6 +1,6 @@
 # Release Reference Review
 
-WP1 final bounded review, v20261229-0001. Numeric native direct calls and jumps: 0. The inventory records the remaining explicit numeric execution tokens, direct numeric RAM references and immediate I/O operands. Source coordinates are physical ROM plus CPU address.
+WP1 final bounded review snapshot, v20261229-0001. Numeric native direct calls and jumps: 0. The inventory records the remaining explicit numeric execution tokens, direct numeric RAM references and immediate I/O operands. Source coordinates are physical ROM plus CPU address.
 
 | ROM | Numeric token cells | Address-only DB bytes |
 | --- | ---: | ---: |

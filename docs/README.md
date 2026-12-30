@@ -9,6 +9,7 @@
 - [TERSE runtime](terse.md), [vocabulary](terse_vocabulary.md) and [threaded code](threaded_code.md)
 - [Release reference review](release-reference-review.md)
 - [Physical ROM range inventory](rom-range-inventory.md)
+- [Program ROM data structures](program-rom-data.md)
 - [Bank-aware TERSE dictionary](../dictionary/README.md)
 - [Game progression](game_progression.md) and [self test](self_test.md)
 
