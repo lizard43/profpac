@@ -6,9 +6,9 @@ The original zmac listing accounts for each byte of the 23 physical ROMs. The ra
 | --- | ---: |
 | Physical ROMs | 23/23 |
 | Bytes inventoried | 303,104 |
-| Contiguous source ranges | 5,793 |
-| Source-typed bytes | 133,477 |
-| Preserved declaration / format review bytes | 169,627 |
+| Contiguous source ranges | 5,811 |
+| Source-typed bytes | 133,793 |
+| Preserved declaration / format review bytes | 169,311 |
 
 ## Per-ROM coverage
 
@@ -28,7 +28,7 @@ The original zmac listing accounts for each byte of the 23 physical ROMs. The ra
 | ppq12 | 16384 | 82 | 12369 |
 | ppq13 | 16384 | 199 | 8047 |
 | ppq14 | 16384 | 135 | 9278 |
-| pps1 | 8192 | 579 | 1286 |
+| pps1 | 8192 | 597 | 970 |
 | pps2 | 8192 | 288 | 4060 |
 | pps3 | 8192 | 156 | 2486 |
 | pps4 | 8192 | 113 | 438 |
@@ -42,13 +42,14 @@ The original zmac listing accounts for each byte of the 23 physical ROMs. The ra
 
 | Type | Bytes |
 | --- | ---: |
-| Native Z80 mnemonic | 8,170 |
-| Byte declaration (review) | 151,591 |
+| Native Z80 mnemonic | 8,421 |
+| Byte declaration (review) | 151,275 |
 | Glyph pointer table | 192 |
 | TERSE colon entry | 973 |
 | Symbolic execution-address word | 8,916 |
 | TERSE inline operand | 10,851 |
 | Glyph record | 938 |
+| Motion quarter-wave magnitude table | 65 |
 | Word declaration (review) | 3,034 |
 | TERSE execution token | 29,648 |
 | Uniform byte declaration (review) | 6,698 |

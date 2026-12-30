@@ -18,6 +18,7 @@ hardware behavior.
 | PP-D06 | Parallel score/initials records | Retained RAM $E150–$E195; insertion $DA55 | Compact persistent data layouts with synchronized record updates |
 | PP-D07 | Per-bank diagnostic signatures | PPS9:$DF00 and $DF38; verifier PPS5:$499D/$49B5 | Bank qualification and a manifest for deployable ROM collections |
 | PP-D08 | Timed, data-driven animation lists | PPS1:$1708/$179D; $81 descriptors with duration and frame pointer | Reusable animation vocabulary with native frame advancement |
+| PP-D09 | Quarter-wave vector projection | PPS1:$17D0–$18D5; component refresh $187A | Compact directional motion lookup and native projection word |
 
 ## PP-D01 — Glyph Records
 
@@ -115,11 +116,26 @@ in TERSE and document any additional record flags separately.
 
 Reference: [Timed frame lists](graphics_animation.md#timed-frame-lists).
 
+## PP-D09 — Quarter-Wave Vector Projection
+
+A 65-byte magnitude table serves all four quadrants of an eight-bit phase.
+The native projector reflects the index, scales a 16-bit magnitude with a
+fractional coefficient and applies the appropriate sign. A phase offset of
+$40 obtains the perpendicular component. The refresh routine writes four
+component cells into the active object.
+
+**TERSE application:** expose a native projection word and keep direction,
+speed and game-specific movement in TERSE. A shared quarter-wave lookup can
+serve many actor types; document the phase convention, scaling, register
+contract and screen-axis mapping before adopting it.
+
+Reference: [Vector motion components](graphics_animation.md#vector-motion-components).
+
 ## Discovery Capture Convention
 
 During each release work package, add a reusable technique here when it
 establishes an original interface, record ABI, scheduling mechanism, algorithm
 or hardware constraint. Include the source location, reference document,
 reuse implication and any bank or runtime precondition. At release review,
-carry the applicable findings into the shared DNA TERSE reference and
+index the applicable findings in the shared Astrocadester DNA Design Reference and
 Dr TERSE outline, then link them back to their original implementation.

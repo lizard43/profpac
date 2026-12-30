@@ -44,6 +44,6 @@ from the bundled original source and selected through `ZMAC`.
 | Original ROM signatures, hardware and stack contracts | Pass |
 | Question families, graphics, round, game progression, TERSE state, PLD | Pass |
 | TERSE dictionary | 23 ROM hashes; 1,218 dictionary records |
-| Physical ROM range inventory | 23 devices; 303,104 bytes; 5,793 contiguous typed or review ranges |
+| Physical ROM range inventory | 23 devices; 303,104 bytes; 5,811 contiguous typed or review ranges |
 
 MAME and Windows execution are the next qualification steps. All assembled ROM images and the original archive match byte-for-byte.

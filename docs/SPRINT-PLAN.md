@@ -49,8 +49,8 @@ DNA hardware, bank switching and TERSE.
 | Explicit numeric execution-token cells | 2,924 | 383 |
 | Platform dictionary aliases | 54 | 147 |
 | Root / program / question dictionary records | 100 / 436 / 130 | 100 / 436 / 535 |
-| Program ROM source-typed bytes | 30,728 | 52,568 |
-| Full ROM source-typed bytes | 111,637 | 133,477 |
+| Program ROM source-typed bytes | 30,728 | 52,884 |
+| Full ROM source-typed bytes | 111,637 | 133,793 |
 | Full ROM physical bytes inventoried | 303,104 | 303,104 |
 | Native ROM images matching original | 23/23 | 23/23 |
 
@@ -62,16 +62,16 @@ The source-typed baseline is the first physical range audit, after WP1. The
 - WP1 reference exceptions: 383 token cells, 866 direct/explicit RAM operands
   and five immediate ports; resolve by established consumer or field role in
   WP2/WP3. Source locations are in the [reference ledger](reference/release-reference-review.md).
-- WP2: 21,160 program-ROM and 148,467 question-ROM review bytes. Review the
+- WP2: 20,844 program-ROM and 148,467 question-ROM review bytes. Review the
   remaining program tables and descriptor payloads, then question families.
   Each reviewed range receives a name and structure where established.
   Remaining ranges retain precise physical bounds and follow-up.
 - WP3: review 23 assembly files for block headers, routine and register
   contracts, stack effects, labels and useful comments.
 - WP4: maintain one canonical guide per subject, keep machine-generated
-  evidence in reference data, remove superseded documents, and transfer
-  applicable [DNA design patterns](dna-design-reference.md) into the shared
-  DNA reference with source links.
+  evidence in reference data, remove superseded documents, and index
+  applicable [DNA design patterns](dna-design-reference.md) in the shared
+  Astrocadester DNA Design Reference with stable IDs and source links.
 - WP5: repeat native assembly and verification, review documentation and
   links, qualify additional hosts and runtime as available, review release
   before merge and ownership transfer.

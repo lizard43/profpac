@@ -10,7 +10,7 @@ native helpers.
 
 | ROM | CPU mapping | Native bytes | Role |
 | --- | --- | ---: | --- |
-| `pps1` | `$0000-$1FFF` fixed | 5,902 | Reset, TERSE kernel and primitives, interrupts, banking, video and object engine |
+| `pps1` | `$0000-$1FFF` fixed | 6,153 | Reset, TERSE kernel and primitives, interrupts, banking, video and object engine |
 | `pps2` | `$2000-$3FFF` fixed | 825 | Fixed-ROM continuation, numeric and I/O helpers |
 | `pps3` | `$8000-$9FFF`, bank configuration 0 | 0 | Graphics, text and threaded data |
 | `pps4` | `$A000-$BFFF`, bank configuration 0 | 0 | Graphics and threaded data |

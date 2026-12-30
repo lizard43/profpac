@@ -458,126 +458,144 @@ pps1	fixed		$17A2	$17B8	23	Native Z80 mnemonic	ANIMATION_DURATION_REMAINDER	3186
 pps1	fixed		$17B9	$17BB	3	Native Z80 mnemonic	ANIMATION_LIST_CONTINUE	3204	3204	
 pps1	fixed		$17BC	$17C6	11	Native Z80 mnemonic	ANIMATION_READ_FRAME	3206	3212	
 pps1	fixed		$17C7	$17CF	9	Native Z80 mnemonic	ANIMATION_PUBLISH_FRAME	3214	3218	
-pps1	fixed		$17D0	$19E8	537	Byte declaration (review)	PPS1_17D0_19E8	3219	3253	
-pps1	fixed		$19E9	$19F0	8	Native Z80 mnemonic	INSTALL_OBJECT_UPDATE_CLEAR_FLAG5	3256	3257	
-pps1	fixed		$19F1	$1A15	37	Native Z80 mnemonic	INSTALL_OBJECT_UPDATE_CALLBACKS	3261	3272	
-pps1	fixed		$1A16	$1A1F	10	Native Z80 mnemonic	OBJECT_UPDATE_CHECK_LIMIT	3274	3276	
-pps1	fixed		$1A20	$1A2B	12	Native Z80 mnemonic	OBJECT_UPDATE_SAVE_CONTEXT	3278	3281	
-pps1	fixed		$1A2C	$1A36	11	Native Z80 mnemonic	INSTALL_OBJECT_UPDATE_SET_FLAG5	3284	3286	
-pps1	fixed		$1A37	$1A40	10	Native Z80 mnemonic	L1A37	3288	3294	
-pps1	fixed		$1A41	$1A48	8	Native Z80 mnemonic	NATIVE_1A41	3296	3302	
-pps1	fixed		$1A49	$1A50	8	Native Z80 mnemonic	NATIVE_1A49	3304	3308	
-pps1	fixed		$1A51	$1A58	8	Native Z80 mnemonic	NATIVE_1A51	3310	3315	
-pps1	fixed		$1A59	$1A5E	6	Native Z80 mnemonic	NATIVE_1A59	3317	3318	
-pps1	fixed		$1A5F	$1A76	24	Byte declaration (review)	PPS1_1A5F_1A76	3319	3320	
-pps1	fixed		$1A77	$1A79	3	Native Z80 mnemonic	MAKE_BIT_MASK_FROM_INDEX	3322	3324	
-pps1	fixed		$1A7A	$1A7F	6	Native Z80 mnemonic	L1A7A	3326	3329	
-pps1	fixed		$1A80	$1A8C	13	Native Z80 mnemonic	TEST_INDEXED_BIT	3332	3338	
-pps1	fixed		$1A8D	$1A8F	3	Native Z80 mnemonic	TEST_INDEXED_BIT_RESULT	3340	3341	
-pps1	fixed		$1A90	$1A98	9	Native Z80 mnemonic	NATIVE_1A90	3343	3348	
-pps1	fixed		$1A99	$1AA3	11	Native Z80 mnemonic	NATIVE_1A99	3350	3356	
-pps1	fixed		$1AA4	$1AC2	31	TERSE encoding or address word	TERSE_COLON_1AA4	3358	3375	Explicit token, operand or symbolic address annotation
-pps1	fixed		$1AC3	$1AF3	49	Native Z80 mnemonic	NATIVE_1AC3	3377	3406	
-pps1	fixed		$1AF4	$1B01	14	Native Z80 mnemonic	NATIVE_1AF4	3408	3417	
-pps1	fixed		$1B02	$1B0D	12	Native Z80 mnemonic	L1B02	3419	3425	
-pps1	fixed		$1B0E	$1B1F	18	Native Z80 mnemonic	L1B0E	3427	3436	
-pps1	fixed		$1B20	$1B2B	12	Native Z80 mnemonic	L1B20	3438	3446	
-pps1	fixed		$1B2C	$1B31	6	Native Z80 mnemonic	NATIVE_OBJECT_DRAW_SOURCE_1B2C	3451	3453	
-pps1	fixed		$1B32	$1B3B	10	Native Z80 mnemonic	NATIVE_1B32	3455	3459	
-pps1	fixed		$1B3C	$1B4D	18	Native Z80 mnemonic	NATIVE_1B3C	3461	3472	
-pps1	fixed		$1B4E	$1B56	9	Native Z80 mnemonic	NATIVE_1B4E	3474	3478	
-pps1	fixed		$1B57	$1B5F	9	Native Z80 mnemonic	NATIVE_1B57	3480	3484	
-pps1	fixed		$1B60	$1B69	10	Native Z80 mnemonic	NATIVE_1B60	3486	3489	
-pps1	fixed		$1B6A	$1B6A	1	Native Z80 mnemonic	L1B6A	3491	3491	
-pps1	fixed		$1B6B	$1B7D	19	Native Z80 mnemonic	L1B6B	3493	3504	
-pps1	fixed		$1B7E	$1B8D	16	Native Z80 mnemonic	NATIVE_1B7E	3506	3517	
-pps1	fixed		$1B8E	$1B9D	16	Native Z80 mnemonic	NATIVE_1B8E	3519	3530	
-pps1	fixed		$1B9E	$1BB2	21	Native Z80 mnemonic	NATIVE_1B9E	3532	3544	
-pps1	fixed		$1BB3	$1BBC	10	Native Z80 mnemonic	NATIVE_1BB3	3546	3549	
-pps1	fixed		$1BBD	$1BBD	1	Native Z80 mnemonic	L1BBD	3551	3551	
-pps1	fixed		$1BBE	$1BD3	22	Native Z80 mnemonic	L1BBE	3553	3565	
-pps1	fixed		$1BD4	$1BDE	11	Byte declaration (review)	PPS1_1BD4_1BDE	3566	3566	
-pps1	fixed		$1BDF	$1BF1	19	Native Z80 mnemonic	NATIVE_1BDF	3568	3578	
-pps1	fixed		$1BF2	$1BFC	11	Native Z80 mnemonic	NATIVE_1BF2	3580	3584	
-pps1	fixed		$1BFD	$1C09	13	Native Z80 mnemonic	NATIVE_1BFD	3586	3593	
-pps1	fixed		$1C0A	$1C19	16	Native Z80 mnemonic	NATIVE_1C0A	3595	3601	
-pps1	fixed		$1C1A	$1C1C	3	Native Z80 mnemonic	L1C1A	3603	3604	
-pps1	fixed		$1C1D	$1C2F	19	Native Z80 mnemonic	SET_OBJ_WORD_13_AND_FLAG1	3606	3616	
-pps1	fixed		$1C30	$1C3F	16	Native Z80 mnemonic	TEST_CURRENT_OBJ_FLAG11_BIT4	3618	3624	
-pps1	fixed		$1C40	$1C42	3	Native Z80 mnemonic	L1C40	3626	3627	
-pps1	fixed		$1C43	$1C50	14	Native Z80 mnemonic	SET_OBJECT_FLAGS_0F_10_BIT3	3629	3635	
-pps1	fixed		$1C51	$1C5E	14	Native Z80 mnemonic	NATIVE_1C51	3637	3643	
-pps1	fixed		$1C5F	$1C70	18	Native Z80 mnemonic	SET_CURRENT_OBJECT_AXIS_A	3646	3656	
-pps1	fixed		$1C71	$1C82	18	Native Z80 mnemonic	SET_CURRENT_OBJECT_AXIS_B	3659	3669	
-pps1	fixed		$1C83	$1C92	16	Native Z80 mnemonic	TEST_CURRENT_OBJ_FLAG11_BIT2	3671	3677	
-pps1	fixed		$1C93	$1C95	3	Native Z80 mnemonic	L1C93	3679	3680	
-pps1	fixed		$1C96	$1CA4	15	Native Z80 mnemonic	GET_OBJECT_AXIS_A	3683	3692	
-pps1	fixed		$1CA5	$1CB3	15	Native Z80 mnemonic	GET_OBJECT_AXIS_B	3695	3704	
-pps1	fixed		$1CB4	$1CF0	61	Native Z80 mnemonic	NATIVE_1CB4	3706	3736	
-pps1	fixed		$1CF1	$1CF1	1	Native Z80 mnemonic	L1CF1	3738	3738	
-pps1	fixed		$1CF2	$1CF4	3	Native Z80 mnemonic	L1CF2	3740	3740	
-pps1	fixed		$1CF5	$1D00	12	Native Z80 mnemonic	L1CF5	3742	3745	
-pps1	fixed		$1D01	$1D09	9	Native Z80 mnemonic	L1D01	3747	3749	
-pps1	fixed		$1D0A	$1D14	11	Native Z80 mnemonic	L1D0A	3751	3755	
-pps1	fixed		$1D15	$1D18	4	Native Z80 mnemonic	L1D15	3757	3758	
-pps1	fixed		$1D19	$1D23	11	Native Z80 mnemonic	NATIVE_1D19	3760	3764	
-pps1	fixed		$1D24	$1D3B	24	Native Z80 mnemonic	SET_OBJECT_VALUE1_NATIVE	3767	3775	
-pps1	fixed		$1D3C	$1D53	24	Native Z80 mnemonic	SET_OBJECT_VALUE2_NATIVE	3778	3786	
-pps1	fixed		$1D54	$1D54	1	TERSE encoding or address word	TERSE_COLON_1D54	3789	3789	Explicit token, operand or symbolic address annotation
-pps1	fixed		$1D55	$1D58	4	Word declaration (review)	PPS1_1D55_1D58	3790	3791	
-pps1	fixed		$1D59	$1D5A	2	TERSE encoding or address word	TERSE_COLON_1D54	3792	3792	Explicit token, operand or symbolic address annotation
-pps1	fixed		$1D5B	$1D6A	16	Native Z80 mnemonic	STORE_CONVERTED_OBJ_WORD_23	3794	3802	
-pps1	fixed		$1D6B	$1D7A	16	Native Z80 mnemonic	NATIVE_1D6B	3804	3812	
-pps1	fixed		$1D7B	$1D8A	16	Native Z80 mnemonic	NATIVE_1D7B	3814	3822	
-pps1	fixed		$1D8B	$1D9A	16	Native Z80 mnemonic	NATIVE_1D8B	3824	3832	
-pps1	fixed		$1D9B	$1DA9	15	Native Z80 mnemonic	FETCH_OBJECT_VALUE1_NATIVE	3835	3844	
-pps1	fixed		$1DAA	$1DB8	15	Native Z80 mnemonic	FETCH_OBJECT_VALUE2_NATIVE	3847	3856	
-pps1	fixed		$1DB9	$1DC6	14	Native Z80 mnemonic	NATIVE_1DB9	3858	3866	
-pps1	fixed		$1DC7	$1DD4	14	Native Z80 mnemonic	NATIVE_1DC7	3868	3876	
-pps1	fixed		$1DD5	$1DD7	3	TERSE encoding or address word	TERSE_COLON_1DD5	3878	3879	Explicit token, operand or symbolic address annotation
-pps1	fixed		$1DD8	$1DD9	2	Word declaration (review)	PPS1_1DD8_1DD9	3880	3880	
-pps1	fixed		$1DDA	$1DDB	2	TERSE encoding or address word	TERSE_COLON_1DD5	3881	3881	Explicit token, operand or symbolic address annotation
-pps1	fixed		$1DDC	$1DDD	2	Word declaration (review)	PPS1_1DDC_1DDD	3882	3882	
-pps1	fixed		$1DDE	$1DDF	2	TERSE encoding or address word	TERSE_COLON_1DD5	3883	3883	Explicit token, operand or symbolic address annotation
-pps1	fixed		$1DE0	$1DE8	9	TERSE encoding or address word	CLEAR_OBJ_WORDS_23_25_27_29	3885	3889	Explicit token, operand or symbolic address annotation
-pps1	fixed		$1DE9	$1DF0	8	Word declaration (review)	PPS1_1DE9_1DF0	3890	3893	
-pps1	fixed		$1DF1	$1DF2	2	TERSE encoding or address word	CLEAR_OBJ_WORDS_23_25_27_29	3894	3894	Explicit token, operand or symbolic address annotation
-pps1	fixed		$1DF3	$1E0B	25	Native Z80 mnemonic	NATIVE_1DF3	3896	3906	
-pps1	fixed		$1E0C	$1E33	40	Native Z80 mnemonic	NATIVE_1E0C	3908	3923	
-pps1	fixed		$1E34	$1E5B	40	Native Z80 mnemonic	UPDATE_OBJECT_POSITION_DRAW	3925	3940	
-pps1	fixed		$1E5C	$1E66	11	Native Z80 mnemonic	STORE_CURRENT_OBJECT_BYTE_18	3942	3947	
-pps1	fixed		$1E67	$1E71	11	Native Z80 mnemonic	NATIVE_1E67	3949	3953	
-pps1	fixed		$1E72	$1E7C	11	Native Z80 mnemonic	NATIVE_1E72	3955	3959	
-pps1	fixed		$1E7D	$1E8D	17	Native Z80 mnemonic	SET_OBJECT_BYTE18_NATIVE	3962	3970	
-pps1	fixed		$1E8E	$1E9A	13	Native Z80 mnemonic	SET_OBJECT_WORD1D_NATIVE	3973	3980	
-pps1	fixed		$1E9B	$1EA7	13	Native Z80 mnemonic	SET_CURRENT_OBJECT_MODE_1	3982	3987	
-pps1	fixed		$1EA8	$1EB4	13	Native Z80 mnemonic	NATIVE_1EA8	3989	3994	
-pps1	fixed		$1EB5	$1EC1	13	Native Z80 mnemonic	NATIVE_1EB5	3996	4001	
-pps1	fixed		$1EC2	$1ECE	13	Native Z80 mnemonic	SET_OBJ_FLAG7_CLEAR_FLAG6	4003	4008	
-pps1	fixed		$1ECF	$1EDB	13	Native Z80 mnemonic	NATIVE_1ECF	4010	4015	
-pps1	fixed		$1EDC	$1EE8	13	Native Z80 mnemonic	CLEAR_CURRENT_OBJECT_MODE_BITS	4017	4022	
-pps1	fixed		$1EE9	$1EF5	13	Native Z80 mnemonic	SET_CURRENT_OBJECT_FLAGS_6_7	4024	4029	
-pps1	fixed		$1EF6	$1F02	13	Native Z80 mnemonic	CLEAR_CURRENT_OBJECT_FLAGS_6_7	4031	4036	
-pps1	fixed		$1F03	$1F0D	11	Native Z80 mnemonic	STORE_CURRENT_OBJECT_FLAGS_17	4038	4043	
-pps1	fixed		$1F0E	$1F13	6	Native Z80 mnemonic	NATIVE_1F0E	4045	4047	
-pps1	fixed		$1F14	$1F20	13	Native Z80 mnemonic	NATIVE_1F14	4049	4054	
-pps1	fixed		$1F21	$1F2E	14	Native Z80 mnemonic	SET_OBJ_DELAY_FROM_FEA0	4056	4062	
-pps1	fixed		$1F2F	$1F39	11	Native Z80 mnemonic	STORE_CURRENT_OBJECT_BYTE_0B	4064	4069	
-pps1	fixed		$1F3A	$1F3F	6	Native Z80 mnemonic	NATIVE_1F3A	4071	4073	
-pps1	fixed		$1F40	$1F4A	11	Native Z80 mnemonic	NATIVE_1F40	4075	4080	
-pps1	fixed		$1F4B	$1F51	7	Native Z80 mnemonic	READ_PORT_AND_DISCARD	4082	4086	
-pps1	fixed		$1F52	$1F5E	13	TERSE encoding or address word	TERSE_COLON_1F52	4088	4094	Explicit token, operand or symbolic address annotation
-pps1	fixed		$1F5F	$1F60	2	Word declaration (review)	PPS1_1F5F_1F60	4095	4095	
-pps1	fixed		$1F61	$1F68	8	TERSE encoding or address word	TERSE_COLON_1F52	4096	4099	Explicit token, operand or symbolic address annotation
-pps1	fixed		$1F69	$1F71	9	TERSE encoding or address word	CLEAR_RENDER_CONTROL_FDAA	4101	4105	Explicit token, operand or symbolic address annotation
-pps1	fixed		$1F72	$1F7D	12	TERSE encoding or address word	TERSE_COLON_1F72	4107	4113	Explicit token, operand or symbolic address annotation
-pps1	fixed		$1F7E	$1F89	12	TERSE encoding or address word	TERSE_COLON_1F7E	4115	4121	Explicit token, operand or symbolic address annotation
-pps1	fixed		$1F8A	$1FBC	51	Native Z80 mnemonic	DRAW_POSITIONED_GLYPH_ROW	4123	4145	
-pps1	fixed		$1FBD	$1FC2	6	Native Z80 mnemonic	L1FBD	4147	4148	
-pps1	fixed		$1FC3	$1FC3	1	Native Z80 mnemonic	L1FC3	4150	4150	
-pps1	fixed		$1FC4	$1FD4	17	Native Z80 mnemonic	RENDER_CURRENT_GLYPH_STRING	4152	4159	
-pps1	fixed		$1FD5	$1FFE	42	Native Z80 mnemonic	GLYPH_NEXT_CHARACTER	4161	4188	
-pps1	fixed		$1FFF	$1FFF	1	Byte declaration (review)	PPS1_1FFF_1FFF	4189	4189	
+pps1	fixed		$17D0	$1810	65	Motion quarter-wave magnitude table	MOTION_QUARTER_WAVE_TABLE	3222	3226	65 magnitude coefficients; phase reflection and signed projection PPS1:$1811-$1879
+pps1	fixed		$1811	$1822	18	Native Z80 mnemonic	MOTION_PROJECT_COMPONENT	3230	3238	
+pps1	fixed		$1823	$1834	18	Native Z80 mnemonic	MOTION_QUADRANT_2	3240	3249	
+pps1	fixed		$1835	$1843	15	Native Z80 mnemonic	MOTION_QUADRANT_3	3251	3258	
+pps1	fixed		$1844	$184D	10	Native Z80 mnemonic	MOTION_QUADRANT_4	3260	3266	
+pps1	fixed		$184E	$185E	17	Native Z80 mnemonic	MOTION_SCALE_COMPONENT	3270	3281	
+pps1	fixed		$185F	$1866	8	Native Z80 mnemonic	MOTION_SCALE_BIT	3283	3286	
+pps1	fixed		$1867	$186D	7	Native Z80 mnemonic	MOTION_SCALE_SHIFT	3288	3292	
+pps1	fixed		$186E	$1878	11	Native Z80 mnemonic	MOTION_APPLY_SIGN	3294	3302	
+pps1	fixed		$1879	$1879	1	Native Z80 mnemonic	MOTION_COMPONENT_RETURN	3304	3304	
+pps1	fixed		$187A	$18C2	73	Native Z80 mnemonic	MOTION_REFRESH_COMPONENTS	3309	3341	
+pps1	fixed		$18C3	$18D0	14	Native Z80 mnemonic	MOTION_CLEAR_SECOND_COMPONENTS	3343	3348	
+pps1	fixed		$18D1	$18D5	5	Native Z80 mnemonic	MOTION_MARK_COMPONENTS	3350	3351	
+pps1	fixed		$18D6	$18EA	21	Native Z80 mnemonic	MOTION_ADVANCE_MAGNITUDE	3356	3366	
+pps1	fixed		$18EB	$18F3	9	Native Z80 mnemonic	MOTION_MAGNITUDE_STEP	3368	3371	
+pps1	fixed		$18F4	$18FF	12	Native Z80 mnemonic	MOTION_COUNTDOWN	3373	3378	
+pps1	fixed		$1900	$1908	9	Native Z80 mnemonic	MOTION_STORE_COUNTDOWN	3380	3382	
+pps1	fixed		$1909	$190B	3	Native Z80 mnemonic	MOTION_ADVANCE_RETURN	3384	3386	
+pps1	fixed		$190C	$19E8	221	Byte declaration (review)	PPS1_190C_19E8	3387	3401	
+pps1	fixed		$19E9	$19F0	8	Native Z80 mnemonic	INSTALL_OBJECT_UPDATE_CLEAR_FLAG5	3404	3405	
+pps1	fixed		$19F1	$1A15	37	Native Z80 mnemonic	INSTALL_OBJECT_UPDATE_CALLBACKS	3409	3420	
+pps1	fixed		$1A16	$1A1F	10	Native Z80 mnemonic	OBJECT_UPDATE_CHECK_LIMIT	3422	3424	
+pps1	fixed		$1A20	$1A2B	12	Native Z80 mnemonic	OBJECT_UPDATE_SAVE_CONTEXT	3426	3429	
+pps1	fixed		$1A2C	$1A36	11	Native Z80 mnemonic	INSTALL_OBJECT_UPDATE_SET_FLAG5	3432	3434	
+pps1	fixed		$1A37	$1A40	10	Native Z80 mnemonic	L1A37	3436	3442	
+pps1	fixed		$1A41	$1A48	8	Native Z80 mnemonic	NATIVE_1A41	3444	3450	
+pps1	fixed		$1A49	$1A50	8	Native Z80 mnemonic	NATIVE_1A49	3452	3456	
+pps1	fixed		$1A51	$1A58	8	Native Z80 mnemonic	NATIVE_1A51	3458	3463	
+pps1	fixed		$1A59	$1A5E	6	Native Z80 mnemonic	NATIVE_1A59	3465	3466	
+pps1	fixed		$1A5F	$1A76	24	Byte declaration (review)	PPS1_1A5F_1A76	3467	3468	
+pps1	fixed		$1A77	$1A79	3	Native Z80 mnemonic	MAKE_BIT_MASK_FROM_INDEX	3470	3472	
+pps1	fixed		$1A7A	$1A7F	6	Native Z80 mnemonic	L1A7A	3474	3477	
+pps1	fixed		$1A80	$1A8C	13	Native Z80 mnemonic	TEST_INDEXED_BIT	3480	3486	
+pps1	fixed		$1A8D	$1A8F	3	Native Z80 mnemonic	TEST_INDEXED_BIT_RESULT	3488	3489	
+pps1	fixed		$1A90	$1A98	9	Native Z80 mnemonic	NATIVE_1A90	3491	3496	
+pps1	fixed		$1A99	$1AA3	11	Native Z80 mnemonic	NATIVE_1A99	3498	3504	
+pps1	fixed		$1AA4	$1AC2	31	TERSE encoding or address word	TERSE_COLON_1AA4	3506	3523	Explicit token, operand or symbolic address annotation
+pps1	fixed		$1AC3	$1AF3	49	Native Z80 mnemonic	NATIVE_1AC3	3525	3554	
+pps1	fixed		$1AF4	$1B01	14	Native Z80 mnemonic	NATIVE_1AF4	3556	3565	
+pps1	fixed		$1B02	$1B0D	12	Native Z80 mnemonic	L1B02	3567	3573	
+pps1	fixed		$1B0E	$1B1F	18	Native Z80 mnemonic	L1B0E	3575	3584	
+pps1	fixed		$1B20	$1B2B	12	Native Z80 mnemonic	L1B20	3586	3594	
+pps1	fixed		$1B2C	$1B31	6	Native Z80 mnemonic	NATIVE_OBJECT_DRAW_SOURCE_1B2C	3599	3601	
+pps1	fixed		$1B32	$1B3B	10	Native Z80 mnemonic	NATIVE_1B32	3603	3607	
+pps1	fixed		$1B3C	$1B4D	18	Native Z80 mnemonic	NATIVE_1B3C	3609	3620	
+pps1	fixed		$1B4E	$1B56	9	Native Z80 mnemonic	NATIVE_1B4E	3622	3626	
+pps1	fixed		$1B57	$1B5F	9	Native Z80 mnemonic	NATIVE_1B57	3628	3632	
+pps1	fixed		$1B60	$1B69	10	Native Z80 mnemonic	NATIVE_1B60	3634	3637	
+pps1	fixed		$1B6A	$1B6A	1	Native Z80 mnemonic	L1B6A	3639	3639	
+pps1	fixed		$1B6B	$1B7D	19	Native Z80 mnemonic	L1B6B	3641	3652	
+pps1	fixed		$1B7E	$1B8D	16	Native Z80 mnemonic	NATIVE_1B7E	3654	3665	
+pps1	fixed		$1B8E	$1B9D	16	Native Z80 mnemonic	NATIVE_1B8E	3667	3678	
+pps1	fixed		$1B9E	$1BB2	21	Native Z80 mnemonic	NATIVE_1B9E	3680	3692	
+pps1	fixed		$1BB3	$1BBC	10	Native Z80 mnemonic	NATIVE_1BB3	3694	3697	
+pps1	fixed		$1BBD	$1BBD	1	Native Z80 mnemonic	L1BBD	3699	3699	
+pps1	fixed		$1BBE	$1BD3	22	Native Z80 mnemonic	L1BBE	3701	3713	
+pps1	fixed		$1BD4	$1BDE	11	Byte declaration (review)	PPS1_1BD4_1BDE	3714	3714	
+pps1	fixed		$1BDF	$1BF1	19	Native Z80 mnemonic	NATIVE_1BDF	3716	3726	
+pps1	fixed		$1BF2	$1BFC	11	Native Z80 mnemonic	NATIVE_1BF2	3728	3732	
+pps1	fixed		$1BFD	$1C09	13	Native Z80 mnemonic	NATIVE_1BFD	3734	3741	
+pps1	fixed		$1C0A	$1C19	16	Native Z80 mnemonic	NATIVE_1C0A	3743	3749	
+pps1	fixed		$1C1A	$1C1C	3	Native Z80 mnemonic	L1C1A	3751	3752	
+pps1	fixed		$1C1D	$1C2F	19	Native Z80 mnemonic	SET_OBJ_WORD_13_AND_FLAG1	3754	3764	
+pps1	fixed		$1C30	$1C3F	16	Native Z80 mnemonic	TEST_CURRENT_OBJ_FLAG11_BIT4	3766	3772	
+pps1	fixed		$1C40	$1C42	3	Native Z80 mnemonic	L1C40	3774	3775	
+pps1	fixed		$1C43	$1C50	14	Native Z80 mnemonic	SET_OBJECT_FLAGS_0F_10_BIT3	3777	3783	
+pps1	fixed		$1C51	$1C5E	14	Native Z80 mnemonic	NATIVE_1C51	3785	3791	
+pps1	fixed		$1C5F	$1C70	18	Native Z80 mnemonic	SET_CURRENT_OBJECT_AXIS_A	3794	3804	
+pps1	fixed		$1C71	$1C82	18	Native Z80 mnemonic	SET_CURRENT_OBJECT_AXIS_B	3807	3817	
+pps1	fixed		$1C83	$1C92	16	Native Z80 mnemonic	TEST_CURRENT_OBJ_FLAG11_BIT2	3819	3825	
+pps1	fixed		$1C93	$1C95	3	Native Z80 mnemonic	L1C93	3827	3828	
+pps1	fixed		$1C96	$1CA4	15	Native Z80 mnemonic	GET_OBJECT_AXIS_A	3831	3840	
+pps1	fixed		$1CA5	$1CB3	15	Native Z80 mnemonic	GET_OBJECT_AXIS_B	3843	3852	
+pps1	fixed		$1CB4	$1CF0	61	Native Z80 mnemonic	NATIVE_1CB4	3854	3884	
+pps1	fixed		$1CF1	$1CF1	1	Native Z80 mnemonic	L1CF1	3886	3886	
+pps1	fixed		$1CF2	$1CF4	3	Native Z80 mnemonic	L1CF2	3888	3888	
+pps1	fixed		$1CF5	$1D00	12	Native Z80 mnemonic	L1CF5	3890	3893	
+pps1	fixed		$1D01	$1D09	9	Native Z80 mnemonic	L1D01	3895	3897	
+pps1	fixed		$1D0A	$1D14	11	Native Z80 mnemonic	L1D0A	3899	3903	
+pps1	fixed		$1D15	$1D18	4	Native Z80 mnemonic	L1D15	3905	3906	
+pps1	fixed		$1D19	$1D23	11	Native Z80 mnemonic	NATIVE_1D19	3908	3912	
+pps1	fixed		$1D24	$1D3B	24	Native Z80 mnemonic	SET_OBJECT_VALUE1_NATIVE	3915	3923	
+pps1	fixed		$1D3C	$1D53	24	Native Z80 mnemonic	SET_OBJECT_VALUE2_NATIVE	3926	3934	
+pps1	fixed		$1D54	$1D54	1	TERSE encoding or address word	TERSE_COLON_1D54	3937	3937	Explicit token, operand or symbolic address annotation
+pps1	fixed		$1D55	$1D58	4	Word declaration (review)	PPS1_1D55_1D58	3938	3939	
+pps1	fixed		$1D59	$1D5A	2	TERSE encoding or address word	TERSE_COLON_1D54	3940	3940	Explicit token, operand or symbolic address annotation
+pps1	fixed		$1D5B	$1D6A	16	Native Z80 mnemonic	STORE_CONVERTED_OBJ_WORD_23	3942	3950	
+pps1	fixed		$1D6B	$1D7A	16	Native Z80 mnemonic	NATIVE_1D6B	3952	3960	
+pps1	fixed		$1D7B	$1D8A	16	Native Z80 mnemonic	NATIVE_1D7B	3962	3970	
+pps1	fixed		$1D8B	$1D9A	16	Native Z80 mnemonic	NATIVE_1D8B	3972	3980	
+pps1	fixed		$1D9B	$1DA9	15	Native Z80 mnemonic	FETCH_OBJECT_VALUE1_NATIVE	3983	3992	
+pps1	fixed		$1DAA	$1DB8	15	Native Z80 mnemonic	FETCH_OBJECT_VALUE2_NATIVE	3995	4004	
+pps1	fixed		$1DB9	$1DC6	14	Native Z80 mnemonic	NATIVE_1DB9	4006	4014	
+pps1	fixed		$1DC7	$1DD4	14	Native Z80 mnemonic	NATIVE_1DC7	4016	4024	
+pps1	fixed		$1DD5	$1DD7	3	TERSE encoding or address word	TERSE_COLON_1DD5	4026	4027	Explicit token, operand or symbolic address annotation
+pps1	fixed		$1DD8	$1DD9	2	Word declaration (review)	PPS1_1DD8_1DD9	4028	4028	
+pps1	fixed		$1DDA	$1DDB	2	TERSE encoding or address word	TERSE_COLON_1DD5	4029	4029	Explicit token, operand or symbolic address annotation
+pps1	fixed		$1DDC	$1DDD	2	Word declaration (review)	PPS1_1DDC_1DDD	4030	4030	
+pps1	fixed		$1DDE	$1DDF	2	TERSE encoding or address word	TERSE_COLON_1DD5	4031	4031	Explicit token, operand or symbolic address annotation
+pps1	fixed		$1DE0	$1DE8	9	TERSE encoding or address word	CLEAR_OBJ_WORDS_23_25_27_29	4033	4037	Explicit token, operand or symbolic address annotation
+pps1	fixed		$1DE9	$1DF0	8	Word declaration (review)	PPS1_1DE9_1DF0	4038	4041	
+pps1	fixed		$1DF1	$1DF2	2	TERSE encoding or address word	CLEAR_OBJ_WORDS_23_25_27_29	4042	4042	Explicit token, operand or symbolic address annotation
+pps1	fixed		$1DF3	$1E0B	25	Native Z80 mnemonic	NATIVE_1DF3	4044	4054	
+pps1	fixed		$1E0C	$1E33	40	Native Z80 mnemonic	NATIVE_1E0C	4056	4071	
+pps1	fixed		$1E34	$1E5B	40	Native Z80 mnemonic	UPDATE_OBJECT_POSITION_DRAW	4073	4088	
+pps1	fixed		$1E5C	$1E66	11	Native Z80 mnemonic	STORE_CURRENT_OBJECT_BYTE_18	4090	4095	
+pps1	fixed		$1E67	$1E71	11	Native Z80 mnemonic	NATIVE_1E67	4097	4101	
+pps1	fixed		$1E72	$1E7C	11	Native Z80 mnemonic	NATIVE_1E72	4103	4107	
+pps1	fixed		$1E7D	$1E8D	17	Native Z80 mnemonic	SET_OBJECT_BYTE18_NATIVE	4110	4118	
+pps1	fixed		$1E8E	$1E9A	13	Native Z80 mnemonic	SET_OBJECT_WORD1D_NATIVE	4121	4128	
+pps1	fixed		$1E9B	$1EA7	13	Native Z80 mnemonic	SET_CURRENT_OBJECT_MODE_1	4130	4135	
+pps1	fixed		$1EA8	$1EB4	13	Native Z80 mnemonic	NATIVE_1EA8	4137	4142	
+pps1	fixed		$1EB5	$1EC1	13	Native Z80 mnemonic	NATIVE_1EB5	4144	4149	
+pps1	fixed		$1EC2	$1ECE	13	Native Z80 mnemonic	SET_OBJ_FLAG7_CLEAR_FLAG6	4151	4156	
+pps1	fixed		$1ECF	$1EDB	13	Native Z80 mnemonic	NATIVE_1ECF	4158	4163	
+pps1	fixed		$1EDC	$1EE8	13	Native Z80 mnemonic	CLEAR_CURRENT_OBJECT_MODE_BITS	4165	4170	
+pps1	fixed		$1EE9	$1EF5	13	Native Z80 mnemonic	SET_CURRENT_OBJECT_FLAGS_6_7	4172	4177	
+pps1	fixed		$1EF6	$1F02	13	Native Z80 mnemonic	CLEAR_CURRENT_OBJECT_FLAGS_6_7	4179	4184	
+pps1	fixed		$1F03	$1F0D	11	Native Z80 mnemonic	STORE_CURRENT_OBJECT_FLAGS_17	4186	4191	
+pps1	fixed		$1F0E	$1F13	6	Native Z80 mnemonic	NATIVE_1F0E	4193	4195	
+pps1	fixed		$1F14	$1F20	13	Native Z80 mnemonic	NATIVE_1F14	4197	4202	
+pps1	fixed		$1F21	$1F2E	14	Native Z80 mnemonic	SET_OBJ_DELAY_FROM_FEA0	4204	4210	
+pps1	fixed		$1F2F	$1F39	11	Native Z80 mnemonic	STORE_CURRENT_OBJECT_BYTE_0B	4212	4217	
+pps1	fixed		$1F3A	$1F3F	6	Native Z80 mnemonic	NATIVE_1F3A	4219	4221	
+pps1	fixed		$1F40	$1F4A	11	Native Z80 mnemonic	NATIVE_1F40	4223	4228	
+pps1	fixed		$1F4B	$1F51	7	Native Z80 mnemonic	READ_PORT_AND_DISCARD	4230	4234	
+pps1	fixed		$1F52	$1F5E	13	TERSE encoding or address word	TERSE_COLON_1F52	4236	4242	Explicit token, operand or symbolic address annotation
+pps1	fixed		$1F5F	$1F60	2	Word declaration (review)	PPS1_1F5F_1F60	4243	4243	
+pps1	fixed		$1F61	$1F68	8	TERSE encoding or address word	TERSE_COLON_1F52	4244	4247	Explicit token, operand or symbolic address annotation
+pps1	fixed		$1F69	$1F71	9	TERSE encoding or address word	CLEAR_RENDER_CONTROL_FDAA	4249	4253	Explicit token, operand or symbolic address annotation
+pps1	fixed		$1F72	$1F7D	12	TERSE encoding or address word	TERSE_COLON_1F72	4255	4261	Explicit token, operand or symbolic address annotation
+pps1	fixed		$1F7E	$1F89	12	TERSE encoding or address word	TERSE_COLON_1F7E	4263	4269	Explicit token, operand or symbolic address annotation
+pps1	fixed		$1F8A	$1FBC	51	Native Z80 mnemonic	DRAW_POSITIONED_GLYPH_ROW	4271	4293	
+pps1	fixed		$1FBD	$1FC2	6	Native Z80 mnemonic	L1FBD	4295	4296	
+pps1	fixed		$1FC3	$1FC3	1	Native Z80 mnemonic	L1FC3	4298	4298	
+pps1	fixed		$1FC4	$1FD4	17	Native Z80 mnemonic	RENDER_CURRENT_GLYPH_STRING	4300	4307	
+pps1	fixed		$1FD5	$1FFE	42	Native Z80 mnemonic	GLYPH_NEXT_CHARACTER	4309	4336	
+pps1	fixed		$1FFF	$1FFF	1	Byte declaration (review)	PPS1_1FFF_1FFF	4337	4337	
 pps2	fixed		$2000	$2000	1	Byte declaration (review)	PPS2_2000_2000	10	10	
 pps2	fixed		$2001	$2002	2	Native Z80 mnemonic	PPS2_2001_2002	11	11	
 pps2	fixed		$2003	$200B	9	Native Z80 mnemonic	GLYPH_HORIZONTAL_SCALE	13	15	

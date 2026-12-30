@@ -34,6 +34,7 @@ function classify(layout, address, statement, label, bytes) {
     if (!['db','dw','ds','defb','defw','defs'].includes(op)) return 'Native Z80 mnemonic';
     // Explicit program data boundaries established from native consumers.
     if (label === 'GLYPH_POINTER_TABLE') return 'Glyph pointer table';
+    if (label === 'MOTION_QUARTER_WAVE_TABLE') return 'Motion quarter-wave magnitude table';
     if (/^GLYPH_RECORD_[0-9A-F]{4}$/.test(label)) return 'Glyph record';
     if (/^PROGRAM_IMAGE_SPAN_9D7F_(HEAD|TAIL)$/.test(label)) return 'Cross-ROM image segment';
     if (/^PROGRAM_IMAGE_[0-9A-F]{4}$/.test(label)) return 'Native 2-bpp image record';
@@ -115,6 +116,13 @@ function recordBytes(r) {
     const layout=layouts.find(l=>l.rom===r.rom);
     return read('roms/'+r.rom).subarray(r.start-layout.start,r.end-layout.start+1);
 }
+const motion = ranges.find(r=>r.anchor==='MOTION_QUARTER_WAVE_TABLE');
+assert.equal(motion.start,0x17D0);
+assert.equal(motion.end,0x1810);
+const coefficients=recordBytes(motion);
+assert.deepEqual([...coefficients.subarray(0,3)],[1,1,1]);
+assert.equal(coefficients[64],0);
+for(let i=4;i<65;i++) assert.ok(coefficients[i]<=coefficients[i-1],'quarter-wave table order');
 for(const r of records){
     const b=recordBytes(r);
     assert.ok(targets.delete(r.start+1),r.anchor);
@@ -167,6 +175,7 @@ for(const r of ranges){const p=perRom[r.rom]||={bytes:0,reviewBytes:0,ranges:0};
 function evidence(r) {
     switch(r.kind) {
     case 'Cross-ROM image segment': return 'Configuration 1: PPS7:$9D7F through PPS8:$A59A; draw operand pps8:$B74E';
+    case 'Motion quarter-wave magnitude table': return '65 magnitude coefficients; phase reflection and signed projection PPS1:$1811-$1879';
     case 'Glyph pointer table': return 'Character code minus $20; $09A0/$09AE and native renderer $1FDD';
     case 'Glyph record': return 'Advance byte, geometry and raster; native renderer $1FC4/$2034';
     case 'Animation frame list': return 'Duration and frame pointer; zero-duration restart; native consumer PPS1:$1708-$17CF';

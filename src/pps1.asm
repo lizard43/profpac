@@ -3216,27 +3216,175 @@ ANIMATION_PUBLISH_FRAME:
         exx                             ; $17CD
         ex af,af'                       ; $17CE
         ret                             ; $17CF
+; Quarter-wave magnitude table, indexed by the reflected 8-bit phase.
+; $01 selects the original full-magnitude path; $00 represents zero.
+MOTION_QUARTER_WAVE_TABLE:
         db      $01,$01,$01,$FF,$FF,$FE,$FD ; $17D0
         db      $FC,$FB,$FA,$F8,$F7,$F5,$F3,$F1,$EF,$ED,$EA,$E7,$E5,$E2,$DF,$DC ; $17D7
         db      $D8,$D5,$D1,$CE,$CA,$C6,$C2,$BE,$B9,$B5,$B1,$AC,$A7,$A2,$9D,$98 ; $17E7
         db      $93,$8E,$89,$84,$7E,$79,$73,$6D,$68,$62,$5C,$56,$50,$4A,$44,$3E ; $17F7
-        db      $38,$32,$2C,$26,$1F,$19,$13,$0D,$06,$00,$21,$D0,$17,$16,$00,$FE ; $1807
-        db      $40,$D2,$23,$18,$5F,$19,$5E,$16,$00,$C3,$4E,$18,$D6,$40,$FE,$40 ; $1817
-        db      $D2,$35,$18,$EE,$3F,$5F,$19,$23,$5E,$16,$FF,$C3,$4E,$18,$D6,$40 ; $1827
-        db      $FE,$40,$D2,$44,$18,$5F,$19,$5E,$16,$FF,$C3,$4E,$18,$D6,$40,$EE ; $1837
-        db      $3F,$5F,$19,$23,$5E,$16,$00,$69,$60,$7A,$B7,$F5,$7B,$FE,$01,$CA ; $1847
-        db      $6E,$18,$4B,$1E,$00,$AF,$06,$10,$CB,$3C,$CB,$1D,$D2,$67,$18,$81 ; $1857
-        db      $1F,$CB,$1B,$10,$F3,$67,$6B,$F1,$CA,$79,$18,$7D,$2F,$6F,$7C,$2F ; $1867
-        db      $67,$23,$C9,$FD,$7E,$42,$FD,$4E,$3E,$FD,$46,$3F,$F5,$C5,$CD,$11 ; $1877
-        db      $18,$FD,$75,$23,$FD,$74,$24,$C1,$F1,$F5,$D6,$40,$CD,$11,$18,$FD ; $1887
-        db      $75,$27,$FD,$74,$28,$FD,$4E,$40,$FD,$46,$41,$78,$B1,$CA,$C3,$18 ; $1897
-        db      $F1,$F5,$C5,$CD,$11,$18,$FD,$75,$25,$FD,$74,$26,$C1,$F1,$D6,$40 ; $18A7
-        db      $CD,$11,$18,$FD,$75,$29,$FD,$74,$2A,$C3,$D1,$18,$F1,$AF,$FD,$77 ; $18B7
-        db      $25,$FD,$77,$26,$FD,$77,$29,$FD,$77,$2A,$FD,$CB,$0F,$E6,$C9,$08 ; $18C7
-        db      $78,$D9,$47,$FD,$5E,$40,$FD,$56,$41,$7B,$B2,$CA,$F4,$18,$FD,$6E ; $18D7
-        db      $3E,$FD,$66,$3F,$19,$10,$FD,$FD,$75,$3E,$FD,$74,$3F,$FD,$7E,$43 ; $18E7
-        db      $B7,$CA,$09,$19,$90,$D2,$00,$19,$AF,$FD,$77,$43,$C2,$09,$19,$CD ; $18F7
-        db      $7A,$18,$D9,$08,$C9,$FD,$7E,$0D,$90,$FD,$77,$0D,$FD,$7E,$0E,$DE ; $1907
+        db      $38,$32,$2C,$26,$1F,$19,$13,$0D,$06,$00 ; $1807
+; Project unsigned magnitude BC onto phase A (256 phase units per turn).
+; Return signed component in HL. DE serves as coefficient/sign and scratch.
+MOTION_PROJECT_COMPONENT:
+        ld hl,MOTION_QUARTER_WAVE_TABLE ; $1811
+        ld d,$00
+        cp $40
+        jp nc,MOTION_QUADRANT_2
+        ld e,a
+        add hl,de
+        ld e,(hl)
+        ld d,$00
+        jp MOTION_SCALE_COMPONENT
+MOTION_QUADRANT_2:
+        sub $40
+        cp $40
+        jp nc,MOTION_QUADRANT_3
+        xor $3F
+        ld e,a
+        add hl,de
+        inc hl
+        ld e,(hl)
+        ld d,$FF
+        jp MOTION_SCALE_COMPONENT
+MOTION_QUADRANT_3:
+        sub $40
+        cp $40
+        jp nc,MOTION_QUADRANT_4
+        ld e,a
+        add hl,de
+        ld e,(hl)
+        ld d,$FF
+        jp MOTION_SCALE_COMPONENT
+MOTION_QUADRANT_4:
+        sub $40
+        xor $3F
+        ld e,a
+        add hl,de
+        inc hl
+        ld e,(hl)
+        ld d,$00
+; Scale magnitude by the table coefficient; retain the full magnitude for $01.
+; Apply the quadrant sign after the shift/add multiply.
+MOTION_SCALE_COMPONENT:
+        ld l,c
+        ld h,b
+        ld a,d
+        or a
+        push af
+        ld a,e
+        cp $01
+        jp z,MOTION_APPLY_SIGN
+        ld c,e
+        ld e,$00
+        xor a
+        ld b,$10
+MOTION_SCALE_BIT:
+        srl h
+        rr l
+        jp nc,MOTION_SCALE_SHIFT
+        add a,c
+MOTION_SCALE_SHIFT:
+        rra
+        rr e
+        djnz MOTION_SCALE_BIT
+        ld h,a
+        ld l,e
+MOTION_APPLY_SIGN:
+        pop af
+        jp z,MOTION_COMPONENT_RETURN
+        ld a,l
+        cpl
+        ld l,a
+        ld a,h
+        cpl
+        ld h,a
+        inc hl
+MOTION_COMPONENT_RETURN:
+        ret
+; Recalculate two pairs of signed projections from object direction +$42.
+; Magnitudes +$3E and +$40; components at +$23/+25/+27/+29.
+; Set bit 4 in object byte +$0F once the component fields are populated.
+MOTION_REFRESH_COMPONENTS:
+        ld a,(iy+66)                    ; $187A
+        ld c,(iy+62)
+        ld b,(iy+63)
+        push af
+        push bc
+        call MOTION_PROJECT_COMPONENT
+        ld (iy+35),l
+        ld (iy+36),h
+        pop bc
+        pop af
+        push af
+        sub $40
+        call MOTION_PROJECT_COMPONENT
+        ld (iy+39),l
+        ld (iy+40),h
+        ld c,(iy+64)
+        ld b,(iy+65)
+        ld a,b
+        or c
+        jp z,MOTION_CLEAR_SECOND_COMPONENTS
+        pop af
+        push af
+        push bc
+        call MOTION_PROJECT_COMPONENT
+        ld (iy+37),l
+        ld (iy+38),h
+        pop bc
+        pop af
+        sub $40
+        call MOTION_PROJECT_COMPONENT
+        ld (iy+41),l
+        ld (iy+42),h
+        jp MOTION_MARK_COMPONENTS
+MOTION_CLEAR_SECOND_COMPONENTS:
+        pop af
+        xor a
+        ld (iy+37),a
+        ld (iy+38),a
+        ld (iy+41),a
+        ld (iy+42),a
+MOTION_MARK_COMPONENTS:
+        set 4,(iy+15)
+        ret
+; Advance the first magnitude by its 16-bit increment and update the
+; component-refresh countdown. Entry B is the elapsed count; alternate register
+; exchanges preserve the caller's live registers across component refresh.
+MOTION_ADVANCE_MAGNITUDE:
+        ex af,af'                       ; $18D6
+        ld a,b
+        exx
+        ld b,a
+        ld e,(iy+64)
+        ld d,(iy+65)
+        ld a,e
+        or d
+        jp z,MOTION_COUNTDOWN
+        ld l,(iy+62)
+        ld h,(iy+63)
+MOTION_MAGNITUDE_STEP:
+        add hl,de
+        djnz MOTION_MAGNITUDE_STEP
+        ld (iy+62),l
+        ld (iy+63),h
+MOTION_COUNTDOWN:
+        ld a,(iy+67)
+        or a
+        jp z,MOTION_ADVANCE_RETURN
+        sub b
+        jp nc,MOTION_STORE_COUNTDOWN
+        xor a
+MOTION_STORE_COUNTDOWN:
+        ld (iy+67),a
+        jp nz,MOTION_ADVANCE_RETURN
+        call MOTION_REFRESH_COMPONENTS
+MOTION_ADVANCE_RETURN:
+        exx
+        ex af,af'
+        ret
+        db      $FD,$7E,$0D,$90,$FD,$77,$0D,$FD,$7E,$0E,$DE ; $190C
         db      $00,$FD,$77,$0E,$FD,$46,$0B,$AF,$91,$10,$FD,$FD,$86,$0A,$FD,$77 ; $1917
         db      $0A,$FD,$CB,$21,$5E,$C2,$98,$12,$FD,$CB,$0F,$6E,$C2,$98,$12,$FD ; $1927
         db      $CB,$21,$46,$C2,$82,$19,$FD,$7E,$1F,$FD,$AE,$17,$C2,$82,$19,$FD ; $1937

@@ -90,6 +90,23 @@ pointers, record extents, bank context and the target image geometry. The
 source retains the original records as named duration bytes and symbolic
 frame-pointer words.
 
+## Vector Motion Components
+
+The fixed-ROM motion engine projects a 16-bit magnitude onto a signed
+component using an eight-bit phase. Its 65-byte quarter-wave table at
+PPS1:$17D0–$1810 is reflected across four quadrants by the native projection
+routine at $1811. Coefficient $01 selects the full magnitude; other entries
+use an eight-bit fractional multiplier and the quadrant sign. A second
+projection with the phase offset by $40 supplies the perpendicular component.
+
+The object refresh routine at $187A reads phase from +$42 and magnitudes from
++$3E/$3F and +$40/$41. It writes four 16-bit projected values to +$23/$24,
++$25/$26, +$27/$28 and +$29/$2A. A zero second magnitude clears its two
+components. The native update at $18D6 uses +$40/$41 as an increment of the
+first magnitude, updates the +$43 countdown, and can refresh the projections.
+The field arithmetic is established in the source; the screen-axis convention
+and full update scheduling remain in the object-engine review.
+
 ## Decoded inventory
 
 | PPQ | Images | Direct | Table/atlas selected | Packed bytes |
