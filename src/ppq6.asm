@@ -2228,7 +2228,7 @@ FIGURE_MEMORY_SETUP_ACTION:
         db      $1E                                                             ; $747B inline byte
         dw      XT_SET_TASK_VECTOR_0D                                           ; $747C execution token
         dw      XT_INSTALL_OBJECT_UPDATE_SET_FLAG5                              ; $747E execution token
-        dw      $2D40                                                           ; $7480 execution token
+        dw      XT_SCREEN_INTERCEPT_FIXED_ARGS                                   ; $7480 execution token
         dw      XT_LIT                                                          ; $7482 execution token
         dw      $FFA6                                                           ; $7484 inline word
         dw      XT_LITbyte                                                      ; $7486 execution token

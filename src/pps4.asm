@@ -506,7 +506,7 @@ ROUND_TERSE_BDA9:
         dw     XT_SET_CURRENT_OBJECT_VALUE_PAIR ; $BDB7 execution token
         dw     XT_SET_OBJECT_MODE_2         ; $BDB9 execution token
         dw     XT_LIT                       ; $BDBB execution token
-        dw     $F755                        ; $BDBD inline word
+        dw     QUESTION_RESPONSE_READY_ADDR ; $BDBD inline word
         dw     XT_Bat                       ; $BDBF execution token
         dw     XT_NOT                       ; $BDC1 execution token
         dw     XT_0BRANCH                   ; $BDC3 execution token
@@ -520,7 +520,7 @@ ROUND_TERSE_BDA9:
         dw     XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5; $BDD3 execution token
 ROUND_TERSE_BDA9_BR1:
         dw     XT_LIT                       ; $BDD5 execution token
-        dw     $F705                        ; $BDD7 inline word
+        dw     QUESTION_RESPONSE_LATCH_ADDR ; $BDD7 inline word
         dw     XT_Bat                       ; $BDD9 execution token
         dw     XT_NOT                       ; $BDDB execution token
         dw     XT_0BRANCH                   ; $BDDD execution token
@@ -541,7 +541,7 @@ ROUND_TERSE_BDA9_BR2:
         dw     XT_SET_OBJECT_MODE_1         ; $BDF9 execution token
 ROUND_TERSE_BDA9_BR3:
         dw     XT_LIT                       ; $BDFB execution token
-        dw     $F705                        ; $BDFD inline word
+        dw     QUESTION_RESPONSE_LATCH_ADDR ; $BDFD inline word
         dw     XT_Bat                       ; $BDFF execution token
         dw     XT_NOT                       ; $BE01 execution token
         dw     XT_0BRANCH                   ; $BE03 execution token
@@ -574,7 +574,7 @@ ROUND_TERSE_BDA9_BR7:
 ROUND_TERSE_BE47:
         rst    $08                          ; $BE47 colon entry
         dw     XT_ENTER_ACTION_TASK         ; $BE48 execution token
-        dw     $2D40                        ; $BE4A execution token
+        dw     XT_SCREEN_INTERCEPT_FIXED_ARGS; $BE4A execution token
         dw     XT_LITbyte                   ; $BE4C execution token
         db     $0E                          ; $BE4E inline byte
         dw     XT_LITbyte                   ; $BE4F execution token
@@ -622,7 +622,7 @@ ROUND_TERSE_BE47:
         dw     $F5F0                        ; $BE9D inline word
         dw     XT_SET_OBJ_WORD_13_AND_FLAG1 ; $BE9F execution token
         dw     XT_INSTALL_OBJECT_UPDATE_SET_FLAG5; $BEA1 execution token
-        dw     $2D40                        ; $BEA3 execution token
+        dw     XT_SCREEN_INTERCEPT_FIXED_ARGS; $BEA3 execution token
         dw     XT_WAIT_FOR_CHILD_ACTIONS    ; $BEA5 execution token
         dw     XT_CLEAR_TASK_ACTIVE_BIT     ; $BEA7 execution token
         dw     XT_RETURN                    ; $BEA9 execution token
@@ -753,7 +753,7 @@ TERSE_COLON_BFC9:
         db      $56                  ; $BFD3 inline byte
         dw      XT_LITbyte              ; $BFD4 _LITbyte
         db      $02                  ; $BFD6 inline byte
-        dw      $2D3B                ; $BFD7 execution token $2D3B
+        dw      XT_SCREEN_INTERCEPT_DRAW_ACTION; $BFD7 execution token
         dw      XT_RETURN               ; $BFD9 _RETURN
 TERSE_COLON_BFDB:
         rst     $08                             ; $BFDB colon entry
@@ -764,7 +764,7 @@ TERSE_COLON_BFDB:
         dw      $00C8                ; $BFE3 inline word
         dw      XT_LITbyte              ; $BFE5 _LITbyte
         db      $01                  ; $BFE7 inline byte
-        dw      $2D3B                ; $BFE8 execution token $2D3B
+        dw      XT_SCREEN_INTERCEPT_DRAW_ACTION; $BFE8 execution token
         dw      XT_RETURN               ; $BFEA _RETURN
         db      $B6,$81,$B6,$81,$80,$80,$70,$80,$F6,$81,$C0,$80,$80,$80,$C0,$80 ; $BFEC
         db      $40,$81,$40,$81                                                 ; $BFFC

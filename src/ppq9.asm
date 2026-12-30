@@ -135,7 +135,7 @@ PPQ9_SHARED_SETUP_LOOP_1:
         dw      XT_SOUND_RECORD_CHANNEL_STATE                                   ; $40BF execution token
         dw      PPQ9_SHARED_SETUP_STATE_2                                       ; $40C1 execution token
 PPQ9_SHARED_SETUP_LOOP_1_R_1:
-        dw      $8540                                                           ; $40C3 execution token
+        dw      CFG0_XT_SOUND_WRITE_REG5_FROM_F5FB                               ; $40C3 execution token
         dw      XT_LITbyte                                                      ; $40C5 execution token
         db      $02                                                             ; $40C7 inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $40C8 execution token
@@ -148,7 +148,7 @@ PPQ9_SHARED_SETUP_LOOP_1_R_1:
         dw      XT_LIT                                                          ; $40D5 execution token
         dw      $F5FA                                                           ; $40D7 inline word
         dw      XT_BZERO                                                        ; $40D9 execution token
-        dw      $8540                                                           ; $40DB execution token
+        dw      CFG0_XT_SOUND_WRITE_REG5_FROM_F5FB                               ; $40DB execution token
         dw      XT_LITbyte                                                      ; $40DD execution token
         db      $02                                                             ; $40DF inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $40E0 execution token
@@ -160,7 +160,7 @@ PPQ9_SHARED_SETUP_LOOP_1_R_1:
         dw      PPQ9_SHARED_SETUP_LOOP_1_R_1                                    ; $40EB branch target
         dw      $85C0                                                           ; $40ED execution token
 PPQ9_SHARED_SETUP_LOOP_1_R_2:
-        dw      $8540                                                           ; $40EF execution token
+        dw      CFG0_XT_SOUND_WRITE_REG5_FROM_F5FB                               ; $40EF execution token
         dw      XT_LITbyte                                                      ; $40F1 execution token
         db      $02                                                             ; $40F3 inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $40F4 execution token
@@ -173,7 +173,7 @@ PPQ9_SHARED_SETUP_LOOP_1_R_2:
         dw      XT_LIT                                                          ; $4101 execution token
         dw      $F5FA                                                           ; $4103 inline word
         dw      XT_BZERO                                                        ; $4105 execution token
-        dw      $8540                                                           ; $4107 execution token
+        dw      CFG0_XT_SOUND_WRITE_REG5_FROM_F5FB                               ; $4107 execution token
         dw      XT_LITbyte                                                      ; $4109 execution token
         db      $02                                                             ; $410B inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $410C execution token
@@ -185,7 +185,7 @@ PPQ9_SHARED_SETUP_LOOP_1_R_2:
         dw      PPQ9_SHARED_SETUP_LOOP_1_R_2                                    ; $4117 branch target
         dw      PPQ9_SHARED_SETUP_STATE_2                                       ; $4119 execution token
 PPQ9_SHARED_SETUP_LOOP_1_R_3:
-        dw      $8540                                                           ; $411B execution token
+        dw      CFG0_XT_SOUND_WRITE_REG5_FROM_F5FB                               ; $411B execution token
         dw      XT_LITbyte                                                      ; $411D execution token
         db      $02                                                             ; $411F inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $4120 execution token
@@ -198,7 +198,7 @@ PPQ9_SHARED_SETUP_LOOP_1_R_3:
         dw      XT_LIT                                                          ; $412D execution token
         dw      $F5FA                                                           ; $412F inline word
         dw      XT_BZERO                                                        ; $4131 execution token
-        dw      $8540                                                           ; $4133 execution token
+        dw      CFG0_XT_SOUND_WRITE_REG5_FROM_F5FB                               ; $4133 execution token
         dw      XT_LITbyte                                                      ; $4135 execution token
         db      $02                                                             ; $4137 inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $4138 execution token
@@ -282,7 +282,7 @@ PPQ9_SHARED_SETUP_LOOP_2:
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $41B8 execution token
         dw      PPQ9_SHARED_SETUP_STATE_7                                       ; $41BA execution token
 PPQ9_SHARED_SETUP_LOOP_2_R_1:
-        dw      $85DF                                                           ; $41BC execution token
+        dw      CFG0_XT_SOUND_WRITE_REG5_FROM_F5F8                               ; $41BC execution token
         dw      XT_LITbyte                                                      ; $41BE execution token
         db      $02                                                             ; $41C0 inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $41C1 execution token
@@ -295,7 +295,7 @@ PPQ9_SHARED_SETUP_LOOP_2_R_1:
         dw      XT_LIT                                                          ; $41CE execution token
         dw      $F5F7                                                           ; $41D0 inline word
         dw      XT_BZERO                                                        ; $41D2 execution token
-        dw      $85DF                                                           ; $41D4 execution token
+        dw      CFG0_XT_SOUND_WRITE_REG5_FROM_F5F8                               ; $41D4 execution token
         dw      XT_LITbyte                                                      ; $41D6 execution token
         db      $02                                                             ; $41D8 inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $41D9 execution token
@@ -307,11 +307,11 @@ PPQ9_SHARED_SETUP_LOOP_2_R_1:
         dw      PPQ9_SHARED_SETUP_LOOP_2_R_1                                    ; $41E4 branch target
         dw      PPQ9_SHARED_SETUP_STATE_1                                       ; $41E6 execution token
 PPQ9_SHARED_SETUP_LOOP_2_R_2:
-        dw      $85DF                                                           ; $41E8 execution token
+        dw      CFG0_XT_SOUND_WRITE_REG5_FROM_F5F8                               ; $41E8 execution token
         dw      XT_LITbyte                                                      ; $41EA execution token
         db      $02                                                             ; $41EC inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $41ED execution token
-        dw      $85EA                                                           ; $41EF execution token
+        dw      CFG0_XT_SOUND_ADVANCE_F5F8_F5F7                                  ; $41EF execution token
         dw      XT_LITbyte                                                      ; $41F1 execution token
         db      $04                                                             ; $41F3 inline byte
         dw      XT_gt                                                           ; $41F4 execution token
@@ -320,11 +320,11 @@ PPQ9_SHARED_SETUP_LOOP_2_R_2:
         dw      XT_LIT                                                          ; $41FA execution token
         dw      $F5F7                                                           ; $41FC inline word
         dw      XT_BZERO                                                        ; $41FE execution token
-        dw      $85DF                                                           ; $4200 execution token
+        dw      CFG0_XT_SOUND_WRITE_REG5_FROM_F5F8                               ; $4200 execution token
         dw      XT_LITbyte                                                      ; $4202 execution token
         db      $02                                                             ; $4204 inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $4205 execution token
-        dw      $8608                                                           ; $4207 execution token
+        dw      CFG0_XT_SOUND_RETREAT_F5F8_ADVANCE_F5F6                          ; $4207 execution token
         dw      XT_LITbyte                                                      ; $4209 execution token
         db      $03                                                             ; $420B inline byte
         dw      XT_gt                                                           ; $420C execution token
@@ -332,7 +332,7 @@ PPQ9_SHARED_SETUP_LOOP_2_R_2:
         dw      PPQ9_SHARED_SETUP_LOOP_2_R_2                                    ; $4210 branch target
         dw      PPQ9_SHARED_SETUP_STATE_7                                       ; $4212 execution token
 PPQ9_SHARED_SETUP_LOOP_2_R_3:
-        dw      $85DF                                                           ; $4214 execution token
+        dw      CFG0_XT_SOUND_WRITE_REG5_FROM_F5F8                               ; $4214 execution token
         dw      XT_LITbyte                                                      ; $4216 execution token
         db      $02                                                             ; $4218 inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $4219 execution token
@@ -345,7 +345,7 @@ PPQ9_SHARED_SETUP_LOOP_2_R_3:
         dw      XT_LIT                                                          ; $4226 execution token
         dw      $F5F7                                                           ; $4228 inline word
         dw      XT_BZERO                                                        ; $422A execution token
-        dw      $85DF                                                           ; $422C execution token
+        dw      CFG0_XT_SOUND_WRITE_REG5_FROM_F5F8                               ; $422C execution token
         dw      XT_LITbyte                                                      ; $422E execution token
         db      $02                                                             ; $4230 inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $4231 execution token
@@ -538,7 +538,7 @@ COMPLETE_FIGURE_C_CORRECT_LOOP_1:
         dw      XT_SOUND_RECORD_CHANNEL_STATE                                   ; $49A5 execution token
         dw      COMPLETE_FIGURE_C_CORRECT_STATE_3                               ; $49A7 execution token
 COMPLETE_FIGURE_C_CORRECT_LOOP_1_R:
-        dw      $8540                                                           ; $49A9 execution token
+        dw      CFG0_XT_SOUND_WRITE_REG5_FROM_F5FB                               ; $49A9 execution token
         dw      XT_LITbyte                                                      ; $49AB execution token
         db      $02                                                             ; $49AD inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $49AE execution token
@@ -551,7 +551,7 @@ COMPLETE_FIGURE_C_CORRECT_LOOP_1_R:
         dw      XT_LIT                                                          ; $49BB execution token
         dw      $F5FA                                                           ; $49BD inline word
         dw      XT_BZERO                                                        ; $49BF execution token
-        dw      $8540                                                           ; $49C1 execution token
+        dw      CFG0_XT_SOUND_WRITE_REG5_FROM_F5FB                               ; $49C1 execution token
         dw      XT_LITbyte                                                      ; $49C3 execution token
         db      $02                                                             ; $49C5 inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $49C6 execution token
@@ -599,7 +599,7 @@ COMPLETE_FIGURE_C_CORRECT_LOOP_2:
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $4A0A execution token
         dw      COMPLETE_FIGURE_C_CORRECT_STATE_4                               ; $4A0C execution token
 COMPLETE_FIGURE_C_CORRECT_LOOP_2_R:
-        dw      $85DF                                                           ; $4A0E execution token
+        dw      CFG0_XT_SOUND_WRITE_REG5_FROM_F5F8                               ; $4A0E execution token
         dw      XT_LITbyte                                                      ; $4A10 execution token
         db      $02                                                             ; $4A12 inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $4A13 execution token
@@ -612,7 +612,7 @@ COMPLETE_FIGURE_C_CORRECT_LOOP_2_R:
         dw      XT_LIT                                                          ; $4A20 execution token
         dw      $F5F7                                                           ; $4A22 inline word
         dw      XT_BZERO                                                        ; $4A24 execution token
-        dw      $85DF                                                           ; $4A26 execution token
+        dw      CFG0_XT_SOUND_WRITE_REG5_FROM_F5F8                               ; $4A26 execution token
         dw      XT_LITbyte                                                      ; $4A28 execution token
         db      $02                                                             ; $4A2A inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $4A2B execution token
@@ -643,11 +643,11 @@ COMPLETE_FIGURE_C_DIST_LOOP_1:
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $4A51 execution token
         dw      $85C0                                                           ; $4A53 execution token
 COMPLETE_FIGURE_C_DIST_LOOP_1_R:
-        dw      $8540                                                           ; $4A55 execution token
+        dw      CFG0_XT_SOUND_WRITE_REG5_FROM_F5FB                               ; $4A55 execution token
         dw      XT_LITbyte                                                      ; $4A57 execution token
         db      $02                                                             ; $4A59 inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $4A5A execution token
-        dw      $854B                                                           ; $4A5C execution token
+        dw      CFG0_XT_SOUND_ADVANCE_F5FB_F5FA                                  ; $4A5C execution token
         dw      XT_LITbyte                                                      ; $4A5E execution token
         db      $04                                                             ; $4A60 inline byte
         dw      XT_gt                                                           ; $4A61 execution token
@@ -656,11 +656,11 @@ COMPLETE_FIGURE_C_DIST_LOOP_1_R:
         dw      XT_LIT                                                          ; $4A67 execution token
         dw      $F5FA                                                           ; $4A69 inline word
         dw      XT_BZERO                                                        ; $4A6B execution token
-        dw      $8540                                                           ; $4A6D execution token
+        dw      CFG0_XT_SOUND_WRITE_REG5_FROM_F5FB                               ; $4A6D execution token
         dw      XT_LITbyte                                                      ; $4A6F execution token
         db      $02                                                             ; $4A71 inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $4A72 execution token
-        dw      $8569                                                           ; $4A74 execution token
+        dw      CFG0_XT_SOUND_RETREAT_F5FB_ADVANCE_F5F9                          ; $4A74 execution token
         dw      XT_LITbyte                                                      ; $4A76 execution token
         db      $0B                                                             ; $4A78 inline byte
         dw      XT_gt                                                           ; $4A79 execution token
@@ -699,11 +699,11 @@ COMPLETE_FIGURE_C_DIST_LOOP_2:
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $4AB0 execution token
         dw      COMPLETE_FIGURE_C_DIST_STATE                                    ; $4AB2 execution token
 COMPLETE_FIGURE_C_DIST_LOOP_2_R:
-        dw      $85DF                                                           ; $4AB4 execution token
+        dw      CFG0_XT_SOUND_WRITE_REG5_FROM_F5F8                               ; $4AB4 execution token
         dw      XT_LITbyte                                                      ; $4AB6 execution token
         db      $02                                                             ; $4AB8 inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $4AB9 execution token
-        dw      $85EA                                                           ; $4ABB execution token
+        dw      CFG0_XT_SOUND_ADVANCE_F5F8_F5F7                                  ; $4ABB execution token
         dw      XT_LITbyte                                                      ; $4ABD execution token
         db      $04                                                             ; $4ABF inline byte
         dw      XT_gt                                                           ; $4AC0 execution token
@@ -712,11 +712,11 @@ COMPLETE_FIGURE_C_DIST_LOOP_2_R:
         dw      XT_LIT                                                          ; $4AC6 execution token
         dw      $F5F7                                                           ; $4AC8 inline word
         dw      XT_BZERO                                                        ; $4ACA execution token
-        dw      $85DF                                                           ; $4ACC execution token
+        dw      CFG0_XT_SOUND_WRITE_REG5_FROM_F5F8                               ; $4ACC execution token
         dw      XT_LITbyte                                                      ; $4ACE execution token
         db      $02                                                             ; $4AD0 inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $4AD1 execution token
-        dw      $8608                                                           ; $4AD3 execution token
+        dw      CFG0_XT_SOUND_RETREAT_F5F8_ADVANCE_F5F6                          ; $4AD3 execution token
         dw      XT_LITbyte                                                      ; $4AD5 execution token
         db      $0B                                                             ; $4AD7 inline byte
         dw      XT_gt                                                           ; $4AD8 execution token
@@ -750,7 +750,7 @@ COMPLETE_FIGURE_D_DIST_THREAD_2:
         dw      XT_LITbyte                                                      ; $4B01 execution token
         db      $17                                                             ; $4B03 inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $4B04 execution token
-        dw      $3E73                                                           ; $4B06 execution token
+        dw      XT_SOUND_LOAD_STATE_PROFILE_03                                   ; $4B06 execution token
         dw      XT_SOUND_PAIR_00_00                                             ; $4B08 execution token
         dw      XT_1                                                            ; $4B0A execution token
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $4B0C execution token
@@ -793,7 +793,7 @@ COMPLETE_FIGURE_D_DIST_THREAD_3:
         dw      XT_LITbyte                                                      ; $4B49 execution token
         db      $17                                                             ; $4B4B inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $4B4C execution token
-        dw      $3E73                                                           ; $4B4E execution token
+        dw      XT_SOUND_LOAD_STATE_PROFILE_03                                   ; $4B4E execution token
         dw      XT_SOUND_PAIR_00_00                                             ; $4B50 execution token
         dw      XT_1                                                            ; $4B52 execution token
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $4B54 execution token
@@ -1005,7 +1005,7 @@ COMPLETE_FIGURE_B_DIST_LOOP_1:
         dw      XT_LITbyte                                                      ; $4D01 execution token
         db      $18                                                             ; $4D03 inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $4D04 execution token
-        dw      $3E73                                                           ; $4D06 execution token
+        dw      XT_SOUND_LOAD_STATE_PROFILE_03                                   ; $4D06 execution token
         dw      XT_SOUND_PAIR_00_00                                             ; $4D08 execution token
         dw      XT_LITbyte                                                      ; $4D0A execution token
         db      $05                                                             ; $4D0C inline byte
@@ -1071,7 +1071,7 @@ COMPLETE_FIGURE_B_DIST_LOOP_2:
         dw      XT_LITbyte                                                      ; $4D75 execution token
         db      $18                                                             ; $4D77 inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $4D78 execution token
-        dw      $3E73                                                           ; $4D7A execution token
+        dw      XT_SOUND_LOAD_STATE_PROFILE_03                                   ; $4D7A execution token
         dw      XT_SOUND_PAIR_00_00                                             ; $4D7C execution token
         dw      XT_LITbyte                                                      ; $4D7E execution token
         db      $05                                                             ; $4D80 inline byte

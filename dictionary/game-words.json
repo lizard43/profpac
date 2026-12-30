@@ -139,7 +139,7 @@
     },
     {
       "id": "pps1-1F69",
-      "symbol": "TERSE_COLON_1F69",
+      "symbol": "CLEAR_RENDER_CONTROL_FDAA",
       "address": 8041,
       "kind": "colon",
       "layer": "game",
@@ -654,7 +654,7 @@
     },
     {
       "id": "pps2-3CDE",
-      "symbol": "TERSE_COLON_3CDE",
+      "symbol": "DRAW_DESCRIPTOR_37A7_TWO_MODES",
       "address": 15582,
       "kind": "colon",
       "layer": "game",
@@ -664,7 +664,7 @@
     },
     {
       "id": "pps2-3CEF",
-      "symbol": "TERSE_COLON_3CEF",
+      "symbol": "READ_PORT_SET_TASK_VECTOR_0B",
       "address": 15599,
       "kind": "colon",
       "layer": "game",
@@ -734,7 +734,7 @@
     },
     {
       "id": "pps2-3E73",
-      "symbol": "TERSE_COLON_3E73",
+      "symbol": "SOUND_LOAD_STATE_PROFILE_03",
       "address": 15987,
       "kind": "colon",
       "layer": "game",
@@ -754,7 +754,7 @@
     },
     {
       "id": "pps2-3F78",
-      "symbol": "TERSE_COLON_3F78",
+      "symbol": "SOUND_REG4_A0_PAIR_0F",
       "address": 16248,
       "kind": "colon",
       "layer": "game",
@@ -784,7 +784,7 @@
     },
     {
       "id": "pps2-3FBC",
-      "symbol": "TERSE_COLON_3FBC",
+      "symbol": "SOUND_PAIR_00_F0",
       "address": 16316,
       "kind": "colon",
       "layer": "game",
@@ -804,7 +804,7 @@
     },
     {
       "id": "pps2-3FD4",
-      "symbol": "TERSE_COLON_3FD4",
+      "symbol": "SOUND_PAIR_00_0F",
       "address": 16340,
       "kind": "colon",
       "layer": "game",
@@ -934,7 +934,7 @@
     },
     {
       "id": "pps3-8540",
-      "symbol": "TERSE_COLON_8540",
+      "symbol": "SOUND_WRITE_REG5_FROM_F5FB",
       "address": 34112,
       "kind": "colon",
       "layer": "game",
@@ -944,7 +944,7 @@
     },
     {
       "id": "pps3-854B",
-      "symbol": "TERSE_COLON_854B",
+      "symbol": "SOUND_ADVANCE_F5FB_F5FA",
       "address": 34123,
       "kind": "colon",
       "layer": "game",
@@ -954,7 +954,7 @@
     },
     {
       "id": "pps3-8569",
-      "symbol": "TERSE_COLON_8569",
+      "symbol": "SOUND_RETREAT_F5FB_ADVANCE_F5F9",
       "address": 34153,
       "kind": "colon",
       "layer": "game",
@@ -984,7 +984,7 @@
     },
     {
       "id": "pps3-85DF",
-      "symbol": "TERSE_COLON_85DF",
+      "symbol": "SOUND_WRITE_REG5_FROM_F5F8",
       "address": 34271,
       "kind": "colon",
       "layer": "game",
@@ -994,7 +994,7 @@
     },
     {
       "id": "pps3-85EA",
-      "symbol": "TERSE_COLON_85EA",
+      "symbol": "SOUND_ADVANCE_F5F8_F5F7",
       "address": 34282,
       "kind": "colon",
       "layer": "game",
@@ -1004,7 +1004,7 @@
     },
     {
       "id": "pps3-8608",
-      "symbol": "TERSE_COLON_8608",
+      "symbol": "SOUND_RETREAT_F5F8_ADVANCE_F5F6",
       "address": 34312,
       "kind": "colon",
       "layer": "game",
@@ -1134,7 +1134,7 @@
     },
     {
       "id": "pps3-897F",
-      "symbol": "TERSE_COLON_897F",
+      "symbol": "SOUND_PAIR_0F_FF",
       "address": 35199,
       "kind": "colon",
       "layer": "game",
@@ -1624,7 +1624,7 @@
     },
     {
       "id": "pps5-442B",
-      "symbol": "TERSE_COLON_442B",
+      "symbol": "DIAG_TEXT_POSITION_0200",
       "address": 17451,
       "kind": "colon",
       "layer": "game",
@@ -1634,7 +1634,7 @@
     },
     {
       "id": "pps5-4434",
-      "symbol": "TERSE_COLON_4434",
+      "symbol": "DIAG_NEXT_ROW_POSITION_0200",
       "address": 17460,
       "kind": "colon",
       "layer": "game",
@@ -1644,7 +1644,7 @@
     },
     {
       "id": "pps5-443B",
-      "symbol": "TERSE_COLON_443B",
+      "symbol": "DIAG_SET_HALF_ROW_POSITION",
       "address": 17467,
       "kind": "colon",
       "layer": "game",
@@ -1714,7 +1714,7 @@
     },
     {
       "id": "pps5-44F1",
-      "symbol": "TERSE_COLON_44F1",
+      "symbol": "DIAG_STORE_FEA8",
       "address": 17649,
       "kind": "colon",
       "layer": "game",
@@ -1724,7 +1724,7 @@
     },
     {
       "id": "pps5-44FA",
-      "symbol": "TERSE_COLON_44FA",
+      "symbol": "DIAG_STORE_FEA8_07",
       "address": 17658,
       "kind": "colon",
       "layer": "game",
@@ -1734,7 +1734,7 @@
     },
     {
       "id": "pps5-4502",
-      "symbol": "DIAG_SET_FEA8_MASK_08",
+      "symbol": "DIAG_STORE_FEA8_08",
       "address": 17666,
       "kind": "colon",
       "layer": "game",
@@ -1744,7 +1744,7 @@
     },
     {
       "id": "pps5-450A",
-      "symbol": "TERSE_COLON_450A",
+      "symbol": "DIAG_STORE_FEA8_05",
       "address": 17674,
       "kind": "colon",
       "layer": "game",
@@ -1774,7 +1774,7 @@
     },
     {
       "id": "pps5-4522",
-      "symbol": "TERSE_COLON_4522",
+      "symbol": "DIAG_STORE_FEA8_09",
       "address": 17698,
       "kind": "colon",
       "layer": "game",
@@ -1784,7 +1784,7 @@
     },
     {
       "id": "pps5-452A",
-      "symbol": "TERSE_COLON_452A",
+      "symbol": "DIAG_STORE_FEA8_0A",
       "address": 17706,
       "kind": "colon",
       "layer": "game",
@@ -1994,7 +1994,7 @@
     },
     {
       "id": "pps5-4779",
-      "symbol": "TERSE_COLON_4779",
+      "symbol": "DIAG_SET_FEA9_ONE",
       "address": 18297,
       "kind": "colon",
       "layer": "game",
@@ -2084,7 +2084,7 @@
     },
     {
       "id": "pps5-4808",
-      "symbol": "TERSE_COLON_4808",
+      "symbol": "DIAG_DRAW_THREE_SPACES",
       "address": 18440,
       "kind": "colon",
       "layer": "game",
@@ -3524,7 +3524,7 @@
     },
     {
       "id": "pps8-B5D0",
-      "symbol": "TERSE_COLON_B5D0",
+      "symbol": "APPLY_DESCRIPTOR_AND_SET_VALUES",
       "address": 46544,
       "kind": "colon",
       "layer": "game",
@@ -4552,7 +4552,7 @@
     },
     {
       "id": "pps9-D7C3",
-      "symbol": "TERSE_COLON_D7C3",
+      "symbol": "FETCH_BYTE_F6DA",
       "address": 55235,
       "kind": "colon",
       "layer": "game",

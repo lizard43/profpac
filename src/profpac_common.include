@@ -431,7 +431,7 @@ XT_SET_OBJ_WORD_1D_INIT_DRAW                   equ $2D00
 XT_SET_OBJ_WORD_48_INCREMENTED                 equ $2CDD
 
 ; Configuration-1 diagnostics vocabulary.
-CFG1_XT_DIAG_SET_FEA8_MASK_08                  equ $4502
+CFG1_XT_DIAG_STORE_FEA8_08                  equ $4502
 CFG1_XT_DIAG_TEXT_POSITION_13B0                equ $4686
 CFG1_XT_DIAG_CLEAR_FIELD_AND_ADVANCE           equ $4813
 CFG1_XT_DIAG_ADVANCE_TEXT_ROW                  equ $441E
@@ -439,3 +439,46 @@ CFG1_XT_DIAG_DRAW_COUNTED_TEXT                 equ $44EA
 CFG1_XT_DIAG_TEXT_POSITION_0B40                equ $467D
 CFG1_XT_DIAG_TEXT_POSITION_3640                equ $468F
 CFG1_XT_DIAG_INCREMENT_FEAA                    equ $47D3
+
+XT_TEST_CURRENT_OBJ_FLAG11_BIT4                equ $1C30
+XT_TEST_CURRENT_OBJ_FLAG11_BIT2                equ $1C83
+XT_CLEAR_RENDER_CONTROL_FDAA                   equ $1F69
+XT_SOUND_LOAD_STATE_PROFILE_03                 equ $3E73
+XT_SOUND_PAIR_00_0F                            equ $3FD4
+XT_SOUND_PAIR_00_F0                            equ $3FBC
+XT_SOUND_REG4_A0_PAIR_0F                       equ $3F78
+XT_FETCH_TWO_ADJACENT_WORDS                    equ $20A2
+XT_DRAW_DESCRIPTOR_37A7_TWO_MODES              equ $3CDE
+XT_READ_PORT_SET_TASK_VECTOR_0B                equ $3CEF
+XT_SCREEN_INTERCEPT_DRAW_ACTION                equ $2D3B
+XT_SCREEN_INTERCEPT_FIXED_ARGS                 equ $2D40
+CFG0_XT_SOUND_WRITE_REG5_FROM_F5FB             equ $8540
+CFG0_XT_SOUND_WRITE_REG5_FROM_F5F8             equ $85DF
+CFG0_XT_SOUND_PAIR_0F_FF                       equ $897F
+CFG0_XT_SOUND_ADVANCE_F5F8_F5F7                equ $85EA
+CFG0_XT_SOUND_RETREAT_F5F8_ADVANCE_F5F6        equ $8608
+CFG0_XT_SOUND_ADVANCE_F5FB_F5FA                equ $854B
+CFG0_XT_SOUND_RETREAT_F5FB_ADVANCE_F5F9        equ $8569
+CFG1_XT_DIAG_SET_HALF_ROW_POSITION             equ $443B
+CFG1_XT_DIAG_TEXT_POSITION_0200                equ $442B
+CFG1_XT_DIAG_SET_FEA9_ONE                      equ $4779
+CFG1_XT_DIAG_STORE_FEA8_07                     equ $44FA
+CFG1_XT_DIAG_STORE_FEA8_09                     equ $4522
+CFG1_XT_DIAG_STORE_FEA8_0A                     equ $452A
+CFG1_XT_DIAG_STORE_FEA8_05                     equ $450A
+CFG1_XT_DIAG_STORE_FEA8                        equ $44F1
+CFG1_XT_DIAG_DRAW_THREE_SPACES                 equ $4808
+CFG1_XT_DIAG_NEXT_ROW_POSITION_0200            equ $4434
+CFG1_XT_APPLY_DESCRIPTOR_AND_SET_VALUES        equ $B5D0
+XT_FETCH_BYTE_F6DA                             equ $D7C3
+
+; Established task/sound pointers and native scheduler restoration cells.
+CURRENT_OBJECT_PTR_ADDR                equ $FE8F
+CURRENT_SOUND_CHANNEL_PTR_ADDR         equ $FD81
+SCHEDULER_SAVED_SP_ADDR                equ $FE87
+SCHEDULER_SAVED_IX_ADDR                equ $FE89
+
+; Color registers and battery-backed write-control port.
+PORT_COLOR_REGISTER_0                  equ $00
+PORT_COLOR_REGISTER_4                  equ $04
+PORT_NVRAM_WRITE_CONTROL               equ $5B

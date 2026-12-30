@@ -2086,7 +2086,7 @@ DEER_MIRROR_MATCH_CORRECT_LOOP_1_R_1:
         dw      $F2F8                                                           ; $6D3C inline word
         dw      XT_BZERO                                                        ; $6D3E execution token
 DEER_MIRROR_MATCH_CORRECT_LOOP_1_R_2:
-        dw      $3FD4                                                           ; $6D40 execution token
+        dw      XT_SOUND_PAIR_00_0F                                              ; $6D40 execution token
         dw      DEER_MIRROR_MATCH_CORRECT_THREAD_2                              ; $6D42 execution token
         dw      XT_LITbyte                                                      ; $6D44 execution token
         db      $0A                                                             ; $6D46 inline byte
@@ -2104,7 +2104,7 @@ DEER_MIRROR_MATCH_CORRECT_LOOP_1_R_2:
         dw      XT_equal                                                        ; $6D5D execution token
         dw      XT_0BRANCH                                                      ; $6D5F execution token
         dw      DEER_MIRROR_MATCH_CORRECT_LOOP_1_C                              ; $6D61 branch target
-        dw      $3FBC                                                           ; $6D63 execution token
+        dw      XT_SOUND_PAIR_00_F0                                              ; $6D63 execution token
 DEER_MIRROR_MATCH_CORRECT_LOOP_1_C:
         dw      XT_LITbyte                                                      ; $6D65 execution token
         db      $0A                                                             ; $6D67 inline byte
@@ -2196,7 +2196,7 @@ DEER_MIRROR_MATCH_CORRECT_LOOP_2_R_1:
         dw      $F2F6                                                           ; $6DFB inline word
         dw      XT_BZERO                                                        ; $6DFD execution token
 DEER_MIRROR_MATCH_CORRECT_LOOP_2_R_2:
-        dw      $3FD4                                                           ; $6DFF execution token
+        dw      XT_SOUND_PAIR_00_0F                                              ; $6DFF execution token
         dw      DEER_MIRROR_MATCH_CORRECT_THREAD_5                              ; $6E01 execution token
         dw      XT_LITbyte                                                      ; $6E03 execution token
         db      $0A                                                             ; $6E05 inline byte
@@ -2214,7 +2214,7 @@ DEER_MIRROR_MATCH_CORRECT_LOOP_2_R_2:
         dw      XT_equal                                                        ; $6E1C execution token
         dw      XT_0BRANCH                                                      ; $6E1E execution token
         dw      DEER_MIRROR_MATCH_CORRECT_LOOP_2_C                              ; $6E20 branch target
-        dw      $3FBC                                                           ; $6E22 execution token
+        dw      XT_SOUND_PAIR_00_F0                                              ; $6E22 execution token
 DEER_MIRROR_MATCH_CORRECT_LOOP_2_C:
         dw      XT_LITbyte                                                      ; $6E24 execution token
         db      $0A                                                             ; $6E26 inline byte
@@ -2302,7 +2302,7 @@ DEER_MIRROR_MATCH_SETUP_THREAD_1:
         dw      XT_LITbyte                                                      ; $6EB4 execution token
         db      $03                                                             ; $6EB6 inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $6EB7 execution token
-        dw      $3F78                                                           ; $6EB9 execution token
+        dw      XT_SOUND_REG4_A0_PAIR_0F                                         ; $6EB9 execution token
         dw      XT_LITbyte                                                      ; $6EBB execution token
         db      $16                                                             ; $6EBD inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $6EBE execution token
@@ -2371,7 +2371,7 @@ DEER_MIRROR_MATCH_SETUP_THREAD_2:
         dw      XT_LITbyte                                                      ; $6F2A execution token
         db      $03                                                             ; $6F2C inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $6F2D execution token
-        dw      $3F78                                                           ; $6F2F execution token
+        dw      XT_SOUND_REG4_A0_PAIR_0F                                         ; $6F2F execution token
         dw      XT_LITbyte                                                      ; $6F31 execution token
         db      $16                                                             ; $6F33 inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $6F34 execution token

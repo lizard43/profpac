@@ -1607,7 +1607,7 @@ OPERATION_SEQUENCE_CORRECT_ACTION:
         dw      XT_LOOP                                                         ; $676B execution token
         dw      XT_WAIT_FOR_CHILD_ACTIONS                                       ; $676D execution token
         dw      XT_YIELD_ACTION_TASK                                            ; $676F execution token
-        dw      $2D40                                                           ; $6771 execution token
+        dw      XT_SCREEN_INTERCEPT_FIXED_ARGS                                   ; $6771 execution token
         dw      OPERATION_SEQUENCE_CORRECT_THREAD_4                             ; $6773 execution token
         dw      XT_LITbyte                                                      ; $6775 execution token
         db      $1E                                                             ; $6777 inline byte
@@ -1655,7 +1655,7 @@ OPERATION_SEQUENCE_SECOND_ACTION:
         dw      XT_LOOP                                                         ; $67C1 execution token
         dw      XT_WAIT_FOR_CHILD_ACTIONS                                       ; $67C3 execution token
         dw      XT_YIELD_ACTION_TASK                                            ; $67C5 execution token
-        dw      $2D40                                                           ; $67C7 execution token
+        dw      XT_SCREEN_INTERCEPT_FIXED_ARGS                                   ; $67C7 execution token
         dw      XT_SET_CURRENT_OBJECT_FLAGS_6_7                                 ; $67C9 execution token
         dw      OPERATION_SEQUENCE_DIST_THREAD_3                                ; $67CB execution token
         dw      XT_LIT                                                          ; $67CD execution token
@@ -1696,7 +1696,7 @@ OPERATION_SEQUENCE_REMAINING_ACTION:
         dw      XT_LOOP                                                         ; $680A execution token
         dw      XT_WAIT_FOR_CHILD_ACTIONS                                       ; $680C execution token
         dw      XT_YIELD_ACTION_TASK                                            ; $680E execution token
-        dw      $2D40                                                           ; $6810 execution token
+        dw      XT_SCREEN_INTERCEPT_FIXED_ARGS                                   ; $6810 execution token
         dw      XT_SET_CURRENT_OBJECT_FLAGS_6_7                                 ; $6812 execution token
         dw      OPERATION_SEQUENCE_DIST_THREAD_3                                ; $6814 execution token
         dw      XT_LIT                                                          ; $6816 execution token
@@ -1979,7 +1979,7 @@ NUMBER_TRANSFORM_CORRECT_ACTION:
         dw      $007F                                                           ; $6DEB inline word
         dw      XT_LITbyte                                                      ; $6DED execution token
         db      $00                                                             ; $6DEF inline byte
-        dw      $2D3B                                                           ; $6DF0 execution token
+        dw      XT_SCREEN_INTERCEPT_DRAW_ACTION                                  ; $6DF0 execution token
         dw      XT_LIT                                                          ; $6DF2 execution token
         dw      $F6E8                                                           ; $6DF4 inline word
         dw      XT_BONE                                                         ; $6DF6 execution token

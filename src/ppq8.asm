@@ -2234,7 +2234,7 @@ TABLE_MEMORY_SETUP_ACTION_C_2:
         dw      XT_SET_TASK_VECTOR_0D                                           ; $7C94 execution token
         dw      XT_INSTALL_OBJECT_UPDATE_SET_FLAG5                              ; $7C96 execution token
         dw      CFG0_XT_REAPPLY_CACHED_OBJECT_SETUP                             ; $7C98 execution token
-        dw      $2D40                                                           ; $7C9A execution token
+        dw      XT_SCREEN_INTERCEPT_FIXED_ARGS                                   ; $7C9A execution token
         dw      XT_LIT                                                          ; $7C9C execution token
         dw      $FF9C                                                           ; $7C9E inline word
         dw      XT_LITbyte                                                      ; $7CA0 execution token
@@ -2280,7 +2280,7 @@ TABLE_MEMORY_CORRECT_ACTION:
         dw      TABLE_MEMORY_PRESENT_RENDER                                     ; $7CEA execution token
         dw      XT_WAIT_FOR_CHILD_ACTIONS                                       ; $7CEC execution token
         dw      XT_YIELD_ACTION_TASK                                            ; $7CEE execution token
-        dw      $2D40                                                           ; $7CF0 execution token
+        dw      XT_SCREEN_INTERCEPT_FIXED_ARGS                                   ; $7CF0 execution token
         dw      TABLE_MEMORY_PRESENT_THREAD                                     ; $7CF2 execution token
         dw      XT_SET_CURRENT_OBJECT_MODE_1                                    ; $7CF4 execution token
         dw      XT_LITbyte                                                      ; $7CF6 execution token
@@ -2361,7 +2361,7 @@ TABLE_MEMORY_SECOND_ACTION:
         dw      TABLE_MEMORY_PRESENT_RENDER                                     ; $7D83 execution token
         dw      XT_WAIT_FOR_CHILD_ACTIONS                                       ; $7D85 execution token
         dw      XT_YIELD_ACTION_TASK                                            ; $7D87 execution token
-        dw      $2D40                                                           ; $7D89 execution token
+        dw      XT_SCREEN_INTERCEPT_FIXED_ARGS                                   ; $7D89 execution token
         dw      XT_LIT                                                          ; $7D8B execution token
         dw      $7C19                                                           ; $7D8D inline word
         dw      XT_SET_OBJ_WORD_48_INCREMENTED                                  ; $7D8F execution token
@@ -2391,7 +2391,7 @@ TABLE_MEMORY_REMAINING_ACTION:
         dw      TABLE_MEMORY_PRESENT_RENDER                                     ; $7DB9 execution token
         dw      XT_WAIT_FOR_CHILD_ACTIONS                                       ; $7DBB execution token
         dw      XT_YIELD_ACTION_TASK                                            ; $7DBD execution token
-        dw      $2D40                                                           ; $7DBF execution token
+        dw      XT_SCREEN_INTERCEPT_FIXED_ARGS                                   ; $7DBF execution token
         dw      XT_LIT                                                          ; $7DC1 execution token
         dw      $7C19                                                           ; $7DC3 inline word
         dw      XT_SET_OBJ_WORD_48_INCREMENTED                                  ; $7DC5 execution token

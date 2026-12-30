@@ -2027,7 +2027,7 @@ OBJECT_COUNT_SETUP_ACTION:
         dw      $00A0                                                           ; $7C7E inline word
         dw      XT_SET_TASK_VECTOR_0D                                           ; $7C80 execution token
         dw      XT_INSTALL_OBJECT_UPDATE_SET_FLAG5                              ; $7C82 execution token
-        dw      $2D40                                                           ; $7C84 execution token
+        dw      XT_SCREEN_INTERCEPT_FIXED_ARGS                                   ; $7C84 execution token
         dw      XT_LITbyte                                                      ; $7C86 execution token
         db      $03                                                             ; $7C88 inline byte
         dw      XT_0                                                            ; $7C89 execution token

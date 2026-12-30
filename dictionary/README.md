@@ -15,7 +15,7 @@ stack contracts.
 | --- | --- |
 | [runtime.json](runtime.json) | Original colon entry, INIT, NEXT, kernel and bank layout |
 | [root-words.json](root-words.json) | 100 native root words with names, byte spans and stack contracts |
-| [platform-words.json](platform-words.json) | 116 platform execution aliases |
+| [platform-words.json](platform-words.json) | 147 platform execution aliases |
 | [game-words.json](game-words.json) | 436 program colon definitions, scoped by ROM and configuration |
 | [question-words.json](question-words.json) | 535 colon definitions (130 initializers, 401 reachable action definitions, four additional source-labeled definitions), 201 tier references and 14 bank directories |
 | [compatibility.json](compatibility.json) | Original program and question ROM hashes and bank layout |
@@ -25,7 +25,7 @@ descriptions. The assembly includes and labeled definitions are the source
 references for the symbols in these components.
 
 The question layer indexes all 401 reachable
-colon definitions, in addition to 130 initializers and four source-labeled definitions. The next increment reconciles the remaining program and platform
+colon definitions, in addition to 130 initializers and four source-labeled definitions. The reference review indexes the remaining program and platform
 execution tokens. The existing WB and ROM viewer workflows can
 consume the same bank-aware component format.
 

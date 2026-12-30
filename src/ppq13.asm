@@ -1779,7 +1779,7 @@ VISUAL_PROGRESSION_CORRECT_THREAD_2:
         dw      XT_LITbyte                                                      ; $7C4A execution token
         db      $1A                                                             ; $7C4C inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $7C4D execution token
-        dw      $3E73                                                           ; $7C4F execution token
+        dw      XT_SOUND_LOAD_STATE_PROFILE_03                                   ; $7C4F execution token
         dw      $3E8B                                                           ; $7C51 execution token
         dw      XT_SOUND_PAIR_17_DD                                             ; $7C53 execution token
         dw      XT_LITbyte                                                      ; $7C55 execution token
@@ -1802,7 +1802,7 @@ VISUAL_PROGRESSION_CORRECT_THREAD_3:
         dw      XT_LITbyte                                                      ; $7C70 execution token
         db      $06                                                             ; $7C72 inline byte
         dw      XT_SOUND_SET_CHANNEL_WORD_10                                    ; $7C73 execution token
-        dw      $3E73                                                           ; $7C75 execution token
+        dw      XT_SOUND_LOAD_STATE_PROFILE_03                                   ; $7C75 execution token
         dw      $3E8B                                                           ; $7C77 execution token
         dw      XT_SOUND_PAIR_17_DD                                             ; $7C79 execution token
         dw      XT_LITbyte                                                      ; $7C7B execution token

@@ -51,7 +51,7 @@ The dictionary's established WB component format remains the common format
 for the ROM viewer and workbench. The [Engineering Rules](../ENGINEERING-RULES.md)
 and [Technical Debt](TECHNICAL-DEBT.md) govern the sprint.
 
-## WP1 Checkpoint
+## WP1 Interim Checkpoint
 
 - Native numeric call/jump operands: 10 → 0 (35 → 0 across the sprint).
 - Explicit numeric execution-token statements: 2,924 → 619.
@@ -60,5 +60,37 @@ and [Technical Debt](TECHNICAL-DEBT.md) govern the sprint.
   and four other source-labeled definitions (535 total).
 - [Reference review inventory](release-reference-review.md) records the
   remaining token cells by physical ROM and target for the final review.
-- Native ROM and archive qualification remains byte-exact. WP1 remains active
+- Native ROM and archive qualification remains byte-exact. WP1 continued
   through the final token and RAM/I/O review.
+
+## WP1 Final Review
+
+The bounded symbolic review is complete. Native direct call/jump operands
+remain symbolic. The final pass reconciles bank-aware platform and game
+entries, established RAM fields, I/O ports and two screen-intercept wrappers.
+
+| Metric | Final review |
+| --- | ---: |
+| Numeric execution-token cells | 383 (2,924 at baseline) |
+| Platform aliases | 147 |
+| Dictionary records | 1,218 |
+| Remaining direct numeric RAM and adjacent TERSE memory operands | 866 |
+| Remaining immediate numeric I/O operands | 5 |
+
+The [reference review](release-reference-review.md) records the outstanding
+cells, addresses and next steps. Semantic resolution transfers to the relevant
+WP2 data and WP3 source contracts. Native ROM qualification remains byte-exact.
+
+## WP2 Physical Inventory
+
+The listing-derived range audit verifies all 303,104 bytes across all 23
+physical ROMs and produces 5,541 contiguous source ranges. The
+[ROM range inventory](rom-range-inventory.md) indexes 111,637 source-typed
+bytes and 191,467 bytes in preserved declarations for format review.
+
+The format review proceeds by ROM family and observed consumer: program
+tables, native graphics and sound records, question directories and action
+lists, counted text, then repeated declarations. Each reviewed block receives
+a meaningful source name and format where established; remaining ranges carry
+precise bounds and a follow-up. WP2 closes after the bounded family passes,
+with the resulting range report and original assembly qualification.

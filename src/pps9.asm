@@ -43,7 +43,7 @@ ROUND_STATUS_DISPLAY_TASK:
         dw     $BEAE                        ; $C063 inline word
         dw     XT_LOAD_PRESENTATION_30_AND_SET_FDAF; $C065 execution token
         dw     XT_LIT                       ; $C067 execution token
-        dw     $E13D                        ; $C069 inline word
+        dw     CURRENT_PLAYER_INDEX_ADDR    ; $C069 inline word
         dw     XT_Bat                       ; $C06B execution token
         dw     XT_0BRANCH                   ; $C06D execution token
         dw     ROUND_STATUS_DISPLAY_TASK_BR1 ; $C06F branch target
@@ -138,7 +138,7 @@ ROUND_STATUS_DISPLAY_TASK_BR2:
         dw     $A1A4                        ; $C115 inline word
         dw     XT_APPLY_AND_DRAW_OBJECT     ; $C117 execution token
         dw     XT_LIT                       ; $C119 execution token
-        dw     $E13D                        ; $C11B inline word
+        dw     CURRENT_PLAYER_INDEX_ADDR    ; $C11B inline word
         dw     XT_Bat                       ; $C11D execution token
         dw     XT_0gt                       ; $C11F execution token
         dw     XT_0BRANCH                   ; $C121 execution token
@@ -197,7 +197,7 @@ ROUND_STATUS_DISPLAY_TASK_BR4:
         dw     XT_SET_OBJ_WORD_13_AND_FLAG1 ; $C184 execution token
         dw     XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5; $C186 execution token
         dw     XT_LIT                       ; $C188 execution token
-        dw     $E13D                        ; $C18A inline word
+        dw     CURRENT_PLAYER_INDEX_ADDR    ; $C18A inline word
         dw     XT_Bat                       ; $C18C execution token
         dw     XT_1                         ; $C18E execution token
         dw     XT_less                      ; $C190 execution token
@@ -427,7 +427,7 @@ RESPONSE_FEEDBACK_TASK_BR6:
         dw     $C217                        ; $C3AD inline word
         dw     XT_SET_OBJ_WORD_1D_INIT_DRAW ; $C3AF execution token
         dw     XT_LIT                       ; $C3B1 execution token
-        dw     $E13E                        ; $C3B3 inline word
+        dw     BONUS_QUESTION_FLAG_ADDR     ; $C3B3 inline word
         dw     XT_Bat                       ; $C3B5 execution token
         dw     XT_NOT                       ; $C3B7 execution token
         dw     XT_0BRANCH                   ; $C3B9 execution token
@@ -440,12 +440,12 @@ RESPONSE_FEEDBACK_TASK_BR7:
         db     $2A                          ; $C3C4 inline byte
         dw     XT_SET_CURRENT_OBJECT_VALUE_1 ; $C3C5 execution token
         dw     XT_LIT                       ; $C3C7 execution token
-        dw     $F728                        ; $C3C9 inline word
+        dw     QUESTION_INPUT_STATE_ADDR    ; $C3C9 inline word
         dw     XT_at                        ; $C3CB execution token
         dw     XT_0                         ; $C3CD execution token
         dw     ROUND_TERSE_C28C             ; $C3CF execution token
         dw     XT_LIT                       ; $C3D1 execution token
-        dw     $E13E                        ; $C3D3 inline word
+        dw     BONUS_QUESTION_FLAG_ADDR     ; $C3D3 inline word
         dw     XT_Bat                       ; $C3D5 execution token
         dw     XT_0BRANCH                   ; $C3D7 execution token
         dw     RESPONSE_FEEDBACK_TASK_BR8   ; $C3D9 branch target
@@ -466,7 +466,7 @@ RESPONSE_FEEDBACK_TASK_BR7:
         dw     $FFDB                        ; $C3F5 inline word
         dw     XT_SET_CURRENT_OBJECT_VALUE_PAIR ; $C3F7 execution token
         dw     XT_LIT                       ; $C3F9 execution token
-        dw     $F728                        ; $C3FB inline word
+        dw     QUESTION_INPUT_STATE_ADDR    ; $C3FB inline word
         dw     XT_at                        ; $C3FD execution token
         dw     XT_2splat                    ; $C3FF execution token
         dw     XT_0                         ; $C401 execution token
@@ -549,7 +549,7 @@ QUESTION_ROUND_OPEN_TASK_BR3:
         dw     XT_LITbyte                   ; $C4D3 execution token
         db     $63                          ; $C4D5 inline byte
         dw     XT_SET_CURRENT_OBJECT_VALUE_PAIR ; $C4D6 execution token
-        dw     $3CDE                        ; $C4D8 execution token
+        dw     XT_DRAW_DESCRIPTOR_37A7_TWO_MODES; $C4D8 execution token
         dw     XT_LIT                       ; $C4DA execution token
         dw     $37A7                        ; $C4DC inline word
         dw     XT_LIT                       ; $C4DE execution token
@@ -567,7 +567,7 @@ QUESTION_ROUND_OPEN_TASK_BR3:
         dw     XT_LIT                       ; $C4F5 execution token
         dw     $FFA0                        ; $C4F7 inline word
         dw     XT_SET_CURRENT_OBJECT_VALUE_1 ; $C4F9 execution token
-        dw     $3CDE                        ; $C4FB execution token
+        dw     XT_DRAW_DESCRIPTOR_37A7_TWO_MODES; $C4FB execution token
         dw     XT_LIT                       ; $C4FD execution token
         dw     $3937                        ; $C4FF inline word
         dw     XT_SET_CURRENT_OBJECT_WORD_1D ; $C501 execution token
@@ -632,7 +632,7 @@ QUESTION_ROUND_OPEN_TASK_BR6:
         dw     XT_SET_CURRENT_OBJECT_VALUE_1 ; $C569 execution token
         dw     XT_LIT                       ; $C56B execution token
         dw     $E1E2                        ; $C56D inline word
-        dw     $20A2                        ; $C56F execution token
+        dw     XT_FETCH_TWO_ADJACENT_WORDS   ; $C56F execution token
         dw     ROUND_TERSE_C28C             ; $C571 execution token
         dw     XT_LIT                       ; $C573 execution token
         dw     $E1DD                        ; $C575 inline word
@@ -647,7 +647,7 @@ QUESTION_ROUND_OPEN_TASK_BR6:
         dw     XT_SET_CURRENT_OBJECT_VALUE_1 ; $C586 execution token
         dw     XT_LIT                       ; $C588 execution token
         dw     $E1DE                        ; $C58A inline word
-        dw     $20A2                        ; $C58C execution token
+        dw     XT_FETCH_TWO_ADJACENT_WORDS   ; $C58C execution token
         dw     ROUND_TERSE_C28C             ; $C58E execution token
         dw     XT_LIT                       ; $C590 execution token
         dw     $F727                        ; $C592 inline word
@@ -818,7 +818,7 @@ RESPONSE_TIMER_TASK_BR1:
         dw     XT_SET_TASK_VECTOR_0D        ; $C774 execution token
         dw     XT_INSTALL_OBJECT_UPDATE_SET_FLAG5; $C776 execution token
         dw     XT_TERSE_DISABLE_INTERRUPTS  ; $C778 execution token
-        dw     $2D40                        ; $C77A execution token
+        dw     XT_SCREEN_INTERCEPT_FIXED_ARGS; $C77A execution token
         dw     $0C32                        ; $C77C execution token
         dw     XT_LITbyte                   ; $C77E execution token
         db     $0F                          ; $C780 inline byte
@@ -1103,7 +1103,7 @@ RESPONSE_DISPLAY_TASK_BR1:
         dw     XT_SET_TASK_VECTOR_0D        ; $CA3A execution token
         dw     XT_SET_OBJECT_FLAGS_0F_10_BIT3; $CA3C execution token
         dw     XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5; $CA3E execution token
-        dw     $1C83                        ; $CA40 execution token
+        dw     XT_TEST_CURRENT_OBJ_FLAG11_BIT2; $CA40 execution token
         dw     XT_NOT                       ; $CA42 execution token
         dw     XT_0BRANCH                   ; $CA44 execution token
         dw     RESPONSE_DISPLAY_TASK_BR2    ; $CA46 branch target
@@ -1117,7 +1117,7 @@ RESPONSE_DISPLAY_TASK_BR1:
         dw     XT_SET_OBJECT_FLAGS_0F_10_BIT3; $CA54 execution token
         dw     XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5; $CA56 execution token
 RESPONSE_DISPLAY_TASK_BR2:
-        dw     $1C83                        ; $CA58 execution token
+        dw     XT_TEST_CURRENT_OBJ_FLAG11_BIT2; $CA58 execution token
         dw     XT_NOT                       ; $CA5A execution token
         dw     XT_0BRANCH                   ; $CA5C execution token
         dw     RESPONSE_DISPLAY_TASK_BR3    ; $CA5E branch target
@@ -1239,7 +1239,7 @@ QUESTION_BANK_WINDOW_TASK:
         dw     XT_SET_OBJ_WORD_13_AND_FLAG1 ; $CB34 execution token
         dw     XT_INSTALL_OBJECT_UPDATE_SET_FLAG5; $CB36 execution token
         dw     XT_LIT                       ; $CB38 execution token
-        dw     $E147                        ; $CB3A inline word
+        dw     QUESTION_MODE_FLAGS_ADDR     ; $CB3A inline word
         dw     XT_Bat                       ; $CB3C execution token
         dw     XT_LITbyte                   ; $CB3E execution token
         db     $06                          ; $CB40 inline byte
@@ -1280,7 +1280,7 @@ ROUND_TERSE_CB75:
         rst    $08                          ; $CB75 colon entry
         dw     XT_ENTER_ACTION_TASK         ; $CB76 execution token
         dw     XT_LIT                       ; $CB78 execution token
-        dw     $E14A                        ; $CB7A inline word
+        dw     QUESTION_SEQUENCE_COUNT_ADDR ; $CB7A inline word
         dw     XT_1plusBbang                ; $CB7C execution token
         dw     XT_LITbyte                   ; $CB7E execution token
         db     $48                          ; $CB80 inline byte
@@ -1347,10 +1347,10 @@ ROUND_TERSE_CB75_BR6:
         dw     XT_SET_CURRENT_OBJECT_WORD_1D ; $CBEA execution token
         dw     XT_DRAW_CURRENT_OBJECT       ; $CBEC execution token
         dw     XT_LIT                       ; $CBEE execution token
-        dw     $F728                        ; $CBF0 inline word
+        dw     QUESTION_INPUT_STATE_ADDR    ; $CBF0 inline word
         dw     XT_at                        ; $CBF2 execution token
         dw     XT_LIT                       ; $CBF4 execution token
-        dw     $E13E                        ; $CBF6 inline word
+        dw     BONUS_QUESTION_FLAG_ADDR     ; $CBF6 inline word
         dw     XT_Bat                       ; $CBF8 execution token
         dw     XT_0BRANCH                   ; $CBFA execution token
         dw     ROUND_TERSE_CB75_BR7         ; $CBFC branch target
@@ -1360,7 +1360,7 @@ ROUND_TERSE_CB75_BR7:
         dw     XT_LITbyte                   ; $CC02 execution token
         db     $03                          ; $CC04 inline byte
         dw     XT_PICK                      ; $CC05 execution token
-        dw     $20A2                        ; $CC07 execution token
+        dw     XT_FETCH_TWO_ADJACENT_WORDS   ; $CC07 execution token
         dw     $20BC                        ; $CC09 execution token
         dw     XT_LITbyte                   ; $CC0B execution token
         db     $03                          ; $CC0D inline byte
@@ -1371,7 +1371,7 @@ ROUND_TERSE_CB75_BR7:
         dw     XT_DUP                       ; $CC16 execution token
         dw     XT_APPLY_OBJECT_DESCRIPTOR   ; $CC18 execution token
         dw     XT_SWAP                      ; $CC1A execution token
-        dw     $20A2                        ; $CC1C execution token
+        dw     XT_FETCH_TWO_ADJACENT_WORDS   ; $CC1C execution token
         dw     XT_LITbyte                   ; $CC1E execution token
         db     $03                          ; $CC20 inline byte
         dw     XT_PICK                      ; $CC21 execution token
@@ -1388,7 +1388,7 @@ ROUND_TERSE_CB75_BR7:
         dw     XT_STORE_CURRENT_OBJECT_BYTE_18; $CC34 execution token
         dw     XT_UPDATE_OBJECT_GLYPH       ; $CC36 execution token
         dw     XT_LIT                       ; $CC38 execution token
-        dw     $E13E                        ; $CC3A inline word
+        dw     BONUS_QUESTION_FLAG_ADDR     ; $CC3A inline word
         dw     XT_Bat                       ; $CC3C execution token
         dw     XT_0BRANCH                   ; $CC3E execution token
         dw     ROUND_TERSE_CB75_BR8         ; $CC40 branch target
@@ -1401,7 +1401,7 @@ ROUND_TERSE_CB75_BR8:
 ROUND_TERSE_CB75_BR9:
         dw     XT_BZERO                     ; $CC4C execution token
         dw     XT_LIT                       ; $CC4E execution token
-        dw     $E13E                        ; $CC50 inline word
+        dw     BONUS_QUESTION_FLAG_ADDR     ; $CC50 inline word
         dw     XT_Bat                       ; $CC52 execution token
         dw     XT_0BRANCH                   ; $CC54 execution token
         dw     ROUND_TERSE_CB75_BR10        ; $CC56 branch target
@@ -1453,7 +1453,7 @@ ANSWER_CURSOR_TASK:
         rst    $08                          ; $CD01 colon entry
         dw     XT_ENTER_ACTION_TASK         ; $CD02 execution token
         dw     XT_LIT                       ; $CD04 execution token
-        dw     $F705                        ; $CD06 inline word
+        dw     QUESTION_RESPONSE_LATCH_ADDR ; $CD06 inline word
         dw     XT_BZERO                     ; $CD08 execution token
         dw     XT_MARK_CURRENT_OBJECT_FOR_UPDATE ; $CD0A execution token
         dw     XT_SET_OBJ_DELAY_FROM_FEA0   ; $CD0C execution token
@@ -1463,7 +1463,7 @@ ANSWER_CURSOR_TASK:
         dw     XT_SET_CURRENT_OBJECT_BYTE_18 ; $CD13 execution token
         dw     XT_CLEAR_CURRENT_OBJECT_MODE_BITS; $CD15 execution token
         dw     XT_LIT                       ; $CD17 execution token
-        dw     $F755                        ; $CD19 inline word
+        dw     QUESTION_RESPONSE_READY_ADDR ; $CD19 inline word
         dw     XT_Bat                       ; $CD1B execution token
         dw     XT_0BRANCH                   ; $CD1D execution token
         dw     ANSWER_CURSOR_TASK_BR1       ; $CD1F branch target
@@ -1500,7 +1500,7 @@ ANSWER_CURSOR_TASK_BR2:
         dw     XT_0BRANCH                   ; $CD57 execution token
         dw     ANSWER_CURSOR_TASK_BR4       ; $CD59 branch target
         dw     XT_LIT                       ; $CD5B execution token
-        dw     $F755                        ; $CD5D inline word
+        dw     QUESTION_RESPONSE_READY_ADDR ; $CD5D inline word
         dw     XT_Bat                       ; $CD5F execution token
         dw     XT_0BRANCH                   ; $CD61 execution token
         dw     ANSWER_CURSOR_TASK_BR3       ; $CD63 branch target
@@ -1521,7 +1521,7 @@ ANSWER_CURSOR_TASK_BR4:
         dw     XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5; $CD7C execution token
         dw     XT_0                         ; $CD7E execution token
         dw     XT_STORE_CONVERTED_OBJ_WORD_23; $CD80 execution token
-        dw     $1C30                        ; $CD82 execution token
+        dw     XT_TEST_CURRENT_OBJ_FLAG11_BIT4; $CD82 execution token
         dw     XT_0BRANCH                   ; $CD84 execution token
         dw     ANSWER_CURSOR_TASK_BR9       ; $CD86 branch target
         dw     XT_GET_CURRENT_TASK          ; $CD88 execution token
@@ -1558,7 +1558,7 @@ ANSWER_CURSOR_TASK_BR4:
         dw     $0384                        ; $CDC5 inline word
 ANSWER_CURSOR_TASK_BR5:
         dw     XT_LIT                       ; $CDC7 execution token
-        dw     $F728                        ; $CDC9 inline word
+        dw     QUESTION_INPUT_STATE_ADDR    ; $CDC9 inline word
         dw     XT_bang                      ; $CDCB execution token
         dw     XT_LIT                       ; $CDCD execution token
         dw     $E1F1                        ; $CDCF inline word
@@ -1586,10 +1586,10 @@ ANSWER_CURSOR_TASK_BR8:
         dw     ANSWER_CURSOR_TASK_BR12      ; $CDF5 branch target
 ANSWER_CURSOR_TASK_BR9:
         dw     XT_LIT                       ; $CDF7 execution token
-        dw     $F705                        ; $CDF9 inline word
+        dw     QUESTION_RESPONSE_LATCH_ADDR ; $CDF9 inline word
         dw     XT_BONE                      ; $CDFB execution token
         dw     XT_LIT                       ; $CDFD execution token
-        dw     $E13D                        ; $CDFF inline word
+        dw     CURRENT_PLAYER_INDEX_ADDR    ; $CDFF inline word
         dw     XT_Bat                       ; $CE01 execution token
         dw     XT_LIT                       ; $CE03 execution token
         dw     $E1DD                        ; $CE05 inline word
@@ -1666,7 +1666,7 @@ LCE77:
         dw      XT_SWAP                 ; $CE83 _SWAP
         dw      XT_1minusBbang          ; $CE85 _1minusBbang
         dw      XT_LIT                  ; $CE87 _LIT
-        dw      $E13F                ; $CE89 inline word
+        dw      QUESTION_SET_COMPLETE_ADDR; $CE89 inline word
         dw      XT_BONE                 ; $CE8B _BONE
         dw      XT_BRANCH               ; $CE8D _BRANCH
         dw      LCE93                ; $CE8F branch target
@@ -1701,7 +1701,7 @@ LCEBD:
 READ_SELECTED_QUESTION_BANK_STATE:
         rst     $08                             ; $CEBF colon entry
         dw      XT_LIT                  ; $CEC0 _LIT
-        dw      $F753                ; $CEC2 inline word
+        dw      CURRENT_QUESTION_BANK_ADDR; $CEC2 inline word
         dw      XT_Bat                  ; $CEC4 _Bat
         dw      XT_RETURN               ; $CEC6 _RETURN
 ; Select a populated PPQ EPROM: random index below the bound at $DF1D,
@@ -1719,7 +1719,7 @@ LCEC9:
         dw      $0080                ; $CED3 inline word
         dw      XT_plus                 ; $CED5 _plus
         dw      XT_LIT                  ; $CED7 _LIT
-        dw      $F753                ; $CED9 inline word
+        dw      CURRENT_QUESTION_BANK_ADDR; $CED9 inline word
         dw      XT_SBbang               ; $CEDB _SBbang
         dw      READ_SELECTED_QUESTION_BANK_STATE     ; $CEDD READ_SELECTED_QUESTION_BANK_STATE
         dw      XT_LIT                  ; $CEDF _LIT
@@ -1738,7 +1738,7 @@ LCEC9:
 TERSE_COLON_CEF9:
         rst     $08                             ; $CEF9 colon entry
         dw      XT_LIT                  ; $CEFA _LIT
-        dw      $E14A                ; $CEFC inline word
+        dw      QUESTION_SEQUENCE_COUNT_ADDR; $CEFC inline word
         dw      XT_Bat                  ; $CEFE _Bat
         dw      XT_RETURN               ; $CF00 _RETURN
 TERSE_COLON_CF02:
@@ -1749,7 +1749,7 @@ TERSE_COLON_CF02:
         dw      XT_slash                ; $CF08 _slash
         dw      XT_2splat               ; $CF0A _2splat
         dw      XT_LIT                  ; $CF0C _LIT
-        dw      $E13E                ; $CF0E inline word
+        dw      BONUS_QUESTION_FLAG_ADDR; $CF0E inline word
         dw      XT_Bat                  ; $CF10 _Bat
         dw      XT_0BRANCH              ; $CF12 _0BRANCH
         dw      LCF1B                ; $CF14 branch target
@@ -1768,7 +1768,7 @@ LCF1B:
         db      $0E                  ; $CF2A inline byte
 LCF2B:
         dw      XT_LIT                  ; $CF2B _LIT
-        dw      $E14B                ; $CF2D inline word
+        dw      QUESTION_BUCKET_OFFSET_ADDR; $CF2D inline word
         dw      XT_SBbang               ; $CF2F _SBbang
         dw      XT_RETURN               ; $CF31 _RETURN
 TERSE_COLON_CF33:
@@ -1778,7 +1778,7 @@ TERSE_COLON_CF33:
         dw      XT_at                   ; $CF38 _at
         dw      XT_at                   ; $CF3A _at
         dw      XT_LIT                  ; $CF3C _LIT
-        dw      $E14B                ; $CF3E inline word
+        dw      QUESTION_BUCKET_OFFSET_ADDR; $CF3E inline word
         dw      XT_Bat                  ; $CF40 _Bat
         dw      XT_plus                 ; $CF42 _plus
         dw      XT_at                   ; $CF44 _at
@@ -1841,7 +1841,7 @@ TERSE_COLON_CFA1:
         dw      XT_LITbyte              ; $CFA2 _LITbyte
         db      $05                  ; $CFA4 inline byte
         dw      XT_LIT                  ; $CFA5 _LIT
-        dw      $F752                ; $CFA7 inline word
+        dw      QUESTION_FULL_HISTORY_SCAN_COUNT_ADDR; $CFA7 inline word
         dw      XT_SBbang               ; $CFA9 _SBbang
         dw      XT_LIT                  ; $CFAB _LIT
         dw      $F750                ; $CFAD inline word
@@ -1854,14 +1854,14 @@ TERSE_COLON_CFA1:
         dw      XT_LITbyte              ; $CFBB _LITbyte
         db      $0A                  ; $CFBD inline byte
         dw      XT_LIT                  ; $CFBE _LIT
-        dw      $F750                ; $CFC0 inline word
+        dw      QUESTION_REPEAT_ESCAPE_COUNT_ADDR; $CFC0 inline word
         dw      XT_SBbang               ; $CFC2 _SBbang
         dw      XT_BRANCH               ; $CFC4 _BRANCH
         dw      LCFE0                ; $CFC6 branch target
 LCFC8:
         dw      XT_DUP                  ; $CFC8 _DUP
         dw      XT_LIT                  ; $CFCA _LIT
-        dw      $F751                ; $CFCC inline word
+        dw      QUESTION_HISTORY_INDEX_ADDR; $CFCC inline word
         dw      XT_Bat                  ; $CFCE _Bat
         dw      XT_ARRAY                ; $CFD0 _ARRAY
         dw      $F730                ; $CFD2 inline word
@@ -1881,12 +1881,12 @@ ROUND_TERSE_CFE2:
         dw      XT_LITbyte                         ; $CFE3 execution token
         db      $05                                ; $CFE5 inline byte
         dw      XT_LIT                             ; $CFE6 execution token
-        dw      $F752                              ; $CFE8 inline word
+        dw      QUESTION_FULL_HISTORY_SCAN_COUNT_ADDR; $CFE8 inline word
         dw      XT_SBbang                          ; $CFEA execution token
         dw      XT_LITbyte                         ; $CFEC execution token
         db      $10                                ; $CFEE inline byte
         dw      XT_LIT                             ; $CFEF execution token
-        dw      $F750                              ; $CFF1 inline word
+        dw      QUESTION_REPEAT_ESCAPE_COUNT_ADDR  ; $CFF1 inline word
         dw      XT_SBbang                          ; $CFF3 execution token
         dw      $CF02                              ; $CFF5 execution token
 ROUND_TERSE_CFE2_BR1:
@@ -1959,7 +1959,7 @@ TERSE_COLON_D036:
         dw      $E148                ; $D069 inline word
         dw      XT_bang                 ; $D06B _bang
         dw      XT_LIT                  ; $D06D _LIT
-        dw      $E14A                ; $D06F inline word
+        dw      QUESTION_SEQUENCE_COUNT_ADDR; $D06F inline word
         dw      XT_BZERO                ; $D071 _BZERO
         dw      XT_LIT                  ; $D073 _LIT
         dw      $E1EE                ; $D075 inline word
@@ -1978,7 +1978,7 @@ TERSE_COLON_D036:
         dw      $E143                ; $D08F inline word
         dw      XT_BZERO                ; $D091 _BZERO
         dw      XT_LIT                  ; $D093 _LIT
-        dw      $E13E                ; $D095 inline word
+        dw      BONUS_QUESTION_FLAG_ADDR; $D095 inline word
         dw      XT_BZERO                ; $D097 _BZERO
         dw      XT_LIT                  ; $D099 _LIT
         dw      $FD83                ; $D09B inline word
@@ -2047,7 +2047,7 @@ QUESTION_ROUND_CONTROLLER:
         dw     XT_ENTER_ACTION_TASK         ; $D0FA execution token
         dw     XT_SELECT_SUPER_GAME_CONFIGURATION_0 ; $D0FC execution token
         dw     XT_LIT                       ; $D0FE execution token
-        dw     $E147                        ; $D100 inline word
+        dw     QUESTION_MODE_FLAGS_ADDR     ; $D100 inline word
         dw     XT_Bat                       ; $D102 execution token
         dw     XT_zeroequal                 ; $D104 execution token
         dw     XT_0BRANCH                   ; $D106 execution token
@@ -2065,19 +2065,19 @@ QUESTION_ROUND_CONTROLLER_BR1:
         dw     $927F                        ; $D11C execution token
         dw     $D0E5                        ; $D11E execution token
         dw     XT_LIT                       ; $D120 execution token
-        dw     $F755                        ; $D122 inline word
+        dw     QUESTION_RESPONSE_READY_ADDR ; $D122 inline word
         dw     XT_BZERO                     ; $D124 execution token
         dw     XT_LIT                       ; $D126 execution token
-        dw     $F705                        ; $D128 inline word
+        dw     QUESTION_RESPONSE_LATCH_ADDR ; $D128 inline word
         dw     XT_BZERO                     ; $D12A execution token
         dw     XT_LIT                       ; $D12C execution token
-        dw     $F721                        ; $D12E inline word
+        dw     QUESTION_INPUT_ARMED_ADDR    ; $D12E inline word
         dw     XT_BZERO                     ; $D130 execution token
         dw     XT_LIT                       ; $D132 execution token
-        dw     $F728                        ; $D134 inline word
+        dw     QUESTION_INPUT_STATE_ADDR    ; $D134 inline word
         dw     XT_ZERO                      ; $D136 execution token
         dw     XT_LIT                       ; $D138 execution token
-        dw     $E13E                        ; $D13A inline word
+        dw     BONUS_QUESTION_FLAG_ADDR     ; $D13A inline word
         dw     XT_Bat                       ; $D13C execution token
         dw     XT_0BRANCH                   ; $D13E execution token
         dw     QUESTION_ROUND_CONTROLLER_BR2 ; $D140 branch target
@@ -2106,13 +2106,13 @@ QUESTION_ROUND_CONTROLLER_BR4:
         dw     XT_YIELD_ACTION_TASK         ; $D168 execution token
         dw     $928D                        ; $D16A execution token
         dw     XT_LIT                       ; $D16C execution token
-        dw     $F757                        ; $D16E inline word
+        dw     QUESTION_CURSOR_STATE_ADDR   ; $D16E inline word
         dw     XT_BZERO                     ; $D170 execution token
         dw     XT_LIT                       ; $D172 execution token
-        dw     $F755                        ; $D174 inline word
+        dw     QUESTION_RESPONSE_READY_ADDR ; $D174 inline word
         dw     XT_BZERO                     ; $D176 execution token
         dw     XT_LIT                       ; $D178 execution token
-        dw     $F721                        ; $D17A inline word
+        dw     QUESTION_INPUT_ARMED_ADDR    ; $D17A inline word
         dw     XT_BONE                      ; $D17C execution token
         dw     XT_LIT                       ; $D17E execution token
         dw     $C01A                        ; $D180 inline word
@@ -2125,11 +2125,11 @@ QUESTION_ROUND_CONTROLLER_BR4:
         dw     XT_START_COUNTED_ACTION_LIST ; $D18E execution token
         dw     XT_YIELD_ACTION_TASK         ; $D190 execution token
         dw     XT_LIT                       ; $D192 execution token
-        dw     $E13F                        ; $D194 inline word
+        dw     QUESTION_SET_COMPLETE_ADDR   ; $D194 inline word
         dw     XT_BZERO                     ; $D196 execution token
         dw     XT_IS_SELECTED_ANSWER_CORRECT ; $D198 execution token
         dw     XT_LIT                       ; $D19A execution token
-        dw     $E13E                        ; $D19C inline word
+        dw     BONUS_QUESTION_FLAG_ADDR     ; $D19C inline word
         dw     XT_Bat                       ; $D19E execution token
         dw     XT_OR                        ; $D1A0 execution token
         dw     XT_zeroequal                 ; $D1A2 execution token
@@ -2137,11 +2137,11 @@ QUESTION_ROUND_CONTROLLER_BR4:
         dw     QUESTION_ROUND_CONTROLLER_BR6 ; $D1A6 branch target
         dw     $CE48                        ; $D1A8 execution token
         dw     XT_LIT                       ; $D1AA execution token
-        dw     $F705                        ; $D1AC inline word
+        dw     QUESTION_RESPONSE_LATCH_ADDR ; $D1AC inline word
         dw     XT_Bat                       ; $D1AE execution token
         dw     XT_zeroequal                 ; $D1B0 execution token
         dw     XT_LIT                       ; $D1B2 execution token
-        dw     $E13D                        ; $D1B4 inline word
+        dw     CURRENT_PLAYER_INDEX_ADDR    ; $D1B4 inline word
         dw     XT_Bat                       ; $D1B6 execution token
         dw     XT_0gt                       ; $D1B8 execution token
         dw     XT_AND                       ; $D1BA execution token
@@ -2154,7 +2154,7 @@ QUESTION_ROUND_CONTROLLER_BR4:
         dw     XT_SET_TASK_VECTOR_0D        ; $D1C7 execution token
         dw     XT_INSTALL_OBJECT_UPDATE_SET_FLAG5; $D1C9 execution token
         dw     XT_LIT                       ; $D1CB execution token
-        dw     $F755                        ; $D1CD inline word
+        dw     QUESTION_RESPONSE_READY_ADDR ; $D1CD inline word
         dw     XT_BONE                      ; $D1CF execution token
         dw     XT_LIT                       ; $D1D1 execution token
         dw     $C01A                        ; $D1D3 inline word
@@ -2170,14 +2170,14 @@ QUESTION_ROUND_CONTROLLER_BR4:
 QUESTION_ROUND_CONTROLLER_BR5:
         dw     XT_IS_SELECTED_ANSWER_CORRECT ; $D1E7 execution token
         dw     XT_LIT                       ; $D1E9 execution token
-        dw     $F705                        ; $D1EB inline word
+        dw     QUESTION_RESPONSE_LATCH_ADDR ; $D1EB inline word
         dw     XT_Bat                       ; $D1ED execution token
         dw     XT_LIT                       ; $D1EF execution token
-        dw     $F755                        ; $D1F1 inline word
+        dw     QUESTION_RESPONSE_READY_ADDR ; $D1F1 inline word
         dw     XT_Bat                       ; $D1F3 execution token
         dw     XT_AND                       ; $D1F5 execution token
         dw     XT_LIT                       ; $D1F7 execution token
-        dw     $E13D                        ; $D1F9 inline word
+        dw     CURRENT_PLAYER_INDEX_ADDR    ; $D1F9 inline word
         dw     XT_Bat                       ; $D1FB execution token
         dw     XT_1                         ; $D1FD execution token
         dw     XT_equal                     ; $D1FF execution token
@@ -2185,7 +2185,7 @@ QUESTION_ROUND_CONTROLLER_BR5:
         dw     XT_OR                        ; $D203 execution token
         dw     XT_zeroequal                 ; $D205 execution token
         dw     XT_LIT                       ; $D207 execution token
-        dw     $E13D                        ; $D209 inline word
+        dw     CURRENT_PLAYER_INDEX_ADDR    ; $D209 inline word
         dw     XT_Bat                       ; $D20B execution token
         dw     XT_0gt                       ; $D20D execution token
         dw     XT_AND                       ; $D20F execution token
@@ -2197,10 +2197,10 @@ QUESTION_ROUND_CONTROLLER_BR6:
         dw     $F5FF                        ; $D219 inline word
         dw     XT_BONE                      ; $D21B execution token
         dw     XT_LIT                       ; $D21D execution token
-        dw     $F705                        ; $D21F inline word
+        dw     QUESTION_RESPONSE_LATCH_ADDR ; $D21F inline word
         dw     XT_Bat                       ; $D221 execution token
         dw     XT_LIT                       ; $D223 execution token
-        dw     $E13D                        ; $D225 inline word
+        dw     CURRENT_PLAYER_INDEX_ADDR    ; $D225 inline word
         dw     XT_Bat                       ; $D227 execution token
         dw     XT_zeroequal                 ; $D229 execution token
         dw     XT_OR                        ; $D22B execution token
@@ -2249,12 +2249,12 @@ QUESTION_ROUND_CONTROLLER_BR8:
         dw     XT_INSTALL_OBJECT_UPDATE_SET_FLAG5; $D279 execution token
         dw     $927F                        ; $D27B execution token
         dw     XT_LIT                       ; $D27D execution token
-        dw     $E13F                        ; $D27F inline word
+        dw     QUESTION_SET_COMPLETE_ADDR   ; $D27F inline word
         dw     XT_Bat                       ; $D281 execution token
         dw     XT_0BRANCH                   ; $D283 execution token
         dw     QUESTION_ROUND_CONTROLLER_BR10 ; $D285 branch target
         dw     XT_LIT                       ; $D287 execution token
-        dw     $E13D                        ; $D289 inline word
+        dw     CURRENT_PLAYER_INDEX_ADDR    ; $D289 inline word
         dw     XT_Bat                       ; $D28B execution token
         dw     XT_zeroequal                 ; $D28D execution token
         dw     XT_0BRANCH                   ; $D28F execution token
@@ -2277,10 +2277,10 @@ QUESTION_ROUND_CONTROLLER_BR10:
         dw     XT_START_COUNTED_ACTION_LIST ; $D2AD execution token
         dw     XT_YIELD_ACTION_TASK         ; $D2AF execution token
         dw     XT_LIT                       ; $D2B1 execution token
-        dw     $E13E                        ; $D2B3 inline word
+        dw     BONUS_QUESTION_FLAG_ADDR     ; $D2B3 inline word
         dw     XT_BZERO                     ; $D2B5 execution token
         dw     XT_LIT                       ; $D2B7 execution token
-        dw     $E144                        ; $D2B9 inline word
+        dw     PLAYER_2_ROUND_COUNT_ADDR    ; $D2B9 inline word
         dw     XT_Bat                       ; $D2BB execution token
         dw     XT_LIT                       ; $D2BD execution token
         dw     $E1F3                        ; $D2BF inline word
@@ -2297,19 +2297,19 @@ QUESTION_ROUND_CONTROLLER_BR11:
         dw     XT_0BRANCH                   ; $D2D2 execution token
         dw     QUESTION_ROUND_CONTROLLER_BR12 ; $D2D4 branch target
         dw     XT_LIT                       ; $D2D6 execution token
-        dw     $E146                        ; $D2D8 inline word
+        dw     QUESTION_ROUND_MODE_ADDR     ; $D2D8 inline word
         dw     XT_BONE                      ; $D2DA execution token
         dw     XT_LIT                       ; $D2DC execution token
-        dw     $E13E                        ; $D2DE inline word
+        dw     BONUS_QUESTION_FLAG_ADDR     ; $D2DE inline word
         dw     XT_BONE                      ; $D2E0 execution token
         dw     XT_LIT                       ; $D2E2 execution token
-        dw     $E144                        ; $D2E4 inline word
+        dw     PLAYER_2_ROUND_COUNT_ADDR    ; $D2E4 inline word
         dw     XT_BZERO                     ; $D2E6 execution token
         dw     XT_BRANCH                    ; $D2E8 execution token
         dw     QUESTION_ROUND_CONTROLLER_BR14 ; $D2EA branch target
 QUESTION_ROUND_CONTROLLER_BR12:
         dw     XT_LIT                       ; $D2EC execution token
-        dw     $E142                        ; $D2EE inline word
+        dw     PLAYER_1_ROUND_COUNT_ADDR    ; $D2EE inline word
         dw     XT_Bat                       ; $D2F0 execution token
         dw     XT_LIT                       ; $D2F2 execution token
         dw     $E1F3                        ; $D2F4 inline word
@@ -2328,22 +2328,22 @@ QUESTION_ROUND_CONTROLLER_BR13:
         dw     XT_LITbyte                   ; $D30B execution token
         db     $02                          ; $D30D inline byte
         dw     XT_LIT                       ; $D30E execution token
-        dw     $E146                        ; $D310 inline word
+        dw     QUESTION_ROUND_MODE_ADDR     ; $D310 inline word
         dw     XT_SBbang                    ; $D312 execution token
         dw     XT_LIT                       ; $D314 execution token
-        dw     $E13E                        ; $D316 inline word
+        dw     BONUS_QUESTION_FLAG_ADDR     ; $D316 inline word
         dw     XT_BONE                      ; $D318 execution token
         dw     XT_LIT                       ; $D31A execution token
-        dw     $E142                        ; $D31C inline word
+        dw     PLAYER_1_ROUND_COUNT_ADDR    ; $D31C inline word
         dw     XT_BZERO                     ; $D31E execution token
 QUESTION_ROUND_CONTROLLER_BR14:
         dw     XT_LIT                       ; $D320 execution token
-        dw     $E13D                        ; $D322 inline word
+        dw     CURRENT_PLAYER_INDEX_ADDR    ; $D322 inline word
         dw     XT_Bat                       ; $D324 execution token
         dw     XT_1                         ; $D326 execution token
         dw     XT_gt                        ; $D328 execution token
         dw     XT_LIT                       ; $D32A execution token
-        dw     $E13E                        ; $D32C inline word
+        dw     BONUS_QUESTION_FLAG_ADDR     ; $D32C inline word
         dw     XT_Bat                       ; $D32E execution token
         dw     XT_zeroequal                 ; $D330 execution token
         dw     XT_AND                       ; $D332 execution token
@@ -2352,11 +2352,11 @@ QUESTION_ROUND_CONTROLLER_BR14:
         dw     XT_LITbyte                   ; $D338 execution token
         db     $03                          ; $D33A inline byte
         dw     XT_LIT                       ; $D33B execution token
-        dw     $E146                        ; $D33D inline word
+        dw     QUESTION_ROUND_MODE_ADDR     ; $D33D inline word
         dw     XT_SBbang                    ; $D33F execution token
 QUESTION_ROUND_CONTROLLER_BR15:
         dw     XT_LIT                       ; $D341 execution token
-        dw     $E13D                        ; $D343 inline word
+        dw     CURRENT_PLAYER_INDEX_ADDR    ; $D343 inline word
         dw     XT_Bat                       ; $D345 execution token
         dw     XT_1                         ; $D347 execution token
         dw     XT_less                      ; $D349 execution token
@@ -2503,7 +2503,7 @@ COIN_CREDIT_CONTROL_TASK:
         dw     XT_SET_TASK_BYTE_0C          ; $D438 execution token
 COIN_CREDIT_CONTROL_TASK_BR1:
         dw     XT_LIT                       ; $D43A execution token
-        dw     $E1EC                        ; $D43C inline word
+        dw     CREDIT_COUNT_ADDR            ; $D43C inline word
         dw     XT_Bat                       ; $D43E execution token
         dw     XT_QUESTION_MINUS_DUP        ; $D440 execution token
         dw     XT_0BRANCH                   ; $D442 execution token
@@ -2523,7 +2523,7 @@ COIN_CREDIT_CONTROL_TASK_BR3:
         dw     XT_READ_PORT_AND_DISCARD     ; $D45A execution token
 COIN_CREDIT_CONTROL_TASK_BR4:
         dw     XT_LIT                       ; $D45C execution token
-        dw     $E1F0                        ; $D45E inline word
+        dw     FREE_PLAY_FLAG_ADDR          ; $D45E inline word
         dw     XT_Bat                       ; $D460 execution token
         dw     XT_0BRANCH                   ; $D462 execution token
         dw     COIN_CREDIT_CONTROL_TASK_BR5 ; $D464 branch target
@@ -2556,15 +2556,15 @@ ATTRACT_SOUND_TASK:
 ATTRACT_SOUND_TASK_BR1:
         dw     XT_LIT                       ; $D490 execution token
         dw     $1415                        ; $D492 inline word
-        dw     $3CEF                        ; $D494 execution token
+        dw     XT_READ_PORT_SET_TASK_VECTOR_0B; $D494 execution token
         dw     XT_INSTALL_OBJECT_UPDATE_SET_FLAG5; $D496 execution token
         dw     XT_LIT                       ; $D498 execution token
         dw     $3615                        ; $D49A inline word
-        dw     $3CEF                        ; $D49C execution token
+        dw     XT_READ_PORT_SET_TASK_VECTOR_0B; $D49C execution token
         dw     XT_INSTALL_OBJECT_UPDATE_SET_FLAG5; $D49E execution token
         dw     XT_LIT                       ; $D4A0 execution token
         dw     $7715                        ; $D4A2 inline word
-        dw     $3CEF                        ; $D4A4 execution token
+        dw     XT_READ_PORT_SET_TASK_VECTOR_0B; $D4A4 execution token
         dw     XT_INSTALL_OBJECT_UPDATE_SET_FLAG5; $D4A6 execution token
         dw     XT_LITbyte                   ; $D4A8 execution token
         db     $05                          ; $D4AA inline byte
@@ -2572,15 +2572,15 @@ ATTRACT_SOUND_TASK_BR1:
         dw     XT_INSTALL_OBJECT_UPDATE_SET_FLAG5; $D4AD execution token
         dw     XT_LIT                       ; $D4AF execution token
         dw     $6315                        ; $D4B1 inline word
-        dw     $3CEF                        ; $D4B3 execution token
+        dw     XT_READ_PORT_SET_TASK_VECTOR_0B; $D4B3 execution token
         dw     XT_INSTALL_OBJECT_UPDATE_SET_FLAG5; $D4B5 execution token
         dw     XT_LIT                       ; $D4B7 execution token
         dw     $4115                        ; $D4B9 inline word
-        dw     $3CEF                        ; $D4BB execution token
+        dw     XT_READ_PORT_SET_TASK_VECTOR_0B; $D4BB execution token
         dw     XT_INSTALL_OBJECT_UPDATE_SET_FLAG5; $D4BD execution token
         dw     XT_LITbyte                   ; $D4BF execution token
         db     $15                          ; $D4C1 inline byte
-        dw     $3CEF                        ; $D4C2 execution token
+        dw     XT_READ_PORT_SET_TASK_VECTOR_0B; $D4C2 execution token
         dw     XT_INSTALL_OBJECT_UPDATE_SET_FLAG5; $D4C4 execution token
         dw     XT_LIT                       ; $D4C6 execution token
         dw     $0100                        ; $D4C8 inline word
@@ -2606,11 +2606,11 @@ START_GAME_CONTROL_TASK:
 START_GAME_CONTROL_TASK_BR1:
         dw     XT_RESCHEDULE_CURRENT_OBJECT ; $D4EA execution token
         dw     XT_LIT                       ; $D4EC execution token
-        dw     $E1EC                        ; $D4EE inline word
+        dw     CREDIT_COUNT_ADDR            ; $D4EE inline word
         dw     XT_Bat                       ; $D4F0 execution token
         dw     XT_0gt                       ; $D4F2 execution token
         dw     XT_LIT                       ; $D4F4 execution token
-        dw     $E1F0                        ; $D4F6 inline word
+        dw     FREE_PLAY_FLAG_ADDR          ; $D4F6 inline word
         dw     XT_Bat                       ; $D4F8 execution token
         dw     XT_OR                        ; $D4FA execution token
         dw     XT_0BRANCH                   ; $D4FC execution token
@@ -2638,13 +2638,13 @@ START_GAME_CONTROL_TASK_BR3:
         dw     XT_0BRANCH                   ; $D521 execution token
         dw     START_GAME_CONTROL_TASK_BR2  ; $D523 branch target
         dw     XT_LIT                       ; $D525 execution token
-        dw     $E1F0                        ; $D527 inline word
+        dw     FREE_PLAY_FLAG_ADDR          ; $D527 inline word
         dw     XT_Bat                       ; $D529 execution token
         dw     XT_0BRANCH                   ; $D52B execution token
         dw     START_GAME_CONTROL_TASK_BR4  ; $D52D branch target
         dw     XT_DUP                       ; $D52F execution token
         dw     XT_LIT                       ; $D531 execution token
-        dw     $E1EC                        ; $D533 inline word
+        dw     CREDIT_COUNT_ADDR            ; $D533 inline word
         dw     XT_SBbang                    ; $D535 execution token
 START_GAME_CONTROL_TASK_BR4:
         dw     XT_LIT                       ; $D537 execution token
@@ -2699,11 +2699,11 @@ START_GAME_CONTROL_TASK_BR9:
         dw     XT_0BRANCH                   ; $D58C execution token
         dw     START_GAME_CONTROL_TASK_BR10 ; $D58E branch target
         dw     XT_LIT                       ; $D590 execution token
-        dw     $E146                        ; $D592 inline word
+        dw     QUESTION_ROUND_MODE_ADDR     ; $D592 inline word
         dw     XT_SBbang                    ; $D594 execution token
         dw     XT_DUP                       ; $D596 execution token
         dw     XT_LIT                       ; $D598 execution token
-        dw     $E13D                        ; $D59A inline word
+        dw     CURRENT_PLAYER_INDEX_ADDR    ; $D59A inline word
         dw     XT_SBbang                    ; $D59C execution token
         dw     XT_LIT                       ; $D59E execution token
         dw     $E1DD                        ; $D5A0 inline word
@@ -2718,7 +2718,7 @@ START_GAME_CONTROL_TASK_BR9:
         dw     $E1DE                        ; $D5B2 inline word
         dw     $20AE                        ; $D5B4 execution token
         dw     XT_LIT                       ; $D5B6 execution token
-        dw     $E147                        ; $D5B8 inline word
+        dw     QUESTION_MODE_FLAGS_ADDR     ; $D5B8 inline word
         dw     XT_BZERO                     ; $D5BA execution token
         dw     XT_LIT                       ; $D5BC execution token
         dw     $E1FF                        ; $D5BE inline word
@@ -2979,7 +2979,7 @@ TERSE_COLON_D790:
 TERSE_COLON_D7A1:
         rst     $08                             ; $D7A1 colon entry
         dw      XT_LIT                  ; $D7A2 _LIT
-        dw      $E1E2                ; $D7A4 inline word
+        dw      PLAYER_ONE_SCORE_ADDR   ; $D7A4 inline word
         dw      XT_at                   ; $D7A6 _at
         dw      XT_LIT                  ; $D7A8 _LIT
         dw      $E1E2                ; $D7AA inline word
@@ -2989,14 +2989,14 @@ TERSE_COLON_D7A1:
 TERSE_COLON_D7B2:
         rst     $08                             ; $D7B2 colon entry
         dw      XT_LIT                  ; $D7B3 _LIT
-        dw      $E1DE                ; $D7B5 inline word
+        dw      PLAYER_TWO_SCORE_ADDR   ; $D7B5 inline word
         dw      XT_at                   ; $D7B7 _at
         dw      XT_LIT                  ; $D7B9 _LIT
         dw      $E1DE                ; $D7BB inline word
         dw      XT_2plus                ; $D7BD _2plus
         dw      XT_at                   ; $D7BF _at
         dw      XT_RETURN               ; $D7C1 _RETURN
-TERSE_COLON_D7C3:
+FETCH_BYTE_F6DA:
         rst     $08                             ; $D7C3 colon entry
         dw      XT_LIT                  ; $D7C4 _LIT
         dw      $F6DA                ; $D7C6 inline word
@@ -3026,12 +3026,12 @@ TERSE_COLON_D7EB:
         dw      XT_LIT                  ; $D7EC _LIT
         dw      $F6D6                ; $D7EE inline word
         dw      XT_Bat                  ; $D7F0 _Bat
-        dw      TERSE_COLON_D7C3     ; $D7F2 TERSE_COLON_D7C3
+        dw      FETCH_BYTE_F6DA     ; $D7F2 FETCH_BYTE_F6DA
         dw      XT_equal                ; $D7F4 _equal
         dw      XT_LIT                  ; $D7F6 _LIT
         dw      $F6D5                ; $D7F8 inline word
         dw      XT_Bat                  ; $D7FA _Bat
-        dw      TERSE_COLON_D7C3     ; $D7FC TERSE_COLON_D7C3
+        dw      FETCH_BYTE_F6DA     ; $D7FC FETCH_BYTE_F6DA
         dw      XT_equal                ; $D7FE _equal
         dw      XT_OR                   ; $D800 _OR
         dw      XT_RETURN               ; $D802 _RETURN
@@ -3494,7 +3494,7 @@ ROUND_TERSE_DAF6:
         dw     $E146                        ; $DAFB inline word
         dw     XT_TEST_INDEXED_BIT          ; $DAFD execution token
         dw     XT_LIT                       ; $DAFF execution token
-        dw     $E13D                        ; $DB01 inline word
+        dw     CURRENT_PLAYER_INDEX_ADDR    ; $DB01 inline word
         dw     XT_Bat                       ; $DB03 execution token
         dw     XT_XOR                       ; $DB05 execution token
         dw     XT_0BRANCH                   ; $DB07 execution token
@@ -3530,7 +3530,7 @@ GAME_OVER_HIGH_SCORE_TASK:
         dw     $E146                        ; $DB3A inline word
         dw     XT_TEST_INDEXED_BIT          ; $DB3C execution token
         dw     XT_LIT                       ; $DB3E execution token
-        dw     $E13D                        ; $DB40 inline word
+        dw     CURRENT_PLAYER_INDEX_ADDR    ; $DB40 inline word
         dw     XT_Bat                       ; $DB42 execution token
         dw     XT_XOR                       ; $DB44 execution token
         dw     XT_0BRANCH                   ; $DB46 execution token
@@ -3562,7 +3562,7 @@ GAME_OVER_HIGH_SCORE_TASK_BR2:
         dw     $E146                        ; $DB75 inline word
         dw     XT_TEST_INDEXED_BIT          ; $DB77 execution token
         dw     XT_LIT                       ; $DB79 execution token
-        dw     $E13D                        ; $DB7B inline word
+        dw     CURRENT_PLAYER_INDEX_ADDR    ; $DB7B inline word
         dw     XT_Bat                       ; $DB7D execution token
         dw     XT_XOR                       ; $DB7F execution token
         dw     XT_0BRANCH                   ; $DB81 execution token
@@ -3596,7 +3596,7 @@ GAME_OVER_HIGH_SCORE_TASK_BR5:
         dw     XT_MARK_CURRENT_OBJECT_FOR_UPDATE ; $DBB3 execution token
         dw     XT_SET_CURRENT_OBJECT_MODE_1 ; $DBB5 execution token
         dw     XT_SCREEN_INTERCEPT_ACTION   ; $DBB7 execution token
-        dw     $1F69                        ; $DBB9 execution token
+        dw     XT_CLEAR_RENDER_CONTROL_FDAA  ; $DBB9 execution token
         dw     XT_LITbyte                   ; $DBBB execution token
         db     $02                          ; $DBBD inline byte
         dw     XT_LIT                       ; $DBBE execution token
@@ -3609,7 +3609,7 @@ GAME_OVER_HIGH_SCORE_TASK_BR5:
         dw     XT_LITbyte                   ; $DBCC execution token
         db     $62                          ; $DBCE inline byte
         dw     XT_SET_CURRENT_OBJECT_VALUE_PAIR ; $DBCF execution token
-        dw     $3CDE                        ; $DBD1 execution token
+        dw     XT_DRAW_DESCRIPTOR_37A7_TWO_MODES; $DBD1 execution token
         dw     XT_LIT                       ; $DBD3 execution token
         dw     $E1FF                        ; $DBD5 inline word
         dw     XT_Bat                       ; $DBD7 execution token
@@ -3669,7 +3669,7 @@ GAME_OVER_HIGH_SCORE_TASK_BR7:
         dw     $F6CB                        ; $DC39 inline word
         dw     XT_SET_CURRENT_OBJECT_WORD_1D ; $DC3B execution token
 GAME_OVER_HIGH_SCORE_TASK_BR8:
-        dw     $D7C3                        ; $DC3D execution token
+        dw     XT_FETCH_BYTE_F6DA            ; $DC3D execution token
         dw     XT_DUP                       ; $DC3F execution token
         dw     XT_LITbyte                   ; $DC41 execution token
         db     $0B                          ; $DC43 inline byte
@@ -3679,14 +3679,14 @@ GAME_OVER_HIGH_SCORE_TASK_BR8:
         dw     XT_LIT                       ; $DC4A execution token
         dw     $FF74                        ; $DC4C inline word
         dw     XT_SET_CURRENT_OBJECT_VALUE_1 ; $DC4E execution token
-        dw     $D7C3                        ; $DC50 execution token
+        dw     XT_FETCH_BYTE_F6DA            ; $DC50 execution token
         dw     XT_0                         ; $DC52 execution token
         dw     XT_LIT                       ; $DC54 execution token
         dw     $F6CB                        ; $DC56 inline word
         dw     XT_LITbyte                   ; $DC58 execution token
         db     $02                          ; $DC5A inline byte
         dw     $216D                        ; $DC5B execution token
-        dw     $1F69                        ; $DC5D execution token
+        dw     XT_CLEAR_RENDER_CONTROL_FDAA  ; $DC5D execution token
         dw     XT_LITbyte                   ; $DC5F execution token
         db     $05                          ; $DC61 inline byte
         dw     $D7EB                        ; $DC62 execution token
@@ -3708,7 +3708,7 @@ GAME_OVER_HIGH_SCORE_TASK_BR9:
         dw     XT_LIT                       ; $DC7E execution token
         dw     $FF88                        ; $DC80 inline word
         dw     XT_SET_CURRENT_OBJECT_VALUE_1 ; $DC82 execution token
-        dw     $D7C3                        ; $DC84 execution token
+        dw     XT_FETCH_BYTE_F6DA            ; $DC84 execution token
         dw     $D752                        ; $DC86 execution token
         dw     XT_LITbyte                   ; $DC88 execution token
         db     $08                          ; $DC8A inline byte
@@ -3727,7 +3727,7 @@ GAME_OVER_HIGH_SCORE_TASK_BR9:
         dw     XT_LIT                       ; $DCA1 execution token
         dw     $FFBF                        ; $DCA3 inline word
         dw     XT_SET_CURRENT_OBJECT_VALUE_1 ; $DCA5 execution token
-        dw     $D7C3                        ; $DCA7 execution token
+        dw     XT_FETCH_BYTE_F6DA            ; $DCA7 execution token
         dw     $D781                        ; $DCA9 execution token
         dw     ROUND_TERSE_D7CC             ; $DCAB execution token
         dw     $1F72                        ; $DCAD execution token
@@ -3754,7 +3754,7 @@ GAME_OVER_HIGH_SCORE_TASK_BR10:
         dw     GAME_OVER_HIGH_SCORE_TASK_BR8 ; $DCD2 branch target
 GAME_OVER_HIGH_SCORE_TASK_BR11:
         dw     XT_DROP                      ; $DCD4 execution token
-        dw     $1F69                        ; $DCD6 execution token
+        dw     XT_CLEAR_RENDER_CONTROL_FDAA  ; $DCD6 execution token
         dw     XT_LIT                       ; $DCD8 execution token
         dw     $E1FF                        ; $DCDA inline word
         dw     XT_Bat                       ; $DCDC execution token
@@ -3767,7 +3767,7 @@ GAME_OVER_HIGH_SCORE_TASK_BR11:
         dw     $E146                        ; $DCEA inline word
         dw     XT_TEST_INDEXED_BIT          ; $DCEC execution token
         dw     XT_LIT                       ; $DCEE execution token
-        dw     $E13D                        ; $DCF0 inline word
+        dw     CURRENT_PLAYER_INDEX_ADDR    ; $DCF0 inline word
         dw     XT_Bat                       ; $DCF2 execution token
         dw     XT_XOR                       ; $DCF4 execution token
         dw     XT_0BRANCH                   ; $DCF6 execution token
@@ -3830,7 +3830,7 @@ GAME_OVER_HIGH_SCORE_TASK_BR15:
         dw     XT_LITbyte                   ; $DD5B execution token
         db     $0D                          ; $DD5D inline byte
         dw     XT_SET_CURRENT_OBJECT_BYTE_18 ; $DD5E execution token
-        dw     $D7C3                        ; $DD60 execution token
+        dw     XT_FETCH_BYTE_F6DA            ; $DD60 execution token
         dw     $D612                        ; $DD62 execution token
         dw     XT_LIT                       ; $DD64 execution token
         dw     $F6C8                        ; $DD66 inline word
@@ -3859,7 +3859,7 @@ GAME_OVER_HIGH_SCORE_TASK_BR16:
         dw     XT_1                         ; $DD90 execution token
         dw     XT_OF                        ; $DD92 execution token
         dw     GAME_OVER_HIGH_SCORE_TASK_BR19 ; $DD94 branch target
-        dw     $D7C3                        ; $DD96 execution token
+        dw     XT_FETCH_BYTE_F6DA            ; $DD96 execution token
         dw     XT_LIT                       ; $DD98 execution token
         dw     $007A                        ; $DD9A inline word
         dw     XT_less                      ; $DD9C execution token
@@ -3884,7 +3884,7 @@ GAME_OVER_HIGH_SCORE_TASK_BR19:
         db     $04                          ; $DDBB inline byte
         dw     XT_OF                        ; $DDBC execution token
         dw     GAME_OVER_HIGH_SCORE_TASK_BR22 ; $DDBE branch target
-        dw     $D7C3                        ; $DDC0 execution token
+        dw     XT_FETCH_BYTE_F6DA            ; $DDC0 execution token
         dw     XT_LITbyte                   ; $DDC2 execution token
         db     $5D                          ; $DDC4 inline byte
         dw     XT_gt                        ; $DDC5 execution token
@@ -3914,7 +3914,7 @@ GAME_OVER_HIGH_SCORE_TASK_BR22:
         db     $0A                          ; $DDEE inline byte
         dw     XT_SET_TASK_VECTOR_0D        ; $DDEF execution token
         dw     XT_INSTALL_OBJECT_UPDATE_SET_FLAG5; $DDF1 execution token
-        dw     $D7C3                        ; $DDF3 execution token
+        dw     XT_FETCH_BYTE_F6DA            ; $DDF3 execution token
         dw     XT_LIT                       ; $DDF5 execution token
         dw     $F6CB                        ; $DDF7 inline word
         dw     XT_1plusBbang                ; $DDF9 execution token
@@ -3937,7 +3937,7 @@ GAME_OVER_HIGH_SCORE_TASK_BR22:
         dw     XT_less                      ; $DE19 execution token
         dw     XT_0BRANCH                   ; $DE1B execution token
         dw     GAME_OVER_HIGH_SCORE_TASK_BR23 ; $DE1D branch target
-        dw     $D7C3                        ; $DE1F execution token
+        dw     XT_FETCH_BYTE_F6DA            ; $DE1F execution token
         dw     XT_LITbyte                   ; $DE21 execution token
         db     $61                          ; $DE23 inline byte
         dw     XT_DUP                       ; $DE24 execution token
@@ -3966,7 +3966,7 @@ GAME_OVER_HIGH_SCORE_TASK_BR23:
 GAME_OVER_HIGH_SCORE_TASK_BR24:
         dw     XT_DROP                      ; $DE4E execution token
 GAME_OVER_HIGH_SCORE_TASK_BR25:
-        dw     $D7C3                        ; $DE50 execution token
+        dw     XT_FETCH_BYTE_F6DA            ; $DE50 execution token
         dw     XT_LIT                       ; $DE52 execution token
         dw     $F6C8                        ; $DE54 inline word
         dw     XT_1plus                     ; $DE56 execution token
@@ -3980,7 +3980,7 @@ GAME_OVER_HIGH_SCORE_TASK_BR25:
         dw     $F6CA                        ; $DE65 inline word
         dw     XT_SBbang                    ; $DE67 execution token
         dw     XT_UPDATE_OBJECT_GLYPH       ; $DE69 execution token
-        dw     $D7C3                        ; $DE6B execution token
+        dw     XT_FETCH_BYTE_F6DA            ; $DE6B execution token
         dw     $D612                        ; $DE6D execution token
         dw     XT_UPDATE_OBJECT_GLYPH       ; $DE6F execution token
 GAME_OVER_HIGH_SCORE_TASK_BR26:

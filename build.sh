@@ -297,4 +297,6 @@ run_analysis "PLD" analysis_pld python3 "$PLD_ANALYZER" --check "$OUTPUT"
 echo "  PLD:                 OK"
 run_analysis "TERSE dictionary" analysis_dictionary node tools/verify_dictionary.js
 echo "  TERSE dictionary:    source labels, banked entries and root bytes OK"
+run_analysis "ROM range inventory" analysis_rom_ranges node tools/audit_rom_ranges.js
+echo "  ROM range inventory: 23 ROMs / 303104 bytes OK"
 echo "SUCCESS: 23 ROMs and MAME ZIP match original (SHA-1 $package_sha1)"

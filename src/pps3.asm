@@ -262,14 +262,14 @@ ROUND_TERSE_8521:
         dw     $F5FB                        ; $853A inline word
         dw     XT_SBbang                    ; $853C execution token
         dw     XT_RETURN                    ; $853E execution token
-TERSE_COLON_8540:
+SOUND_WRITE_REG5_FROM_F5FB:
         rst     $08                             ; $8540 colon entry
         dw      XT_LIT                  ; $8541 _LIT
         dw      $F5FB                ; $8543 inline word
         dw      XT_Bat                  ; $8545 _Bat
         dw      XT_SOUND_WRITE_REGISTER_05; $8547 execution token
         dw      XT_RETURN               ; $8549 _RETURN
-TERSE_COLON_854B:
+SOUND_ADVANCE_F5FB_F5FA:
         rst     $08                             ; $854B colon entry
         dw      XT_LIT                  ; $854C _LIT
         dw      $F5FB                ; $854E inline word
@@ -286,7 +286,7 @@ TERSE_COLON_854B:
         dw      XT_1plusBbang           ; $8563 _1plusBbang
         dw      XT_Bat                  ; $8565 _Bat
         dw      XT_RETURN               ; $8567 _RETURN
-TERSE_COLON_8569:
+SOUND_RETREAT_F5FB_ADVANCE_F5F9:
         rst     $08                             ; $8569 colon entry
         dw      XT_LIT                  ; $856A _LIT
         dw      $F5FB                ; $856C inline word
@@ -312,11 +312,11 @@ ROUND_TERSE_8587:
         dw     XT_SOUND_RECORD_CHANNEL_STATE; $858E execution token
         dw     ROUND_TERSE_8521             ; $8590 execution token
 ROUND_TERSE_8587_BR1:
-        dw     $8540                        ; $8592 execution token
+        dw     CFG0_XT_SOUND_WRITE_REG5_FROM_F5FB; $8592 execution token
         dw     XT_LITbyte                   ; $8594 execution token
         db     $02                          ; $8596 inline byte
         dw     XT_SOUND_SET_CHANNEL_WORD_10 ; $8597 execution token
-        dw     $854B                        ; $8599 execution token
+        dw     CFG0_XT_SOUND_ADVANCE_F5FB_F5FA; $8599 execution token
         dw     XT_LITbyte                   ; $859B execution token
         db     $04                          ; $859D inline byte
         dw     XT_gt                        ; $859E execution token
@@ -325,11 +325,11 @@ ROUND_TERSE_8587_BR1:
         dw     XT_LIT                       ; $85A4 execution token
         dw     $F5FA                        ; $85A6 inline word
         dw     XT_BZERO                     ; $85A8 execution token
-        dw     $8540                        ; $85AA execution token
+        dw     CFG0_XT_SOUND_WRITE_REG5_FROM_F5FB; $85AA execution token
         dw     XT_LITbyte                   ; $85AC execution token
         db     $02                          ; $85AE inline byte
         dw     XT_SOUND_SET_CHANNEL_WORD_10 ; $85AF execution token
-        dw     $8569                        ; $85B1 execution token
+        dw     CFG0_XT_SOUND_RETREAT_F5FB_ADVANCE_F5F9; $85B1 execution token
         dw     XT_LITbyte                   ; $85B3 execution token
         db     $05                          ; $85B5 inline byte
         dw     XT_gt                        ; $85B6 execution token
@@ -356,14 +356,14 @@ ROUND_TERSE_85C0:
         dw     $F5F8                        ; $85D9 inline word
         dw     XT_SBbang                    ; $85DB execution token
         dw     XT_RETURN                    ; $85DD execution token
-TERSE_COLON_85DF:
+SOUND_WRITE_REG5_FROM_F5F8:
         rst     $08                             ; $85DF colon entry
         dw      XT_LIT                  ; $85E0 _LIT
         dw      $F5F8                ; $85E2 inline word
         dw      XT_Bat                  ; $85E4 _Bat
         dw      XT_SOUND_WRITE_REGISTER_05; $85E6 execution token
         dw      XT_RETURN               ; $85E8 _RETURN
-TERSE_COLON_85EA:
+SOUND_ADVANCE_F5F8_F5F7:
         rst     $08                             ; $85EA colon entry
         dw      XT_LIT                  ; $85EB _LIT
         dw      $F5F8                ; $85ED inline word
@@ -380,7 +380,7 @@ TERSE_COLON_85EA:
         dw      XT_1plusBbang           ; $8602 _1plusBbang
         dw      XT_Bat                  ; $8604 _Bat
         dw      XT_RETURN               ; $8606 _RETURN
-TERSE_COLON_8608:
+SOUND_RETREAT_F5F8_ADVANCE_F5F6:
         rst     $08                             ; $8608 colon entry
         dw      XT_LIT                  ; $8609 _LIT
         dw      $F5F8                ; $860B inline word
@@ -414,11 +414,11 @@ ROUND_TERSE_8626:
         dw     XT_SOUND_SET_CHANNEL_WORD_10 ; $863A execution token
         dw     ROUND_TERSE_85C0             ; $863C execution token
 ROUND_TERSE_8626_BR1:
-        dw     $85DF                        ; $863E execution token
+        dw     CFG0_XT_SOUND_WRITE_REG5_FROM_F5F8; $863E execution token
         dw     XT_LITbyte                   ; $8640 execution token
         db     $02                          ; $8642 inline byte
         dw     XT_SOUND_SET_CHANNEL_WORD_10 ; $8643 execution token
-        dw     $85EA                        ; $8645 execution token
+        dw     CFG0_XT_SOUND_ADVANCE_F5F8_F5F7; $8645 execution token
         dw     XT_LITbyte                   ; $8647 execution token
         db     $05                          ; $8649 inline byte
         dw     XT_gt                        ; $864A execution token
@@ -427,11 +427,11 @@ ROUND_TERSE_8626_BR1:
         dw     XT_LIT                       ; $8650 execution token
         dw     $F5F7                        ; $8652 inline word
         dw     XT_BZERO                     ; $8654 execution token
-        dw     $85DF                        ; $8656 execution token
+        dw     CFG0_XT_SOUND_WRITE_REG5_FROM_F5F8; $8656 execution token
         dw     XT_LITbyte                   ; $8658 execution token
         db     $02                          ; $865A inline byte
         dw     XT_SOUND_SET_CHANNEL_WORD_10 ; $865B execution token
-        dw     $8608                        ; $865D execution token
+        dw     CFG0_XT_SOUND_RETREAT_F5F8_ADVANCE_F5F6; $865D execution token
         dw     XT_LITbyte                   ; $865F execution token
         db     $04                          ; $8661 inline byte
         dw     XT_gt                        ; $8662 execution token
@@ -795,7 +795,7 @@ TERSE_COLON_8973:
         dw      $00BB                ; $8979 inline word
         dw      XT_SOUND_WRITE_REGISTER_PAIR_02_03; $897B execution token
         dw      XT_RETURN               ; $897D _RETURN
-TERSE_COLON_897F:
+SOUND_PAIR_0F_FF:
         rst     $08                             ; $897F colon entry
         dw      XT_LITbyte              ; $8980 _LITbyte
         db      $0F                  ; $8982 inline byte
@@ -826,7 +826,7 @@ ROUND_TERSE_898B:
         dw     XT_LITbyte                   ; $89AC execution token
         db     $1A                          ; $89AE inline byte
         dw     XT_SOUND_WRITE_REGISTER_TRIO_05_07; $89AF execution token
-        dw     $897F                        ; $89B1 execution token
+        dw     CFG0_XT_SOUND_PAIR_0F_FF      ; $89B1 execution token
         dw     XT_LITbyte                   ; $89B3 execution token
         db     $10                          ; $89B5 inline byte
         dw     XT_SOUND_SET_CHANNEL_WORD_10 ; $89B6 execution token
@@ -838,7 +838,7 @@ ROUND_TERSE_898B:
         dw     XT_LITbyte                   ; $89C0 execution token
         db     $04                          ; $89C2 inline byte
         dw     XT_SOUND_SET_CHANNEL_WORD_10 ; $89C3 execution token
-        dw     $897F                        ; $89C5 execution token
+        dw     CFG0_XT_SOUND_PAIR_0F_FF      ; $89C5 execution token
         dw     XT_LITbyte                   ; $89C7 execution token
         db     $08                          ; $89C9 inline byte
         dw     XT_SOUND_SET_CHANNEL_WORD_10 ; $89CA execution token
@@ -850,7 +850,7 @@ ROUND_TERSE_898B:
         dw     XT_LITbyte                   ; $89D4 execution token
         db     $04                          ; $89D6 inline byte
         dw     XT_SOUND_SET_CHANNEL_WORD_10 ; $89D7 execution token
-        dw     $897F                        ; $89D9 execution token
+        dw     CFG0_XT_SOUND_PAIR_0F_FF      ; $89D9 execution token
         dw     XT_LITbyte                   ; $89DB execution token
         db     $08                          ; $89DD inline byte
         dw     XT_SOUND_SET_CHANNEL_WORD_10 ; $89DE execution token
@@ -869,7 +869,7 @@ ROUND_TERSE_898B:
         dw     XT_LITbyte                   ; $89F5 execution token
         db     $42                          ; $89F7 inline byte
         dw     XT_SOUND_WRITE_REGISTER_TRIO_05_07; $89F8 execution token
-        dw     $897F                        ; $89FA execution token
+        dw     CFG0_XT_SOUND_PAIR_0F_FF      ; $89FA execution token
         dw     XT_LITbyte                   ; $89FC execution token
         db     $14                          ; $89FE inline byte
         dw     XT_SOUND_SET_CHANNEL_WORD_10 ; $89FF execution token
@@ -888,7 +888,7 @@ ROUND_TERSE_898B:
         dw     XT_LITbyte                   ; $8A14 execution token
         db     $2C                          ; $8A16 inline byte
         dw     XT_SOUND_WRITE_REGISTER_TRIO_05_07; $8A17 execution token
-        dw     $897F                        ; $8A19 execution token
+        dw     CFG0_XT_SOUND_PAIR_0F_FF      ; $8A19 execution token
         dw     XT_LITbyte                   ; $8A1B execution token
         db     $14                          ; $8A1D inline byte
         dw     XT_SOUND_SET_CHANNEL_WORD_10 ; $8A1E execution token
@@ -907,7 +907,7 @@ ROUND_TERSE_898B:
         dw     XT_LITbyte                   ; $8A34 execution token
         db     $42                          ; $8A36 inline byte
         dw     XT_SOUND_WRITE_REGISTER_TRIO_05_07; $8A37 execution token
-        dw     $897F                        ; $8A39 execution token
+        dw     CFG0_XT_SOUND_PAIR_0F_FF      ; $8A39 execution token
         dw     XT_LITbyte                   ; $8A3B execution token
         db     $28                          ; $8A3D inline byte
         dw     XT_SOUND_SET_CHANNEL_WORD_10 ; $8A3E execution token
@@ -949,7 +949,7 @@ ROUND_TERSE_8A51:
         dw     XT_LITbyte                   ; $8A79 execution token
         db     $2C                          ; $8A7B inline byte
         dw     XT_SOUND_WRITE_REGISTER_TRIO_05_07; $8A7C execution token
-        dw     $897F                        ; $8A7E execution token
+        dw     CFG0_XT_SOUND_PAIR_0F_FF      ; $8A7E execution token
         dw     XT_LITbyte                   ; $8A80 execution token
         db     $10                          ; $8A82 inline byte
         dw     XT_SOUND_SET_CHANNEL_WORD_10 ; $8A83 execution token
@@ -961,7 +961,7 @@ ROUND_TERSE_8A51:
         dw     XT_LITbyte                   ; $8A8D execution token
         db     $04                          ; $8A8F inline byte
         dw     XT_SOUND_SET_CHANNEL_WORD_10 ; $8A90 execution token
-        dw     $897F                        ; $8A92 execution token
+        dw     CFG0_XT_SOUND_PAIR_0F_FF      ; $8A92 execution token
         dw     XT_LITbyte                   ; $8A94 execution token
         db     $08                          ; $8A96 inline byte
         dw     XT_SOUND_SET_CHANNEL_WORD_10 ; $8A97 execution token
@@ -973,7 +973,7 @@ ROUND_TERSE_8A51:
         dw     XT_LITbyte                   ; $8AA1 execution token
         db     $04                          ; $8AA3 inline byte
         dw     XT_SOUND_SET_CHANNEL_WORD_10 ; $8AA4 execution token
-        dw     $897F                        ; $8AA6 execution token
+        dw     CFG0_XT_SOUND_PAIR_0F_FF      ; $8AA6 execution token
         dw     XT_LITbyte                   ; $8AA8 execution token
         db     $08                          ; $8AAA inline byte
         dw     XT_SOUND_SET_CHANNEL_WORD_10 ; $8AAB execution token
@@ -992,7 +992,7 @@ ROUND_TERSE_8A51:
         dw     XT_LITbyte                   ; $8AC2 execution token
         db     $42                          ; $8AC4 inline byte
         dw     XT_SOUND_WRITE_REGISTER_TRIO_05_07; $8AC5 execution token
-        dw     $897F                        ; $8AC7 execution token
+        dw     CFG0_XT_SOUND_PAIR_0F_FF      ; $8AC7 execution token
         dw     XT_LITbyte                   ; $8AC9 execution token
         db     $14                          ; $8ACB inline byte
         dw     XT_SOUND_SET_CHANNEL_WORD_10 ; $8ACC execution token
@@ -1011,7 +1011,7 @@ ROUND_TERSE_8A51:
         dw     XT_LITbyte                   ; $8AE1 execution token
         db     $2C                          ; $8AE3 inline byte
         dw     XT_SOUND_WRITE_REGISTER_TRIO_05_07; $8AE4 execution token
-        dw     $897F                        ; $8AE6 execution token
+        dw     CFG0_XT_SOUND_PAIR_0F_FF      ; $8AE6 execution token
         dw     XT_LITbyte                   ; $8AE8 execution token
         db     $14                          ; $8AEA inline byte
         dw     XT_SOUND_SET_CHANNEL_WORD_10 ; $8AEB execution token
@@ -1030,7 +1030,7 @@ ROUND_TERSE_8A51:
         dw     XT_LITbyte                   ; $8B01 execution token
         db     $42                          ; $8B03 inline byte
         dw     XT_SOUND_WRITE_REGISTER_TRIO_05_07; $8B04 execution token
-        dw     $897F                        ; $8B06 execution token
+        dw     CFG0_XT_SOUND_PAIR_0F_FF      ; $8B06 execution token
         dw     XT_LITbyte                   ; $8B08 execution token
         db     $28                          ; $8B0A inline byte
         dw     XT_SOUND_SET_CHANNEL_WORD_10 ; $8B0B execution token
@@ -1055,7 +1055,7 @@ TERSE_COLON_8B24:
 TERSE_COLON_8B2B:
         rst     $08                             ; $8B2B colon entry
         dw      XT_LIT                  ; $8B2C _LIT
-        dw      $F6E9                ; $8B2E inline word
+        dw      QUESTION_VARIANT_ADDR   ; $8B2E inline word
         dw      XT_SBbang               ; $8B30 _SBbang
         dw      XT_RETURN               ; $8B32 _RETURN
 TERSE_COLON_8B34:
@@ -1086,11 +1086,11 @@ TERSE_COLON_8B4F:
         dw      XT_bang                 ; $8B5D _bang
         dw      XT_DUP                  ; $8B5F _DUP
         dw      XT_LIT                  ; $8B61 _LIT
-        dw      $F706                ; $8B63 inline word
+        dw      QUESTION_CORRECT_SLOT_ADDR; $8B63 inline word
         dw      XT_SBbang               ; $8B65 _SBbang
         dw      XT_2splat               ; $8B67 _2splat
         dw      XT_LIT                  ; $8B69 _LIT
-        dw      $F713                ; $8B6B inline word
+        dw      QUESTION_SLOT_RENDER_TABLE_ADDR; $8B6B inline word
         dw      XT_at                   ; $8B6D _at
         dw      XT_plus                 ; $8B6F _plus
         dw      XT_at                   ; $8B71 _at
@@ -1105,7 +1105,7 @@ L8B7C:
         db      $03                  ; $8B7E inline byte
         dw      XT_RANDOM_BELOW         ; $8B7F execution token
         dw      XT_LIT                  ; $8B81 _LIT
-        dw      $F706                ; $8B83 inline word
+        dw      QUESTION_CORRECT_SLOT_ADDR; $8B83 inline word
         dw      XT_Bat                  ; $8B85 _Bat
         dw      XT_OVER                 ; $8B87 _OVER
         dw      XT_not_equal            ; $8B89 _not_equal
@@ -1119,13 +1119,13 @@ L8B7C:
         dw      XT_DUP                  ; $8B99 _DUP
         dw      XT_2splat               ; $8B9B _2splat
         dw      XT_LIT                  ; $8B9D _LIT
-        dw      $F713                ; $8B9F inline word
+        dw      QUESTION_SLOT_RENDER_TABLE_ADDR; $8B9F inline word
         dw      XT_at                   ; $8BA1 _at
         dw      XT_plus                 ; $8BA3 _plus
         dw      XT_at                   ; $8BA5 _at
         dw      XT_CONFIGURE_OBJECT_RENDER; $8BA7 execution token
         dw      XT_LIT                  ; $8BA9 _LIT
-        dw      $F706                ; $8BAB inline word
+        dw      QUESTION_CORRECT_SLOT_ADDR; $8BAB inline word
         dw      XT_Bat                  ; $8BAD _Bat
         dw      XT_OR                   ; $8BAF _OR
         dw      XT_LITbyte              ; $8BB1 _LITbyte
@@ -1133,7 +1133,7 @@ L8B7C:
         dw      XT_SWAP                 ; $8BB4 _SWAP
         dw      XT_minussign            ; $8BB6 _minussign
         dw      XT_LIT                  ; $8BB8 _LIT
-        dw      $F715                ; $8BBA inline word
+        dw      QUESTION_REMAINING_SLOT_ADDR; $8BBA inline word
         dw      XT_SBbang               ; $8BBC _SBbang
         dw      XT_MARK_CURRENT_OBJECT_FOR_UPDATE; $8BBE execution token
         dw      XT_SET_OBJECT_MODE_2    ; $8BC0 execution token
@@ -1143,17 +1143,17 @@ TERSE_COLON_8BC4:
         dw      XT_DUP                  ; $8BC5 _DUP
         dw      XT_SET_CURRENT_OBJECT_WORD_1D; $8BC7 execution token
         dw      XT_LIT                  ; $8BC9 _LIT
-        dw      $F6F0                ; $8BCB inline word
+        dw      QUESTION_OBJECT_WORD_1D_CACHE_ADDR; $8BCB inline word
         dw      XT_bang                 ; $8BCD _bang
         dw      XT_DUP                  ; $8BCF _DUP
         dw      XT_SET_CURRENT_OBJECT_VALUE_2; $8BD1 execution token
         dw      XT_LIT                  ; $8BD3 _LIT
-        dw      $F6EC                ; $8BD5 inline word
+        dw      QUESTION_OBJECT_VALUE_2_CACHE_ADDR; $8BD5 inline word
         dw      XT_bang                 ; $8BD7 _bang
         dw      XT_DUP                  ; $8BD9 _DUP
         dw      XT_SET_CURRENT_OBJECT_VALUE_1; $8BDB execution token
         dw      XT_LIT                  ; $8BDD _LIT
-        dw      $F6EE                ; $8BDF inline word
+        dw      QUESTION_OBJECT_VALUE_1_CACHE_ADDR; $8BDF inline word
         dw      XT_bang                 ; $8BE1 _bang
         dw      XT_LITbyte              ; $8BE3 _LITbyte
         db      $0A                  ; $8BE5 inline byte
@@ -1168,14 +1168,14 @@ TERSE_COLON_8BEE:
         db      $0A                  ; $8BF3 inline byte
         dw      XT_SET_CURRENT_OBJECT_BYTE_18; $8BF4 execution token
         dw      XT_LIT                  ; $8BF6 _LIT
-        dw      $F6F0                ; $8BF8 inline word
+        dw      QUESTION_OBJECT_WORD_1D_CACHE_ADDR; $8BF8 inline word
         dw      XT_at                   ; $8BFA _at
         dw      XT_SET_CURRENT_OBJECT_WORD_1D; $8BFC execution token
         dw      XT_LIT                  ; $8BFE _LIT
-        dw      $F6EE                ; $8C00 inline word
+        dw      QUESTION_OBJECT_VALUE_1_CACHE_ADDR; $8C00 inline word
         dw      XT_at                   ; $8C02 _at
         dw      XT_LIT                  ; $8C04 _LIT
-        dw      $F6EC                ; $8C06 inline word
+        dw      QUESTION_OBJECT_VALUE_2_CACHE_ADDR; $8C06 inline word
         dw      XT_at                   ; $8C08 _at
         dw      XT_SET_CURRENT_OBJECT_VALUE_PAIR; $8C0A execution token
         dw      XT_INITIALIZE_OBJECT_DRAW_STATE; $8C0C execution token
@@ -1184,7 +1184,7 @@ TERSE_COLON_8BEE:
 TERSE_COLON_8C12:
         rst     $08                             ; $8C12 colon entry
         dw      XT_LIT                  ; $8C13 _LIT
-        dw      $F715                ; $8C15 inline word
+        dw      QUESTION_REMAINING_SLOT_ADDR; $8C15 inline word
         dw      XT_Bat                  ; $8C17 _Bat
         dw      XT_GET_CURRENT_TASK     ; $8C19 execution token
         dw      XT_OVER                 ; $8C1B _OVER
@@ -1193,7 +1193,7 @@ TERSE_COLON_8C12:
         dw      XT_bang                 ; $8C21 _bang
         dw      XT_2splat               ; $8C23 _2splat
         dw      XT_LIT                  ; $8C25 _LIT
-        dw      $F713                ; $8C27 inline word
+        dw      QUESTION_SLOT_RENDER_TABLE_ADDR; $8C27 inline word
         dw      XT_at                   ; $8C29 _at
         dw      XT_plus                 ; $8C2B _plus
         dw      XT_at                   ; $8C2D _at
@@ -1205,14 +1205,14 @@ TERSE_COLON_8C37:
         rst     $08                             ; $8C37 colon entry
         dw      XT_CLEAR_PRESENTATION_TABLE; $8C38 execution token
         dw      XT_LIT                  ; $8C3A _LIT
-        dw      $F713                ; $8C3C inline word
+        dw      QUESTION_SLOT_RENDER_TABLE_ADDR; $8C3C inline word
         dw      XT_bang                 ; $8C3E _bang
         dw      TERSE_COLON_8BC4     ; $8C40 TERSE_COLON_8BC4
         dw      XT_MARK_CURRENT_OBJECT_FOR_UPDATE; $8C42 execution token
         dw      XT_SET_OBJECT_MODE_2    ; $8C44 execution token
         dw      XT_GET_CURRENT_TASK     ; $8C46 execution token
         dw      XT_LIT                  ; $8C48 _LIT
-        dw      $F6FB                ; $8C4A inline word
+        dw      QUESTION_SCENE_TASK_ADDR; $8C4A inline word
         dw      XT_bang                 ; $8C4C _bang
         dw      XT_RETURN               ; $8C4E _RETURN
         db      $CF,$09,$01,$FA,$F6,$3A,$05,$54,$22,$FD,$00,$AA,$31,$2F,$32,$9A ; $8C50
@@ -1372,7 +1372,7 @@ PLAYER_PROMPT_TASK:
         rst    $08                          ; $909F colon entry
         dw     XT_ENTER_ACTION_TASK         ; $90A0 execution token
         dw     XT_LIT                       ; $90A2 execution token
-        dw     $E146                        ; $90A4 inline word
+        dw     QUESTION_ROUND_MODE_ADDR     ; $90A4 inline word
         dw     XT_Bat                       ; $90A6 execution token
         dw     XT_1                         ; $90A8 execution token
         dw     XT_equal                     ; $90AA execution token
@@ -1406,7 +1406,7 @@ PLAYER_PROMPT_TASK_BR2:
 ROUND_TERSE_90FE:
         rst    $08                          ; $90FE colon entry
         dw     XT_LIT                       ; $90FF execution token
-        dw     $E13D                        ; $9101 inline word
+        dw     CURRENT_PLAYER_INDEX_ADDR    ; $9101 inline word
         dw     XT_Bat                       ; $9103 execution token
         dw     XT_1                         ; $9105 execution token
         dw     XT_gt                        ; $9107 execution token
@@ -1545,10 +1545,10 @@ ROUND_TERSE_9207:
         dw     XT_0BRANCH                   ; $922E execution token
         dw     ROUND_TERSE_9207_BR3         ; $9230 branch target
         dw     XT_LIT                       ; $9232 execution token
-        dw     $F755                        ; $9234 inline word
+        dw     QUESTION_RESPONSE_READY_ADDR ; $9234 inline word
         dw     XT_Bat                       ; $9236 execution token
         dw     XT_LIT                       ; $9238 execution token
-        dw     $E13E                        ; $923A inline word
+        dw     BONUS_QUESTION_FLAG_ADDR     ; $923A inline word
         dw     XT_Bat                       ; $923C execution token
         dw     XT_XOR                       ; $923E execution token
         dw     XT_0BRANCH                   ; $9240 execution token
@@ -1726,12 +1726,12 @@ L9361:
 TERSE_COLON_9363:
         rst     $08                             ; $9363 colon entry
         dw      XT_LIT                  ; $9364 _LIT
-        dw      $F721                ; $9366 inline word
+        dw      QUESTION_INPUT_ARMED_ADDR; $9366 inline word
         dw      XT_Bat                  ; $9368 _Bat
         dw      XT_0BRANCH              ; $936A _0BRANCH
         dw      L9392                ; $936C branch target
         dw      XT_LIT                  ; $936E _LIT
-        dw      $F726                ; $9370 inline word
+        dw      QUESTION_SELECTED_SLOT_ADDR; $9370 inline word
         dw      XT_Bat                  ; $9372 _Bat
         dw      XT_DUP                  ; $9374 _DUP
         dw      XT_ARRAY                ; $9376 _ARRAY
@@ -1753,7 +1753,7 @@ L9392:
 TERSE_COLON_9394:
         rst     $08                             ; $9394 colon entry
         dw      XT_LIT                  ; $9395 _LIT
-        dw      $F757                ; $9397 inline word
+        dw      QUESTION_CURSOR_STATE_ADDR; $9397 inline word
         dw      XT_Bat                  ; $9399 _Bat
         dw      XT_LIT                  ; $939B _LIT
         dw      $F6E6                ; $939D inline word
@@ -1770,14 +1770,14 @@ L93AB:
 TERSE_COLON_93B1:
         rst     $08                             ; $93B1 colon entry
         dw      XT_LIT                  ; $93B2 _LIT
-        dw      $F757                ; $93B4 inline word
+        dw      QUESTION_CURSOR_STATE_ADDR; $93B4 inline word
         dw      XT_Bat                  ; $93B6 _Bat
         dw      XT_DUP                  ; $93B8 _DUP
         dw      XT_SWAP_LOW_BYTE_NIBBLES; $93BA execution token
         dw      XT_OR                   ; $93BC _OR
         dw      TERSE_COLON_92F4     ; $93BE TERSE_COLON_92F4
         dw      XT_LIT                  ; $93C0 _LIT
-        dw      $E13D                ; $93C2 inline word
+        dw      CURRENT_PLAYER_INDEX_ADDR; $93C2 inline word
         dw      XT_Bat                  ; $93C4 _Bat
         dw      XT_1                    ; $93C6 _1
         dw      XT_gt                   ; $93C8 _gt
@@ -1813,7 +1813,7 @@ ANSWER_SELECTION_TASK_BR1:
         dw     XT_LITbyte                   ; $93F9 execution token
         db     $04                          ; $93FB inline byte
         dw     XT_LIT                       ; $93FC execution token
-        dw     $F726                        ; $93FE inline word
+        dw     QUESTION_SELECTED_SLOT_ADDR  ; $93FE inline word
         dw     XT_SBbang                    ; $9400 execution token
         dw     XT_0                         ; $9402 execution token
         dw     XT_LIT                       ; $9404 execution token
@@ -1832,7 +1832,7 @@ ANSWER_SELECTION_TASK_BR1:
         dw     ANSWER_SELECTION_TASK_BR2    ; $941D branch target
         dw     XT_2slash                    ; $941F execution token
         dw     XT_LIT                       ; $9421 execution token
-        dw     $F726                        ; $9423 inline word
+        dw     QUESTION_SELECTED_SLOT_ADDR  ; $9423 inline word
         dw     XT_SBbang                    ; $9425 execution token
         dw     XT_LIT                       ; $9427 execution token
         dw     $F727                        ; $9429 inline word
@@ -1867,7 +1867,7 @@ ANSWER_SELECTION_TASK_BR3:
         dw     ANSWER_SELECTION_TASK_BR4    ; $945E branch target
         dw     XT_2slash                    ; $9460 execution token
         dw     XT_LIT                       ; $9462 execution token
-        dw     $F726                        ; $9464 inline word
+        dw     QUESTION_SELECTED_SLOT_ADDR  ; $9464 inline word
         dw     XT_SBbang                    ; $9466 execution token
         dw     XT_LIT                       ; $9468 execution token
         dw     $F727                        ; $946A inline word
@@ -1887,7 +1887,7 @@ ANSWER_SELECTION_TASK_BR4:
 ANSWER_SELECTION_TASK_BR5:
         dw     $34FB                        ; $9483 execution token
         dw     XT_LIT                       ; $9485 execution token
-        dw     $F705                        ; $9487 inline word
+        dw     QUESTION_RESPONSE_LATCH_ADDR ; $9487 inline word
         dw     XT_Bat                       ; $9489 execution token
         dw     XT_OR                        ; $948B execution token
         dw     XT_0BRANCH                   ; $948D execution token
@@ -1899,7 +1899,7 @@ ANSWER_SELECTION_TASK_BR5:
         dw     $F6E7                        ; $9499 inline word
         dw     XT_BONE                      ; $949B execution token
         dw     XT_LIT                       ; $949D execution token
-        dw     $F705                        ; $949F inline word
+        dw     QUESTION_RESPONSE_LATCH_ADDR ; $949F inline word
         dw     XT_Bat                       ; $94A1 execution token
         dw     XT_NOT                       ; $94A3 execution token
         dw     XT_0BRANCH                   ; $94A5 execution token
@@ -1919,7 +1919,7 @@ ANSWER_SELECTION_TASK_BR5:
         dw     ANSWER_SELECTION_TASK_BR9    ; $94C1 branch target
 ANSWER_SELECTION_TASK_BR6:
         dw     XT_LIT                       ; $94C3 execution token
-        dw     $F755                        ; $94C5 inline word
+        dw     QUESTION_RESPONSE_READY_ADDR ; $94C5 inline word
         dw     XT_Bat                       ; $94C7 execution token
         dw     XT_0BRANCH                   ; $94C9 execution token
         dw     ANSWER_SELECTION_TASK_BR7    ; $94CB branch target
@@ -1939,7 +1939,7 @@ ANSWER_SELECTION_TASK_BR9:
         dw     ANSWER_SELECTION_TASK_BR11   ; $94E0 branch target
 ANSWER_SELECTION_TASK_BR10:
         dw     XT_LIT                       ; $94E2 execution token
-        dw     $F755                        ; $94E4 inline word
+        dw     QUESTION_RESPONSE_READY_ADDR ; $94E4 inline word
         dw     XT_BONE                      ; $94E6 execution token
 ANSWER_SELECTION_TASK_BR11:
         dw     XT_CLEAR_TASK_ACTIVE_BIT     ; $94E8 execution token
