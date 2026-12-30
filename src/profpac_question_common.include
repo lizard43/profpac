@@ -17,6 +17,7 @@ QUESTION_COLON_OPCODE   equ     $CF
 ; only question-bank-specific words are declared here.
 
 ; Configuration-0 presentation vocabulary.
+CFG0_XT_SET_OBJECT_PAIR_FROM_TASK_OFFSET equ $8B34
 CFG0_XT_PLACE_CORRECT_RANDOM_SLOT equ $8B4F
 CFG0_XT_PLACE_DISTRACTOR_SECOND_SLOT equ $8B7B
 CFG0_XT_PLACE_DISTRACTOR_REMAINING_SLOT equ $8C12

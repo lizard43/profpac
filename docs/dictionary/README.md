@@ -9,8 +9,8 @@ and applicable bank configuration or question selector.
 | [runtime.json](runtime.json) | Original colon entry, INIT, NEXT, kernel and bank layout |
 | [root-words.json](root-words.json) | 100 native root words with byte spans and stack contracts |
 | [platform-words.json](platform-words.json) | 155 platform execution aliases |
-| [game-words.json](game-words.json) | 443 program colon definitions |
-| [question-words.json](question-words.json) | 577 colon definitions, 201 tier references and 14 bank directories |
+| [game-words.json](game-words.json) | 445 program colon definitions |
+| [question-words.json](question-words.json) | 638 colon definitions, 201 tier references and 14 bank directories |
 | [compatibility.json](compatibility.json) | Original ROM hashes and bank layout |
 
 The [TERSE glossary](GLOSSARY.md) explains word names, semantics and

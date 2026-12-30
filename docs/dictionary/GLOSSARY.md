@@ -241,7 +241,7 @@ is the next semantic reconstruction task.
 
 The presentation tasks invoke PPS1's object setter/getter words with these native stack effects:
 
-| PPS1 execution address | Word / implementation | Proven stack effect | Implementation evidence |
+| PPS1 execution address | Word / implementation | Proven stack effect | Implementation |
 | --- | --- | --- | --- |
 | `$1D24` | Object value-1 setter | `( value1 -- )` | `POP HL`, convert via `$1B3C`, write record `+25/+26` |
 | `$1D3C` | Object value-2 setter | `( value2 -- )` | `POP HL`, convert via `$1B9E`, write record `+27/+28` |

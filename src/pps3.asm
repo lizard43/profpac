@@ -2,7 +2,6 @@
 ; Bank configuration 0, CPU address $8000-$9FFF
 ; Configuration-0 presentation threads, sound patterns, text and graphics.
 ; Native mnemonics, threaded tokens, structured records and addressed data.
-; See docs/reference/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_common.include"
 
@@ -241,8 +240,8 @@ ROUND_TERSE_84A6_BR1:
         dw     XT_RETURN
 TERSE_COLON_851A:
         rst     $08
-        dw      $8439                ; $851B execution token $8439
-        dw      $84A6                ; $851D execution token $84A6
+        dw      $8439
+        dw      $84A6
         dw      XT_RETURN
 ; Recovered reachable TERSE word $8521
 ROUND_TERSE_8521:
@@ -440,10 +439,11 @@ ROUND_TERSE_8626_BR1:
         dw     ROUND_TERSE_8626_BR1
         dw     XT_SOUND_REFRESH_CHANNEL_STATE
         dw     XT_RETURN
-TERSE_COLON_866C:
+; Start the paired sound profiles used by question presentations.
+QUESTION_PRESENTATION_SOUND:
         rst     $08
-        dw      $8587                ; $866D execution token $8587
-        dw      $8626                ; $866F execution token $8626
+        dw      ROUND_TERSE_8587
+        dw      ROUND_TERSE_8626
         dw      XT_RETURN
         db      $37,$37,$37,$37,$37,$00,$34,$34,$34,$34,$34,$00,$2E,$2E,$2E,$00 ; $8673
         db      $34,$34,$37,$37,$37,$00,$46,$46,$22,$22,$22,$22,$22,$00,$2E,$2E ; $8683
@@ -575,8 +575,8 @@ ROUND_TERSE_8720_BR1:
         dw     XT_RETURN
 TERSE_COLON_8798:
         rst     $08
-        dw      $86BB                ; $8799 execution token $86BB
-        dw      $8720                ; $879B execution token $8720
+        dw      $86BB
+        dw      $8720
         dw      XT_RETURN
 ; Recovered reachable TERSE word $879F
 ROUND_TERSE_879F:
@@ -652,8 +652,8 @@ ROUND_TERSE_87E1:
         dw     XT_RETURN
 TERSE_COLON_8816:
         rst     $08
-        dw      $879F                ; $8817 execution token $879F
-        dw      $87E1                ; $8819 execution token $87E1
+        dw      $879F
+        dw      $87E1
         dw      XT_RETURN
         db      $27,$27,$13,$13,$13,$00,$13,$13,$1A,$1A,$1A,$00,$1A,$1A,$27,$27 ; $881D
         db      $27,$27,$27,$27,$27,$27,$27,$00,$27,$27,$34,$34,$34,$00,$34,$34 ; $882D
@@ -785,8 +785,8 @@ ROUND_TERSE_88FA_BR1:
         dw     XT_RETURN
 TERSE_COLON_896C:
         rst     $08
-        dw      $8895                ; $896D execution token $8895
-        dw      $88FA                ; $896F execution token $88FA
+        dw      $8895
+        dw      $88FA
         dw      XT_RETURN
 TERSE_COLON_8973:
         rst     $08
@@ -1050,8 +1050,8 @@ ROUND_TERSE_8A51:
         dw     XT_RETURN
 TERSE_COLON_8B24:
         rst     $08
-        dw      $898B                ; $8B25 execution token $898B
-        dw      $8A51                ; $8B27 execution token $8A51
+        dw      $898B
+        dw      $8A51
         dw      XT_RETURN
 TERSE_COLON_8B2B:
         rst     $08
@@ -1059,7 +1059,8 @@ TERSE_COLON_8B2B:
         dw      QUESTION_VARIANT_ADDR
         dw      XT_SBbang
         dw      XT_RETURN
-TERSE_COLON_8B34:
+; Set both current object values from the task word at offset $45 minus $47.
+SET_OBJECT_PAIR_FROM_TASK_OFFSET:
         rst     $08
         dw      XT_GET_CURRENT_TASK
         dw      XT_LITbyte

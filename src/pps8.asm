@@ -2,7 +2,6 @@
 ; Bank configuration 1, CPU address $A000-$BFFF
 ; Configuration-1 attract and game progression, graphics and native leaves.
 ; Native mnemonics, threaded tokens, structured records and addressed data.
-; See docs/reference/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_common.include"
 
@@ -908,7 +907,7 @@ ATTRACT_CHALLENGE_PROMPT_TASK_BR3:
         dw     $9D7F
         dw     CFG1_XT_APPLY_DESCRIPTOR_AND_SET_VALUES
         dw     XT_DRAW_CURRENT_OBJECT
-        dw     $22AB
+        dw     XT_ASSIGN_AVAILABLE_PRESENTATION_SLOT
         dw     ROUND_TERSE_B5D7
         dw     XT_LIT
         dw     $B59B
@@ -1146,7 +1145,7 @@ TERSE_COLON_B952:
         dw      $F000
         dw      XT_LIT
         dw      $0EFF
-        dw      $21A2                ; $B95D execution token $21A2
+        dw      $21A2
         dw      XT_RETURN
 ; Direct 2-bpp object image; four-byte geometry, 13 source bytes per row, 10 rows; descriptor operand pps9:$DBDF; GAME_OVER_HIGH_SCORE_TASK.
 PROGRAM_IMAGE_B961:
@@ -1401,7 +1400,7 @@ TERSE_COLON_BBA7:
 ; Includes audio/output side effects; complete stack effect pending.
 CORRECT_FEEDBACK_TASK:
         rst     $08
-        dw      $34B1                ; $BBB9 execution token $34B1
+        dw      $34B1
         dw      XT_LITbyte
         db      $15
         dw      XT_LIT
@@ -1411,9 +1410,9 @@ CORRECT_FEEDBACK_TASK:
         dw      XT_LIT
         dw      $F758
         dw      XT_DUP
-        dw      $2290                ; $BBCC execution token $2290
-        dw      $BA31                ; $BBCE execution token $BA31
-        dw      $2784                ; $BBD0 execution token $2784
+        dw      $2290
+        dw      $BA31
+        dw      $2784
         dw      XT_RETURN
         db      $13,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$20,$63,$6F,$72 ; $BBD4
         db      $72,$65,$63,$74 ; $BBE4 retained byte data
@@ -1684,7 +1683,7 @@ TERSE_COLON_BDE3:
         dw      $E178
         dw      XT_LITbyte
         db      $1E
-        dw      $21A2                ; $BDEE execution token $21A2
+        dw      $21A2
         dw      XT_LITbyte
         db      $1E
         dw      XT_0
@@ -1790,12 +1789,12 @@ LBE85:
         dw      XT_AND
         dw      XT_0BRANCH
         dw      LBEB3
-        dw      $34B1                ; $BE9B execution token $34B1
-        dw      $34C3                ; $BE9D execution token $34C3
+        dw      $34B1
+        dw      $34C3
         dw      XT_LIT
         dw      $FCB9
         dw      XT_DUP
-        dw      $2290                ; $BEA5 execution token $2290
+        dw      $2290
         dw      XT_LIT
         dw      $C01C
         dw      XT_at
@@ -1821,14 +1820,14 @@ LBEB3:
         dw      XT_ARRAY
         dw      $FDAB
         dw      XT_bang
-        dw      $34C3                ; $BED6 execution token $34C3
+        dw      $34C3
         dw      CORRECT_FEEDBACK_TASK
         dw      XT_LIT
         dw      $F758
         dw      XT_DUP
-        dw      $2290                ; $BEE0 execution token $2290
-        dw      $BBE8                ; $BEE2 execution token $BBE8
-        dw      $2784                ; $BEE4 execution token $2784
+        dw      $2290
+        dw      $BBE8
+        dw      $2784
         dw      XT_LIT
         dw      $FE7C
         dw      XT_at
@@ -1854,13 +1853,13 @@ LBEFC:
         dw      XT_LIT
         dw      $00BF
         dw      XT_OUTP
-        dw      $34B1                ; $BF16 execution token $34B1
-        dw      $34C3                ; $BF18 execution token $34C3
+        dw      $34B1
+        dw      $34C3
         dw      XT_LIT
         dw      $FCB9
         dw      CFG1_XT_MAIN_PROGRESSION_TASK
 LBF20:
-        dw      $2784                ; $BF20 execution token $2784
+        dw      $2784
         dw      XT_RETURN
         db      $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; $BF24
         db      $FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$FF ; $BF34

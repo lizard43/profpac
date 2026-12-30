@@ -19,7 +19,7 @@ const layouts = [
 ];
 const colonAddresses = new Set([...game.words,...question.words].map(w => w.rom+':'+w.address));
 const hex = n => '$'+n.toString(16).toUpperCase().padStart(4,'0');
-const columns = ['ROM','Configuration','Selector','Start','End inclusive','Bytes','Kind','Source anchor','First source line','Last source line','Consumer or source evidence'];
+const columns = ['ROM','Configuration','Selector','Start','End inclusive','Bytes','Kind','Source anchor','First source line','Last source line','Consumer or source annotation'];
 // Preserve the already reviewed TERSE cell ranges independently of the
 // old mechanical inline comments. The native listing remains the byte authority.
 const reviewedCells = new Map();
@@ -47,17 +47,23 @@ function classify(layout, address, statement, label, bytes) {
     }
     if (!['db','dw','ds','defb','defw','defs'].includes(op)) return 'Native Z80 mnemonic';
     // Explicit program data boundaries established from native consumers.
+    if (/^(EXPAND_NIBBLE_TO_3|DOUBLE_NIBBLE_PIXELS)$/.test(label)) return 'Pixel expansion table';
     if (label === 'GLYPH_POINTER_TABLE') return 'Glyph pointer table';
     if (label === 'MOTION_QUARTER_WAVE_TABLE') return 'Motion quarter-wave magnitude table';
-    if (/^SHARED_ANIMATION_FRAME_[1-4]$/.test(label))
-        return 'Shared animation frame payload (review)';
-    if (label === 'SHARED_ANIMATION_DESCRIPTOR') return 'Extended descriptor prefix';
+    if (/^(?:SHARED_ANIMATION_FRAME_[1-4]|LARGE_ANIMATION_FRAME_[1-3])$/.test(label))
+        return 'Dual-plane image record';
+    if (/^(SHARED|LARGE)_ANIMATION_DESCRIPTOR$/.test(label)) return 'Extended descriptor prefix';
     if (label === 'SHARED_ANIMATION_FRAMES' && address < sharedAnimationEnds.get(layout.rom))
         return 'Shared animation frame list';
+    if (label === 'LARGE_ANIMATION_FRAMES') return 'Large animation frame list';
+    if (label === 'SHARED_ANIMATION_ACTIONS' && address < sharedAnimationEnds.get(layout.rom)+0x111 ||
+        label === 'LARGE_ANIMATION_ACTIONS') return 'Directory or action-list record';
+    if (/^(SHARED|LARGE)_ANIMATION_(SOUND(?:_FIRST|_SECOND)?(?:_LOOP)?|TASK)$/.test(label)) return 'TERSE encoding or address word';
     if (/^PRESENTATION_PATTERN_\d\d$/.test(label) || (label === 'FIXED_PRESENTATION_PATTERN_DATA' && address === 0x2D8C))
         return 'Presentation pattern data';
     if (label === 'PRESENTATION_PATTERN_SEQUENCE' || (label === 'PRESENTATION_PATTERN_ACTIONS' && address < presentationEnds.get(layout.rom)))
         return 'Directory or action-list record';
+    if (/^(ASSIGN_AVAILABLE_PRESENTATION_SLOT|ASSIGN_AVAILABLE_SLOT_DONE|INSTALL_APPLICATION_INTERRUPTS)$/.test(label)) return 'TERSE encoding or address word';
     if (/^PRESENTATION_SOUND_|^PRESENTATION_RANDOM_PATTERN|^PRESENTATION_PATTERN_(TASK|RESTART|NEXT)$/.test(label) ||
         /^SOUND_PROFILE_(REG8_4A|TRIO_80_40_20|TRIO_80_40_60|PAIR_00_0F_TRIO_80|REG4_88_PAIR_0F|TRIO_80_60_40)$/.test(label)) return 'TERSE encoding or address word';
     if (/^GLYPH_RECORD_[0-9A-F]{4}$/.test(label)) return 'Glyph record';
@@ -207,6 +213,28 @@ for(const r of frameLists) {
 console.log('Animation frame lists: '+frameLists.length+' sequences, '+frameCells+' duration/frame entries and 15 restart records.');
 assert.equal(ranges.find(r=>r.anchor==='PROGRAM_ROM_CHECKSUM_TABLE').bytes,17*3);
 assert.equal(ranges.find(r=>r.anchor==='QUESTION_ROM_CHECKSUM_TABLE').bytes,14*2);
+const dualPlanes=ranges.filter(r=>r.kind==='Dual-plane image record');
+assert.equal(dualPlanes.length,61);
+for(const r of dualPlanes) {
+    const b=recordBytes(r);
+    assert.equal(b[4],0xAF,r.anchor);
+    assert.equal(b.readUInt16LE(5),b[2]*b[3],r.anchor+' plane geometry');
+    assert.equal(b.length,7+2*b.readUInt16LE(5),r.anchor+' record size');
+}
+const largeLists=ranges.filter(r=>r.kind==='Large animation frame list');
+assert.equal(largeLists.length,3);
+for(const r of largeLists) {
+    const b=recordBytes(r);
+    assert.equal(b.length,18,r.rom);
+    const frames=dualPlanes.filter(f=>f.rom===r.rom&&f.anchor.startsWith('LARGE_'));
+    assert.equal(frames.length,3,r.rom);
+    for(let i=0;i<5;i++) {
+        assert.equal(b[i*3],[0x14,0x07,0x24,0x05,0x0A][i],r.rom);
+        assert.equal(b.readUInt16LE(i*3+1),frames[[0,1,2,1,0][i]].start,r.rom);
+    }
+    assert.equal(b[15],0,r.rom);
+    assert.equal(b.readUInt16LE(16),r.start,r.rom);
+}
 const sharedLists = ranges.filter(r=>r.kind==='Shared animation frame list');
 assert.equal(sharedLists.length,13);
 for (const r of sharedLists) {
@@ -242,6 +270,7 @@ for(const r of ranges.filter(r=>/review\)$/.test(r.kind))) {
 }
 function evidence(r) {
     switch(r.kind) {
+    case 'Dual-plane image record': return 'Geometry, format $AF, plane length and two packed 2-bpp planes; PPS1:$1174/$0E48/$0F3A';
     case 'Replicated question image record': return 'Exact complete image record match '+r.replicaOf+'; local action ownership tracked separately';
     case 'Cross-ROM image segment': return 'Configuration 1: PPS7:$9D7F through PPS8:$A59A; draw operand pps8:$B74E';
     case 'Motion quarter-wave magnitude table': return '65 magnitude coefficients; phase reflection and signed projection PPS1:$1811-$1879';

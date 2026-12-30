@@ -2,7 +2,6 @@
 ; Fixed CPU address $C000-$DFFF
 ; Fixed game presentation, task control, credit handling and ROM checksum tables.
 ; Native mnemonics, threaded tokens, structured records and addressed data.
-; See docs/reference/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_common.include"
 
@@ -541,7 +540,7 @@ QUESTION_ROUND_OPEN_TASK_BR3:
         dw     XT_DUP
         dw     XT_BONE
         dw     XT_BONE
-        dw     $22AB
+        dw     XT_ASSIGN_AVAILABLE_PRESENTATION_SLOT
         dw     $BDA9
         dw     XT_SET_CURRENT_OBJECT_MODE_1
         dw     XT_RESET_OBJECT_DRAW_STATE
@@ -1697,7 +1696,7 @@ ANSWER_CURSOR_TASK_BR5:
 ANSWER_CURSOR_TASK_BR6:
         dw     XT_2DROP
 ANSWER_CURSOR_TASK_BR7:
-        dw     $22AB
+        dw     XT_ASSIGN_AVAILABLE_PRESENTATION_SLOT
         dw     ROUND_TERSE_CB75
 ANSWER_CURSOR_TASK_BR8:
         dw     XT_BRANCH
@@ -1791,7 +1790,7 @@ LCE77:
 LCE91:
         dw      XT_Bat
 LCE93:
-        dw      $359F                ; $CE93 execution token $359F
+        dw      $359F
         dw      XT_LITbyte
         db      $02
         dw      XT_equal
@@ -2044,7 +2043,7 @@ TERSE_COLON_D027:
         dw      $F000
         dw      XT_LIT
         dw      $0300
-        dw      $21A2                ; $D032 execution token $21A2
+        dw      $21A2
         dw      XT_RETURN
 TERSE_COLON_D036:
         rst     $08
@@ -2265,7 +2264,7 @@ QUESTION_ROUND_CONTROLLER_BR4:
         dw     XT_AND
         dw     XT_0BRANCH
         dw     QUESTION_ROUND_CONTROLLER_BR5
-        dw     $22AB
+        dw     XT_ASSIGN_AVAILABLE_PRESENTATION_SLOT
         dw     $9207
         dw     XT_LITbyte
         db     $14
@@ -2283,7 +2282,7 @@ QUESTION_ROUND_CONTROLLER_BR4:
         dw     XT_at
         dw     XT_START_COUNTED_ACTION_LIST
         dw     XT_YIELD_ACTION_TASK
-        dw     $22AB
+        dw     XT_ASSIGN_AVAILABLE_PRESENTATION_SLOT
         dw     $BDA9
 QUESTION_ROUND_CONTROLLER_BR5:
         dw     XT_IS_SELECTED_ANSWER_CORRECT
@@ -2334,7 +2333,7 @@ QUESTION_ROUND_CONTROLLER_BR7:
         dw     XT_LIT
         dw     $F71E
         dw     XT_BONE
-        dw     $22AB
+        dw     XT_ASSIGN_AVAILABLE_PRESENTATION_SLOT
         dw     $9207
 QUESTION_ROUND_CONTROLLER_BR8:
         dw     XT_LITbyte

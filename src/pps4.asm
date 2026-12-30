@@ -2,7 +2,6 @@
 ; Bank configuration 0, CPU address $A000-$BFFF
 ; Configuration-0 graphics, presentation threads and common object data.
 ; Native mnemonics, threaded tokens, structured records and addressed data.
-; See docs/reference/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_common.include"
 

@@ -60,7 +60,7 @@ directory. Record the active selector throughout a bank-local task's lifetime.
 For a cartridge bank-switch implementation, qualify bank transitions, fixed
 return paths and interrupt interaction on the actual hardware.
 
-Reference: [ROM bank-switching architecture](ARCHITECTURE.md#bank-switching).
+Reference: [ROM bank-switching architecture](bank_switching.md).
 
 ## PP-D05 — Composable Tasks
 
@@ -115,3 +115,17 @@ serve many actor types; document the phase convention, scaling, register
 contract and screen-axis mapping before adopting it.
 
 Reference: [Vector motion components](ARCHITECTURE.md#graphics-and-sound).
+
+## PP-D10 — Dual-plane Graphics and Shared Presentation
+
+The $AF image format stores geometry and the plane byte count followed by
+two packed 2-bpp planes. The native transfer uses complementary write masks
+and advances through sequential planes. Thirteen question banks share a
+four-frame animation, two sound-channel setup words and a presentation task;
+only the bank-local pointers change. Three banks also share a larger sequence.
+
+**TERSE application:** keep image layout independent of the presentation
+task. Use a timed frame list and a common task interface; keep pixel transfer
+and write-mask selection in native code.
+
+Reference: [Graphics and Sound](ARCHITECTURE.md#graphics-and-sound).

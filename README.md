@@ -127,13 +127,15 @@ literals, arithmetic, comparisons, memory and port access, branches, loops,
 frames, and protected-memory updates. Its implementations and register ABI
 establish direct lineage with the TERSE engines in Sea Wolf II and Gorf.
 
-The recovered program dictionary contains 437 colon definitions.
+The recovered dictionary contains 445 program and 638 question-bank colon definitions.
 The fixed and banked sources emit execution tokens symbolically, including
 inline operands, branch targets, counted strings, and `CASES` tables.
 
 - [TERSE architecture](docs/ARCHITECTURE.md#terse) defines the runtime and execution model.
 - [TERSE dictionary and glossary](docs/dictionary/README.md) catalog resident words, stack effects, definitions, roots and bank contexts.
-- [Hardware architecture](docs/ARCHITECTURE.md#hardware) documents the Z80 kernel, I/O and banking.
+- [Hardware architecture](docs/ARCHITECTURE.md#hardware) documents the Z80 kernel and I/O.
+- [Bank switching](docs/bank_switching.md) describes the ROM windows, selectors and bank-local execution.
+- [DNA design reference](docs/dna-design-reference.md) identifies reusable design techniques.
 
 ## Self-test and operator application
 

@@ -2,7 +2,6 @@
 ; Bank configuration 1, CPU address $4000-$5FFF
 ; Configuration-1 diagnostics, self-test, display and hardware exercisers.
 ; Native mnemonics, threaded tokens, structured records and addressed data.
-; See docs/reference/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_common.include"
 
@@ -713,7 +712,7 @@ L449B:
         dw      L44AD
         dw      TERSE_COLON_446A
 L44AD:
-        dw      $0980                ; $44AD execution token $0980
+        dw      $0980
         dw      XT_DUP
         dw      DRAW_TEXT_WORD
         dw      XT_1minus
@@ -3615,7 +3614,7 @@ L5913:
         dw      XT_BARRAY
         dw      $583C
         dw      XT_Bat
-        dw      $5870                ; $5946 execution token $5870
+        dw      $5870
         dw      XT_minusDUP
         dw      XT_0BRANCH
         dw      L5954
@@ -3636,7 +3635,7 @@ L5954:
         dw      L5913
         dw      XT_LOOP
         dw      XT_LOOP
-        dw      $58B3                ; $596D execution token $58B3
+        dw      $58B3
         dw      SELFTEST_HARDWARE_RESET
         dw      TERSE_COLON_47DC
         dw      DIAG_STORE_FEA8_07

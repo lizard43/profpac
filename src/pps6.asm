@@ -2,7 +2,6 @@
 ; Bank configuration 1, CPU address $6000-$7FFF
 ; Configuration-1 operator/self-test control, tables and ROM tail.
 ; Native mnemonics, threaded tokens, structured records and addressed data.
-; See docs/reference/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_common.include"
 
@@ -82,7 +81,7 @@ TERSE_COLON_6067:
         db      $97,$62,$EC,$62                                                 ; $6383
 TERSE_COLON_6387:
         rst     $08
-        dw      $47DC                ; $6388 execution token $47DC
+        dw      $47DC
         dw      CFG1_XT_DIAG_STORE_FEA8_07
         dw      CFG1_XT_DIAG_TEXT_POSITION_13B0
         dw      XT_Aquote
@@ -104,7 +103,7 @@ TERSE_COLON_6387:
         dw      XT_Aquote
         db      $13,$33,$20,$6E,$6F,$74,$65,$73,$20,$70,$65,$72,$20,$63,$68,$61,$6E,$6E,$65,$6C ; $63C4 counted string
         dw      CFG1_XT_DIAG_DRAW_COUNTED_TEXT
-        dw      $451A                ; $63DA execution token $451A
+        dw      $451A
         dw      CFG1_XT_DIAG_ADVANCE_TEXT_ROW
         dw      CFG1_XT_DIAG_ADVANCE_TEXT_ROW
         dw      CFG1_XT_DIAG_TEXT_POSITION_13B0
@@ -138,8 +137,8 @@ TERSE_COLON_6387:
         dw      XT_OUTP
         dw      XT_LIT
         dw      $0500
-        dw      $46E7                ; $6428 execution token $46E7
-        dw      $492C                ; $642A execution token $492C
+        dw      $46E7
+        dw      $492C
         dw      CFG1_SELFTEST_HARDWARE_RESET_XT ; $642C SELFTEST_HARDWARE_RESET
         dw      XT_RETURN
 NATIVE_6430:
@@ -180,7 +179,7 @@ L6462:
         dw      XT_LITbyte
         db      $05
 L6465:
-        dw      $4D7F                ; $6465 execution token $4D7F
+        dw      $4D7F
         dw      XT_RETURN
 TERSE_COLON_6469:
         rst     $08
@@ -212,7 +211,7 @@ L6499:
         dw      XT_LIT
         dw      $0700
 L649D:
-        dw      $4408                ; $649D execution token $4408
+        dw      $4408
         dw      XT_LOOP
         dw      XT_2DROP
 L64A3:
@@ -231,7 +230,7 @@ TERSE_COLON_64A5:
         dw      XT_LIT
         dw      $0700
         dw      XT_plus
-        dw      $4413                ; $64BD execution token $4413
+        dw      $4413
         dw      XT_LOOP
         dw      XT_RETURN
 TERSE_COLON_64C3:
@@ -250,7 +249,7 @@ TERSE_COLON_64C3:
         dw      TERSE_COLON_6450
         dw      XT_LIT
         dw      $0200
-        dw      $4408                ; $64DF execution token $4408
+        dw      $4408
         dw      XT_LOOP
         dw      XT_DROP
         dw      XT_RETURN
@@ -295,7 +294,7 @@ TERSE_COLON_64FF:
         dw      XT_RETURN
 TERSE_COLON_6529:
         rst     $08
-        dw      $47DC                ; $652A execution token $47DC
+        dw      $47DC
         dw      XT_LITbyte
         db      $09
         dw      XT_0
@@ -324,7 +323,7 @@ TERSE_COLON_6529:
         dw      CFG1_XT_DIAG_STORE_FEA8_09
         dw      XT_LITbyte
         db      $10
-        dw      $4576                ; $657B execution token $4576
+        dw      $4576
         dw      CFG1_XT_DIAG_STORE_FEA8_08
         dw      CFG1_XT_DIAG_TEXT_POSITION_0B40
         dw      XT_Aquote
@@ -349,7 +348,7 @@ TERSE_COLON_6529:
         dw      CFG1_XT_DIAG_STORE_FEA8_09
         dw      XT_LITbyte
         db      $11
-        dw      $4576                ; $65B4 execution token $4576
+        dw      $4576
         dw      CFG1_XT_DIAG_STORE_FEA8_08
         dw      CFG1_XT_DIAG_TEXT_POSITION_0B40
         dw      XT_Aquote
@@ -374,7 +373,7 @@ TERSE_COLON_6529:
         dw      CFG1_XT_DIAG_STORE_FEA8_09
         dw      XT_LITbyte
         db      $13
-        dw      $4576                ; $65ED execution token $4576
+        dw      $4576
         dw      CFG1_XT_DIAG_STORE_FEA8_08
         dw      CFG1_XT_DIAG_TEXT_POSITION_0B40
         dw      XT_Aquote
@@ -397,7 +396,7 @@ TERSE_COLON_6529:
         dw      TERSE_COLON_64E7
 L661F:
         dw      TERSE_COLON_64FF
-        dw      $45FB                ; $6621 execution token $45FB
+        dw      $45FB
         dw      XT_0BRANCH
         dw      L661F
         dw      XT_LITbyte
@@ -406,24 +405,24 @@ L661F:
         dw      XT_DO
         dw      TERSE_COLON_64FF
         dw      XT_LOOP
-        dw      $45FB                ; $6632 execution token $45FB
+        dw      $45FB
         dw      XT_0BRANCH
         dw      L661F
         dw      CFG1_XT_DIAG_STORE_FEA8_08
-        dw      $4911                ; $663A execution token $4911
+        dw      $4911
         dw      XT_RETURN
 TERSE_COLON_663E:
         rst     $08
         dw      XT_LIT
         dw      $0400
-        dw      $46E7                ; $6643 execution token $46E7
+        dw      $46E7
         dw      XT_0
         dw      XT_LIT
         dw      $0100
         dw      XT_0
         dw      XT_DO
-        dw      $43B7                ; $664F execution token $43B7
-        dw      $432E                ; $6651 execution token $432E
+        dw      $43B7
+        dw      $432E
         dw      XT_LITbyte
         db      $10
         dw      XT_AND
@@ -444,7 +443,7 @@ TERSE_COLON_666B:
         rst     $08
         dw      XT_LIT
         dw      $0600
-        dw      $46E7                ; $6670 execution token $46E7
+        dw      $46E7
 L6672:
         dw      XT_DUP
         dw      NATIVE_6664
@@ -465,7 +464,7 @@ L668C:
         dw      XT_DROP
         dw      XT_LIT
         dw      $0600
-        dw      $46E7                ; $6696 execution token $46E7
+        dw      $46E7
         dw      XT_0
         dw      XT_RETURN
 TERSE_COLON_669C:
@@ -531,9 +530,9 @@ TERSE_COLON_66ED:
         db      $09,$20,$20,$20,$71,$75,$65,$73,$74,$73                         ; $66F6
 TERSE_COLON_6700:
         rst     $08
-        dw      $4A30                ; $6701 execution token $4A30
+        dw      $4A30
 L6703:
-        dw      $4A4E                ; $6703 execution token $4A4E
+        dw      $4A4E
         dw      CFG1_XT_DIAG_TEXT_POSITION_3640
         dw      XT_LITbyte
         db      $10
@@ -547,7 +546,7 @@ TERSE_COLON_6712:
         db      $02
         dw      XT_LITbyte
         db      $06
-        dw      $4A0D                ; $6719 execution token $4A0D
+        dw      $4A0D
         dw      CFG1_XT_DIAG_STORE_FEA8_05
         dw      CFG1_XT_DIAG_TEXT_POSITION_3640
         dw      XT_LIT
@@ -565,7 +564,7 @@ TERSE_COLON_6712:
         dw      XT_RETURN
 TERSE_COLON_6739:
         rst     $08
-        dw      $4A1C                ; $673A execution token $4A1C
+        dw      $4A1C
         dw      CFG1_XT_DIAG_TEXT_POSITION_3640
         dw      XT_LIT
         dw      $E1F2
@@ -578,7 +577,7 @@ TERSE_COLON_6739:
         dw      XT_RETURN
 TERSE_COLON_6750:
         rst     $08
-        dw      $4A1C                ; $6751 execution token $4A1C
+        dw      $4A1C
         dw      CFG1_XT_DIAG_TEXT_POSITION_3640
         dw      XT_LIT
         dw      $E1F1
@@ -591,7 +590,7 @@ TERSE_COLON_6750:
         dw      XT_RETURN
 TERSE_COLON_6767:
         rst     $08
-        dw      $4A1C                ; $6768 execution token $4A1C
+        dw      $4A1C
         dw      CFG1_XT_DIAG_TEXT_POSITION_3640
         dw      XT_LIT
         dw      $E1EE
@@ -604,7 +603,7 @@ TERSE_COLON_6767:
         dw      XT_RETURN
 TERSE_COLON_677E:
         rst     $08
-        dw      $4A1C                ; $677F execution token $4A1C
+        dw      $4A1C
         dw      CFG1_XT_DIAG_TEXT_POSITION_3640
         dw      XT_LIT
         dw      $E1F9
@@ -612,8 +611,8 @@ TERSE_COLON_677E:
         dw      XT_LIT
         dw      $E1FB
         dw      XT_Bat
-        dw      $4B19                ; $678F execution token $4B19
-        dw      $4B79                ; $6791 execution token $4B79
+        dw      $4B19
+        dw      $4B79
         dw      XT_LIT
         dw      $E1F6
         dw      CFG1_ALIAS_bang_XT      ; $6797 ALIAS_bang
@@ -627,7 +626,7 @@ TERSE_COLON_677E:
         dw      XT_RETURN
 TERSE_COLON_67A9:
         rst     $08
-        dw      $4A1C                ; $67AA execution token $4A1C
+        dw      $4A1C
         dw      CFG1_XT_DIAG_TEXT_POSITION_3640
         dw      XT_LIT
         dw      $E1F8
@@ -635,8 +634,8 @@ TERSE_COLON_67A9:
         dw      XT_LIT
         dw      $E1FA
         dw      XT_Bat
-        dw      $4B19                ; $67BA execution token $4B19
-        dw      $4B79                ; $67BC execution token $4B79
+        dw      $4B19
+        dw      $4B79
         dw      XT_LIT
         dw      $E1F4
         dw      CFG1_ALIAS_bang_XT      ; $67C2 ALIAS_bang
@@ -656,33 +655,33 @@ TERSE_COLON_67D4:
         dw      XT_LIT
         dw      $E1F9
         dw      XT_Bat
-        dw      $4A45                ; $67E1 execution token $4A45
+        dw      $4A45
         dw      XT_LIT
         dw      $401C
         dw      CFG1_XT_DIAG_DRAW_COUNTED_TEXT
         dw      XT_LIT
         dw      $E1FB
         dw      XT_Bat
-        dw      $4A45                ; $67EF execution token $4A45
+        dw      $4A45
         dw      CFG1_XT_DIAG_ADVANCE_TEXT_ROW
         dw      CFG1_XT_DIAG_TEXT_POSITION_3640
         dw      XT_LIT
         dw      $E1F8
         dw      XT_Bat
-        dw      $4A45                ; $67FB execution token $4A45
+        dw      $4A45
         dw      XT_LIT
         dw      $401C
         dw      CFG1_XT_DIAG_DRAW_COUNTED_TEXT
         dw      XT_LIT
         dw      $E1FA
         dw      XT_Bat
-        dw      $4A45                ; $6809 execution token $4A45
+        dw      $4A45
         dw      CFG1_XT_DIAG_ADVANCE_TEXT_ROW
         dw      CFG1_XT_DIAG_TEXT_POSITION_3640
         dw      XT_LIT
         dw      $E1EE
         dw      XT_Bat
-        dw      $4A45                ; $6815 execution token $4A45
+        dw      $4A45
         dw      CFG1_XT_DIAG_ADVANCE_TEXT_ROW
         dw      CFG1_XT_DIAG_TEXT_POSITION_3640
         dw      XT_LIT
@@ -692,26 +691,26 @@ TERSE_COLON_67D4:
         dw      XT_LIT
         dw      $E1F3
         dw      XT_Bat
-        dw      $4A45                ; $6829 execution token $4A45
+        dw      $4A45
         dw      CFG1_XT_DIAG_ADVANCE_TEXT_ROW
         dw      CFG1_XT_DIAG_TEXT_POSITION_3640
         dw      XT_LIT
         dw      $E1F2
         dw      XT_Bat
-        dw      $4A45                ; $6835 execution token $4A45
+        dw      $4A45
         dw      CFG1_XT_DIAG_ADVANCE_TEXT_ROW
         dw      CFG1_XT_DIAG_TEXT_POSITION_3640
         dw      XT_LIT
         dw      $E1F1
         dw      XT_Bat
-        dw      $4A45                ; $6841 execution token $4A45
+        dw      $4A45
         dw      CFG1_XT_DIAG_STORE_FEA8_0A
         dw      XT_RETURN
 TERSE_COLON_6847:
         rst     $08
-        dw      $446A                ; $6848 execution token $446A
+        dw      $446A
         dw      CFG1_XT_DIAG_TEXT_POSITION_13B0
-        dw      $46A8                ; $684C execution token $46A8
+        dw      $46A8
         dw      XT_LIT
         dw      $FEA9
         dw      XT_Bat
@@ -840,13 +839,13 @@ L6920:
         dw      XT_plusbang
 L6933:
         dw      CFG1_XT_DIAG_TEXT_POSITION_0200
-        dw      $4782                ; $6935 execution token $4782
+        dw      $4782
         dw      XT_LIT
         dw      $0500
-        dw      $46E7                ; $693B execution token $46E7
+        dw      $46E7
 L693D:
-        dw      $432E                ; $693D execution token $432E
-        dw      $43B7                ; $693F execution token $43B7
+        dw      $432E
+        dw      $43B7
         dw      XT_LITbyte
         db      $13
         dw      XT_AND
@@ -956,8 +955,8 @@ TERSE_COLON_69F9:
 L69FC:
         dw      XT_LIT
         dw      $0500
-        dw      $46E7                ; $6A00 execution token $46E7
-        dw      $432E                ; $6A02 execution token $432E
+        dw      $46E7
+        dw      $432E
         dw      XT_DUP
         dw      XT_LITbyte
         db      $03
@@ -990,7 +989,7 @@ TERSE_COLON_6A2B:
         dw      XT_RETURN
 TERSE_COLON_6A38:
         rst     $08
-        dw      $4770                ; $6A39 execution token $4770
+        dw      $4770
         dw      CFG1_XT_DIAG_INCREMENT_FEAA
         dw      XT_LITbyte
         db      $06
@@ -1027,12 +1026,12 @@ L6A57:
         dw      TERSE_COLON_66ED
         dw      XT_1
         dw      CFG1_XT_DIAG_TEXT_POSITION_0200
-        dw      $4782                ; $6A86 execution token $4782
+        dw      $4782
         dw      XT_0BRANCH
         dw      L6A57
         dw      XT_DROP
         dw      CFG1_XT_DIAG_SET_FEA9_ONE
-        dw      $4911                ; $6A90 execution token $4911
+        dw      $4911
         dw      XT_RETURN
 TERSE_COLON_6A94:
         rst     $08
@@ -1067,7 +1066,7 @@ TERSE_COLON_6AC3:
         dw      XT_READ_AND_VALIDATE_CONFIGURATION
         dw      TERSE_COLON_6AA6
         dw      CFG1_XT_DIAG_ADVANCE_TEXT_ROW
-        dw      $4698                ; $6ACA execution token $4698
+        dw      $4698
         dw      XT_LITbyte
         db      $0A
         dw      CFG1_XT_DIAG_STORE_FEA8
@@ -1076,8 +1075,8 @@ TERSE_COLON_6AC3:
         dw      CFG1_XT_DIAG_DRAW_COUNTED_TEXT
         dw      XT_LIT
         dw      $1000
-        dw      $46E7                ; $6ADD execution token $46E7
-        dw      $4698                ; $6ADF execution token $4698
+        dw      $46E7
+        dw      $4698
         dw      CFG1_XT_DIAG_DRAW_THREE_SPACES
         dw      XT_0
         dw      CFG1_XT_DIAG_STORE_FEA8_0A
@@ -1106,7 +1105,7 @@ L6AEE:
         dw      XT_0BRANCH
         dw      L6AEE
         dw      XT_DROP
-        dw      $4911                ; $6B12 execution token $4911
+        dw      $4911
         dw      XT_RETURN
 TERSE_COLON_6B16:
         rst     $08
@@ -1133,7 +1132,7 @@ L6B1D:
         dw      L6B1D
         dw      XT_DROP
         dw      CFG1_XT_DIAG_SET_FEA9_ONE
-        dw      $4911                ; $6B41 execution token $4911
+        dw      $4911
         dw      XT_RETURN
 TERSE_COLON_6B45:
         rst     $08
@@ -1167,7 +1166,7 @@ L6B74:
         dw      XT_0BRANCH
         dw      L6B4A
         dw      XT_DROP
-        dw      $4911                ; $6B7A execution token $4911
+        dw      $4911
         dw      XT_RETURN
 TERSE_COLON_6B7E:
         rst     $08
@@ -1178,23 +1177,23 @@ L6B85:
         dw      XT_LIT
         dw      $FEAA
         dw      XT_BONE
-        dw      $4828                ; $6B8B execution token $4828
+        dw      $4828
         dw      XT_1
         dw      XT_0BRANCH
         dw      L6C15
         dw      XT_LIT
         dw      $4000
-        dw      $46E7                ; $6B97 execution token $46E7
-        dw      $4770                ; $6B99 execution token $4770
+        dw      $46E7
+        dw      $4770
         dw      XT_LITbyte
         db      $08
-        dw      $47BA                ; $6B9E execution token $47BA
+        dw      $47BA
         dw      CFG1_WRITE_MODES_CIRCUIT_TEST_XT
         dw      CFG1_INTERCEPT_CIRCUIT_TEST_XT
         dw      CFG1_XT_DIAG_SET_FEA9_ONE
         dw      XT_LITbyte
         db      $09
-        dw      $47BA                ; $6BA9 execution token $47BA
+        dw      $47BA
         dw      CFG1_SCREEN_RAM_TEST_XT
         dw      CFG1_SCRATCHPAD_RAM_TEST_XT
         dw      CFG1_WRITE_PROTECT_RAM_TEST_XT
@@ -1214,18 +1213,18 @@ L6BC1:
         dw      CFG1_VIDEO_PURITY_TEST_XT
         dw      XT_LITbyte
         db      $03
-        dw      $47BA                ; $6BCC execution token $47BA
+        dw      $47BA
         dw      TERSE_COLON_6387
         dw      TERSE_COLON_6529
-        dw      $4770                ; $6BD2 execution token $4770
+        dw      $4770
         dw      XT_LITbyte
         db      $06
         dw      TERSE_COLON_6847
         dw      XT_LIT
         dw      $FEAC
         dw      XT_BZERO
-        dw      $4792                ; $6BDF execution token $4792
-        dw      $4782                ; $6BE1 execution token $4782
+        dw      $4792
+        dw      $4782
         dw      TERSE_COLON_669C
         dw      CFG1_XT_DIAG_CLEAR_FIELD_AND_ADVANCE
         dw      TERSE_COLON_66A5
@@ -1289,7 +1288,7 @@ L6C33:
         dw      XT_0BRANCH
         dw      L6C33
         dw      XT_DROP
-        dw      $4911                ; $6C55 execution token $4911
+        dw      $4911
         dw      XT_RETURN
 TERSE_COLON_6C59:
         rst     $08
@@ -1315,7 +1314,7 @@ L6C5E:
         dw      XT_0BRANCH
         dw      L6C5E
         dw      XT_DROP
-        dw      $4911                ; $6C82 execution token $4911
+        dw      $4911
         dw      XT_RETURN
 TERSE_COLON_6C86:
         rst     $08
@@ -1340,7 +1339,7 @@ L6C8B:
         dw      XT_0BRANCH
         dw      L6C8B
         dw      XT_DROP
-        dw      $4911                ; $6CAF execution token $4911
+        dw      $4911
         dw      XT_RETURN
 TERSE_COLON_6CB3:
         rst     $08
@@ -1367,7 +1366,7 @@ L6CB8:
         dw      XT_0BRANCH
         dw      L6CB8
         dw      XT_DROP
-        dw      $4911                ; $6CDE execution token $4911
+        dw      $4911
         dw      XT_RETURN
 TERSE_COLON_6CE2:
         rst     $08
@@ -1393,7 +1392,7 @@ L6CE7:
         dw      XT_0BRANCH
         dw      L6CE7
         dw      XT_DROP
-        dw      $4911                ; $6D0B execution token $4911
+        dw      $4911
         dw      XT_RETURN
 TERSE_COLON_6D0F:
         rst     $08
@@ -1420,11 +1419,11 @@ L6D14:
         dw      XT_0BRANCH
         dw      L6D14
         dw      XT_DROP
-        dw      $4911                ; $6D3A execution token $4911
+        dw      $4911
         dw      XT_RETURN
 TERSE_COLON_6D3E:
         rst     $08
-        dw      $4770                ; $6D3F execution token $4770
+        dw      $4770
         dw      CFG1_XT_DIAG_INCREMENT_FEAA
         dw      XT_LITbyte
         db      $05
@@ -1461,11 +1460,11 @@ L6D6C:
         dw      TERSE_COLON_6AC3
         dw      XT_1
         dw      CFG1_XT_DIAG_TEXT_POSITION_0200
-        dw      $4782                ; $6D99 execution token $4782
+        dw      $4782
         dw      XT_0BRANCH
         dw      L6D6C
         dw      XT_DROP
-        dw      $4911                ; $6DA1 execution token $4911
+        dw      $4911
         dw      CFG1_XT_DIAG_SET_FEA9_ONE
         dw      XT_RETURN
 TERSE_COLON_6DA7:
@@ -1499,7 +1498,7 @@ INITIAL_THREAD:
         dw      XT_LIT
         dw      $E1DA
         dw      CFG1_ALIAS_BZERO_XT     ; $6DD8 ALIAS_BZERO
-        dw      $47C5                ; $6DDA execution token $47C5
+        dw      $47C5
         dw      XT_LIT
         dw      $E1D9
         dw      XT_Bat

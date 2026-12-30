@@ -1034,7 +1034,7 @@
     },
     {
       "id": "pps3-866C",
-      "symbol": "TERSE_COLON_866C",
+      "symbol": "QUESTION_PRESENTATION_SOUND",
       "address": 34412,
       "kind": "colon",
       "layer": "game",
@@ -1194,7 +1194,7 @@
     },
     {
       "id": "pps3-8B34",
-      "symbol": "TERSE_COLON_8B34",
+      "symbol": "SET_OBJECT_PAIR_FROM_TASK_OFFSET",
       "address": 35636,
       "kind": "colon",
       "layer": "game",
@@ -4818,6 +4818,24 @@
       "layer": "game",
       "rom": "pps2",
       "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-22AB",
+      "symbol": "ASSIGN_AVAILABLE_PRESENTATION_SLOT",
+      "address": 8875,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2779",
+      "symbol": "INSTALL_APPLICATION_INTERRUPTS",
+      "address": 10105,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
       "source": "src/pps2.asm"
     }
   ],

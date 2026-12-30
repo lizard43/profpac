@@ -137,10 +137,12 @@ pattern table, its nine-pointer sequence and four TERSE words. PPQ2 uses
 the same two-channel sound setup with a different pair of counted tasks.
 The pattern loader copies nine values into $FDB3–$FDBB; bank-local RAM
 operands and branch pointers preserve each variant. Thirteen question ROMs
-contain the same four animation frame payloads and a relocated $81 timed
+contain the same four dual-plane images, two channel profiles, presentation
+task and relocated $81 timed
 descriptor. Its four durations are $10, $12, $14 and $12, followed by a
-zero-duration restart. Frame boundaries and references are established;
-complete payload packing remains a rendering-analysis task.
+zero-duration restart. The $AF records contain two consecutive packed 2-bpp planes. The shared
+5,437-byte region in PPQ10 and PPQ12 consists of seven images, two timed
+frame lists, eight TERSE definitions and two counted action lists.
 
 ## TERSE
 
@@ -192,12 +194,14 @@ The [shared-state trace](reference/shared-state-trace.md) details the
 resumed task stack contracts and access sites.
 
 The [TERSE dictionary](dictionary/README.md) contains 100 native root words,
-155 platform aliases, 443 program definitions and 577 question definitions.
+155 platform aliases, 445 program definitions and 638 question definitions.
 The [glossary](dictionary/GLOSSARY.md) gives word semantics and stack
 effects, while the six JSON components preserve execution addresses, bank
 context and ROM identity.
 
 ## Bank Switching
+
+See [ROM Bank-Switching Architecture](bank_switching.md) for the selector interface and module entry contract.
 
 ![ROM bank switching](../images/professor-pacman-bank-switching.svg)
 
@@ -261,6 +265,15 @@ reference, Y reference, row width in bytes and height. Row-major pixels
 follow, with the high two bits representing the first pixel in a byte.
 The drawing wrapper at $2CF2 uses the native rendering services; TERSE
 tasks select records and update object state.
+
+The $AF dual-plane form extends the four-byte geometry with a format marker
+and a 16-bit byte count per plane (width × height). Two packed 2-bpp planes
+follow. PPS1:$1174 recognizes the marker; the pattern-transfer setup at $0E48
+selects the first plane mask and retains the second mask at $FE82. The first
+transfer advances the source automatically; the second pass at $0F3A restores
+the destination and uses the following plane. This represents four bits per
+pixel in two passes. Sixty-one records use this format, including the three
+large frames shared by PPQ7, PPQ10 and PPQ12.
 
 The glyph table at PPS1:$08C0 contains 96 character pointers to 71 distinct
 records. The pointer addresses the same geometry header; a proportional

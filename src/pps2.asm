@@ -2,7 +2,6 @@
 ; Fixed CPU address $2000-$3FFF
 ; Fixed native and TERSE object, numeric, memory and I/O services.
 ; Native mnemonics, threaded tokens, structured records and addressed data.
-; See docs/reference/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_common.include"
 
@@ -295,7 +294,15 @@ TERSE_COLON_2290:
         dw      NATIVE_21A2
         dw      XT_Bbang
         dw      XT_RETURN
-        db      $CF,$64,$22,$EA,$03,$B8,$22,$D6,$21,$36,$01,$90,$22,$FD,$00     ; $22AB
+; Select a free presentation slot when one is available.
+ASSIGN_AVAILABLE_PRESENTATION_SLOT:
+        rst     $08
+        dw      NATIVE_2264
+        dw      XT_0BRANCH,ASSIGN_AVAILABLE_SLOT_DONE
+        dw      $21D6
+        dw      XT_DUP,TERSE_COLON_2290
+ASSIGN_AVAILABLE_SLOT_DONE:
+        dw      XT_RETURN
 _EXECUTE:
         ret                             ; $22BA
 TERSE_COLON_22BB:
@@ -320,7 +327,7 @@ TERSE_COLON_22BB:
         dw      XT_ROT
         dw      XT_1plus
         dw      XT_DO
-        dw      $22AB                ; $22E1 execution token $22AB
+        dw      ASSIGN_AVAILABLE_PRESENTATION_SLOT
         dw      XT_DUP
         dw      XT_LITbyte
         db      $45
@@ -364,7 +371,7 @@ NATIVE_2337:
         jp (iy)                         ; $2345
 TERSE_COLON_2347:
         rst     $08
-        dw      $1C0A                ; $2348 execution token $1C0A
+        dw      $1C0A
         dw      XT_TEST_CURRENT_OBJ_FLAG11_BIT2
         dw      XT_OR
         dw      XT_RETURN
@@ -380,7 +387,7 @@ TERSE_COLON_2355:
         dw      XT_LITbyte
         db      $11
         dw      XT_plus
-        dw      $1A90                ; $2360 execution token $1A90
+        dw      $1A90
         dw      XT_RETURN
 TERSE_COLON_2364:
         rst     $08
@@ -390,7 +397,7 @@ TERSE_COLON_2364:
         dw      XT_LITbyte
         db      $11
         dw      XT_plus
-        dw      $1A99                ; $236F execution token $1A99
+        dw      $1A99
         dw      XT_RETURN
 TERSE_COLON_2373:
         rst     $08
@@ -515,7 +522,7 @@ NATIVE_263F:
         jp (iy)                         ; $2643
 TERSE_COLON_2645:
         rst     $08
-        dw      $0C95                ; $2646 execution token $0C95
+        dw      $0C95
         dw      XT_LIT
         dw      $0D32
         dw      XT_LIT
@@ -586,16 +593,16 @@ TERSE_COLON_2645:
         dw      XT_BZERO
         dw      XT_LIT
         dw      $0D3A
-        dw      $0C3F                ; $26D2 execution token $0C3F
+        dw      $0C3F
         dw      XT_LIT
         dw      $0D3E
-        dw      $0C3F                ; $26D8 execution token $0C3F
+        dw      $0C3F
         dw      XT_LIT
         dw      $0D42
-        dw      $0C3F                ; $26DE execution token $0C3F
+        dw      $0C3F
         dw      XT_LIT
         dw      $0D46
-        dw      $0C3F                ; $26E4 execution token $0C3F
+        dw      $0C3F
         dw      XT_1
         dw      XT_LITbyte
         db      $08
@@ -632,7 +639,7 @@ TERSE_COLON_2645:
         dw      XT_LITbyte
         db      $0A
         dw      XT_OUTP
-        dw      $1F52                ; $272B execution token $1F52
+        dw      $1F52
         dw      XT_0
         dw      XT_LIT
         dw      $00BF
@@ -679,10 +686,14 @@ TERSE_COLON_2773:
 TERSE_COLON_2776:
         rst     $08
         dw      XT_RETURN
-        db      $CF,$73,$27,$DA,$13,$D6,$14,$76,$27,$FD,$00                     ; $2779
+; Invoke the initialization hooks and install the interrupt handler.
+INSTALL_APPLICATION_INTERRUPTS:
+        rst     $08
+        dw      TERSE_COLON_2773,XT_INSTALL_INTERRUPT_HANDLER,$14D6,TERSE_COLON_2776
+        dw      XT_RETURN
 TERSE_COLON_2784:
         rst     $08
-        dw      $2779                ; $2785 execution token $2779
+        dw      INSTALL_APPLICATION_INTERRUPTS
         dw      XT_RETURN
 TERSE_COLON_2789:
         rst     $08
@@ -1035,7 +1046,7 @@ TERSE_COLON_2C8A:
         dw      XT_RETURN
 TERSE_COLON_2C93:
         rst     $08
-        dw      $1E72                ; $2C94 execution token $1E72
+        dw      $1E72
         dw      XT_0
         dw      XT_DUP
         dw      XT_LIT
@@ -1494,7 +1505,7 @@ TERSE_COLON_34B1:
         dw      XT_LIT
         dw      $2D95
         dw      LOAD_PRESENTATION_30_AND_SET_FDAF
-        dw      $2C64                ; $34BF execution token $2C64
+        dw      $2C64
         dw      XT_RETURN
 TERSE_COLON_34C3:
         rst     $08
@@ -1569,8 +1580,8 @@ TERSE_COLON_36C8:
         dw      XT_LIT
         dw      $FD83
         dw      XT_BONE
-        dw      $361A                ; $36CF execution token $361A
-        dw      $3671                ; $36D1 execution token $3671
+        dw      $361A
+        dw      $3671
         dw      XT_RETURN
 TERSE_COLON_36D5:
         rst     $08

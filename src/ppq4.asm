@@ -2,7 +2,6 @@
 ; CPU address $4000-$7FFF when selected through port $F3
 ; Complete figure and left/right turns.
 ; Root directory, TERSE initializers, reachable action threads and image records.
-; See docs/reference/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_question_common.include"
 
@@ -791,7 +790,7 @@ COMPLETE_FIGURE_A_SETUP_ACTION:
         dw      XT_APPLY_AND_DRAW_OBJECT
         dw      XT_WAIT_FOR_CHILD_ACTIONS
         dw      XT_YIELD_ACTION_TASK
-        dw      $866C
+        dw      CFG0_XT_QUESTION_PRESENTATION_SOUND
         dw      XT_RENDER_CURRENT_OBJECT
         dw      XT_LIT
         dw      $4B5E
@@ -1415,7 +1414,7 @@ COMPLETE_FIGURE_B_SETUP_ACTION:
         dw      XT_APPLY_AND_DRAW_OBJECT
         dw      XT_WAIT_FOR_CHILD_ACTIONS
         dw      XT_YIELD_ACTION_TASK
-        dw      $866C
+        dw      CFG0_XT_QUESTION_PRESENTATION_SOUND
         dw      XT_LIT
         dw      $F6E8
         dw      XT_BONE
@@ -2230,7 +2229,7 @@ LEFT_RIGHT_TURNS_SECOND_ACTION:
         dw      XT_LIT
         dw      $FFED
         dw      XT_SET_CURRENT_OBJECT_VALUE_PAIR
-        dw      $866C
+        dw      CFG0_XT_QUESTION_PRESENTATION_SOUND
         dw      XT_LIT
         dw      $6F2B
         dw      XT_APPLY_OBJECT_DESCRIPTOR
@@ -2268,7 +2267,7 @@ LEFT_RIGHT_TURNS_REMAINING_ACTION:
         dw      XT_LIT
         dw      $FFED
         dw      XT_SET_CURRENT_OBJECT_VALUE_PAIR
-        dw      $866C
+        dw      CFG0_XT_QUESTION_PRESENTATION_SOUND
         dw      XT_LIT
         dw      $6F2B
         dw      XT_APPLY_OBJECT_DESCRIPTOR

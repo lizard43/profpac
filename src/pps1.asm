@@ -2,7 +2,6 @@
 ; Fixed CPU address $0000-$1FFF
 ; Reset, TERSE kernel, interrupts, native scheduler, rendering and object engine.
 ; Native mnemonics, threaded tokens, structured records and addressed data.
-; See docs/reference/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_common.include"
 
@@ -2129,6 +2128,8 @@ L0E37:
         ld (iy+46),h                    ; $0E41
         ld (iy+45),l                    ; $0E44
         ret                             ; $0E47
+; Select the first plane write mask and retain the second plane mask
+; for the following pattern-transfer pass.
 CONFIGURE_INTERCEPT_AND_EXPANSION:
         ld a,b                          ; $0E48
         and $0f                         ; $0E49
@@ -2138,7 +2139,7 @@ CONFIGURE_INTERCEPT_AND_EXPANSION:
         ld a,$04                        ; $0E52
 L0E54:
         out (PORT_EXPAND_COLOR),a       ; $0E54
-        ld a,($fe82)                    ; $0E56
+        ld a,(DUAL_PLANE_PENDING_MASK_ADDR)                    ; $0E56
         bit 4,c                         ; $0E59
         jp z,L0E89                      ; $0E5B
         bit 5,c                         ; $0E5E
@@ -2146,7 +2147,7 @@ L0E54:
         or a                            ; $0E63
         jp z,L0E71                      ; $0E64
         ld a,$3c                        ; $0E67
-        ld ($fe82),a                    ; $0E69
+        ld (DUAL_PLANE_PENDING_MASK_ADDR),a                    ; $0E69
         ld a,$33                        ; $0E6C
         jp L0E73                        ; $0E6E
 L0E71:
@@ -2157,7 +2158,7 @@ L0E76:
         or a                            ; $0E76
         jp z,L0E84                      ; $0E77
         ld a,$2c                        ; $0E7A
-        ld ($fe82),a                    ; $0E7C
+        ld (DUAL_PLANE_PENDING_MASK_ADDR),a                    ; $0E7C
         ld a,$23                        ; $0E7F
         jp L0E86                        ; $0E81
 L0E84:
@@ -2170,7 +2171,7 @@ L0E89:
         or a                            ; $0E8E
         jp z,L0E9C                      ; $0E8F
         ld a,$1c                        ; $0E92
-        ld ($fe82),a                    ; $0E94
+        ld (DUAL_PLANE_PENDING_MASK_ADDR),a                    ; $0E94
         ld a,$13                        ; $0E97
         jp L0E9E                        ; $0E99
 L0E9C:
@@ -2181,7 +2182,7 @@ L0EA1:
         or a                            ; $0EA1
         jp z,L0EAF                      ; $0EA2
         ld a,$0c                        ; $0EA5
-        ld ($fe82),a                    ; $0EA7
+        ld (DUAL_PLANE_PENDING_MASK_ADDR),a                    ; $0EA7
         ld a,$03                        ; $0EAA
         jp L0EB1                        ; $0EAC
 L0EAF:
@@ -2270,7 +2271,7 @@ L0F2E:
         ld a,d                          ; $0F36
         dec a                           ; $0F37
         out (PORT_PATTERN_LENGTH),a     ; $0F38
-        ld a,($fe82)                    ; $0F3A
+        ld a,(DUAL_PLANE_PENDING_MASK_ADDR)                    ; $0F3A
         or a                            ; $0F3D
         jp z,L0F5D                      ; $0F3E
         out (PORT_SCREEN_WRITE_MASK),a  ; $0F41
@@ -2283,14 +2284,18 @@ L0F2E:
         ld a,($fe81)                    ; $0F50
         out (PORT_PATTERN_SKIP),a       ; $0F53
         xor a                           ; $0F55
-        ld ($fe82),a                    ; $0F56
+        ld (DUAL_PLANE_PENDING_MASK_ADDR),a                    ; $0F56
         ld a,d                          ; $0F59
         dec a                           ; $0F5A
         out (PORT_PATTERN_LENGTH),a     ; $0F5B
 L0F5D:
         ret                             ; $0F5D
-        db      $00,$03,$0C,$0F,$30,$33,$3C,$3F,$C0,$C3,$CC,$CF,$F0,$F3,$FC,$FF ; $0F5E
-        db      $00,$05,$0A,$0F,$50,$55,$5A,$5F,$A0,$A5,$AA,$AF,$F0,$F5,$FA,$FF ; $0F6E
+; Expand four source bits into four two-bit pixels.
+EXPAND_NIBBLE_TO_3:
+        db      $00,$03,$0C,$0F,$30,$33,$3C,$3F,$C0,$C3,$CC,$CF,$F0,$F3,$FC,$FF
+; Duplicate each two-bit source pixel into two adjacent pixels.
+DOUBLE_NIBBLE_PIXELS:
+        db      $00,$05,$0A,$0F,$50,$55,$5A,$5F,$A0,$A5,$AA,$AF,$F0,$F5,$FA,$FF
 NATIVE_0F7E:
         push hl                         ; $0F7E
         push iy                         ; $0F7F
@@ -2402,10 +2407,10 @@ L1012:
         dec sp                          ; $1025
         bit 3,(ix+0)                    ; $1026
         jp z,L1034                      ; $102A
-        ld iy,$0f5e                     ; $102D
+        ld iy,EXPAND_NIBBLE_TO_3                     ; $102D
         jp L1038                        ; $1031
 L1034:
-        ld iy,$0f6e                     ; $1034
+        ld iy,DOUBLE_NIBBLE_PIXELS                     ; $1034
 L1038:
         and $c0                         ; $1038
         rlca                            ; $103A
@@ -2615,7 +2620,9 @@ L1159:
         jp nz,L1157                     ; $1170
 L1173:
         ret                             ; $1173
-L1174:
+; Select packed-pixel or dual-plane drawing. The $AF record has a
+; two-byte plane length followed by consecutive packed 2-bpp planes.
+READ_PATTERN_FORMAT_AND_DRAW:
         push hl                         ; $1174
         xor a                           ; $1175
         out (PORT_SCREEN_INTERCEPT),a   ; $1176
@@ -2631,7 +2638,7 @@ L1174:
         ld a,$3f                        ; $1189
         out (PORT_SCREEN_INTERCEPT),a   ; $118B
         ld a,$01                        ; $118D
-        ld ($fe82),a                    ; $118F
+        ld (DUAL_PLANE_PENDING_MASK_ADDR),a                    ; $118F
         inc hl                          ; $1192
         inc hl                          ; $1193
         inc hl                          ; $1194
@@ -2701,7 +2708,7 @@ L11F8:
         inc ix                          ; $11FB
         ld d,(ix+0)                     ; $11FD
         inc ix                          ; $1200
-        jp L1174                        ; $1202
+        jp READ_PATTERN_FORMAT_AND_DRAW                        ; $1202
 NATIVE_1205:
         ld b,(iy+24)                    ; $1205
         ld (iy+32),b                    ; $1208
@@ -2762,9 +2769,20 @@ L1290:
         res 1,(iy+33)                   ; $1290
 L1294:
         ret                             ; $1294
-        db      $CD,$53,$12,$FD,$7E,$11,$A7,$C2,$A7,$12,$FD,$CB,$04,$56,$C0,$C3 ; $1295
-        db      $66,$0D,$FD,$36,$0F,$00,$FD,$36,$10,$00,$FD,$CB,$04,$96,$C3,$4A ; $12A5
-        db      $0D
+; Refresh an object, then dispatch its active-state or completion path.
+REFRESH_OBJECT_AND_DISPATCH:
+        call    NATIVE_1253
+        ld      a,(iy+17)
+        and     a
+        jp      nz,OBJECT_REFRESH_COMPLETE
+        bit     2,(iy+4)
+        ret     nz
+        jp      NATIVE_0D66
+OBJECT_REFRESH_COMPLETE:
+        ld      (iy+15),$00
+        ld      (iy+16),$00
+        res     2,(iy+4)
+        jp      NATIVE_0D4A
 NATIVE_12B6:
         ei                              ; $12B6
         push af                         ; $12B7
@@ -3433,7 +3451,7 @@ INSTALL_OBJECT_UPDATE_CALLBACKS:
         ld hl,$19a4                     ; $19F1
         ld (iy+7),h                     ; $19F4
         ld (iy+6),l                     ; $19F7
-        ld hl,$1295                     ; $19FA
+        ld hl,REFRESH_OBJECT_AND_DISPATCH                     ; $19FA
         ld (iy+9),h                     ; $19FD
         ld (iy+8),l                     ; $1A00
         ld (iy+17),$00                  ; $1A03
