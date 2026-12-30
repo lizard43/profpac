@@ -16,7 +16,7 @@ history. Maintained sources live in `src/`, independent verification tools in
 
 - [ROM range inventory](../rom-range-inventory.md) links the four physical range TSV tables.
 - [Shared-state execution trace](shared-state-trace.md) records the distinct PPS8 roots and literal access sites.
-- [Symbolic-reference review ledger](release-reference-review.md) records the WP1 snapshot and outstanding reference locations.
+- [Symbolic-reference review ledger](release-reference-review.md) records the final release reference inventory and remaining semantic research.
 
 ## Original Source Material
 

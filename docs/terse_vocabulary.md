@@ -9,9 +9,7 @@ Names use the TERSE Standard Glossary dated September 21, 1981 where the ROM
 semantics agree. Exact Gorf correspondences retain the recovered Gorf source
 convention; specialized words absent from the glossary use behavioral names.
 A leading underscore identifies a thread-dispatchable TERSE word. Lowercase
-labels identify native helpers that are not execution tokens. These recovered
-labels describe the shipped binary and are not presented as Professor Pac-Man's
-original symbol table.
+labels identify native helpers that are not execution tokens. The recovered labels describe the behavior of the shipped binary.
 
 ## Foundational words
 

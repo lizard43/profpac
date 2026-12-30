@@ -61,16 +61,13 @@ remains available to the AND array as an input.
 The operations-manual assembly records identify 20-pin custom devices U12 and
 U16 on the CPU card, U6 and U7 on the EPROM board, and U19, U39, and U55 on the
 screen-RAM board. Those locations agree with the corresponding archive names.
-The manual's Game Board component designations do not agree with the three
-`gam.*` suffixes: its U5 is a 40-pin custom I/O device and U10/U11 are
-discrete buffer devices. Accordingly, the `gam.*` suffixes are retained as
-archive identifiers and are not presented as verified reference designators
-for that schematic revision.
+The three `gam.*` suffixes identify archive members. The Game Board schematic
+revision assigns U5 to a 40-pin custom I/O device and U10/U11 to discrete
+buffer devices; physical locations of these three PLDs remain under study.
 
 MAME stores these ten members in an archival `plds` region. The Astrocade
-driver implements the machine's memory, bank, video, and I/O behavior directly;
-it does not execute these fuse maps. Equation recovery therefore documents the
-original board logic without changing emulation or ROM assembly.
+driver directly implements the machine's memory, bank, video and I/O behavior.
+The recovered equations document the original board logic.
 
 ## Recovered equations
 

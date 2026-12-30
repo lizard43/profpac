@@ -54,10 +54,9 @@ and question round finish.
 This is a useful historical model for larger Astrocade applications:
 keep the runtime, bank selection and return path resident; give each bank
 a defined entry interface; and retain the bank context for bank-local
-execution and data references. A modern 8 KB cartridge window would require
-its own hardware-specific selector and return mechanism. The original
-arcade port `$F3` and 16 KB memory layout do not imply that a modern console
-cartridge implements the same electrical interface.
+execution and data references. A modern 8 KB cartridge window can apply the same software architecture
+using its own hardware-specific bank selector, resident entry interface and
+return mechanism. The arcade implementation uses port `$F3` and 16 KB windows.
 
 ## Logical Records and Device Boundaries
 

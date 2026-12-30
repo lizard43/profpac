@@ -1,7 +1,7 @@
 # Professor Pac-Man question-round controller
 
 The fixed-ROM word `QUESTION_ROUND_CONTROLLER` is the executive for one
-question cycle. It does not draw a complete question itself. It selects the
+question cycle. The presentation tasks handle drawing; the executive selects the
 active program-bank configuration, starts counted action lists, waits for the
 scheduler tasks behind those lists, evaluates the selected answer, updates
 per-player round state, selects feedback and bonus paths, and hands control

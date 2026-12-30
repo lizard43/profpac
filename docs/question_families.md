@@ -115,9 +115,8 @@ symbol within zmac 1.3's forty-character limit.
 
 Source validation rejects address-derived PPQ execution labels.
 
-Prompt text is listed only when the action graph reaches its counted
-string through a direct literal. A dash does not mean that a family has no
-prompt; several families select text indirectly through variant tables.
+The prompt column records strings reached through direct literals. A dash
+indicates an indirect prompt or a prompt outside the direct-literal inventory.
 
 Run `python3 tools/analyze_question_families.py roms/original/profpac.zip` to
 validate the inventory and reproduce this report.
