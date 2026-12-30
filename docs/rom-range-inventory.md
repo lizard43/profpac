@@ -6,9 +6,9 @@ The original zmac listing accounts for each byte of the 23 physical ROMs. The ra
 | --- | ---: |
 | Physical ROMs | 23/23 |
 | Bytes inventoried | 303,104 |
-| Contiguous source ranges | 5,693 |
-| Source-typed bytes | 126,376 |
-| Preserved declaration / format review bytes | 176,728 |
+| Contiguous source ranges | 5,793 |
+| Source-typed bytes | 133,477 |
+| Preserved declaration / format review bytes | 169,627 |
 
 ## Per-ROM coverage
 
@@ -28,22 +28,22 @@ The original zmac listing accounts for each byte of the 23 physical ROMs. The ra
 | ppq12 | 16384 | 82 | 12369 |
 | ppq13 | 16384 | 199 | 8047 |
 | ppq14 | 16384 | 135 | 9278 |
-| pps1 | 8192 | 564 | 1486 |
-| pps2 | 8192 | 287 | 4140 |
-| pps3 | 8192 | 140 | 4126 |
-| pps4 | 8192 | 75 | 3005 |
+| pps1 | 8192 | 579 | 1286 |
+| pps2 | 8192 | 288 | 4060 |
+| pps3 | 8192 | 156 | 2486 |
+| pps4 | 8192 | 113 | 438 |
 | pps5 | 8192 | 1428 | 1736 |
 | pps6 | 8192 | 390 | 5762 |
-| pps7 | 8192 | 17 | 5863 |
-| pps8 | 8192 | 127 | 1022 |
-| pps9 | 8192 | 336 | 1121 |
+| pps7 | 8192 | 39 | 3747 |
+| pps8 | 8192 | 130 | 729 |
+| pps9 | 8192 | 341 | 916 |
 
 ## Source representation
 
 | Type | Bytes |
 | --- | ---: |
-| Native Z80 mnemonic | 7,970 |
-| Byte declaration (review) | 156,599 |
+| Native Z80 mnemonic | 8,170 |
+| Byte declaration (review) | 151,591 |
 | Glyph pointer table | 192 |
 | TERSE colon entry | 973 |
 | Symbolic execution-address word | 8,916 |
@@ -51,14 +51,15 @@ The original zmac listing accounts for each byte of the 23 physical ROMs. The ra
 | Glyph record | 938 |
 | Word declaration (review) | 3,034 |
 | TERSE execution token | 29,648 |
-| Uniform byte declaration (review) | 6,675 |
-| Native 2-bpp image record | 62,262 |
+| Uniform byte declaration (review) | 6,698 |
+| Native 2-bpp image record | 68,869 |
 | Extended descriptor prefix | 45 |
+| Animation frame list | 294 |
 | Sound pattern data | 736 |
 | Counted text | 881 |
 | Directory or action-list record | 809 |
 | Uniform FF tail (review) | 4,557 |
-| Program data (format review) | 5,863 |
+| Program data (format review) | 3,747 |
 | Cross-ROM image segment | 2,076 |
 | ROM checksum table | 79 |
 

@@ -17,6 +17,7 @@ hardware behavior.
 | PP-D05 | Counted action lists and child tasks | Round lists $D401–$D421; PPQ initializer returns action list | Composable TERSE scheduling and high-level state machines |
 | PP-D06 | Parallel score/initials records | Retained RAM $E150–$E195; insertion $DA55 | Compact persistent data layouts with synchronized record updates |
 | PP-D07 | Per-bank diagnostic signatures | PPS9:$DF00 and $DF38; verifier PPS5:$499D/$49B5 | Bank qualification and a manifest for deployable ROM collections |
+| PP-D08 | Timed, data-driven animation lists | PPS1:$1708/$179D; $81 descriptors with duration and frame pointer | Reusable animation vocabulary with native frame advancement |
 
 ## PP-D01 — Glyph Records
 
@@ -99,6 +100,20 @@ historical checksum mechanism.
 
 References: [Main game progression](game_progression.md#game-over-and-high-scores)
 and [Hardware](hardware.md#bank-control).
+
+## PP-D08 — Timed Frame Lists
+
+Original $81 object descriptors point to three-byte duration/image-pointer
+records. A zero duration redirects through the pointer, enabling loops
+without a separate per-animation execution thread. The native selector
+maintains frame index, remaining duration and current image pointer.
+
+**TERSE application:** use a compact, data-driven animation vocabulary
+for original games, with native frame advancement and a deliberate
+bank-lifetime contract for every image pointer. Keep game-specific scheduling
+in TERSE and document any additional record flags separately.
+
+Reference: [Timed frame lists](graphics_animation.md#timed-frame-lists).
 
 ## Discovery Capture Convention
 

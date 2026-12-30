@@ -482,3 +482,25 @@ SCHEDULER_SAVED_IX_ADDR                equ $FE89
 PORT_COLOR_REGISTER_0                  equ $00
 PORT_COLOR_REGISTER_4                  equ $04
 PORT_NVRAM_WRITE_CONTROL               equ $5B
+
+; Physical frame image addresses used across program ROM units.
+PPS2_FRAME_3732_ADDR                  equ $3732
+PPS3_FRAME_9715_ADDR                  equ $9715
+PPS3_FRAME_9914_ADDR                  equ $9914
+PPS3_FRAME_9B13_ADDR                  equ $9B13
+PPS3_FRAME_9C94_ADDR                  equ $9C94
+PPS3_FRAME_9E15_ADDR                  equ $9E15
+PPS4_FRAME_B3D3_ADDR                  equ $B3D3
+PPS4_FRAME_B497_ADDR                  equ $B497
+PPS4_FRAME_B520_ADDR                  equ $B520
+PPS4_FRAME_B5DD_ADDR                  equ $B5DD
+PPS4_FRAME_B69A_ADDR                  equ $B69A
+PPS4_FRAME_B73D_ADDR                  equ $B73D
+PPS4_FRAME_B7C6_ADDR                  equ $B7C6
+PPS4_FRAME_B869_ADDR                  equ $B869
+PPS4_FRAME_B8ED_ADDR                  equ $B8ED
+PPS4_FRAME_B97B_ADDR                  equ $B97B
+PPS4_FRAME_BBFC_ADDR                  equ $BBFC
+PPS4_FRAME_BC1B_ADDR                  equ $BC1B
+PPS4_FRAME_BC4A_ADDR                  equ $BC4A
+PPS7_FRAME_9AFF_ADDR                  equ $9AFF

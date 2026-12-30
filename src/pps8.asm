@@ -478,30 +478,43 @@ PROGRAM_IMAGE_B116:
         db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$15,$54,$00,$00,$00,$00,$00      ; $B2D0
         db      $00                                                                  ; $B2E0
 PROGRAM_IMAGE_B116_END:
-        db      $00,$00,$00,$13,$08,$0E,$13,$12,$25,$30,$00,$15,$54,$00,$00          ; $B2E1
-        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$55,$55,$00,$00,$00,$00 ; $B2F0
-        db      $00,$00,$00,$00,$00,$00,$00,$01,$40,$01,$40,$00,$00,$00,$00,$00 ; $B300
-        db      $00,$00,$00,$00,$00,$05,$00,$00,$50,$00,$00,$00,$00,$00,$00,$00 ; $B310
-        db      $00,$00,$00,$05,$00,$00,$50,$00,$00,$00,$00,$00,$00,$00,$00,$00 ; $B320
-        db      $00,$05,$00,$00,$54,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$05 ; $B330
-        db      $00,$00,$55,$6A,$AA,$AA,$AA,$AA,$AA,$AA,$A8,$00,$00,$01,$40,$01 ; $B340
-        db      $55,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$A0,$00,$00,$55,$55,$56,$A8 ; $B350
-        db      $2A,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$00,$00,$15,$54,$01,$A8,$28,$00 ; $B360
-        db      $00,$00,$00,$00,$00,$00,$00,$05,$55,$55,$55,$6A,$AA,$AA,$AA,$AA ; $B370
-        db      $AA,$AA,$A0,$00,$00,$15,$55,$55,$55,$54,$00,$00,$00,$00,$00,$00 ; $B380
-        db      $00,$00,$00,$54,$00,$00,$00,$54,$00,$00,$00,$00,$00,$00,$00,$00 ; $B390
-        db      $00,$50,$00,$00,$00,$14,$00,$00,$00,$00,$00,$00,$00,$00,$00,$50 ; $B3A0
-        db      $00,$00,$00,$14,$00,$00,$00,$00,$00,$00,$00,$00,$00,$14,$00,$00 ; $B3B0
-        db      $00,$50,$00,$00,$00,$00,$00,$00,$00,$00,$00,$05,$00,$00,$01,$40 ; $B3C0
-        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$55,$55,$55,$00,$00,$00 ; $B3D0
-        db      $00,$00,$00,$00,$00,$00,$00,$00,$15,$55,$50,$00,$00,$00,$00,$00 ; $B3E0
-        db      $00,$00,$00,$00,$00,$1A,$77,$68,$69,$63,$68,$20,$69,$73,$20,$74 ; $B3F0
+        db      $00,$00,$00                                                          ; $B2E1
+; Animation frame with four-byte geometry, 14 source bytes per row, 19 rows; frame-list descriptor pps8:$B410.
+PROGRAM_IMAGE_B2E4:
+        db      $13,$08,$0E,$13,$12,$25,$30,$00,$15,$54,$00,$00                      ; $B2E4
+        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$55,$55,$00,$00,$00,$00      ; $B2F0
+        db      $00,$00,$00,$00,$00,$00,$00,$01,$40,$01,$40,$00,$00,$00,$00,$00      ; $B300
+        db      $00,$00,$00,$00,$00,$05,$00,$00,$50,$00,$00,$00,$00,$00,$00,$00      ; $B310
+        db      $00,$00,$00,$05,$00,$00,$50,$00,$00,$00,$00,$00,$00,$00,$00,$00      ; $B320
+        db      $00,$05,$00,$00,$54,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$05      ; $B330
+        db      $00,$00,$55,$6A,$AA,$AA,$AA,$AA,$AA,$AA,$A8,$00,$00,$01,$40,$01      ; $B340
+        db      $55,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$A0,$00,$00,$55,$55,$56,$A8      ; $B350
+        db      $2A,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$00,$00,$15,$54,$01,$A8,$28,$00      ; $B360
+        db      $00,$00,$00,$00,$00,$00,$00,$05,$55,$55,$55,$6A,$AA,$AA,$AA,$AA      ; $B370
+        db      $AA,$AA,$A0,$00,$00,$15,$55,$55,$55,$54,$00,$00,$00,$00,$00,$00      ; $B380
+        db      $00,$00,$00,$54,$00,$00,$00,$54,$00,$00,$00,$00,$00,$00,$00,$00      ; $B390
+        db      $00,$50,$00,$00,$00,$14,$00,$00,$00,$00,$00,$00,$00,$00,$00,$50      ; $B3A0
+        db      $00,$00,$00,$14,$00,$00,$00,$00,$00,$00,$00,$00,$00,$14,$00,$00      ; $B3B0
+        db      $00,$50,$00,$00,$00,$00,$00,$00,$00,$00,$00,$05,$00,$00,$01,$40      ; $B3C0
+        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$55,$55,$55,$00,$00,$00      ; $B3D0
+        db      $00,$00,$00,$00,$00,$00,$00,$00,$15,$55,$50,$00,$00,$00,$00,$00      ; $B3E0
+        db      $00,$00                                                              ; $B3F0
+PROGRAM_IMAGE_B2E4_END:
+        db      $00,$00,$00,$1A,$77,$68,$69,$63,$68,$20,$69,$73,$20,$74              ; $B3F2
         db      $68,$65,$20,$6D,$69,$72,$72,$6F,$72,$20,$69,$6D,$61,$67,$65,$3F ; $B400
 ; Extended descriptor prefix; flag bit 7 set; operand $B533. Variable payload begins at +3 and remains separately reviewed.
 PROGRAM_DESCRIPTOR_HEADER_B410:
         db      $02,$00,$81                                                          ; $B410
 PROGRAM_DESCRIPTOR_HEADER_B410_END:
-        db      $06,$16,$B1,$04,$E4,$B2,$00,$13,$B4                                  ; $B413
+; Animation duration / little-endian frame pointer records, configuration 1; zero duration redirects to list start. Native consumer PPS1:$1708-$17CF.
+PROGRAM_FRAME_LIST_B410:
+        db      $06                     ; $B413 frame duration
+        dw      PROGRAM_IMAGE_B116                  ; $B414 frame image pointer
+        db      $04                     ; $B416 frame duration
+        dw      PROGRAM_IMAGE_B2E4                  ; $B417 frame image pointer
+        db      $00                     ; $B419 zero-duration redirect
+        dw      PROGRAM_FRAME_LIST_B410             ; $B41A restart frame list
+PROGRAM_FRAME_LIST_B410_END:
 ; Reachable TERSE entry in shared/overlapping game-thread bytes.
 ATTRACT_DEMO_STAGE_ENTRY:
         rst     $08                            ; $B41C colon entry
@@ -638,13 +651,24 @@ ATTRACT_DEMO_QUESTION_TASK_BR1:
         db     $5E,$5E,$00,$4A,$4A,$00,$3E,$3E,$00 ; $B577 original bytes
         db      $2E,$2E,$2E,$2E,$2E,$2E,$2E,$00,$00,$00,$7E,$7E,$7E,$7E,$7E,$00 ; $B580
         db      $BD,$BD,$BD,$BD,$BD,$BD,$BD,$77,$B5,$87,$B5,$01,$0F,$FF,$97,$B5 ; $B590
-        db      $97,$B5,$99,$B5,$30,$00,$00,$01,$01,$00                              ; $B5A0
+        db      $97,$B5,$99,$B5,$30                                                  ; $B5A0
+; Animation frame with four-byte geometry, 1 source bytes per row, 1 rows; frame-list descriptor pps8:$B5AA.
+PROGRAM_IMAGE_B5A5:
+        db      $00,$00,$01,$01,$00                                                  ; $B5A5
+PROGRAM_IMAGE_B5A5_END:
 ; Extended descriptor prefix; flag bit 7 set; operand $B5FC. Variable payload begins at +3 and remains separately reviewed.
 PROGRAM_DESCRIPTOR_HEADER_B5AA:
         db      $02,$00,$81                                                          ; $B5AA
 PROGRAM_DESCRIPTOR_HEADER_B5AA_END:
-        db      $08,$FF,$9A                                                          ; $B5AD
-        db      $04,$A5,$B5,$00,$AD,$B5                                              ; $B5B0
+; Animation duration / little-endian frame pointer records, configuration 1; zero duration redirects to list start. Native consumer PPS1:$1708-$17CF.
+PROGRAM_FRAME_LIST_B5AA:
+        db      $08                     ; $B5AD frame duration
+        dw      PPS7_FRAME_9AFF_ADDR                ; $B5AE frame image pointer
+        db      $04                     ; $B5B0 frame duration
+        dw      PROGRAM_IMAGE_B5A5                  ; $B5B1 frame image pointer
+        db      $00                     ; $B5B3 zero-duration redirect
+        dw      PROGRAM_FRAME_LIST_B5AA             ; $B5B4 restart frame list
+PROGRAM_FRAME_LIST_B5AA_END:
 ; Counted glyph string; descriptor operand pps8:$B71F, joined at $B721, followed by glyph rendering at $B723.
 PROGRAM_TEXT_B5B6:
         db      $19,$20,$69,$6E,$73,$65,$72,$74,$20,$63                              ; $B5B6

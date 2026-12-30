@@ -1614,17 +1614,33 @@ PROGRAM_IMAGE_3732:
         db      $FF,$F0,$00,$FF,$F0,$00,$FF,$F0,$00,$7F,$E0,$00,$3F,$C0,$00,$0F      ; $3742
         db      $00,$00                                                              ; $3752
 PROGRAM_IMAGE_3732_END:
+; Animation frame with four-byte geometry, 3 source bytes per row, 10 rows; frame-list descriptor pps2:$3798.
+PROGRAM_IMAGE_3754:
         db      $06,$00,$03,$0A,$1E,$00,$00,$7F,$80,$00,$1F,$C0,$00,$0F              ; $3754
-        db      $E0,$00,$07,$E0,$00,$07,$E0,$00,$0F,$E0,$00,$1F,$C0,$00,$7F,$80 ; $3762
-        db      $00,$1E,$00,$00,$06,$00,$03,$0A,$1E,$00,$00,$7F,$80,$00,$FF,$C0 ; $3772
-        db      $00,$1F,$E0,$00,$03,$E0,$00,$03,$E0,$00,$1F,$E0,$00,$FF,$C0,$00 ; $3782
+        db      $E0,$00,$07,$E0,$00,$07,$E0,$00,$0F,$E0,$00,$1F,$C0,$00,$7F,$80      ; $3762
+        db      $00,$1E,$00,$00                                                      ; $3772
+PROGRAM_IMAGE_3754_END:
+; Animation frame with four-byte geometry, 3 source bytes per row, 10 rows; frame-list descriptor pps2:$3798.
+PROGRAM_IMAGE_3776:
+        db      $06,$00,$03,$0A,$1E,$00,$00,$7F,$80,$00,$FF,$C0                      ; $3776
+        db      $00,$1F,$E0,$00,$03,$E0,$00,$03,$E0,$00,$1F,$E0,$00,$FF,$C0,$00      ; $3782
         db      $7F,$80,$00,$1E,$00,$00                                              ; $3792
+PROGRAM_IMAGE_3776_END:
 ; Extended descriptor prefix; flag bit 7 set; operand pps9:$CD3D. Variable payload begins at +3 and remains separately reviewed.
 PROGRAM_DESCRIPTOR_HEADER_3798:
         db      $03,$00,$81                                                          ; $3798
 PROGRAM_DESCRIPTOR_HEADER_3798_END:
-        db      $04,$54,$37,$03,$76,$37,$03                                          ; $379B
-        db      $32,$37,$00,$9B,$37                                                  ; $37A2
+; Animation duration / little-endian frame pointer records, configuration 0; zero duration redirects to list start. Native consumer PPS1:$1708-$17CF.
+PROGRAM_FRAME_LIST_3798:
+        db      $04                     ; $379B frame duration
+        dw      PROGRAM_IMAGE_3754                  ; $379C frame image pointer
+        db      $03                     ; $379E frame duration
+        dw      PROGRAM_IMAGE_3776                  ; $379F frame image pointer
+        db      $03                     ; $37A1 frame duration
+        dw      PROGRAM_IMAGE_3732                  ; $37A2 frame image pointer
+        db      $00                     ; $37A4 zero-duration redirect
+        dw      PROGRAM_FRAME_LIST_3798             ; $37A5 restart frame list
+PROGRAM_FRAME_LIST_3798_END:
 ; Direct 2-bpp object image; four-byte geometry, 8 source bytes per row, 32 rows; descriptor operand $3CE1.
 PROGRAM_IMAGE_37A7:
         db      $20,$F8,$08,$20,$1E,$2A,$3B,$00,$40,$00,$00                          ; $37A7

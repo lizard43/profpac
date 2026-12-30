@@ -1039,23 +1039,96 @@ RESPONSE_CONTROL_TASK_BR3:
 PROGRAM_DESCRIPTOR_HEADER_C90A:
         db      $10,$00,$81                                                          ; $C90A
 PROGRAM_DESCRIPTOR_HEADER_C90A_END:
-        db      $07,$FC,$BB,$07,$4A,$BC,$07,$FC,$BB,$07,$4A,$BC,$07,$FC,$BB,$07 ; $C90D
-        db      $4A,$BC,$07,$FC,$BB,$07,$1B,$BC,$07,$FC,$BB,$07,$1B,$BC,$07,$FC ; $C91D
-        db      $BB,$07,$1B,$BC,$07,$4A,$BC,$07,$FC,$BB,$07,$4A,$BC,$0F,$FC,$BB ; $C92D
-        db      $00,$0D,$C9                                                          ; $C93D
+; Animation duration / little-endian frame pointer records, configuration 0; zero duration redirects to list start. Native consumer PPS1:$1708-$17CF.
+PROGRAM_FRAME_LIST_C90A:
+        db      $07                     ; $C90D frame duration
+        dw      PPS4_FRAME_BBFC_ADDR                ; $C90E frame image pointer
+        db      $07                     ; $C910 frame duration
+        dw      PPS4_FRAME_BC4A_ADDR                ; $C911 frame image pointer
+        db      $07                     ; $C913 frame duration
+        dw      PPS4_FRAME_BBFC_ADDR                ; $C914 frame image pointer
+        db      $07                     ; $C916 frame duration
+        dw      PPS4_FRAME_BC4A_ADDR                ; $C917 frame image pointer
+        db      $07                     ; $C919 frame duration
+        dw      PPS4_FRAME_BBFC_ADDR                ; $C91A frame image pointer
+        db      $07                     ; $C91C frame duration
+        dw      PPS4_FRAME_BC4A_ADDR                ; $C91D frame image pointer
+        db      $07                     ; $C91F frame duration
+        dw      PPS4_FRAME_BBFC_ADDR                ; $C920 frame image pointer
+        db      $07                     ; $C922 frame duration
+        dw      PPS4_FRAME_BC1B_ADDR                ; $C923 frame image pointer
+        db      $07                     ; $C925 frame duration
+        dw      PPS4_FRAME_BBFC_ADDR                ; $C926 frame image pointer
+        db      $07                     ; $C928 frame duration
+        dw      PPS4_FRAME_BC1B_ADDR                ; $C929 frame image pointer
+        db      $07                     ; $C92B frame duration
+        dw      PPS4_FRAME_BBFC_ADDR                ; $C92C frame image pointer
+        db      $07                     ; $C92E frame duration
+        dw      PPS4_FRAME_BC1B_ADDR                ; $C92F frame image pointer
+        db      $07                     ; $C931 frame duration
+        dw      PPS4_FRAME_BC4A_ADDR                ; $C932 frame image pointer
+        db      $07                     ; $C934 frame duration
+        dw      PPS4_FRAME_BBFC_ADDR                ; $C935 frame image pointer
+        db      $07                     ; $C937 frame duration
+        dw      PPS4_FRAME_BC4A_ADDR                ; $C938 frame image pointer
+        db      $0F                     ; $C93A frame duration
+        dw      PPS4_FRAME_BBFC_ADDR                ; $C93B frame image pointer
+        db      $00                     ; $C93D zero-duration redirect
+        dw      PROGRAM_FRAME_LIST_C90A             ; $C93E restart frame list
+PROGRAM_FRAME_LIST_C90A_END:
 ; Extended descriptor prefix; flag bit 7 set; operand $CA1F. Variable payload begins at +3 and remains separately reviewed.
 PROGRAM_DESCRIPTOR_HEADER_C940:
         db      $0C,$00,$81                                                          ; $C940
 PROGRAM_DESCRIPTOR_HEADER_C940_END:
-        db      $04,$9A,$B6,$04,$3D,$B7,$04,$D3,$B3,$04                              ; $C943
-        db      $97,$B4,$04,$20,$B5,$04,$DD,$B5,$04,$9A,$B6,$04,$3D,$B7,$04,$D3 ; $C94D
-        db      $B3,$04,$97,$B4,$04,$20,$B5,$04,$DD,$B5,$00,$43,$C9                  ; $C95D
+; Animation duration / little-endian frame pointer records, configuration 0; zero duration redirects to list start. Native consumer PPS1:$1708-$17CF.
+PROGRAM_FRAME_LIST_C940:
+        db      $04                     ; $C943 frame duration
+        dw      PPS4_FRAME_B69A_ADDR                ; $C944 frame image pointer
+        db      $04                     ; $C946 frame duration
+        dw      PPS4_FRAME_B73D_ADDR                ; $C947 frame image pointer
+        db      $04                     ; $C949 frame duration
+        dw      PPS4_FRAME_B3D3_ADDR                ; $C94A frame image pointer
+        db      $04                     ; $C94C frame duration
+        dw      PPS4_FRAME_B497_ADDR                ; $C94D frame image pointer
+        db      $04                     ; $C94F frame duration
+        dw      PPS4_FRAME_B520_ADDR                ; $C950 frame image pointer
+        db      $04                     ; $C952 frame duration
+        dw      PPS4_FRAME_B5DD_ADDR                ; $C953 frame image pointer
+        db      $04                     ; $C955 frame duration
+        dw      PPS4_FRAME_B69A_ADDR                ; $C956 frame image pointer
+        db      $04                     ; $C958 frame duration
+        dw      PPS4_FRAME_B73D_ADDR                ; $C959 frame image pointer
+        db      $04                     ; $C95B frame duration
+        dw      PPS4_FRAME_B3D3_ADDR                ; $C95C frame image pointer
+        db      $04                     ; $C95E frame duration
+        dw      PPS4_FRAME_B497_ADDR                ; $C95F frame image pointer
+        db      $04                     ; $C961 frame duration
+        dw      PPS4_FRAME_B520_ADDR                ; $C962 frame image pointer
+        db      $04                     ; $C964 frame duration
+        dw      PPS4_FRAME_B5DD_ADDR                ; $C965 frame image pointer
+        db      $00                     ; $C967 zero-duration redirect
+        dw      PROGRAM_FRAME_LIST_C940             ; $C968 restart frame list
+PROGRAM_FRAME_LIST_C940_END:
 ; Extended descriptor prefix; flag bit 7 set; operand $CA9B. Variable payload begins at +3 and remains separately reviewed.
 PROGRAM_DESCRIPTOR_HEADER_C96A:
         db      $05,$00,$81                                                          ; $C96A
 PROGRAM_DESCRIPTOR_HEADER_C96A_END:
-        db      $07,$D3,$B3,$0C,$C6,$B7,$0E,$69,$B8,$0C,$ED,$B8,$46,$7B,$B9,$00 ; $C96D
-        db      $6D,$C9,$00,$00,$90,$7A,$FF,$4E,$00,$40,$07,$00,$00,$40,$00,$00 ; $C97D
+; Animation duration / little-endian frame pointer records, configuration 0; zero duration redirects to list start. Native consumer PPS1:$1708-$17CF.
+PROGRAM_FRAME_LIST_C96A:
+        db      $07                     ; $C96D frame duration
+        dw      PPS4_FRAME_B3D3_ADDR                ; $C96E frame image pointer
+        db      $0C                     ; $C970 frame duration
+        dw      PPS4_FRAME_B7C6_ADDR                ; $C971 frame image pointer
+        db      $0E                     ; $C973 frame duration
+        dw      PPS4_FRAME_B869_ADDR                ; $C974 frame image pointer
+        db      $0C                     ; $C976 frame duration
+        dw      PPS4_FRAME_B8ED_ADDR                ; $C977 frame image pointer
+        db      $46                     ; $C979 frame duration
+        dw      PPS4_FRAME_B97B_ADDR                ; $C97A frame image pointer
+        db      $00                     ; $C97C zero-duration redirect
+        dw      PROGRAM_FRAME_LIST_C96A             ; $C97D restart frame list
+PROGRAM_FRAME_LIST_C96A_END:
+        db      $00,$00,$90,$7A,$FF,$4E,$00,$40,$07,$00,$00,$40,$00,$00              ; $C97F
         db      $F0,$FF,$00,$00,$18,$FC,$00,$00,$C0,$00,$00,$07,$00,$00,$00,$E8 ; $C98D
         db      $03,$00,$00,$40,$00,$00,$F9,$FF,$00,$00,$18,$FC,$00,$00,$C0,$00 ; $C99D
         db      $00,$05,$00,$00,$00,$E8,$03,$00,$00,$40,$00,$00,$FB,$FF,$00,$00 ; $C9AD
@@ -1457,18 +1530,41 @@ ROUND_TERSE_CB75_BR11:
         dw     XT_RENDER_CURRENT_OBJECT     ; $CC93 execution token
         dw     XT_CLEAR_TASK_ACTIVE_BIT     ; $CC95 execution token
         dw     XT_RETURN                    ; $CC97 execution token
-        db     $05,$02,$02,$0C,$00,$00,$00,$00,$00,$00,$00,$00 ; $CC99 original data
-        db      $00,$00,$80,$20,$E0,$E0,$FB,$E0,$7F,$C0,$7F,$C0,$3F,$80,$0E,$00 ; $CCA5
-        db      $00,$00,$05,$01,$02,$0B,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00 ; $CCB5
-        db      $00,$00,$08,$00,$3E,$00,$FF,$80,$7F,$00,$1C,$00,$00,$00,$05,$01 ; $CCC5
-        db      $02,$0C,$04,$00,$04,$00,$20,$80,$00,$00,$00,$00,$C0,$60,$00,$00 ; $CCD5
+; Animation frame with four-byte geometry, 2 source bytes per row, 12 rows; frame-list descriptor pps9:$CCEF.
+PROGRAM_IMAGE_CC99:
+        db      $05,$02,$02,$0C,$00,$00,$00,$00,$00,$00,$00,$00                      ; $CC99
+        db      $00,$00,$80,$20,$E0,$E0,$FB,$E0,$7F,$C0,$7F,$C0,$3F,$80,$0E,$00      ; $CCA5
+PROGRAM_IMAGE_CC99_END:
+        db      $00,$00                                                              ; $CCB5
+; Animation frame with four-byte geometry, 2 source bytes per row, 11 rows; frame-list descriptor pps9:$CCEF.
+PROGRAM_IMAGE_CCB7:
+        db      $05,$01,$02,$0B,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00              ; $CCB7
+        db      $00,$00,$08,$00,$3E,$00,$FF,$80,$7F,$00,$1C,$00                      ; $CCC5
+PROGRAM_IMAGE_CCB7_END:
+        db      $00,$00                                                              ; $CCD1
+; Animation frame with four-byte geometry, 2 source bytes per row, 12 rows; frame-list descriptor pps9:$CCEF.
+PROGRAM_IMAGE_CCD3:
+        db      $05,$01                                                              ; $CCD3
+        db      $02,$0C,$04,$00,$04,$00,$20,$80,$00,$00,$00,$00,$C0,$60,$00,$00      ; $CCD5
         db      $00,$00,$20,$80,$04,$00,$04,$00,$00,$00                              ; $CCE5
+PROGRAM_IMAGE_CCD3_END:
 ; Extended descriptor prefix; flag bit 7 set; operand $CE2F. Variable payload begins at +3 and remains separately reviewed.
 PROGRAM_DESCRIPTOR_HEADER_CCEF:
         db      $04,$00,$81                                                          ; $CCEF
 PROGRAM_DESCRIPTOR_HEADER_CCEF_END:
-        db      $05,$32,$37                                                          ; $CCF2
-        db     $15,$99,$CC,$15,$B7,$CC,$20,$D3,$CC,$00,$F2,$CC ; $CCF5 original data
+; Animation duration / little-endian frame pointer records, configuration 0; zero duration redirects to list start. Native consumer PPS1:$1708-$17CF.
+PROGRAM_FRAME_LIST_CCEF:
+        db      $05                     ; $CCF2 frame duration
+        dw      PPS2_FRAME_3732_ADDR                ; $CCF3 frame image pointer
+        db      $15                     ; $CCF5 frame duration
+        dw      PROGRAM_IMAGE_CC99                  ; $CCF6 frame image pointer
+        db      $15                     ; $CCF8 frame duration
+        dw      PROGRAM_IMAGE_CCB7                  ; $CCF9 frame image pointer
+        db      $20                     ; $CCFB frame duration
+        dw      PROGRAM_IMAGE_CCD3                  ; $CCFC frame image pointer
+        db      $00                     ; $CCFE zero-duration redirect
+        dw      PROGRAM_FRAME_LIST_CCEF             ; $CCFF restart frame list
+PROGRAM_FRAME_LIST_CCEF_END:
 ; Recovered reachable question-round TERSE word.
 ANSWER_CURSOR_TASK:
         rst    $08                          ; $CD01 colon entry

@@ -10,8 +10,8 @@ native helpers.
 
 | ROM | CPU mapping | Native bytes | Role |
 | --- | --- | ---: | --- |
-| `pps1` | `$0000-$1FFF` fixed | 5,515 | Reset, TERSE kernel and primitives, interrupts, banking, video and object engine |
-| `pps2` | `$2000-$3FFF` fixed | 669 | Fixed-ROM continuation, numeric and I/O helpers |
+| `pps1` | `$0000-$1FFF` fixed | 5,902 | Reset, TERSE kernel and primitives, interrupts, banking, video and object engine |
+| `pps2` | `$2000-$3FFF` fixed | 825 | Fixed-ROM continuation, numeric and I/O helpers |
 | `pps3` | `$8000-$9FFF`, bank configuration 0 | 0 | Graphics, text and threaded data |
 | `pps4` | `$A000-$BFFF`, bank configuration 0 | 0 | Graphics and threaded data |
 | `pps5` | `$4000-$5FFF`, bank configuration 1 | 1,320 | Self-test, rendering, checksumming, protected-memory aliases and hardware exercisers |
@@ -20,9 +20,7 @@ native helpers.
 | `pps8` | `$A000-$BFFF`, bank configuration 1 | 49 | Random-state and checksum primitives |
 | `pps9` | `$C000-$DFFF` fixed | 35 | Game-specific native leaves; presentation logic remains threaded |
 
-The zero counts identify ROMs with no native Z80 bodies. They are executable
-content in the broader TERSE sense: the interpreter consumes their threaded
-words, tables, text and graphics.
+Counts describe native mnemonic bytes emitted in the current listing audit. The interpreter consumes the threaded words, tables, text and graphics in the banked ROMs.
 
 ## Reset and startup
 
@@ -183,3 +181,7 @@ Three following TERSE definitions, formerly raw bytes at
 ### PPS8 Diagnostics
 
 `CHECKSUM_ADDRESS_SPACE` at $BE45 sums the selected address space; loop $BE4F. The wrapper at $BE61 calls the persistent bookkeeping reset at $0673 and resumes TERSE.
+
+## Native Animation Selector
+
+`ANIMATION_SELECT_FRAME` (PPS1:$1708–$17CF) reads the active object through IY, selects the descriptor payload at offsets +$38/+$39, processes optional indirect and angle/mode tables, and selects the timed frame. The three-byte duration path begins at $179D. The selected image pointer is written to +$1D/+$1E at $17C7; +$3A and +$3B hold the duration remainder and frame index. The routine restores the alternate registers and returns. See [Graphics, Text and Animation](graphics_animation.md#timed-frame-lists) for the verified list format.

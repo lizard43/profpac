@@ -38,6 +38,7 @@ function classify(layout, address, statement, label, bytes) {
     if (/^PROGRAM_IMAGE_SPAN_9D7F_(HEAD|TAIL)$/.test(label)) return 'Cross-ROM image segment';
     if (/^PROGRAM_IMAGE_[0-9A-F]{4}$/.test(label)) return 'Native 2-bpp image record';
     if (/^PROGRAM_TEXT_[0-9A-F]{4}$/.test(label)) return 'Counted text';
+    if (/^PROGRAM_FRAME_LIST_[0-9A-F]{4}$/.test(label)) return 'Animation frame list';
     if (/^PROGRAM_DESCRIPTOR_HEADER_[0-9A-F]{4}$/.test(label)) return 'Extended descriptor prefix';
     if (/^(PROGRAM|QUESTION)_ROM_CHECKSUM_TABLE$/.test(label)) return 'ROM checksum table';
     if (/^PROGRAM_FF_TAIL_[0-9A-F]{4}$/.test(label)) return 'Uniform FF tail (review)';
@@ -138,6 +139,26 @@ for(const r of ranges) {
     if(r.kind==='Extended descriptor prefix') assert.ok(b.length===3&&(b[2]&0x80),r.anchor+' descriptor prefix');
     if(r.kind==='Uniform FF tail (review)') assert.ok(b.every(v=>v===0xff),r.anchor+' fill value');
 }
+// Configuration-qualified frame-list geometry and restart contract.
+const frameLists=ranges.filter(r=>r.kind==='Animation frame list');
+assert.equal(frameLists.length,15);
+let frameCells=0;
+for(const r of frameLists) {
+    const b=recordBytes(r);
+    assert.equal(b.length%3,0,r.anchor);
+    assert.equal(b[b.length-3],0,r.anchor+' terminator');
+    assert.equal(b.readUInt16LE(b.length-2),r.start,r.anchor+' restart pointer');
+    const cfg=['pps7','pps8'].includes(r.rom)?1:0;
+    for(let i=0;i<b.length-3;i+=3) {
+        assert.ok(b[i]>0,r.anchor+' frame duration');
+        const a=b.readUInt16LE(i+1);
+        const target=a<0x2000?'pps1':a<0x4000?'pps2':a<0xA000?(cfg?'pps7':'pps3'):a<0xC000?(cfg?'pps8':'pps4'):'pps9';
+        const record=ranges.find(x=>x.rom===target&&x.start===a&&x.kind==='Native 2-bpp image record');
+        assert.ok(record,r.anchor+' frame '+target+':'+hex(a));
+        frameCells++;
+    }
+}
+console.log('Animation frame lists: '+frameLists.length+' sequences, '+frameCells+' duration/frame entries and 15 restart records.');
 assert.equal(ranges.find(r=>r.anchor==='PROGRAM_ROM_CHECKSUM_TABLE').bytes,17*3);
 assert.equal(ranges.find(r=>r.anchor==='QUESTION_ROM_CHECKSUM_TABLE').bytes,14*2);
 const total=ranges.reduce((n,r)=>n+r.bytes,0);assert.equal(total,303104);
@@ -148,6 +169,7 @@ function evidence(r) {
     case 'Cross-ROM image segment': return 'Configuration 1: PPS7:$9D7F through PPS8:$A59A; draw operand pps8:$B74E';
     case 'Glyph pointer table': return 'Character code minus $20; $09A0/$09AE and native renderer $1FDD';
     case 'Glyph record': return 'Advance byte, geometry and raster; native renderer $1FC4/$2034';
+    case 'Animation frame list': return 'Duration and frame pointer; zero-duration restart; native consumer PPS1:$1708-$17CF';
     case 'Extended descriptor prefix': return 'Bit 7 of byte +2 selects variable descriptor; installer $1CB4';
     case 'ROM checksum table': return 'Native diagnostic consumers pps5:$499D/$49B5';
     case 'Uniform FF tail (review)': return 'Observed contiguous $FF values; consumer review retained';

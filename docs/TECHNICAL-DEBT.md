@@ -10,7 +10,7 @@
 | RE-001 | Development environment | Continue operand-aware FS.XC and PPQ residue comparison; commit a reproducible scan when ready. |
 | RE-002 | Display semantics | Map the native A/B presentation dimensions to screen axes through runtime observation. |
 | RE-003 | Symbolic reference review complete; tracked exceptions | Resolve the 383 numeric token cells, 866 numeric RAM operands and five immediate ports where WP2/WP3 establishes their context or role. See [reference review](reference/release-reference-review.md). |
-| RE-004 | Physical inventory complete; semantic classification active | Review the 176,728 bytes in preserved declarations by format, consumer and bank. See [ROM range inventory](rom-range-inventory.md). |
+| RE-004 | Physical inventory complete; semantic classification active | Review the 169,627 bytes in preserved declarations by format, consumer and bank. See [ROM range inventory](rom-range-inventory.md). |
 
 See [Engineering Rules](../ENGINEERING-RULES.md) and the
 [Development Environment Archaeology](development-residue.md) research report.

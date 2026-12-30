@@ -49,8 +49,8 @@ DNA hardware, bank switching and TERSE.
 | Explicit numeric execution-token cells | 2,924 | 383 |
 | Platform dictionary aliases | 54 | 147 |
 | Root / program / question dictionary records | 100 / 436 / 130 | 100 / 436 / 535 |
-| Program ROM source-typed bytes | 30,728 | 45,467 |
-| Full ROM source-typed bytes | 111,637 | 126,376 |
+| Program ROM source-typed bytes | 30,728 | 52,568 |
+| Full ROM source-typed bytes | 111,637 | 133,477 |
 | Full ROM physical bytes inventoried | 303,104 | 303,104 |
 | Native ROM images matching original | 23/23 | 23/23 |
 
@@ -62,7 +62,7 @@ The source-typed baseline is the first physical range audit, after WP1. The
 - WP1 reference exceptions: 383 token cells, 866 direct/explicit RAM operands
   and five immediate ports; resolve by established consumer or field role in
   WP2/WP3. Source locations are in the [reference ledger](reference/release-reference-review.md).
-- WP2: 28,261 program-ROM and 148,467 question-ROM review bytes. Review the
+- WP2: 21,160 program-ROM and 148,467 question-ROM review bytes. Review the
   remaining program tables and descriptor payloads, then question families.
   Each reviewed range receives a name and structure where established.
   Remaining ranges retain precise physical bounds and follow-up.

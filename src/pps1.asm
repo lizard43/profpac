@@ -3080,19 +3080,143 @@ RESCHEDULE_CURRENT_OBJECT:
         db      $FD,$6E,$0D,$7D,$58,$B7,$ED,$52,$D2,$EB,$16,$4D,$47,$FD,$CB,$11 ; $16D7
         db      $DE,$C3,$F2,$16,$C2,$F2,$16,$FD,$CB,$11,$DE,$08,$C9,$08,$FD,$6E ; $16E7
         db      $13,$FD,$66,$14,$7E,$B7,$CA,$06,$17,$36,$00,$FD,$CB,$11,$E6,$08 ; $16F7
-        db      $C9,$08,$D9,$FD,$6E,$38,$FD,$66,$39,$FD,$CB,$22,$56,$CA,$25,$17 ; $1707
-        db      $FD,$5E,$3D,$16,$00,$CB,$23,$CB,$12,$19,$5E,$23,$56,$EB,$FD,$CB ; $1717
-        db      $22,$4E,$CA,$50,$17,$FD,$7E,$42,$FD,$46,$3C,$16,$FF,$CB,$3A,$1F ; $1727
-        db      $10,$FB,$CE,$00,$A2,$5F,$16,$00,$19,$19,$19,$FD,$7E,$17,$E6,$3F ; $1737
-        db      $B6,$FD,$77,$17,$23,$5E,$23,$56,$EB,$FD,$CB,$22,$46,$CA,$C7,$17 ; $1747
-        db      $D9,$78,$D9,$47,$FD,$7E,$3A,$FD,$5E,$3B,$4B,$16,$00,$19,$19,$19 ; $1757
-        db      $FD,$CB,$22,$5E,$CA,$9D,$17,$19,$23,$90,$D2,$75,$17,$BF,$C2,$9A ; $1767
-        db      $17,$ED,$44,$47,$23,$23,$23,$0C,$FD,$7E,$17,$E6,$3F,$B6,$FD,$77 ; $1777
-        db      $17,$23,$7E,$B7,$C2,$97,$17,$23,$5E,$23,$56,$EB,$0E,$00,$18,$E8 ; $1787
-        db      $C3,$70,$17,$C3,$BC,$17,$90,$D2,$A2,$17,$BF,$C2,$BC,$17,$ED,$44 ; $1797
-        db      $47,$23,$23,$23,$0C,$7E,$B7,$C2,$B9,$17,$23,$5E,$23,$56,$EB,$7E ; $17A7
-        db      $0E,$00,$C3,$9D,$17,$23,$5E,$23,$56,$EB,$FD,$77,$3A,$FD,$71,$3B ; $17B7
-        db      $FD,$74,$1E,$FD,$75,$1D,$D9,$08,$C9,$01,$01,$01,$FF,$FF,$FE,$FD ; $17C7
+        db      $C9                     ; $1707
+; Native object animation selector. IY addresses the active object.
+; Descriptor payload pointer +$38/+39; frame remainder +$3A, index +$3B.
+; Bit 2 selects an indirect list; bit 1 selects the angle/mode table;
+; bit 0 selects timed animation, bit 3 adds per-frame control bytes.
+ANIMATION_SELECT_FRAME:
+        ex af,af'                       ; $1708
+        exx                             ; $1709
+        ld l,(iy+56)                    ; $170A
+        ld h,(iy+57)                    ; $170D
+        bit 2,(iy+34)                   ; $1710
+        jp z,ANIMATION_CHECK_ANGLE      ; $1714
+        ld e,(iy+61)                    ; $1717
+        ld d,$00                        ; $171A
+        sla e                           ; $171C
+        rl d                            ; $171E
+        add hl,de                       ; $1720
+        ld e,(hl)                       ; $1721
+        inc hl                          ; $1722
+        ld d,(hl)                       ; $1723
+        ex de,hl                        ; $1724
+ANIMATION_CHECK_ANGLE:
+        bit 1,(iy+34)                   ; $1725
+        jp z,ANIMATION_CHECK_TIMED      ; $1729
+        ld a,(iy+66)                    ; $172C
+        ld b,(iy+60)                    ; $172F
+        ld d,$ff                        ; $1732
+ANIMATION_ANGLE_SHIFT:
+        srl d                           ; $1734
+        rra                             ; $1736
+        djnz ANIMATION_ANGLE_SHIFT       ; $1737
+        adc a,$00                       ; $1739
+        and d                           ; $173B
+        ld e,a                          ; $173C
+        ld d,$00                        ; $173D
+        add hl,de                       ; $173F
+        add hl,de                       ; $1740
+        add hl,de                       ; $1741
+        ld a,(iy+23)                    ; $1742
+        and $3f                         ; $1745
+        or (hl)                         ; $1747
+        ld (iy+23),a                    ; $1748
+        inc hl                          ; $174B
+        ld e,(hl)                       ; $174C
+        inc hl                          ; $174D
+        ld d,(hl)                       ; $174E
+        ex de,hl                        ; $174F
+ANIMATION_CHECK_TIMED:
+        bit 0,(iy+34)                   ; $1750
+        jp z,ANIMATION_PUBLISH_FRAME    ; $1754
+        exx                             ; $1757
+        ld a,b                          ; $1758
+        exx                             ; $1759
+        ld b,a                          ; $175A
+        ld a,(iy+58)                    ; $175B
+        ld e,(iy+59)                    ; $175E
+        ld c,e                          ; $1761
+        ld d,$00                        ; $1762
+        add hl,de                       ; $1764
+        add hl,de                       ; $1765
+        add hl,de                       ; $1766
+        bit 3,(iy+34)                   ; $1767
+        jp z,ANIMATION_SUB_DURATION     ; $176B
+        add hl,de                       ; $176E
+        inc hl                          ; $176F
+ANIMATION_SUB_CONTROL_DURATION:
+        sub b                           ; $1770
+        jp nc,ANIMATION_CONTROL_REMAINDER ; $1771
+        cp a                            ; $1774
+ANIMATION_CONTROL_REMAINDER:
+        jp nz,ANIMATION_CONTROL_POINTER ; $1775
+        neg                             ; $1778
+        ld b,a                          ; $177A
+        inc hl                          ; $177B
+        inc hl                          ; $177C
+        inc hl                          ; $177D
+        inc c                           ; $177E
+ANIMATION_CONTROL_NEXT:
+        ld a,(iy+23)                    ; $177F
+        and $3f                         ; $1782
+        or (hl)                         ; $1784
+        ld (iy+23),a                    ; $1785
+        inc hl                          ; $1788
+        ld a,(hl)                       ; $1789
+        or a                            ; $178A
+        jp nz,ANIMATION_CONTROL_REPEAT  ; $178B
+        inc hl                          ; $178E
+        ld e,(hl)                       ; $178F
+        inc hl                          ; $1790
+        ld d,(hl)                       ; $1791
+        ex de,hl                        ; $1792
+        ld c,$00                        ; $1793
+        jr ANIMATION_CONTROL_NEXT       ; $1795
+ANIMATION_CONTROL_REPEAT:
+        jp ANIMATION_SUB_CONTROL_DURATION ; $1797
+ANIMATION_CONTROL_POINTER:
+        jp ANIMATION_READ_FRAME         ; $179A
+; $179D path: three-byte duration / frame-pointer records.
+ANIMATION_SUB_DURATION:
+        sub b                           ; $179D
+        jp nc,ANIMATION_DURATION_REMAINDER ; $179E
+        cp a                            ; $17A1
+ANIMATION_DURATION_REMAINDER:
+        jp nz,ANIMATION_READ_FRAME      ; $17A2
+        neg                             ; $17A5
+        ld b,a                          ; $17A7
+        inc hl                          ; $17A8
+        inc hl                          ; $17A9
+        inc hl                          ; $17AA
+        inc c                           ; $17AB
+        ld a,(hl)                       ; $17AC
+        or a                            ; $17AD
+        jp nz,ANIMATION_LIST_CONTINUE   ; $17AE
+        inc hl                          ; $17B1
+        ld e,(hl)                       ; $17B2
+        inc hl                          ; $17B3
+        ld d,(hl)                       ; $17B4
+        ex de,hl                        ; $17B5
+        ld a,(hl)                       ; $17B6
+        ld c,$00                        ; $17B7
+ANIMATION_LIST_CONTINUE:
+        jp ANIMATION_SUB_DURATION       ; $17B9
+ANIMATION_READ_FRAME:
+        inc hl                          ; $17BC
+        ld e,(hl)                       ; $17BD
+        inc hl                          ; $17BE
+        ld d,(hl)                       ; $17BF
+        ex de,hl                        ; $17C0
+        ld (iy+58),a                    ; $17C1
+        ld (iy+59),c                    ; $17C4
+ANIMATION_PUBLISH_FRAME:
+        ld (iy+30),h                    ; $17C7
+        ld (iy+29),l                    ; $17CA
+        exx                             ; $17CD
+        ex af,af'                       ; $17CE
+        ret                             ; $17CF
+        db      $01,$01,$01,$FF,$FF,$FE,$FD ; $17D0
         db      $FC,$FB,$FA,$F8,$F7,$F5,$F3,$F1,$EF,$ED,$EA,$E7,$E5,$E2,$DF,$DC ; $17D7
         db      $D8,$D5,$D1,$CE,$CA,$C6,$C2,$BE,$B9,$B5,$B1,$AC,$A7,$A2,$9D,$98 ; $17E7
         db      $93,$8E,$89,$84,$7E,$79,$73,$6D,$68,$62,$5C,$56,$50,$4A,$44,$3E ; $17F7

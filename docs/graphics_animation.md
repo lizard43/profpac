@@ -63,6 +63,33 @@ three-entry motion table, and the outer answer actions draw either the primary
 or mirrored 52×42 bird image. Other families use task-vector words to switch
 update behavior while retaining the same image-record ABI.
 
+## Timed Frame Lists
+
+For the established extended descriptor flag byte $81, the payload at offset
++3 is a list of three-byte records consumed by the native selector at
+PPS1:$1708–$17CF. The timed path subtracts the elapsed update amount from
+the remaining duration; it advances by three bytes when selecting the next
+record. A zero duration redirects the list through its following pointer.
+
+| Offset | Field |
+| ---: | --- |
+| +0 | Frame duration; zero denotes a redirect |
+| +1/+2 | Little-endian image pointer, or redirect pointer for zero duration |
+
+The native routine at $179D processes these records and updates the active
+object's remaining duration (+$3A), record index (+$3B), and image pointer
+(+$1D/+$1E). The original $81 descriptors use a redirect to the first record
+of their respective lists. The other descriptor control-bit combinations
+have separate branches and remain outside this specific record contract.
+
+Fifteen program lists contain 83 timed frames and 15 restart records
+(294 bytes), with 43 newly identified distinct image records (6,607 bytes).
+Twenty cross-ROM pointer aliases specify the physical frame source. The
+native listing audit checks positive durations, zero-duration restart
+pointers, record extents, bank context and the target image geometry. The
+source retains the original records as named duration bytes and symbolic
+frame-pointer words.
+
 ## Decoded inventory
 
 | PPQ | Images | Direct | Table/atlas selected | Packed bytes |
