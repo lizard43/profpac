@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
+ROOT=$(pwd)
 BASELINE=roms/original/profpac.zip
 OUTPUT=roms/profpac.zip
 EXPECTED_ZIP_SHA1=fc2c27f04a1a173ae79b5fb91c69ff85cc479c9c
@@ -13,26 +14,52 @@ case "$ZMAC" in
     *) ZMAC="$(pwd)/$ZMAC" ;;
 esac
 [ -x "$ZMAC" ] || { echo "Assembler unavailable: $ZMAC" >&2; exit 1; }
-printf '%s  %s\n' "$EXPECTED_ZIP_SHA1" "$BASELINE" | sha1sum -c -
+echo "ROM build"
+echo "    source: $ROOT/src (9 program and 14 question ROMs)"
+echo "    output: $ROOT/roms"
+echo
+echo "[1/4] Preparing clean build and ROM output"
+printf '%s  %s\n' "$EXPECTED_ZIP_SHA1" "$BASELINE" | sha1sum -c --quiet -
 mkdir -p build roms
 rm -f "$OUTPUT"
 stage=$(mktemp -d build/package.XXXXXX)
 trap 'rm -rf "$stage"' EXIT
-echo "Professor Pac-Man — native zmac build"
+
 
 build_rom()
 {
     name=$1
     source=$2
     hash=$4
-    rm -f "roms/$name" "build/professor_pacman_$name.lst"
-    echo "+ $ZMAC -o roms/$name -x build/professor_pacman_$name.lst $source"
-    "$ZMAC" -o "roms/$name" -x "build/professor_pacman_$name.lst" "$source"
-    [ -s "build/professor_pacman_$name.lst" ]
-    printf '%s  %s\n' "$hash" "roms/$name" | sha1sum -c -
+    if [ "$phase" = assemble ]; then
+        rm -f "roms/$name" "build/professor_pacman_$name.lst"
+        "$ZMAC" -o "roms/$name" -x "build/professor_pacman_$name.lst" "$source"
+        [ -s "build/professor_pacman_$name.lst" ] || { echo "Missing listing: $name" >&2; exit 1; }
+        return
+    fi
+    actual=$(sha1sum "roms/$name")
+    actual=${actual%% *}
+    if [ "$actual" != "$hash" ]; then
+        printf 'SHA-1 mismatch: %s\n  expected: %s\n    actual: %s\n' "$name" "$hash" "$actual" >&2
+        exit 1
+    fi
     unzip -p "$BASELINE" "$name" | cmp -s - "roms/$name" || { echo "FAIL: $name ROM comparison" >&2; exit 1; }
+    case "$name" in
+        pps1) range='$0000-$1FFF' ;;
+        pps2) range='$2000-$3FFF' ;;
+        pps3|pps7) range='$8000-$9FFF' ;;
+        pps4|pps8) range='$A000-$BFFF' ;;
+        pps5) range='$4000-$5FFF' ;;
+        pps6) range='$6000-$7FFF' ;;
+        pps9) range='$C000-$DFFF' ;;
+        ppq*) range='$4000-$7FFF' ;;
+    esac
+    printf '  %-12s CPU %-11s %5d bytes  SHA-1 OK\n' "$name" "$range" "$(wc -c < "roms/$name")"
     cp "roms/$name" "$stage/$name"
 }
+
+roms()
+{
 build_rom pps1 src/pps1.asm program f7a9606ce6d66c3e6d210cc25572904aeab2b6c8
 build_rom pps2 src/pps2.asm program b730b24088dcfddbe954670ff9212b7383c923f6
 build_rom pps3 src/pps3.asm program ffbb156f417d20478117b39de28a15680993b528
@@ -56,10 +83,25 @@ build_rom ppq11 src/ppq11.asm question 7f68a8b89117b7ab8724869401a861fe7cff28d9
 build_rom ppq12 src/ppq12.asm question c7052bf9ce9d2006dda5ddc07ad164d0119b86ea
 build_rom ppq13 src/ppq13.asm question d47655300c8747698a46f30deb65fe762073e869
 build_rom ppq14 src/ppq14.asm question 73d28a79b76795d3016dd608f9ab3d255f40e477
-echo "23/23 program and question ROMs byte-exact"
+}
+
+echo "[2/4] Assembling program and question ROMs"
+echo "      zmac: $ZMAC"
+case $("$ZMAC" --version 2>&1) in
+    *1.3*) echo "      Detected zmac v1.3 compatibility mode" ;;
+esac
+phase=assemble
+roms
+echo "     images: $ROOT/roms/pps* (9 ROMs), ppq* (14 ROMs)"
+echo "   listings: $ROOT/build/professor_pacman_*.lst"
+echo "[3/4] Verifying physical ROM images"
+phase=verify
+roms
+echo "      23/23 ROMs match original bytes"
+echo "[4/4] Creating profpac.zip"
 # The original archive is SHA-1-qualified above. Preserve the ten PLDs.
 unzip -q "$BASELINE" 'pls153a_*' -d "$stage"
-echo "+ zip -q -j -X $OUTPUT $stage/*"
+echo "      Including 10 original PLS153A fuse maps"
 zip -q -j -X "$OUTPUT" "$stage"/*
 unzip -t "$OUTPUT" >/dev/null
 # Qualify the complete member set and every payload, independent of ZIP compression.
@@ -71,4 +113,9 @@ while IFS= read -r name; do
     unzip -p "$OUTPUT" "$name" | cmp -s - "$stage/$name" || { echo "FAIL: $name ZIP payload" >&2; exit 1; }
     unzip -p "$BASELINE" "$name" | cmp -s - "$stage/$name" || { echo "FAIL: $name original payload" >&2; exit 1; }
 done < "$stage/original-members.txt"
-echo "SUCCESS: 33/33 ZIP members match original bytes"
+echo "   archive: $ROOT/$OUTPUT ($(wc -c < "$OUTPUT") bytes)"
+echo "      33/33 ZIP members match original bytes"
+echo
+echo "Build complete."
+echo "  ROM files: $ROOT/roms/pps1-pps9, ppq1-ppq14"
+echo "  MAME ZIP: $ROOT/$OUTPUT"
