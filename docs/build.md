@@ -29,7 +29,7 @@ checks the resulting SHA-1 and bytes. The verification tools independently
 inspect the existing ROMs and symbolic source. They do not generate or alter
 gameplay or target execution tokens.
 
-The build executes the original ROM signatures, scheduler and hardware audit, and task stack audit before assembly. The [shared-state trace](reference/shared-state-trace.md) describes the corresponding static evidence. Cross-project WB and ICEBOX synchronization and runtime tests are recorded in [Technical Debt](TECHNICAL-DEBT.md).
+The build executes the original ROM signatures, scheduler and hardware audit, and task stack audit before assembly. The [shared-state trace](reference/shared-state-trace.md) describes the corresponding static evidence. Additional runtime testing is recorded in [Technical Debt](TECHNICAL-DEBT.md).
 
 ## Release Qualification — v20261229-0001
 

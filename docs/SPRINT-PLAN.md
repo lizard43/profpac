@@ -64,14 +64,12 @@ build qualifies the complete ROM archive; the maintained reference ledger
 and physical range inventory identify the remaining semantic research.
 
 - Review and merge PR #8 before transferring ownership.
-- Runtime qualification: MAME, Windows and physical boards, plus WB and ICEBOX
-  synchronization, are separate from native assembly qualification.
+- Runtime qualification: MAME, Windows and physical boards are separate
+  from native assembly qualification.
 - Research: 353 explicit numeric token cells, 867 explicit RAM operands, five
   immediate ports, and 164,402 format/consumer review bytes remain indexed
   by physical ROM, address and source location. Continue deeper naming and
   data-format research from those exact locations.
-- Shared DNA design-reference rollout is checkpointed separately from this
-  release. The Professor Pac-Man reference remains in the maintained guide.
 
 See [build qualification](build.md), [technical debt](TECHNICAL-DEBT.md),
 [reference review](reference/release-reference-review.md) and the

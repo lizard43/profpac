@@ -131,7 +131,7 @@ channel state through `$FD81`; the passed register offset determines the
 effective output port. `$3D67` and `$3DE7` are threaded audio state update
 words in fixed ROM, consumed by the configuration-0 program at `$82E0`.
 
-The [TERSE vocabulary](terse_vocabulary.md#sound-control-words) lists the sound-related words.
+The [TERSE vocabulary](dictionary/terse_vocabulary.md#sound-control-words) lists the sound-related words.
 
 
 ### Sound state native helper closure

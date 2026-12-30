@@ -3701,7 +3701,7 @@
         "stackEffect": null,
         "evidence": "two physical PPS8 RST $08 definitions; $01CF equal tokens are not colon entries",
         "reachableTokenCells": 140,
-        "physicalRamAudit": "lizard43/profpac/docs/STAGE5-PHYSICAL-TRACE.md",
+        "physicalRamAudit": "docs/reference/shared-state-trace.md",
         "verifiedConstantStores": [
           {
             "ram": 63258,
@@ -3792,11 +3792,11 @@
             16,
             80
           ],
-          "fullROMCandidateScan": "lizard43/profpac/tools/audit_stage5_full.js"
+          "fullROMCandidateScan": "tools/audit_stage5_full.js"
         },
         "postSchedulerStackEffect": "( -- )",
         "stackPathProof": {
-          "source": "lizard43/profpac/tools/audit_stage5_stack.js",
+          "source": "tools/audit_stage5_stack.js",
           "reachableCells": 140,
           "initialDepth": 0,
           "returnDepth": 0,
@@ -3840,7 +3840,7 @@
         ],
         "stackEffect": null,
         "evidence": "original PPS8 source, Stage 4/5 ROM analysis",
-        "physicalRamAudit": "lizard43/profpac/docs/STAGE5-PHYSICAL-TRACE.md"
+        "physicalRamAudit": "docs/reference/shared-state-trace.md"
       }
     },
     {
@@ -3894,7 +3894,7 @@
         "stackEffect": null,
         "evidence": "two physical PPS8 RST $08 definitions; $01CF equal tokens are not colon entries",
         "reachableTokenCells": 92,
-        "physicalRamAudit": "lizard43/profpac/docs/STAGE5-PHYSICAL-TRACE.md",
+        "physicalRamAudit": "docs/reference/shared-state-trace.md",
         "verifiedConstantStores": [
           {
             "ram": 63260,
@@ -3971,11 +3971,11 @@
             16,
             80
           ],
-          "fullROMCandidateScan": "lizard43/profpac/tools/audit_stage5_full.js"
+          "fullROMCandidateScan": "tools/audit_stage5_full.js"
         },
         "postSchedulerStackEffect": "( -- )",
         "stackPathProof": {
-          "source": "lizard43/profpac/tools/audit_stage5_stack.js",
+          "source": "tools/audit_stage5_stack.js",
           "reachableCells": 92,
           "initialDepth": 0,
           "returnDepth": 0,
@@ -4027,7 +4027,7 @@
         ],
         "stackEffect": null,
         "evidence": "original PPS8 source, Stage 4/5 ROM analysis",
-        "physicalRamAudit": "lizard43/profpac/docs/STAGE5-PHYSICAL-TRACE.md"
+        "physicalRamAudit": "docs/reference/shared-state-trace.md"
       }
     },
     {
@@ -4764,9 +4764,9 @@
   "notes": "Physical ROM+address identifies each entry. Bank 0 and bank 1 are separate; semantic names may evolve independently.",
   "semanticRevision": "Stage 5 232-cell path-complete body stack proof, explicit two-outcome native scheduler contract, current working baseline; v20261229-0001 semantic label update",
   "semanticEvidence": {
-    "sourceRepo": "lizard43/profpac",
-    "stage5PhysicalTrace": "docs/STAGE5-PHYSICAL-TRACE.md",
-    "stage5TokenMap": "docs/STAGE5-TOKEN-MAP.md",
+    "sourceRepo": ".",
+    "stage5PhysicalTrace": "docs/reference/shared-state-trace.md",
+    "stage5TokenMap": "tools/analyze_shared_threads.js",
     "stage5TokenCells": 232,
     "stage5GenuineColonRoots": 2,
     "stage5FalseRSTMarkers": 7,
@@ -4803,8 +4803,8 @@
     ],
     "pps2MaskedScreenAction": 11563,
     "pps2GlyphRefreshNative": 8323,
-    "stage5StackProof": "lizard43/profpac/tools/audit_stage5_stack.js",
-    "stage5SchedulerABI": "lizard43/profpac/docs/STAGE5-STACK-HARDWARE-AUDIT.md",
-    "stage5Acceptance": "lizard43/profpac/docs/STAGE5-ACCEPTANCE.md"
+    "stage5StackProof": "tools/audit_stage5_stack.js",
+    "stage5SchedulerABI": "docs/terse.md",
+    "stage5Acceptance": "docs/build.md"
   }
 }

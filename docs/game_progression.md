@@ -143,4 +143,4 @@ for byte and by SHA-1.
 
 The correct-feedback task at $BBB8 invokes `CORRECT_FEEDBACK_AXIS_ANIMATION` at $BA31 through cell $BBCE. `MAIN_APPLICATION` ($BE66) invokes `MAIN_APPLICATION_AXIS_ANIMATION` at $BBE8 through cell $BEE2. The two task roots update presentation axes and render object state via shared native services. Their scheduler contract is in [TERSE runtime](terse.md#scheduler-task-entry), and their object fields and graphic ports are in [Graphics, Text and Animation](graphics_animation.md#animation-axes-and-display-hardware).
 
-The attract-demo entries at $B41C, $B465 and $B499 share physical code. The source records the overlapping boundaries once. The [bank-aware dictionary](../dictionary/README.md) identifies the actual colon entries by physical ROM.
+The attract-demo entries at $B41C, $B465 and $B499 share physical code. The source records the overlapping boundaries once. The [bank-aware dictionary](dictionary/README.md) identifies the actual colon entries by physical ROM.

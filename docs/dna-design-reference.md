@@ -1,7 +1,7 @@
 # DNA Design Reference — Professor Pac-Man
 
 A practical index of original DNA software techniques to reuse when designing
-TERSE libraries, games, ROMster and bank-aware development tools. The source
+TERSE libraries, games and bank-aware development tools. The source
 addresses provide a starting point for verifying each observation. Modern
 applications are design implications; they are separate from original DNA
 hardware behavior.
@@ -42,7 +42,7 @@ installer and select a variable control payload through bit 7 of byte +2.
 TERSE tasks select data and supply object state; native code handles drawing.
 
 **TERSE application:** consider a shared object descriptor vocabulary for
-Wing Attack and later games, with clear record offsets and native drawing
+game objects, with clear record offsets and native drawing
 callbacks. Document the control flags and payload consumers before adopting an
 extended descriptor format.
 
@@ -54,7 +54,7 @@ The original 2,076-byte image at $9D7F crosses the PPS7/PPS8 physical boundary;
 both devices are mapped simultaneously in configuration 1. The source passed
 to the renderer is one contiguous CPU address region.
 
-**TERSE and ROMster application:** model a logical image as an address extent
+**Bank-aware application:** model a logical image as an address extent
 with physical segments, rather than assuming one ROM file per logical record.
 A modern single 8 KiB bank window cannot expose two successive banks at the
 same CPU addresses simultaneously. A cartridge design can either keep each
@@ -83,8 +83,7 @@ initializer returns its action-list pointer, and the fixed scheduler launches
 those child tasks; the executive waits for completion through its normal
 yield mechanism.
 
-**TERSE application:** describe this as a reusable technique in Dr TERSE.
-Keep scheduler services native where appropriate and the game-specific
+**TERSE application:** keep scheduler services native where appropriate and the game-specific
 orchestration in readable TERSE words.
 
 Reference: [Question-round controller](question_round.md#counted-action-lists).
@@ -137,5 +136,4 @@ During each release work package, add a reusable technique here when it
 establishes an original interface, record ABI, scheduling mechanism, algorithm
 or hardware constraint. Include the source location, reference document,
 reuse implication and any bank or runtime precondition. At release review,
-index the applicable findings in the shared Astrocadester DNA Design Reference and
-Dr TERSE outline, then link them back to their original implementation.
+link the applicable findings to their original implementation.

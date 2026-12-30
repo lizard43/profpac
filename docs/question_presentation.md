@@ -112,7 +112,7 @@ The action graph, rather than source adjacency, establishes this interface.
 `tools/analyze_question_families.py` walks every action root and every reachable
 bank-local colon definition. It rejects a family unless the universal scene,
 slot, cross-slot, synchronization, yield, and completion words are reachable.
-The generated inventory in [`question_families.md`](question_families.md)
+The [question family inventory](question_roms.md#question-family-inventory)
 reports both family coverage and exact reachable call counts.
 
 The PPQ sources contain the complete transitive closure of those graphs as

@@ -12,7 +12,9 @@
 | RE-003 | Symbolic reference review complete; tracked exceptions | Resolve 353 numeric token cells, 867 numeric RAM operands and five immediate ports by context or field role. See [reference review](reference/release-reference-review.md). |
 | RE-004 | Physical inventory and bounded review complete | Continue semantic research on the 164,402 bytes in preserved declarations by format, consumer and bank. See [ROM range inventory](rom-range-inventory.md). |
 
-See [Engineering Rules](../ENGINEERING-RULES.md) and the
-[Development Environment Archaeology](development-residue.md) research report.
-
-The WB and ICEBOX integration qualification remains a separate release follow-up: run the WB library verifier against the original ZIP and ICEBOX extracted-runtime tests against their synchronized dictionaries. See [dictionary](../dictionary/README.md).
+See [Engineering Rules](../ENGINEERING-RULES.md). The host-development
+research compares the original FS.XC signatures against the resident runtime
+and question-ROM data. Exact-seed comparison identified the active _CASES
+primitive at PPS1:$0436. Host dictionary reconstruction and operand-aware
+matching remain research topics. Question-module residue is documented in
+[Question ROM Architecture](question_roms.md#shared-question-rom-data).

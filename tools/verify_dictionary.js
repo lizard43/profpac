@@ -9,7 +9,7 @@ const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(root, name));
-const component = name => JSON.parse(read('dictionary/' + name + '.json'));
+const component = name => JSON.parse(read('docs/dictionary/' + name + '.json'));
 const compatibility = component('compatibility');
 const runtime = component('runtime');
 const roots = component('root-words');

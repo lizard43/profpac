@@ -9,7 +9,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const read = p => fs.readFileSync(path.join(root, p));
-const component = name => JSON.parse(read('dictionary/' + name + '.json'));
+const component = name => JSON.parse(read('docs/dictionary/' + name + '.json'));
 const compatibility = component('compatibility');
 const question = component('question-words');
 const game = component('game-words');

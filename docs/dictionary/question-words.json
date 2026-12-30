@@ -19,10 +19,10 @@
     "totalWordRecords": 535
   },
   "provenance": {
-    "repository": "lizard43/profpac",
+    "repository": ".",
     "commit": "dc9dfcaa6a14414caa6f4534ce2922aa12deec4d",
     "source": "structured PPQ assembly root and tier tables",
-    "archive": "roms/orig/profpac.zip"
+    "archive": "roms/original/profpac.zip"
   },
   "bankMapping": {
     "selectionPort": 243,

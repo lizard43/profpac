@@ -30,7 +30,7 @@ select application code, data and executable question modules. Question
 initializers return counted action lists to the fixed executive.
 
 - [ROM Bank Switching](docs/bank_switching.md) — hardware and module entry contract
-- [TERSE Runtime](docs/terse.md) and [Dictionary](dictionary/README.md)
+- [TERSE Runtime](docs/terse.md) and [Dictionary](docs/dictionary/README.md)
 - [Question Architecture](docs/question_roms.md) and [Game Progression](docs/game_progression.md)
 - [Graphics, Text and Animation](docs/graphics_animation.md)
 - [DNA Design Reference](docs/dna-design-reference.md) — reusable techniques
@@ -93,7 +93,7 @@ The original archive is the reference for verification. The generated
 | `roms/original/profpac.zip` | Original ROM and PLD archive |
 | `build.sh`, `build.bat` | Native assembly, ROM comparison and packaging |
 | `tools/` | Original zmac binaries and source archive; independent analysis |
-| `docs/` | Hardware, execution architecture, game flow and research |
+| `docs/` | Hardware, software architecture, game flow, dictionary and references |
 | `images/` | Cabinet photographs, memory maps and diagrams |
 | `build/`, `roms/` | Untracked generated listings, ROMs and MAME archive |
 

@@ -78,11 +78,19 @@ The resident vocabulary at `$00FD-$05B7` is decoded and named. It contains the
 foundational stack, arithmetic, comparison, loop, branch, frame, port-I/O, and
 memory-update words used by compiled game definitions. The complete address
 and stack-effect reference is maintained in
-[terse_vocabulary.md](terse_vocabulary.md).
+[terse_vocabulary.md](dictionary/terse_vocabulary.md).
 
 The foundational ordering and native implementations establish a direct code
 lineage with Gorf. Sea Wolf II carries the earlier compact form of the same
 dispatcher and register ABI.
+
+## Specialized Vocabulary
+
+The resident primitive field includes native `MAX`, `MOD`, division, `OF`
+and `CASES`, alongside frame-local and parameter accessors. The memory
+update vocabulary routes protected-aperture writes through the
+native unlock sequence. Bank-local linkage words share fixed-ROM memory
+services. The vocabulary and banked application retain the same threaded ABI.
 
 ## Naming discipline
 
@@ -98,7 +106,7 @@ symbolic without linking the nine overlapping physical ROM units together.
 
 ## Threaded application coverage
 
-The [bank-aware dictionary](../dictionary/README.md) indexes 437 program colon definitions; the original structural analyzer identifies the threaded execution cells in the program ROMs. Threads are represented as `RST $08`
+The [bank-aware dictionary](dictionary/README.md) indexes 437 program colon definitions; the original structural analyzer identifies the threaded execution cells in the program ROMs. Threads are represented as `RST $08`
 entries, `DW` execution tokens and word operands, `DB` byte operands and
 counted strings, and labeled branch/`CASES` targets. The complete coverage,
 initial and service roots, bank contexts, and thread-proven native entries are
