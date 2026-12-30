@@ -10,6 +10,7 @@
 - [Release reference review](release-reference-review.md)
 - [Physical ROM range inventory](rom-range-inventory.md)
 - [Program ROM data structures](program-rom-data.md)
+- [DNA Design Reference — reusable techniques](dna-design-reference.md)
 - [Bank-aware TERSE dictionary](../dictionary/README.md)
 - [Game progression](game_progression.md) and [self test](self_test.md)
 

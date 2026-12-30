@@ -35,6 +35,7 @@ function classify(layout, address, statement, label, bytes) {
     // Explicit program data boundaries established from native consumers.
     if (label === 'GLYPH_POINTER_TABLE') return 'Glyph pointer table';
     if (/^GLYPH_RECORD_[0-9A-F]{4}$/.test(label)) return 'Glyph record';
+    if (/^PROGRAM_IMAGE_SPAN_9D7F_(HEAD|TAIL)$/.test(label)) return 'Cross-ROM image segment';
     if (/^PROGRAM_IMAGE_[0-9A-F]{4}$/.test(label)) return 'Native 2-bpp image record';
     if (/^PROGRAM_TEXT_[0-9A-F]{4}$/.test(label)) return 'Counted text';
     if (/^PROGRAM_DESCRIPTOR_HEADER_[0-9A-F]{4}$/.test(label)) return 'Extended descriptor prefix';
@@ -119,6 +120,14 @@ for(const r of records){
     assert.equal(b.length,5+b[3]*b[4],r.anchor+' glyph geometry');
 }
 assert.equal(targets.size,0);
+const head = ranges.find(r=>r.anchor==='PROGRAM_IMAGE_SPAN_9D7F_HEAD');
+const tail = ranges.find(r=>r.anchor==='PROGRAM_IMAGE_SPAN_9D7F_TAIL');
+assert.equal(head.rom,'pps7'); assert.equal(tail.rom,'pps8');
+assert.equal(head.configuration,tail.configuration);
+assert.equal(head.end+1,tail.start);
+const span=Buffer.concat([recordBytes(head),recordBytes(tail)]);
+assert.equal(span.length,4+span[2]*span[3],'cross-ROM image geometry');
+assert.equal(head.start+span.length-1,tail.end);
 for(const r of ranges) {
     const b=recordBytes(r);
     if(/^PROGRAM_IMAGE_[0-9A-F]{4}$/.test(r.anchor)) assert.equal(b.length,4+b[2]*b[3],r.anchor+' image geometry');
@@ -136,6 +145,7 @@ const perRom={};
 for(const r of ranges){const p=perRom[r.rom]||={bytes:0,reviewBytes:0,ranges:0};p.bytes+=r.bytes;p.ranges++;if(/review\)$/.test(r.kind))p.reviewBytes+=r.bytes;}
 function evidence(r) {
     switch(r.kind) {
+    case 'Cross-ROM image segment': return 'Configuration 1: PPS7:$9D7F through PPS8:$A59A; draw operand pps8:$B74E';
     case 'Glyph pointer table': return 'Character code minus $20; $09A0/$09AE and native renderer $1FDD';
     case 'Glyph record': return 'Advance byte, geometry and raster; native renderer $1FC4/$2034';
     case 'Extended descriptor prefix': return 'Bit 7 of byte +2 selects variable descriptor; installer $1CB4';

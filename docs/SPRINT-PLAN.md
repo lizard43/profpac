@@ -110,3 +110,19 @@ with the resulting range report and original assembly qualification.
 
 See [program ROM data structures](program-rom-data.md). The next bounded
 pass targets verified table consumers and the large banked data ranges.
+
+### WP2 Program Data Increment 2
+
+- Configuration-qualified round and application graph consumers establish
+  28 additional single-device image records (8,676 bytes), one cross-device
+  image record (2,076 bytes), one counted string (26 bytes) and three
+  extended descriptor prefixes (9 bytes).
+- Program review bytes: 39,048 → 28,261. Overall source-typed bytes:
+  115,589 → 126,376; 5,693 physical ranges account for every ROM byte.
+- Configuration-1 image at $9D7F spans PPS7/PPS8 through $A59A. Native listing
+  audit qualifies both physical segments and their combined geometry.
+- [DNA design reference](dna-design-reference.md) captures reusable original
+  interfaces and their modern TERSE, ROMster and Dr TERSE applications.
+  WP4 release review includes transferring suitable findings into the shared
+  DNA reference with original source links.
+- Native full build and all audits pass; original ROM and ZIP bytes match.

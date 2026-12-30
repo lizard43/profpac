@@ -923,103 +923,148 @@ pps3	0		$8CC5	$8CCD	9	TERSE encoding or address word	TERSE_COLON_8CC5	1274	1278	
 pps3	0		$8CCE	$8CCF	2	TERSE encoding or address word	L8CCE	1280	1280	Explicit token, operand or symbolic address annotation
 pps3	0		$8CD0	$8CF1	34	TERSE encoding or address word	TERSE_COLON_8CD0	1282	1300	Explicit token, operand or symbolic address annotation
 pps3	0		$8CF2	$8D02	17	TERSE encoding or address word	TERSE_COLON_8CF2	1302	1311	Explicit token, operand or symbolic address annotation
-pps3	0		$8D03	$8F42	576	Byte declaration (review)	PPS3_8D03_8F42	1312	1347	
-pps3	0		$8F43	$8F82	64	Uniform byte declaration (review)	PPS3_8F43_8F82	1348	1351	
-pps3	0		$8F83	$9022	160	Native 2-bpp image record	PROGRAM_IMAGE_8F83	1354	1363	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-pps3	0		$9023	$909E	124	Byte declaration (review)	PPS3_9023_909E	1365	1372	
-pps3	0		$909F	$90B6	24	TERSE encoding or address word	PLAYER_PROMPT_TASK	1375	1387	Explicit token, operand or symbolic address annotation
-pps3	0		$90B7	$90BA	4	TERSE encoding or address word	PLAYER_PROMPT_TASK_BR1	1389	1390	Explicit token, operand or symbolic address annotation
-pps3	0		$90BB	$90D2	24	TERSE encoding or address word	PLAYER_PROMPT_TASK_BR2	1392	1404	Explicit token, operand or symbolic address annotation
-pps3	0		$90D3	$90DD	11	Byte declaration (review)	PPS3_90D3_90DD	1405	1405	
-pps3	0		$90DE	$90EA	13	Counted text	PROGRAM_TEXT_90DE	1408	1409	Counted-string source annotation
-pps3	0		$90EB	$90FD	19	Byte declaration (review)	PPS3_90EB_90FD	1411	1412	
-pps3	0		$90FE	$9122	37	TERSE encoding or address word	ROUND_TERSE_90FE	1415	1433	Explicit token, operand or symbolic address annotation
-pps3	0		$9123	$9126	4	TERSE encoding or address word	ROUND_TERSE_90FE_BR1	1435	1436	Explicit token, operand or symbolic address annotation
-pps3	0		$9127	$9132	12	TERSE encoding or address word	ROUND_TERSE_90FE_BR2	1438	1443	Explicit token, operand or symbolic address annotation
-pps3	0		$9133	$9136	4	TERSE encoding or address word	ROUND_TERSE_90FE_BR3	1445	1446	Explicit token, operand or symbolic address annotation
-pps3	0		$9137	$913C	6	TERSE encoding or address word	ROUND_TERSE_90FE_BR4	1448	1450	Explicit token, operand or symbolic address annotation
-pps3	0		$913D	$9148	12	Byte declaration (review)	PPS3_913D_9148	1451	1452	
-pps3	0		$9149	$916F	39	TERSE encoding or address word	TERSE_COLON_9149	1454	1474	Explicit token, operand or symbolic address annotation
-pps3	0		$9170	$91AE	63	Byte declaration (review)	PPS3_9170_91AE	1475	1478	
-pps3	0		$91AF	$91CA	28	TERSE encoding or address word	ANSWER_INPUT_GATE_TASK	1481	1495	Explicit token, operand or symbolic address annotation
-pps3	0		$91CB	$91DD	19	TERSE encoding or address word	ANSWER_INPUT_GATE_TASK_BR1	1497	1506	Explicit token, operand or symbolic address annotation
-pps3	0		$91DE	$91F1	20	TERSE encoding or address word	ANSWER_INPUT_GATE_TASK_BR2	1508	1517	Explicit token, operand or symbolic address annotation
-pps3	0		$91F2	$9206	21	TERSE encoding or address word	ANSWER_INPUT_GATE_TASK_BR3	1519	1529	Explicit token, operand or symbolic address annotation
-pps3	0		$9207	$924F	73	TERSE encoding or address word	ROUND_TERSE_9207	1532	1569	Explicit token, operand or symbolic address annotation
-pps3	0		$9250	$9258	9	TERSE encoding or address word	ROUND_TERSE_9207_BR1	1571	1575	Explicit token, operand or symbolic address annotation
-pps3	0		$9259	$927A	34	TERSE encoding or address word	ROUND_TERSE_9207_BR2	1577	1594	Explicit token, operand or symbolic address annotation
-pps3	0		$927B	$927E	4	TERSE encoding or address word	ROUND_TERSE_9207_BR3	1596	1597	Explicit token, operand or symbolic address annotation
-pps3	0		$927F	$928C	14	TERSE encoding or address word	TERSE_COLON_927F	1599	1606	Explicit token, operand or symbolic address annotation
-pps3	0		$928D	$92A1	21	TERSE encoding or address word	ROUND_TERSE_928D	1609	1619	Explicit token, operand or symbolic address annotation
-pps3	0		$92A2	$92A3	2	TERSE encoding or address word	ROUND_TERSE_928D_BR1	1621	1621	Explicit token, operand or symbolic address annotation
-pps3	0		$92A4	$92B6	19	TERSE encoding or address word	ROUND_TERSE_928D_BR2	1623	1632	Explicit token, operand or symbolic address annotation
-pps3	0		$92B7	$92B8	2	TERSE encoding or address word	ROUND_TERSE_928D_BR3	1634	1634	Explicit token, operand or symbolic address annotation
-pps3	0		$92B9	$92D1	25	TERSE encoding or address word	ROUND_TERSE_928D_BR4	1636	1648	Explicit token, operand or symbolic address annotation
-pps3	0		$92D2	$92F3	34	TERSE encoding or address word	TERSE_COLON_92D2	1650	1667	Explicit token, operand or symbolic address annotation
-pps3	0		$92F4	$9317	36	TERSE encoding or address word	TERSE_COLON_92F4	1669	1687	Explicit token, operand or symbolic address annotation
-pps3	0		$9318	$9321	10	TERSE encoding or address word	TERSE_COLON_9318	1689	1694	Explicit token, operand or symbolic address annotation
-pps3	0		$9322	$9354	51	TERSE encoding or address word	TERSE_COLON_9322	1696	1722	Explicit token, operand or symbolic address annotation
-pps3	0		$9355	$9358	4	TERSE encoding or address word	L9355	1724	1725	Explicit token, operand or symbolic address annotation
-pps3	0		$9359	$935C	4	TERSE encoding or address word	L9359	1727	1728	Explicit token, operand or symbolic address annotation
-pps3	0		$935D	$9360	4	TERSE encoding or address word	L935D	1730	1731	Explicit token, operand or symbolic address annotation
-pps3	0		$9361	$9362	2	TERSE encoding or address word	L9361	1733	1733	Explicit token, operand or symbolic address annotation
-pps3	0		$9363	$9391	47	TERSE encoding or address word	TERSE_COLON_9363	1735	1758	Explicit token, operand or symbolic address annotation
-pps3	0		$9392	$9393	2	TERSE encoding or address word	L9392	1760	1760	Explicit token, operand or symbolic address annotation
-pps3	0		$9394	$93AA	23	TERSE encoding or address word	TERSE_COLON_9394	1762	1773	Explicit token, operand or symbolic address annotation
-pps3	0		$93AB	$93AE	4	Word declaration (review)	PPS3_93AB_93AE	1775	1776	
-pps3	0		$93AF	$93B0	2	TERSE encoding or address word	L93AB	1777	1777	Explicit token, operand or symbolic address annotation
-pps3	0		$93B1	$93BD	13	TERSE encoding or address word	TERSE_COLON_93B1	1779	1785	Explicit token, operand or symbolic address annotation
-pps3	0		$93BE	$93BF	2	Word declaration (review)	PPS3_93BE_93BF	1786	1786	
-pps3	0		$93C0	$93E1	34	TERSE encoding or address word	TERSE_COLON_93B1	1787	1803	Explicit token, operand or symbolic address annotation
-pps3	0		$93E2	$93E3	2	Word declaration (review)	PPS3_93E2_93E3	1805	1805	
-pps3	0		$93E4	$93E5	2	TERSE encoding or address word	L93E4	1807	1807	Explicit token, operand or symbolic address annotation
-pps3	0		$93E6	$93F6	17	TERSE encoding or address word	ANSWER_SELECTION_TASK	1810	1818	Explicit token, operand or symbolic address annotation
-pps3	0		$93F7	$943C	70	TERSE encoding or address word	ANSWER_SELECTION_TASK_BR1	1820	1855	Explicit token, operand or symbolic address annotation
-pps3	0		$943D	$943E	2	TERSE encoding or address word	ANSWER_SELECTION_TASK_BR2	1857	1857	Explicit token, operand or symbolic address annotation
-pps3	0		$943F	$9480	66	TERSE encoding or address word	ANSWER_SELECTION_TASK_BR3	1859	1892	Explicit token, operand or symbolic address annotation
-pps3	0		$9481	$9482	2	TERSE encoding or address word	ANSWER_SELECTION_TASK_BR4	1894	1894	Explicit token, operand or symbolic address annotation
-pps3	0		$9483	$94C2	64	TERSE encoding or address word	ANSWER_SELECTION_TASK_BR5	1896	1927	Explicit token, operand or symbolic address annotation
-pps3	0		$94C3	$94D2	16	TERSE encoding or address word	ANSWER_SELECTION_TASK_BR6	1929	1936	Explicit token, operand or symbolic address annotation
-pps3	0		$94D3	$94D4	2	TERSE encoding or address word	ANSWER_SELECTION_TASK_BR7	1938	1938	Explicit token, operand or symbolic address annotation
-pps3	0		$94D5	$94D6	2	TERSE encoding or address word	ANSWER_SELECTION_TASK_BR8	1940	1940	Explicit token, operand or symbolic address annotation
-pps3	0		$94D7	$94E1	11	TERSE encoding or address word	ANSWER_SELECTION_TASK_BR9	1942	1947	Explicit token, operand or symbolic address annotation
-pps3	0		$94E2	$94E7	6	TERSE encoding or address word	ANSWER_SELECTION_TASK_BR10	1949	1951	Explicit token, operand or symbolic address annotation
-pps3	0		$94E8	$94EB	4	TERSE encoding or address word	ANSWER_SELECTION_TASK_BR11	1953	1954	Explicit token, operand or symbolic address annotation
-pps3	0		$94EC	$9FFF	2836	Byte declaration (review)	PPS3_94EC_9FFF	1955	2132	
-pps4	0		$A000	$A016	23	Byte declaration (review)	PPS4_A000_A016	10	11	
-pps4	0		$A017	$A1A0	394	Native 2-bpp image record	PROGRAM_IMAGE_A017	14	39	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-pps4	0		$A1A1	$BD4C	7084	Byte declaration (review)	PPS4_A1A1_BD4C	41	483	
-pps4	0		$BD4D	$BD4F	3	Extended descriptor prefix	PROGRAM_DESCRIPTOR_HEADER_BD4D	486	486	Bit 7 of byte +2 selects variable descriptor; installer $1CB4
-pps4	0		$BD50	$BD7F	48	Byte declaration (review)	PPS4_BD50_BD7F	488	490	
-pps4	0		$BD80	$BD82	3	Extended descriptor prefix	PROGRAM_DESCRIPTOR_HEADER_BD80	493	493	Bit 7 of byte +2 selects variable descriptor; installer $1CB4
-pps4	0		$BD83	$BD97	21	Byte declaration (review)	PPS4_BD83_BD97	495	496	
-pps4	0		$BD98	$BDA8	17	TERSE encoding or address word	ROUND_TERSE_BD98	499	508	Explicit token, operand or symbolic address annotation
-pps4	0		$BDA9	$BDD4	44	TERSE encoding or address word	ROUND_TERSE_BDA9	511	533	Explicit token, operand or symbolic address annotation
-pps4	0		$BDD5	$BDE4	16	TERSE encoding or address word	ROUND_TERSE_BDA9_BR1	535	542	Explicit token, operand or symbolic address annotation
-pps4	0		$BDE5	$BDFA	22	TERSE encoding or address word	ROUND_TERSE_BDA9_BR2	544	554	Explicit token, operand or symbolic address annotation
-pps4	0		$BDFB	$BE08	14	TERSE encoding or address word	ROUND_TERSE_BDA9_BR3	556	562	Explicit token, operand or symbolic address annotation
-pps4	0		$BE09	$BE16	14	TERSE encoding or address word	ROUND_TERSE_BDA9_BR4	564	570	Explicit token, operand or symbolic address annotation
-pps4	0		$BE17	$BE1A	4	TERSE encoding or address word	ROUND_TERSE_BDA9_BR5	572	573	Explicit token, operand or symbolic address annotation
-pps4	0		$BE1B	$BE24	10	TERSE encoding or address word	ROUND_TERSE_BDA9_BR6	575	579	Explicit token, operand or symbolic address annotation
-pps4	0		$BE25	$BE28	4	TERSE encoding or address word	ROUND_TERSE_BDA9_BR7	581	582	Explicit token, operand or symbolic address annotation
-pps4	0		$BE29	$BE46	30	Byte declaration (review)	PPS4_BE29_BE46	583	585	
-pps4	0		$BE47	$BEAA	100	TERSE encoding or address word	ROUND_TERSE_BE47	588	641	Explicit token, operand or symbolic address annotation
-pps4	0		$BEAB	$BEAB	1	Directory or action-list record	ROUND_INTRO_ANIMATION_ACTIONS	643	643	Root, tier, initializer or action-list source annotation
-pps4	0		$BEAC	$BEAD	2	Word declaration (review)	PPS4_BEAC_BEAD	644	644	
-pps4	0		$BEAE	$BEAF	2	Uniform byte declaration (review)	PPS4_BEAE_BEAF	645	645	
-pps4	0		$BEB0	$BEDD	46	Byte declaration (review)	PPS4_BEB0_BEDD	646	648	
-pps4	0		$BEDE	$BEF3	22	TERSE encoding or address word	ROUND_TERSE_BEDE	651	662	Explicit token, operand or symbolic address annotation
-pps4	0		$BEF4	$BF2B	56	TERSE encoding or address word	ROUND_TERSE_BEDE_BR1	664	692	Explicit token, operand or symbolic address annotation
-pps4	0		$BF2C	$BF49	30	Byte declaration (review)	PPS4_BF2C_BF49	693	695	
-pps4	0		$BF4A	$BF4C	3	Extended descriptor prefix	PROGRAM_DESCRIPTOR_HEADER_BF4A	698	698	Bit 7 of byte +2 selects variable descriptor; installer $1CB4
-pps4	0		$BF4D	$BF5B	15	Byte declaration (review)	PPS4_BF4D_BF5B	700	701	
-pps4	0		$BF5C	$BF93	56	TERSE encoding or address word	ROUND_TERSE_BF5C	704	732	Explicit token, operand or symbolic address annotation
-pps4	0		$BF94	$BFC1	46	TERSE encoding or address word	ROUND_TERSE_BF94	735	758	Explicit token, operand or symbolic address annotation
-pps4	0		$BFC2	$BFC2	1	Directory or action-list record	ROUND_MESSAGE_ANIMATION_ACTIONS	760	760	Root, tier, initializer or action-list source annotation
-pps4	0		$BFC3	$BFC8	6	Word declaration (review)	PPS4_BFC3_BFC8	761	763	
-pps4	0		$BFC9	$BFDA	18	TERSE encoding or address word	TERSE_COLON_BFC9	765	775	Explicit token, operand or symbolic address annotation
-pps4	0		$BFDB	$BFEB	17	TERSE encoding or address word	TERSE_COLON_BFDB	777	786	Explicit token, operand or symbolic address annotation
-pps4	0		$BFEC	$BFFF	20	Byte declaration (review)	PPS4_BFEC_BFFF	787	788	
+pps3	0		$8D03	$8F24	546	Byte declaration (review)	PPS3_8D03_8F24	1312	1346	
+pps3	0		$8F25	$8F27	3	Extended descriptor prefix	PROGRAM_DESCRIPTOR_HEADER_8F25	1349	1349	Bit 7 of byte +2 selects variable descriptor; installer $1CB4
+pps3	0		$8F28	$8F42	27	Byte declaration (review)	PPS3_8F28_8F42	1351	1352	
+pps3	0		$8F43	$8F82	64	Uniform byte declaration (review)	PPS3_8F43_8F82	1353	1356	
+pps3	0		$8F83	$9022	160	Native 2-bpp image record	PROGRAM_IMAGE_8F83	1359	1368	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps3	0		$9023	$909E	124	Byte declaration (review)	PPS3_9023_909E	1370	1377	
+pps3	0		$909F	$90B6	24	TERSE encoding or address word	PLAYER_PROMPT_TASK	1380	1392	Explicit token, operand or symbolic address annotation
+pps3	0		$90B7	$90BA	4	TERSE encoding or address word	PLAYER_PROMPT_TASK_BR1	1394	1395	Explicit token, operand or symbolic address annotation
+pps3	0		$90BB	$90D2	24	TERSE encoding or address word	PLAYER_PROMPT_TASK_BR2	1397	1409	Explicit token, operand or symbolic address annotation
+pps3	0		$90D3	$90DD	11	Byte declaration (review)	PPS3_90D3_90DD	1410	1410	
+pps3	0		$90DE	$90EA	13	Counted text	PROGRAM_TEXT_90DE	1413	1414	Counted-string source annotation
+pps3	0		$90EB	$90FD	19	Byte declaration (review)	PPS3_90EB_90FD	1416	1417	
+pps3	0		$90FE	$9122	37	TERSE encoding or address word	ROUND_TERSE_90FE	1420	1438	Explicit token, operand or symbolic address annotation
+pps3	0		$9123	$9126	4	TERSE encoding or address word	ROUND_TERSE_90FE_BR1	1440	1441	Explicit token, operand or symbolic address annotation
+pps3	0		$9127	$9132	12	TERSE encoding or address word	ROUND_TERSE_90FE_BR2	1443	1448	Explicit token, operand or symbolic address annotation
+pps3	0		$9133	$9136	4	TERSE encoding or address word	ROUND_TERSE_90FE_BR3	1450	1451	Explicit token, operand or symbolic address annotation
+pps3	0		$9137	$913C	6	TERSE encoding or address word	ROUND_TERSE_90FE_BR4	1453	1455	Explicit token, operand or symbolic address annotation
+pps3	0		$913D	$9148	12	Byte declaration (review)	PPS3_913D_9148	1456	1457	
+pps3	0		$9149	$916F	39	TERSE encoding or address word	TERSE_COLON_9149	1459	1479	Explicit token, operand or symbolic address annotation
+pps3	0		$9170	$91AE	63	Byte declaration (review)	PPS3_9170_91AE	1480	1483	
+pps3	0		$91AF	$91CA	28	TERSE encoding or address word	ANSWER_INPUT_GATE_TASK	1486	1500	Explicit token, operand or symbolic address annotation
+pps3	0		$91CB	$91DD	19	TERSE encoding or address word	ANSWER_INPUT_GATE_TASK_BR1	1502	1511	Explicit token, operand or symbolic address annotation
+pps3	0		$91DE	$91F1	20	TERSE encoding or address word	ANSWER_INPUT_GATE_TASK_BR2	1513	1522	Explicit token, operand or symbolic address annotation
+pps3	0		$91F2	$9206	21	TERSE encoding or address word	ANSWER_INPUT_GATE_TASK_BR3	1524	1534	Explicit token, operand or symbolic address annotation
+pps3	0		$9207	$924F	73	TERSE encoding or address word	ROUND_TERSE_9207	1537	1574	Explicit token, operand or symbolic address annotation
+pps3	0		$9250	$9258	9	TERSE encoding or address word	ROUND_TERSE_9207_BR1	1576	1580	Explicit token, operand or symbolic address annotation
+pps3	0		$9259	$927A	34	TERSE encoding or address word	ROUND_TERSE_9207_BR2	1582	1599	Explicit token, operand or symbolic address annotation
+pps3	0		$927B	$927E	4	TERSE encoding or address word	ROUND_TERSE_9207_BR3	1601	1602	Explicit token, operand or symbolic address annotation
+pps3	0		$927F	$928C	14	TERSE encoding or address word	TERSE_COLON_927F	1604	1611	Explicit token, operand or symbolic address annotation
+pps3	0		$928D	$92A1	21	TERSE encoding or address word	ROUND_TERSE_928D	1614	1624	Explicit token, operand or symbolic address annotation
+pps3	0		$92A2	$92A3	2	TERSE encoding or address word	ROUND_TERSE_928D_BR1	1626	1626	Explicit token, operand or symbolic address annotation
+pps3	0		$92A4	$92B6	19	TERSE encoding or address word	ROUND_TERSE_928D_BR2	1628	1637	Explicit token, operand or symbolic address annotation
+pps3	0		$92B7	$92B8	2	TERSE encoding or address word	ROUND_TERSE_928D_BR3	1639	1639	Explicit token, operand or symbolic address annotation
+pps3	0		$92B9	$92D1	25	TERSE encoding or address word	ROUND_TERSE_928D_BR4	1641	1653	Explicit token, operand or symbolic address annotation
+pps3	0		$92D2	$92F3	34	TERSE encoding or address word	TERSE_COLON_92D2	1655	1672	Explicit token, operand or symbolic address annotation
+pps3	0		$92F4	$9317	36	TERSE encoding or address word	TERSE_COLON_92F4	1674	1692	Explicit token, operand or symbolic address annotation
+pps3	0		$9318	$9321	10	TERSE encoding or address word	TERSE_COLON_9318	1694	1699	Explicit token, operand or symbolic address annotation
+pps3	0		$9322	$9354	51	TERSE encoding or address word	TERSE_COLON_9322	1701	1727	Explicit token, operand or symbolic address annotation
+pps3	0		$9355	$9358	4	TERSE encoding or address word	L9355	1729	1730	Explicit token, operand or symbolic address annotation
+pps3	0		$9359	$935C	4	TERSE encoding or address word	L9359	1732	1733	Explicit token, operand or symbolic address annotation
+pps3	0		$935D	$9360	4	TERSE encoding or address word	L935D	1735	1736	Explicit token, operand or symbolic address annotation
+pps3	0		$9361	$9362	2	TERSE encoding or address word	L9361	1738	1738	Explicit token, operand or symbolic address annotation
+pps3	0		$9363	$9391	47	TERSE encoding or address word	TERSE_COLON_9363	1740	1763	Explicit token, operand or symbolic address annotation
+pps3	0		$9392	$9393	2	TERSE encoding or address word	L9392	1765	1765	Explicit token, operand or symbolic address annotation
+pps3	0		$9394	$93AA	23	TERSE encoding or address word	TERSE_COLON_9394	1767	1778	Explicit token, operand or symbolic address annotation
+pps3	0		$93AB	$93AE	4	Word declaration (review)	PPS3_93AB_93AE	1780	1781	
+pps3	0		$93AF	$93B0	2	TERSE encoding or address word	L93AB	1782	1782	Explicit token, operand or symbolic address annotation
+pps3	0		$93B1	$93BD	13	TERSE encoding or address word	TERSE_COLON_93B1	1784	1790	Explicit token, operand or symbolic address annotation
+pps3	0		$93BE	$93BF	2	Word declaration (review)	PPS3_93BE_93BF	1791	1791	
+pps3	0		$93C0	$93E1	34	TERSE encoding or address word	TERSE_COLON_93B1	1792	1808	Explicit token, operand or symbolic address annotation
+pps3	0		$93E2	$93E3	2	Word declaration (review)	PPS3_93E2_93E3	1810	1810	
+pps3	0		$93E4	$93E5	2	TERSE encoding or address word	L93E4	1812	1812	Explicit token, operand or symbolic address annotation
+pps3	0		$93E6	$93F6	17	TERSE encoding or address word	ANSWER_SELECTION_TASK	1815	1823	Explicit token, operand or symbolic address annotation
+pps3	0		$93F7	$943C	70	TERSE encoding or address word	ANSWER_SELECTION_TASK_BR1	1825	1860	Explicit token, operand or symbolic address annotation
+pps3	0		$943D	$943E	2	TERSE encoding or address word	ANSWER_SELECTION_TASK_BR2	1862	1862	Explicit token, operand or symbolic address annotation
+pps3	0		$943F	$9480	66	TERSE encoding or address word	ANSWER_SELECTION_TASK_BR3	1864	1897	Explicit token, operand or symbolic address annotation
+pps3	0		$9481	$9482	2	TERSE encoding or address word	ANSWER_SELECTION_TASK_BR4	1899	1899	Explicit token, operand or symbolic address annotation
+pps3	0		$9483	$94C2	64	TERSE encoding or address word	ANSWER_SELECTION_TASK_BR5	1901	1932	Explicit token, operand or symbolic address annotation
+pps3	0		$94C3	$94D2	16	TERSE encoding or address word	ANSWER_SELECTION_TASK_BR6	1934	1941	Explicit token, operand or symbolic address annotation
+pps3	0		$94D3	$94D4	2	TERSE encoding or address word	ANSWER_SELECTION_TASK_BR7	1943	1943	Explicit token, operand or symbolic address annotation
+pps3	0		$94D5	$94D6	2	TERSE encoding or address word	ANSWER_SELECTION_TASK_BR8	1945	1945	Explicit token, operand or symbolic address annotation
+pps3	0		$94D7	$94E1	11	TERSE encoding or address word	ANSWER_SELECTION_TASK_BR9	1947	1952	Explicit token, operand or symbolic address annotation
+pps3	0		$94E2	$94E7	6	TERSE encoding or address word	ANSWER_SELECTION_TASK_BR10	1954	1956	Explicit token, operand or symbolic address annotation
+pps3	0		$94E8	$94EB	4	TERSE encoding or address word	ANSWER_SELECTION_TASK_BR11	1958	1959	Explicit token, operand or symbolic address annotation
+pps3	0		$94EC	$9F95	2730	Byte declaration (review)	PPS3_94EC_9F95	1960	2130	
+pps3	0		$9F96	$9FFC	103	Native 2-bpp image record	PROGRAM_IMAGE_9F96	2133	2139	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps3	0		$9FFD	$9FFF	3	Byte declaration (review)	PPS3_9FFD_9FFF	2141	2141	
+pps4	0		$A000	$A013	20	Native 2-bpp image record	PROGRAM_IMAGE_A000	12	13	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps4	0		$A014	$A016	3	Byte declaration (review)	PPS4_A014_A016	15	15	
+pps4	0		$A017	$A1A0	394	Native 2-bpp image record	PROGRAM_IMAGE_A017	18	43	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps4	0		$A1A1	$A1A3	3	Uniform byte declaration (review)	PPS4_A1A1_A1A3	45	45	
+pps4	0		$A1A4	$A1E3	64	Native 2-bpp image record	PROGRAM_IMAGE_A1A4	48	52	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps4	0		$A1E4	$A309	294	Byte declaration (review)	PPS4_A1E4_A309	54	72	
+pps4	0		$A30A	$A4E6	477	Native 2-bpp image record	PROGRAM_IMAGE_A30A	75	105	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps4	0		$A4E7	$A4E9	3	Byte declaration (review)	PPS4_A4E7_A4E9	107	107	
+pps4	0		$A4EA	$A69D	436	Native 2-bpp image record	PROGRAM_IMAGE_A4EA	110	137	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps4	0		$A69E	$A6A0	3	Byte declaration (review)	PPS4_A69E_A6A0	139	140	
+pps4	0		$A6A1	$A6DC	60	Native 2-bpp image record	PROGRAM_IMAGE_A6A1	143	146	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps4	0		$A6DD	$A6DF	3	Byte declaration (review)	PPS4_A6DD_A6DF	148	148	
+pps4	0		$A6E0	$A70B	44	Native 2-bpp image record	PROGRAM_IMAGE_A6E0	151	153	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps4	0		$A70C	$A70E	3	Byte declaration (review)	PPS4_A70C_A70E	155	155	
+pps4	0		$A70F	$A7DE	208	Native 2-bpp image record	PROGRAM_IMAGE_A70F	158	171	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps4	0		$A7DF	$A7E1	3	Byte declaration (review)	PPS4_A7DF_A7E1	173	174	
+pps4	0		$A7E2	$AA25	580	Native 2-bpp image record	PROGRAM_IMAGE_A7E2	177	213	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps4	0		$AA26	$AA28	3	Byte declaration (review)	PPS4_AA26_AA28	215	215	
+pps4	0		$AA29	$AC6C	580	Native 2-bpp image record	PROGRAM_IMAGE_AA29	218	254	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps4	0		$AC6D	$AC6F	3	Byte declaration (review)	PPS4_AC6D_AC6F	256	256	
+pps4	0		$AC70	$ACCB	92	Native 2-bpp image record	PROGRAM_IMAGE_AC70	259	264	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps4	0		$ACCC	$ACCE	3	Byte declaration (review)	PPS4_ACCC_ACCE	266	266	
+pps4	0		$ACCF	$AD0A	60	Native 2-bpp image record	PROGRAM_IMAGE_ACCF	269	273	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps4	0		$AD0B	$AD0D	3	Byte declaration (review)	PPS4_AD0B_AD0D	275	275	
+pps4	0		$AD0E	$AE19	268	Native 2-bpp image record	PROGRAM_IMAGE_AD0E	278	295	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps4	0		$AE1A	$AE1C	3	Uniform byte declaration (review)	PPS4_AE1A_AE1C	297	297	
+pps4	0		$AE1D	$AF28	268	Native 2-bpp image record	PROGRAM_IMAGE_AE1D	300	317	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps4	0		$AF29	$AF2B	3	Byte declaration (review)	PPS4_AF29_AF2B	319	319	
+pps4	0		$AF2C	$B043	280	Native 2-bpp image record	PROGRAM_IMAGE_AF2C	322	340	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps4	0		$B044	$B046	3	Byte declaration (review)	PPS4_B044_B046	342	342	
+pps4	0		$B047	$B152	268	Native 2-bpp image record	PROGRAM_IMAGE_B047	345	362	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps4	0		$B153	$BA29	2263	Byte declaration (review)	PPS4_B153_BA29	364	505	
+pps4	0		$BA2A	$BAAB	130	Native 2-bpp image record	PROGRAM_IMAGE_BA2A	508	516	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps4	0		$BAAC	$BAAE	3	Uniform byte declaration (review)	PPS4_BAAC_BAAE	518	518	
+pps4	0		$BAAF	$BAEE	64	Native 2-bpp image record	PROGRAM_IMAGE_BAAF	521	525	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps4	0		$BAEF	$BAF1	3	Byte declaration (review)	PPS4_BAEF_BAF1	527	528	
+pps4	0		$BAF2	$BBBD	204	Native 2-bpp image record	PROGRAM_IMAGE_BAF2	531	543	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps4	0		$BBBE	$BBC0	3	Uniform byte declaration (review)	PPS4_BBBE_BBC0	545	546	
+pps4	0		$BBC1	$BBF8	56	Native 2-bpp image record	PROGRAM_IMAGE_BBC1	549	552	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps4	0		$BBF9	$BCA9	177	Byte declaration (review)	PPS4_BBF9_BCA9	554	565	
+pps4	0		$BCAA	$BD49	160	Native 2-bpp image record	PROGRAM_IMAGE_BCAA	568	578	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps4	0		$BD4A	$BD4C	3	Byte declaration (review)	PPS4_BD4A_BD4C	580	580	
+pps4	0		$BD4D	$BD4F	3	Extended descriptor prefix	PROGRAM_DESCRIPTOR_HEADER_BD4D	583	583	Bit 7 of byte +2 selects variable descriptor; installer $1CB4
+pps4	0		$BD50	$BD7F	48	Byte declaration (review)	PPS4_BD50_BD7F	585	587	
+pps4	0		$BD80	$BD82	3	Extended descriptor prefix	PROGRAM_DESCRIPTOR_HEADER_BD80	590	590	Bit 7 of byte +2 selects variable descriptor; installer $1CB4
+pps4	0		$BD83	$BD97	21	Byte declaration (review)	PPS4_BD83_BD97	592	593	
+pps4	0		$BD98	$BDA8	17	TERSE encoding or address word	ROUND_TERSE_BD98	596	605	Explicit token, operand or symbolic address annotation
+pps4	0		$BDA9	$BDD4	44	TERSE encoding or address word	ROUND_TERSE_BDA9	608	630	Explicit token, operand or symbolic address annotation
+pps4	0		$BDD5	$BDE4	16	TERSE encoding or address word	ROUND_TERSE_BDA9_BR1	632	639	Explicit token, operand or symbolic address annotation
+pps4	0		$BDE5	$BDFA	22	TERSE encoding or address word	ROUND_TERSE_BDA9_BR2	641	651	Explicit token, operand or symbolic address annotation
+pps4	0		$BDFB	$BE08	14	TERSE encoding or address word	ROUND_TERSE_BDA9_BR3	653	659	Explicit token, operand or symbolic address annotation
+pps4	0		$BE09	$BE16	14	TERSE encoding or address word	ROUND_TERSE_BDA9_BR4	661	667	Explicit token, operand or symbolic address annotation
+pps4	0		$BE17	$BE1A	4	TERSE encoding or address word	ROUND_TERSE_BDA9_BR5	669	670	Explicit token, operand or symbolic address annotation
+pps4	0		$BE1B	$BE24	10	TERSE encoding or address word	ROUND_TERSE_BDA9_BR6	672	676	Explicit token, operand or symbolic address annotation
+pps4	0		$BE25	$BE28	4	TERSE encoding or address word	ROUND_TERSE_BDA9_BR7	678	679	Explicit token, operand or symbolic address annotation
+pps4	0		$BE29	$BE46	30	Byte declaration (review)	PPS4_BE29_BE46	680	682	
+pps4	0		$BE47	$BEAA	100	TERSE encoding or address word	ROUND_TERSE_BE47	685	738	Explicit token, operand or symbolic address annotation
+pps4	0		$BEAB	$BEAB	1	Directory or action-list record	ROUND_INTRO_ANIMATION_ACTIONS	740	740	Root, tier, initializer or action-list source annotation
+pps4	0		$BEAC	$BEAD	2	Word declaration (review)	PPS4_BEAC_BEAD	741	741	
+pps4	0		$BEAE	$BEAF	2	Uniform byte declaration (review)	PPS4_BEAE_BEAF	742	742	
+pps4	0		$BEB0	$BEDD	46	Byte declaration (review)	PPS4_BEB0_BEDD	743	745	
+pps4	0		$BEDE	$BEF3	22	TERSE encoding or address word	ROUND_TERSE_BEDE	748	759	Explicit token, operand or symbolic address annotation
+pps4	0		$BEF4	$BF2B	56	TERSE encoding or address word	ROUND_TERSE_BEDE_BR1	761	789	Explicit token, operand or symbolic address annotation
+pps4	0		$BF2C	$BF3D	18	Byte declaration (review)	PPS4_BF2C_BF3D	790	791	
+pps4	0		$BF3E	$BF40	3	Extended descriptor prefix	PROGRAM_DESCRIPTOR_HEADER_BF3E	794	795	Bit 7 of byte +2 selects variable descriptor; installer $1CB4
+pps4	0		$BF41	$BF49	9	Byte declaration (review)	PPS4_BF41_BF49	797	797	
+pps4	0		$BF4A	$BF4C	3	Extended descriptor prefix	PROGRAM_DESCRIPTOR_HEADER_BF4A	800	800	Bit 7 of byte +2 selects variable descriptor; installer $1CB4
+pps4	0		$BF4D	$BF5B	15	Byte declaration (review)	PPS4_BF4D_BF5B	802	803	
+pps4	0		$BF5C	$BF93	56	TERSE encoding or address word	ROUND_TERSE_BF5C	806	834	Explicit token, operand or symbolic address annotation
+pps4	0		$BF94	$BFC1	46	TERSE encoding or address word	ROUND_TERSE_BF94	837	860	Explicit token, operand or symbolic address annotation
+pps4	0		$BFC2	$BFC2	1	Directory or action-list record	ROUND_MESSAGE_ANIMATION_ACTIONS	862	862	Root, tier, initializer or action-list source annotation
+pps4	0		$BFC3	$BFC8	6	Word declaration (review)	PPS4_BFC3_BFC8	863	865	
+pps4	0		$BFC9	$BFDA	18	TERSE encoding or address word	TERSE_COLON_BFC9	867	877	Explicit token, operand or symbolic address annotation
+pps4	0		$BFDB	$BFEB	17	TERSE encoding or address word	TERSE_COLON_BFDB	879	888	Explicit token, operand or symbolic address annotation
+pps4	0		$BFEC	$BFFF	20	Byte declaration (review)	PPS4_BFEC_BFFF	889	890	
 pps5	1		$4000	$406F	112	Byte declaration (review)	PPS5_4000_406F	10	16	
 pps5	1		$4070	$4072	3	Native Z80 mnemonic	ALIAS_SBbang	18	18	
 pps5	1		$4073	$4075	3	Native Z80 mnemonic	ALIAS_BONE	20	20	
@@ -2838,168 +2883,150 @@ pps6	1		$6E0B	$6E0E	4	TERSE encoding or address word	L6E0B	1528	1529	Explicit to
 pps6	1		$6E0F	$6E12	4	Word declaration (review)	PPS6_6E0F_6E12	1530	1531	
 pps6	1		$6E13	$6E32	32	Byte declaration (review)	PPS6_6E13_6E32	1532	1533	
 pps6	1		$6E33	$7FFF	4557	Uniform FF tail (review)	PROGRAM_FF_TAIL_6E33	1536	1820	Observed contiguous $FF values; consumer review retained
-pps7	1		$8000	$92B0	4785	Program data (format review)	PPS7_8000_92B0	10	309	PPS7 data inventory; format and consumers under review
-pps7	1		$92B1	$92B3	3	Extended descriptor prefix	PROGRAM_DESCRIPTOR_HEADER_92B1	312	312	Bit 7 of byte +2 selects variable descriptor; installer $1CB4
-pps7	1		$92B4	$92C8	21	Program data (format review)	PPS7_92B4_92C8	314	315	PPS7 data inventory; format and consumers under review
-pps7	1		$92C9	$92CB	3	Extended descriptor prefix	PROGRAM_DESCRIPTOR_HEADER_92C9	318	318	Bit 7 of byte +2 selects variable descriptor; installer $1CB4
-pps7	1		$92CC	$9B17	2124	Program data (format review)	PPS7_92CC_9B17	320	453	PPS7 data inventory; format and consumers under review
-pps7	1		$9B18	$9BBC	165	Native 2-bpp image record	PROGRAM_IMAGE_9B18	456	466	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-pps7	1		$9BBD	$9FFF	1091	Program data (format review)	PPS7_9BBD_9FFF	468	536	PPS7 data inventory; format and consumers under review
-pps8	1		$A000	$A52F	1328	Byte declaration (review)	PPS8_A000_A52F	10	92	
-pps8	1		$A530	$A53F	16	Uniform byte declaration (review)	PPS8_A530_A53F	93	93	
-pps8	1		$A540	$A54F	16	Byte declaration (review)	PPS8_A540_A54F	94	94	
-pps8	1		$A550	$A56F	32	Uniform byte declaration (review)	PPS8_A550_A56F	95	96	
-pps8	1		$A570	$A57F	16	Byte declaration (review)	PPS8_A570_A57F	97	97	
-pps8	1		$A580	$A59F	32	Uniform byte declaration (review)	PPS8_A580_A59F	98	99	
-pps8	1		$A5A0	$A5BF	32	Byte declaration (review)	PPS8_A5A0_A5BF	100	101	
-pps8	1		$A5C0	$A5CF	16	Uniform byte declaration (review)	PPS8_A5C0_A5CF	102	102	
-pps8	1		$A5D0	$AADF	1296	Byte declaration (review)	PPS8_A5D0_AADF	103	183	
-pps8	1		$AAE0	$AAEF	16	Uniform byte declaration (review)	PPS8_AAE0_AAEF	184	184	
-pps8	1		$AAF0	$AB1F	48	Byte declaration (review)	PPS8_AAF0_AB1F	185	187	
-pps8	1		$AB20	$AB2F	16	Uniform byte declaration (review)	PPS8_AB20_AB2F	188	188	
-pps8	1		$AB30	$AB3F	16	Byte declaration (review)	PPS8_AB30_AB3F	189	189	
-pps8	1		$AB40	$AB4F	16	Uniform byte declaration (review)	PPS8_AB40_AB4F	190	190	
-pps8	1		$AB50	$AB6F	32	Byte declaration (review)	PPS8_AB50_AB6F	191	192	
-pps8	1		$AB70	$AB7F	16	Uniform byte declaration (review)	PPS8_AB70_AB7F	193	193	
-pps8	1		$AB80	$AB8F	16	Byte declaration (review)	PPS8_AB80_AB8F	194	194	
-pps8	1		$AB90	$AB9F	16	Uniform byte declaration (review)	PPS8_AB90_AB9F	195	195	
-pps8	1		$ABA0	$ABBF	32	Byte declaration (review)	PPS8_ABA0_ABBF	196	197	
-pps8	1		$ABC0	$ABCF	16	Uniform byte declaration (review)	PPS8_ABC0_ABCF	198	198	
-pps8	1		$ABD0	$ADAF	480	Byte declaration (review)	PPS8_ABD0_ADAF	199	228	
-pps8	1		$ADB0	$ADBF	16	Uniform byte declaration (review)	PPS8_ADB0_ADBF	229	229	
-pps8	1		$ADC0	$ADCF	16	Byte declaration (review)	PPS8_ADC0_ADCF	230	230	
-pps8	1		$ADD0	$ADDF	16	Uniform byte declaration (review)	PPS8_ADD0_ADDF	231	231	
-pps8	1		$ADE0	$AE1F	64	Byte declaration (review)	PPS8_ADE0_AE1F	232	235	
-pps8	1		$AE20	$AE2F	16	Uniform byte declaration (review)	PPS8_AE20_AE2F	236	236	
-pps8	1		$AE30	$AE4F	32	Byte declaration (review)	PPS8_AE30_AE4F	237	238	
-pps8	1		$AE50	$AE5F	16	Uniform byte declaration (review)	PPS8_AE50_AE5F	239	239	
-pps8	1		$AE60	$AF3F	224	Byte declaration (review)	PPS8_AE60_AF3F	240	253	
-pps8	1		$AF40	$AF4F	16	Uniform byte declaration (review)	PPS8_AF40_AF4F	254	254	
-pps8	1		$AF50	$AF5F	16	Byte declaration (review)	PPS8_AF50_AF5F	255	255	
-pps8	1		$AF60	$AF7F	32	Uniform byte declaration (review)	PPS8_AF60_AF7F	256	257	
-pps8	1		$AF80	$AF8F	16	Byte declaration (review)	PPS8_AF80_AF8F	258	258	
-pps8	1		$AF90	$AF9F	16	Uniform byte declaration (review)	PPS8_AF90_AF9F	259	259	
-pps8	1		$AFA0	$AFAF	16	Byte declaration (review)	PPS8_AFA0_AFAF	260	260	
-pps8	1		$AFB0	$AFD1	34	Uniform byte declaration (review)	PPS8_AFB0_AFD1	261	263	
-pps8	1		$AFD2	$AFF0	31	Counted text	PROGRAM_TEXT_AFD2	266	268	Counted-string source annotation
-pps8	1		$AFF1	$B06F	127	TERSE encoding or address word	ATTRACT_SCREEN_ACTION_ENTRY	276	342	Explicit token, operand or symbolic address annotation
-pps8	1		$B070	$B10F	160	TERSE encoding or address word	ATTRACT_SCREEN_ACTION_ENTRY_BR1	344	429	Explicit token, operand or symbolic address annotation
-pps8	1		$B110	$B115	6	TERSE encoding or address word	ATTRACT_SCREEN_ACTION_ENTRY_BR2	431	433	Explicit token, operand or symbolic address annotation
-pps8	1		$B116	$B2E0	459	Native 2-bpp image record	PROGRAM_IMAGE_B116	436	465	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
-pps8	1		$B2E1	$B40F	303	Byte declaration (review)	PPS8_B2E1_B40F	467	485	
-pps8	1		$B410	$B412	3	Extended descriptor prefix	PROGRAM_DESCRIPTOR_HEADER_B410	488	488	Bit 7 of byte +2 selects variable descriptor; installer $1CB4
-pps8	1		$B413	$B41B	9	Byte declaration (review)	PPS8_B413_B41B	490	490	
-pps8	1		$B41C	$B41C	1	TERSE encoding or address word	ATTRACT_DEMO_STAGE_ENTRY	493	493	Explicit token, operand or symbolic address annotation
-pps8	1		$B41D	$B464	72	Byte declaration (review)	PPS8_B41D_B464	494	499	
-pps8	1		$B465	$B465	1	TERSE encoding or address word	ATTRACT_DEMO_SHARED_CONTINUATION	505	505	Explicit token, operand or symbolic address annotation
-pps8	1		$B466	$B498	51	Byte declaration (review)	PPS8_B466_B498	506	509	
-pps8	1		$B499	$B499	1	TERSE encoding or address word	ATTRACT_DEMO_SECOND_ACTION	514	514	Explicit token, operand or symbolic address annotation
-pps8	1		$B49A	$B4C4	43	Byte declaration (review)	PPS8_B49A_B4C4	515	518	
-pps8	1		$B4C5	$B4F1	45	TERSE encoding or address word	ATTRACT_DEMO_THIRD_ACTION	525	547	Explicit token, operand or symbolic address annotation
-pps8	1		$B4F2	$B4F2	1	Directory or action-list record	ATTRACT_SCREEN_ACTIONS	549	549	Root, tier, initializer or action-list source annotation
-pps8	1		$B4F3	$B4F4	2	Word declaration (review)	PPS8_B4F3_B4F4	550	550	
-pps8	1		$B4F5	$B4F5	1	Directory or action-list record	ATTRACT_DEMO_QUESTION_ACTIONS	552	552	Root, tier, initializer or action-list source annotation
-pps8	1		$B4F6	$B4FB	6	Word declaration (review)	PPS8_B4F6_B4FB	553	555	
-pps8	1		$B4FC	$B570	117	TERSE encoding or address word	ATTRACT_DEMO_QUESTION_TASK	558	619	Explicit token, operand or symbolic address annotation
-pps8	1		$B571	$B576	6	TERSE encoding or address word	ATTRACT_DEMO_QUESTION_TASK_BR1	621	623	Explicit token, operand or symbolic address annotation
-pps8	1		$B577	$B5A9	51	Byte declaration (review)	PPS8_B577_B5A9	624	627	
-pps8	1		$B5AA	$B5AC	3	Extended descriptor prefix	PROGRAM_DESCRIPTOR_HEADER_B5AA	630	630	Bit 7 of byte +2 selects variable descriptor; installer $1CB4
-pps8	1		$B5AD	$B5CF	35	Byte declaration (review)	PPS8_B5AD_B5CF	632	634	
-pps8	1		$B5D0	$B5D6	7	TERSE encoding or address word	APPLY_DESCRIPTOR_AND_SET_VALUES	636	639	Explicit token, operand or symbolic address annotation
-pps8	1		$B5D7	$B612	60	TERSE encoding or address word	ROUND_TERSE_B5D7	642	673	Explicit token, operand or symbolic address annotation
-pps8	1		$B613	$B63A	40	TERSE encoding or address word	ATTRACT_PROMPT_STAGE_ENTRY	680	701	Explicit token, operand or symbolic address annotation
-pps8	1		$B63B	$B641	7	TERSE encoding or address word	TERSE_COLON_B63B	703	706	Explicit token, operand or symbolic address annotation
-pps8	1		$B642	$B67E	61	TERSE encoding or address word	ATTRACT_PROMPT_SECOND_ACTION	713	744	Explicit token, operand or symbolic address annotation
-pps8	1		$B67F	$B6C1	67	TERSE encoding or address word	ATTRACT_PROMPT_THIRD_ACTION	751	785	Explicit token, operand or symbolic address annotation
-pps8	1		$B6C2	$B6C2	1	Directory or action-list record	ATTRACT_CHALLENGE_PROMPT_ACTIONS	787	787	Root, tier, initializer or action-list source annotation
-pps8	1		$B6C3	$B6C8	6	Word declaration (review)	PPS8_B6C3_B6C8	788	790	
-pps8	1		$B6C9	$B71C	84	TERSE encoding or address word	ATTRACT_CHALLENGE_PROMPT_TASK	793	836	Explicit token, operand or symbolic address annotation
-pps8	1		$B71D	$B720	4	TERSE encoding or address word	ATTRACT_CHALLENGE_PROMPT_TASK_BR1	838	839	Explicit token, operand or symbolic address annotation
-pps8	1		$B721	$B726	6	TERSE encoding or address word	ATTRACT_CHALLENGE_PROMPT_TASK_BR2	841	843	Explicit token, operand or symbolic address annotation
-pps8	1		$B727	$B76F	73	TERSE encoding or address word	ATTRACT_CHALLENGE_PROMPT_TASK_BR3	845	881	Explicit token, operand or symbolic address annotation
-pps8	1		$B770	$B795	38	TERSE encoding or address word	ATTRACT_CHALLENGE_PROMPT_TASK_BR4	883	901	Explicit token, operand or symbolic address annotation
-pps8	1		$B796	$B7A6	17	TERSE encoding or address word	ATTRACT_CHALLENGE_PROMPT_TASK_BR5	903	911	Explicit token, operand or symbolic address annotation
-pps8	1		$B7A7	$B7B4	14	TERSE encoding or address word	ATTRACT_CHALLENGE_PROMPT_TASK_BR6	913	919	Explicit token, operand or symbolic address annotation
-pps8	1		$B7B5	$B7BC	8	Counted text	PROGRAM_TEXT_B7B5	922	922	Counted-string source annotation
-pps8	1		$B7BD	$B83A	126	Byte declaration (review)	PPS8_B7BD_B83A	924	932	
-pps8	1		$B83B	$B845	11	TERSE encoding or address word	TERSE_COLON_B83B	934	939	Explicit token, operand or symbolic address annotation
-pps8	1		$B846	$B874	47	TERSE encoding or address word	CREDIT_PROMPT_STAGE_ENTRY	946	970	Explicit token, operand or symbolic address annotation
-pps8	1		$B875	$B88A	22	TERSE encoding or address word	CREDIT_PROMPT_STAGE_ENTRY_BR1	972	982	Explicit token, operand or symbolic address annotation
-pps8	1		$B88B	$B89B	17	TERSE encoding or address word	CREDIT_PROMPT_STAGE_ENTRY_BR2	984	992	Explicit token, operand or symbolic address annotation
-pps8	1		$B89C	$B89F	4	TERSE encoding or address word	CREDIT_PROMPT_STAGE_ENTRY_BR3	994	995	Explicit token, operand or symbolic address annotation
-pps8	1		$B8A0	$B8A8	9	TERSE encoding or address word	CREDIT_PROMPT_STAGE_ENTRY_BR4	997	1001	Explicit token, operand or symbolic address annotation
-pps8	1		$B8A9	$B8B0	8	TERSE encoding or address word	CREDIT_PROMPT_STAGE_ENTRY_BR5	1003	1006	Explicit token, operand or symbolic address annotation
-pps8	1		$B8B1	$B8B1	1	Directory or action-list record	CREDIT_START_PROMPT_ACTIONS	1008	1008	Root, tier, initializer or action-list source annotation
-pps8	1		$B8B2	$B8B3	2	Word declaration (review)	PPS8_B8B2_B8B3	1009	1009	
-pps8	1		$B8B4	$B8BF	12	TERSE encoding or address word	CREDIT_START_PROMPT_TASK	1012	1018	Explicit token, operand or symbolic address annotation
-pps8	1		$B8C0	$B8D8	25	TERSE encoding or address word	CREDIT_START_PROMPT_TASK_BR1	1020	1032	Explicit token, operand or symbolic address annotation
-pps8	1		$B8D9	$B911	57	TERSE encoding or address word	CREDIT_START_PROMPT_TASK_BR2	1034	1063	Explicit token, operand or symbolic address annotation
-pps8	1		$B912	$B93F	46	TERSE encoding or address word	CREDIT_START_PROMPT_TASK_BR3	1065	1087	Explicit token, operand or symbolic address annotation
-pps8	1		$B940	$B947	8	TERSE encoding or address word	CREDIT_START_PROMPT_TASK_BR4	1089	1092	Explicit token, operand or symbolic address annotation
-pps8	1		$B948	$B951	10	TERSE encoding or address word	CREDIT_START_PROMPT_TASK_BR5	1094	1098	Explicit token, operand or symbolic address annotation
-pps8	1		$B952	$B960	15	TERSE encoding or address word	TERSE_COLON_B952	1100	1107	Explicit token, operand or symbolic address annotation
-pps8	1		$B961	$B9FE	158	Byte declaration (review)	PPS8_B961_B9FE	1108	1117	
-pps8	1		$B9FF	$BA30	50	TERSE encoding or address word	TERSE_COLON_B9FF	1119	1145	Explicit token, operand or symbolic address annotation
-pps8	1		$BA31	$BA8E	94	TERSE encoding or address word	CORRECT_FEEDBACK_AXIS_ANIMATION	1149	1197	Explicit token, operand or symbolic address annotation
-pps8	1		$BA8F	$BA90	2	Word declaration (review)	PPS8_BA8F_BA90	1198	1198	
-pps8	1		$BA91	$BAA1	17	TERSE encoding or address word	CORRECT_FEEDBACK_AXIS_ANIMATION	1199	1207	Explicit token, operand or symbolic address annotation
-pps8	1		$BAA2	$BAA3	2	Word declaration (review)	PPS8_BAA2_BAA3	1208	1208	
-pps8	1		$BAA4	$BADE	59	TERSE encoding or address word	CORRECT_FEEDBACK_AXIS_ANIMATION	1209	1238	Explicit token, operand or symbolic address annotation
-pps8	1		$BADF	$BAE0	2	Word declaration (review)	PPS8_BADF_BAE0	1239	1239	
-pps8	1		$BAE1	$BAF0	16	TERSE encoding or address word	CORRECT_FEEDBACK_AXIS_ANIMATION	1240	1247	Explicit token, operand or symbolic address annotation
-pps8	1		$BAF1	$BAF2	2	Word declaration (review)	PPS8_BAF1_BAF2	1248	1248	
-pps8	1		$BAF3	$BB1B	41	TERSE encoding or address word	CORRECT_FEEDBACK_AXIS_ANIMATION	1249	1269	Explicit token, operand or symbolic address annotation
-pps8	1		$BB1C	$BB1D	2	Word declaration (review)	PPS8_BB1C_BB1D	1270	1270	
-pps8	1		$BB1E	$BB2A	13	TERSE encoding or address word	CORRECT_FEEDBACK_AXIS_ANIMATION	1271	1277	Explicit token, operand or symbolic address annotation
-pps8	1		$BB2B	$BB2C	2	Word declaration (review)	PPS8_BB2B_BB2C	1278	1278	
-pps8	1		$BB2D	$BB5C	48	TERSE encoding or address word	CORRECT_FEEDBACK_AXIS_ANIMATION	1279	1302	Explicit token, operand or symbolic address annotation
-pps8	1		$BB5D	$BB5E	2	Word declaration (review)	PPS8_BB5D_BB5E	1303	1303	
-pps8	1		$BB5F	$BB6B	13	TERSE encoding or address word	CORRECT_FEEDBACK_AXIS_ANIMATION	1304	1310	Explicit token, operand or symbolic address annotation
-pps8	1		$BB6C	$BB6D	2	Word declaration (review)	PPS8_BB6C_BB6D	1311	1311	
-pps8	1		$BB6E	$BB9E	49	TERSE encoding or address word	CORRECT_FEEDBACK_AXIS_ANIMATION	1312	1336	Explicit token, operand or symbolic address annotation
-pps8	1		$BB9F	$BBA0	2	Word declaration (review)	PPS8_BB9F_BBA0	1337	1337	
-pps8	1		$BBA1	$BBA6	6	TERSE encoding or address word	CORRECT_FEEDBACK_AXIS_ANIMATION	1338	1340	Explicit token, operand or symbolic address annotation
-pps8	1		$BBA7	$BBB7	17	TERSE encoding or address word	TERSE_COLON_BBA7	1342	1351	Explicit token, operand or symbolic address annotation
-pps8	1		$BBB8	$BBC3	12	TERSE encoding or address word	CORRECT_FEEDBACK_TASK	1356	1362	Explicit token, operand or symbolic address annotation
-pps8	1		$BBC4	$BBC5	2	Word declaration (review)	PPS8_BBC4_BBC5	1363	1363	
-pps8	1		$BBC6	$BBD3	14	TERSE encoding or address word	CORRECT_FEEDBACK_TASK	1364	1370	Explicit token, operand or symbolic address annotation
-pps8	1		$BBD4	$BBE7	20	Byte declaration (review)	PPS8_BBD4_BBE7	1371	1372	
-pps8	1		$BBE8	$BC4C	101	TERSE encoding or address word	MAIN_APPLICATION_AXIS_ANIMATION	1376	1428	Explicit token, operand or symbolic address annotation
-pps8	1		$BC4D	$BC4E	2	Word declaration (review)	PPS8_BC4D_BC4E	1429	1429	
-pps8	1		$BC4F	$BC5F	17	TERSE encoding or address word	MAIN_APPLICATION_AXIS_ANIMATION	1430	1438	Explicit token, operand or symbolic address annotation
-pps8	1		$BC60	$BC61	2	Word declaration (review)	PPS8_BC60_BC61	1439	1439	
-pps8	1		$BC62	$BC94	51	TERSE encoding or address word	MAIN_APPLICATION_AXIS_ANIMATION	1440	1465	Explicit token, operand or symbolic address annotation
-pps8	1		$BC95	$BC96	2	Word declaration (review)	PPS8_BC95_BC96	1466	1466	
-pps8	1		$BC97	$BCDA	68	TERSE encoding or address word	MAIN_APPLICATION_AXIS_ANIMATION	1467	1501	Explicit token, operand or symbolic address annotation
-pps8	1		$BCDB	$BD11	55	TERSE encoding or address word	MAIN_PROGRESSION_TASK	1504	1532	Explicit token, operand or symbolic address annotation
-pps8	1		$BD12	$BD21	16	TERSE encoding or address word	MAIN_PROGRESSION_TASK_BR1	1534	1541	Explicit token, operand or symbolic address annotation
-pps8	1		$BD22	$BD29	8	TERSE encoding or address word	MAIN_PROGRESSION_TASK_BR2	1543	1546	Explicit token, operand or symbolic address annotation
-pps8	1		$BD2A	$BD5B	50	TERSE encoding or address word	MAIN_PROGRESSION_TASK_BR3	1548	1572	Explicit token, operand or symbolic address annotation
-pps8	1		$BD5C	$BD81	38	TERSE encoding or address word	MAIN_PROGRESSION_TASK_BR4	1574	1592	Explicit token, operand or symbolic address annotation
-pps8	1		$BD82	$BD91	16	TERSE encoding or address word	MAIN_PROGRESSION_TASK_BR5	1594	1601	Explicit token, operand or symbolic address annotation
-pps8	1		$BD92	$BDA5	20	TERSE encoding or address word	MAIN_PROGRESSION_TASK_BR6	1603	1612	Explicit token, operand or symbolic address annotation
-pps8	1		$BDA6	$BDB5	16	TERSE encoding or address word	MAIN_PROGRESSION_TASK_BR7	1614	1621	Explicit token, operand or symbolic address annotation
-pps8	1		$BDB6	$BDC3	14	TERSE encoding or address word	MAIN_PROGRESSION_TASK_BR8	1623	1629	Explicit token, operand or symbolic address annotation
-pps8	1		$BDC4	$BDE2	31	Byte declaration (review)	PPS8_BDC4_BDE2	1630	1631	
-pps8	1		$BDE3	$BE34	82	TERSE encoding or address word	TERSE_COLON_BDE3	1633	1676	Explicit token, operand or symbolic address annotation
-pps8	1		$BE35	$BE44	16	Native Z80 mnemonic	UPDATE_RANDOM_SEED	1678	1689	
-pps8	1		$BE45	$BE4E	10	Native Z80 mnemonic	CHECKSUM_ADDRESS_SPACE	1694	1697	
-pps8	1		$BE4F	$BE60	18	Native Z80 mnemonic	ADDRESS_SUM_CHECKSUM_LOOP	1699	1710	
-pps8	1		$BE61	$BE65	5	Native Z80 mnemonic	REINITIALIZE_BOOKKEEPING_STATE	1714	1715	
-pps8	1		$BE66	$BE7A	21	TERSE encoding or address word	MAIN_APPLICATION	1717	1728	Explicit token, operand or symbolic address annotation
-pps8	1		$BE7B	$BE7E	4	Word declaration (review)	PPS8_BE7B_BE7E	1729	1730	
-pps8	1		$BE7F	$BE84	6	TERSE encoding or address word	MAIN_APPLICATION	1731	1733	Explicit token, operand or symbolic address annotation
-pps8	1		$BE85	$BEB2	46	TERSE encoding or address word	LBE85	1735	1757	Explicit token, operand or symbolic address annotation
-pps8	1		$BEB3	$BEB4	2	Word declaration (review)	PPS8_BEB3_BEB4	1759	1759	
-pps8	1		$BEB5	$BECB	23	TERSE encoding or address word	LBEB3	1760	1771	Explicit token, operand or symbolic address annotation
-pps8	1		$BECC	$BECD	2	Word declaration (review)	PPS8_BECC_BECD	1772	1772	
-pps8	1		$BECE	$BED7	10	TERSE encoding or address word	LBEB3	1773	1777	Explicit token, operand or symbolic address annotation
-pps8	1		$BED8	$BED9	2	Word declaration (review)	PPS8_BED8_BED9	1778	1778	
-pps8	1		$BEDA	$BEF9	32	TERSE encoding or address word	LBEB3	1779	1794	Explicit token, operand or symbolic address annotation
-pps8	1		$BEFA	$BEFB	2	Word declaration (review)	PPS8_BEFA_BEFB	1795	1795	
-pps8	1		$BEFC	$BF1F	36	TERSE encoding or address word	LBEFC	1797	1814	Explicit token, operand or symbolic address annotation
-pps8	1		$BF20	$BF23	4	TERSE encoding or address word	LBF20	1816	1817	Explicit token, operand or symbolic address annotation
-pps8	1		$BF24	$BFFF	220	Uniform byte declaration (review)	PPS8_BF24_BFFF	1818	1831	
+pps7	1		$8000	$80FF	256	Native 2-bpp image record	PROGRAM_IMAGE_8000	12	27	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps7	1		$8100	$8644	1349	Program data (format review)	PPS7_8100_8644	29	113	PPS7 data inventory; format and consumers under review
+pps7	1		$8645	$870C	200	Native 2-bpp image record	PROGRAM_IMAGE_8645	116	128	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps7	1		$870D	$92B0	2980	Program data (format review)	PPS7_870D_92B0	130	317	PPS7 data inventory; format and consumers under review
+pps7	1		$92B1	$92B3	3	Extended descriptor prefix	PROGRAM_DESCRIPTOR_HEADER_92B1	320	320	Bit 7 of byte +2 selects variable descriptor; installer $1CB4
+pps7	1		$92B4	$92C8	21	Program data (format review)	PPS7_92B4_92C8	322	323	PPS7 data inventory; format and consumers under review
+pps7	1		$92C9	$92CB	3	Extended descriptor prefix	PROGRAM_DESCRIPTOR_HEADER_92C9	326	326	Bit 7 of byte +2 selects variable descriptor; installer $1CB4
+pps7	1		$92CC	$92DA	15	Program data (format review)	PPS7_92CC_92DA	328	329	PPS7 data inventory; format and consumers under review
+pps7	1		$92DB	$96DA	1024	Native 2-bpp image record	PROGRAM_IMAGE_92DB	332	396	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps7	1		$96DB	$9AD9	1023	Program data (format review)	PPS7_96DB_9AD9	398	462	PPS7 data inventory; format and consumers under review
+pps7	1		$9ADA	$9AFB	34	Native 2-bpp image record	PROGRAM_IMAGE_9ADA	465	467	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps7	1		$9AFC	$9B17	28	Program data (format review)	PPS7_9AFC_9B17	469	471	PPS7 data inventory; format and consumers under review
+pps7	1		$9B18	$9BBC	165	Native 2-bpp image record	PROGRAM_IMAGE_9B18	474	484	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps7	1		$9BBD	$9D6C	432	Program data (format review)	PPS7_9BBD_9D6C	486	513	PPS7 data inventory; format and consumers under review
+pps7	1		$9D6D	$9D6F	3	Extended descriptor prefix	PROGRAM_DESCRIPTOR_HEADER_9D6D	516	516	Bit 7 of byte +2 selects variable descriptor; installer $1CB4
+pps7	1		$9D70	$9D7E	15	Program data (format review)	PPS7_9D70_9D7E	518	518	PPS7 data inventory; format and consumers under review
+pps7	1		$9D7F	$9FFF	641	Cross-ROM image segment	PROGRAM_IMAGE_SPAN_9D7F_HEAD	521	561	Configuration 1: PPS7:$9D7F through PPS8:$A59A; draw operand pps8:$B74E
+pps8	1		$A000	$A59A	1435	Cross-ROM image segment	PROGRAM_IMAGE_SPAN_9D7F_TAIL	12	101	Configuration 1: PPS7:$9D7F through PPS8:$A59A; draw operand pps8:$B74E
+pps8	1		$A59B	$A59D	3	Uniform byte declaration (review)	PPS8_A59B_A59D	103	103	
+pps8	1		$A59E	$AAF9	1372	Native 2-bpp image record	PROGRAM_IMAGE_A59E	106	192	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps8	1		$AAFA	$AAFC	3	Uniform byte declaration (review)	PPS8_AAFA_AAFC	194	194	
+pps8	1		$AAFD	$AFCE	1234	Native 2-bpp image record	PROGRAM_IMAGE_AAFD	197	274	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps8	1		$AFCF	$AFD1	3	Uniform byte declaration (review)	PPS8_AFCF_AFD1	276	277	
+pps8	1		$AFD2	$AFF0	31	Counted text	PROGRAM_TEXT_AFD2	280	282	Counted-string source annotation
+pps8	1		$AFF1	$B06F	127	TERSE encoding or address word	ATTRACT_SCREEN_ACTION_ENTRY	290	356	Explicit token, operand or symbolic address annotation
+pps8	1		$B070	$B10F	160	TERSE encoding or address word	ATTRACT_SCREEN_ACTION_ENTRY_BR1	358	443	Explicit token, operand or symbolic address annotation
+pps8	1		$B110	$B115	6	TERSE encoding or address word	ATTRACT_SCREEN_ACTION_ENTRY_BR2	445	447	Explicit token, operand or symbolic address annotation
+pps8	1		$B116	$B2E0	459	Native 2-bpp image record	PROGRAM_IMAGE_B116	450	479	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps8	1		$B2E1	$B40F	303	Byte declaration (review)	PPS8_B2E1_B40F	481	499	
+pps8	1		$B410	$B412	3	Extended descriptor prefix	PROGRAM_DESCRIPTOR_HEADER_B410	502	502	Bit 7 of byte +2 selects variable descriptor; installer $1CB4
+pps8	1		$B413	$B41B	9	Byte declaration (review)	PPS8_B413_B41B	504	504	
+pps8	1		$B41C	$B41C	1	TERSE encoding or address word	ATTRACT_DEMO_STAGE_ENTRY	507	507	Explicit token, operand or symbolic address annotation
+pps8	1		$B41D	$B464	72	Byte declaration (review)	PPS8_B41D_B464	508	513	
+pps8	1		$B465	$B465	1	TERSE encoding or address word	ATTRACT_DEMO_SHARED_CONTINUATION	519	519	Explicit token, operand or symbolic address annotation
+pps8	1		$B466	$B498	51	Byte declaration (review)	PPS8_B466_B498	520	523	
+pps8	1		$B499	$B499	1	TERSE encoding or address word	ATTRACT_DEMO_SECOND_ACTION	528	528	Explicit token, operand or symbolic address annotation
+pps8	1		$B49A	$B4C4	43	Byte declaration (review)	PPS8_B49A_B4C4	529	532	
+pps8	1		$B4C5	$B4F1	45	TERSE encoding or address word	ATTRACT_DEMO_THIRD_ACTION	539	561	Explicit token, operand or symbolic address annotation
+pps8	1		$B4F2	$B4F2	1	Directory or action-list record	ATTRACT_SCREEN_ACTIONS	563	563	Root, tier, initializer or action-list source annotation
+pps8	1		$B4F3	$B4F4	2	Word declaration (review)	PPS8_B4F3_B4F4	564	564	
+pps8	1		$B4F5	$B4F5	1	Directory or action-list record	ATTRACT_DEMO_QUESTION_ACTIONS	566	566	Root, tier, initializer or action-list source annotation
+pps8	1		$B4F6	$B4FB	6	Word declaration (review)	PPS8_B4F6_B4FB	567	569	
+pps8	1		$B4FC	$B570	117	TERSE encoding or address word	ATTRACT_DEMO_QUESTION_TASK	572	633	Explicit token, operand or symbolic address annotation
+pps8	1		$B571	$B576	6	TERSE encoding or address word	ATTRACT_DEMO_QUESTION_TASK_BR1	635	637	Explicit token, operand or symbolic address annotation
+pps8	1		$B577	$B5A9	51	Byte declaration (review)	PPS8_B577_B5A9	638	641	
+pps8	1		$B5AA	$B5AC	3	Extended descriptor prefix	PROGRAM_DESCRIPTOR_HEADER_B5AA	644	644	Bit 7 of byte +2 selects variable descriptor; installer $1CB4
+pps8	1		$B5AD	$B5B5	9	Byte declaration (review)	PPS8_B5AD_B5B5	646	647	
+pps8	1		$B5B6	$B5CF	26	Counted text	PROGRAM_TEXT_B5B6	650	651	Counted-string source annotation
+pps8	1		$B5D0	$B5D6	7	TERSE encoding or address word	APPLY_DESCRIPTOR_AND_SET_VALUES	654	657	Explicit token, operand or symbolic address annotation
+pps8	1		$B5D7	$B612	60	TERSE encoding or address word	ROUND_TERSE_B5D7	660	691	Explicit token, operand or symbolic address annotation
+pps8	1		$B613	$B63A	40	TERSE encoding or address word	ATTRACT_PROMPT_STAGE_ENTRY	698	719	Explicit token, operand or symbolic address annotation
+pps8	1		$B63B	$B641	7	TERSE encoding or address word	TERSE_COLON_B63B	721	724	Explicit token, operand or symbolic address annotation
+pps8	1		$B642	$B67E	61	TERSE encoding or address word	ATTRACT_PROMPT_SECOND_ACTION	731	762	Explicit token, operand or symbolic address annotation
+pps8	1		$B67F	$B6C1	67	TERSE encoding or address word	ATTRACT_PROMPT_THIRD_ACTION	769	803	Explicit token, operand or symbolic address annotation
+pps8	1		$B6C2	$B6C2	1	Directory or action-list record	ATTRACT_CHALLENGE_PROMPT_ACTIONS	805	805	Root, tier, initializer or action-list source annotation
+pps8	1		$B6C3	$B6C8	6	Word declaration (review)	PPS8_B6C3_B6C8	806	808	
+pps8	1		$B6C9	$B71C	84	TERSE encoding or address word	ATTRACT_CHALLENGE_PROMPT_TASK	811	854	Explicit token, operand or symbolic address annotation
+pps8	1		$B71D	$B720	4	TERSE encoding or address word	ATTRACT_CHALLENGE_PROMPT_TASK_BR1	856	857	Explicit token, operand or symbolic address annotation
+pps8	1		$B721	$B726	6	TERSE encoding or address word	ATTRACT_CHALLENGE_PROMPT_TASK_BR2	859	861	Explicit token, operand or symbolic address annotation
+pps8	1		$B727	$B76F	73	TERSE encoding or address word	ATTRACT_CHALLENGE_PROMPT_TASK_BR3	863	899	Explicit token, operand or symbolic address annotation
+pps8	1		$B770	$B795	38	TERSE encoding or address word	ATTRACT_CHALLENGE_PROMPT_TASK_BR4	901	919	Explicit token, operand or symbolic address annotation
+pps8	1		$B796	$B7A6	17	TERSE encoding or address word	ATTRACT_CHALLENGE_PROMPT_TASK_BR5	921	929	Explicit token, operand or symbolic address annotation
+pps8	1		$B7A7	$B7B4	14	TERSE encoding or address word	ATTRACT_CHALLENGE_PROMPT_TASK_BR6	931	937	Explicit token, operand or symbolic address annotation
+pps8	1		$B7B5	$B7BC	8	Counted text	PROGRAM_TEXT_B7B5	940	940	Counted-string source annotation
+pps8	1		$B7BD	$B83A	126	Byte declaration (review)	PPS8_B7BD_B83A	942	950	
+pps8	1		$B83B	$B845	11	TERSE encoding or address word	TERSE_COLON_B83B	952	957	Explicit token, operand or symbolic address annotation
+pps8	1		$B846	$B874	47	TERSE encoding or address word	CREDIT_PROMPT_STAGE_ENTRY	964	988	Explicit token, operand or symbolic address annotation
+pps8	1		$B875	$B88A	22	TERSE encoding or address word	CREDIT_PROMPT_STAGE_ENTRY_BR1	990	1000	Explicit token, operand or symbolic address annotation
+pps8	1		$B88B	$B89B	17	TERSE encoding or address word	CREDIT_PROMPT_STAGE_ENTRY_BR2	1002	1010	Explicit token, operand or symbolic address annotation
+pps8	1		$B89C	$B89F	4	TERSE encoding or address word	CREDIT_PROMPT_STAGE_ENTRY_BR3	1012	1013	Explicit token, operand or symbolic address annotation
+pps8	1		$B8A0	$B8A8	9	TERSE encoding or address word	CREDIT_PROMPT_STAGE_ENTRY_BR4	1015	1019	Explicit token, operand or symbolic address annotation
+pps8	1		$B8A9	$B8B0	8	TERSE encoding or address word	CREDIT_PROMPT_STAGE_ENTRY_BR5	1021	1024	Explicit token, operand or symbolic address annotation
+pps8	1		$B8B1	$B8B1	1	Directory or action-list record	CREDIT_START_PROMPT_ACTIONS	1026	1026	Root, tier, initializer or action-list source annotation
+pps8	1		$B8B2	$B8B3	2	Word declaration (review)	PPS8_B8B2_B8B3	1027	1027	
+pps8	1		$B8B4	$B8BF	12	TERSE encoding or address word	CREDIT_START_PROMPT_TASK	1030	1036	Explicit token, operand or symbolic address annotation
+pps8	1		$B8C0	$B8D8	25	TERSE encoding or address word	CREDIT_START_PROMPT_TASK_BR1	1038	1050	Explicit token, operand or symbolic address annotation
+pps8	1		$B8D9	$B911	57	TERSE encoding or address word	CREDIT_START_PROMPT_TASK_BR2	1052	1081	Explicit token, operand or symbolic address annotation
+pps8	1		$B912	$B93F	46	TERSE encoding or address word	CREDIT_START_PROMPT_TASK_BR3	1083	1105	Explicit token, operand or symbolic address annotation
+pps8	1		$B940	$B947	8	TERSE encoding or address word	CREDIT_START_PROMPT_TASK_BR4	1107	1110	Explicit token, operand or symbolic address annotation
+pps8	1		$B948	$B951	10	TERSE encoding or address word	CREDIT_START_PROMPT_TASK_BR5	1112	1116	Explicit token, operand or symbolic address annotation
+pps8	1		$B952	$B960	15	TERSE encoding or address word	TERSE_COLON_B952	1118	1125	Explicit token, operand or symbolic address annotation
+pps8	1		$B961	$B9E6	134	Native 2-bpp image record	PROGRAM_IMAGE_B961	1128	1136	Image header / raster rows; APPLY_OBJECT_DESCRIPTOR and native draw path
+pps8	1		$B9E7	$B9FE	24	Byte declaration (review)	PPS8_B9E7_B9FE	1138	1139	
+pps8	1		$B9FF	$BA30	50	TERSE encoding or address word	TERSE_COLON_B9FF	1141	1167	Explicit token, operand or symbolic address annotation
+pps8	1		$BA31	$BA8E	94	TERSE encoding or address word	CORRECT_FEEDBACK_AXIS_ANIMATION	1171	1219	Explicit token, operand or symbolic address annotation
+pps8	1		$BA8F	$BA90	2	Word declaration (review)	PPS8_BA8F_BA90	1220	1220	
+pps8	1		$BA91	$BAA1	17	TERSE encoding or address word	CORRECT_FEEDBACK_AXIS_ANIMATION	1221	1229	Explicit token, operand or symbolic address annotation
+pps8	1		$BAA2	$BAA3	2	Word declaration (review)	PPS8_BAA2_BAA3	1230	1230	
+pps8	1		$BAA4	$BADE	59	TERSE encoding or address word	CORRECT_FEEDBACK_AXIS_ANIMATION	1231	1260	Explicit token, operand or symbolic address annotation
+pps8	1		$BADF	$BAE0	2	Word declaration (review)	PPS8_BADF_BAE0	1261	1261	
+pps8	1		$BAE1	$BAF0	16	TERSE encoding or address word	CORRECT_FEEDBACK_AXIS_ANIMATION	1262	1269	Explicit token, operand or symbolic address annotation
+pps8	1		$BAF1	$BAF2	2	Word declaration (review)	PPS8_BAF1_BAF2	1270	1270	
+pps8	1		$BAF3	$BB1B	41	TERSE encoding or address word	CORRECT_FEEDBACK_AXIS_ANIMATION	1271	1291	Explicit token, operand or symbolic address annotation
+pps8	1		$BB1C	$BB1D	2	Word declaration (review)	PPS8_BB1C_BB1D	1292	1292	
+pps8	1		$BB1E	$BB2A	13	TERSE encoding or address word	CORRECT_FEEDBACK_AXIS_ANIMATION	1293	1299	Explicit token, operand or symbolic address annotation
+pps8	1		$BB2B	$BB2C	2	Word declaration (review)	PPS8_BB2B_BB2C	1300	1300	
+pps8	1		$BB2D	$BB5C	48	TERSE encoding or address word	CORRECT_FEEDBACK_AXIS_ANIMATION	1301	1324	Explicit token, operand or symbolic address annotation
+pps8	1		$BB5D	$BB5E	2	Word declaration (review)	PPS8_BB5D_BB5E	1325	1325	
+pps8	1		$BB5F	$BB6B	13	TERSE encoding or address word	CORRECT_FEEDBACK_AXIS_ANIMATION	1326	1332	Explicit token, operand or symbolic address annotation
+pps8	1		$BB6C	$BB6D	2	Word declaration (review)	PPS8_BB6C_BB6D	1333	1333	
+pps8	1		$BB6E	$BB9E	49	TERSE encoding or address word	CORRECT_FEEDBACK_AXIS_ANIMATION	1334	1358	Explicit token, operand or symbolic address annotation
+pps8	1		$BB9F	$BBA0	2	Word declaration (review)	PPS8_BB9F_BBA0	1359	1359	
+pps8	1		$BBA1	$BBA6	6	TERSE encoding or address word	CORRECT_FEEDBACK_AXIS_ANIMATION	1360	1362	Explicit token, operand or symbolic address annotation
+pps8	1		$BBA7	$BBB7	17	TERSE encoding or address word	TERSE_COLON_BBA7	1364	1373	Explicit token, operand or symbolic address annotation
+pps8	1		$BBB8	$BBC3	12	TERSE encoding or address word	CORRECT_FEEDBACK_TASK	1378	1384	Explicit token, operand or symbolic address annotation
+pps8	1		$BBC4	$BBC5	2	Word declaration (review)	PPS8_BBC4_BBC5	1385	1385	
+pps8	1		$BBC6	$BBD3	14	TERSE encoding or address word	CORRECT_FEEDBACK_TASK	1386	1392	Explicit token, operand or symbolic address annotation
+pps8	1		$BBD4	$BBE7	20	Byte declaration (review)	PPS8_BBD4_BBE7	1393	1394	
+pps8	1		$BBE8	$BC4C	101	TERSE encoding or address word	MAIN_APPLICATION_AXIS_ANIMATION	1398	1450	Explicit token, operand or symbolic address annotation
+pps8	1		$BC4D	$BC4E	2	Word declaration (review)	PPS8_BC4D_BC4E	1451	1451	
+pps8	1		$BC4F	$BC5F	17	TERSE encoding or address word	MAIN_APPLICATION_AXIS_ANIMATION	1452	1460	Explicit token, operand or symbolic address annotation
+pps8	1		$BC60	$BC61	2	Word declaration (review)	PPS8_BC60_BC61	1461	1461	
+pps8	1		$BC62	$BC94	51	TERSE encoding or address word	MAIN_APPLICATION_AXIS_ANIMATION	1462	1487	Explicit token, operand or symbolic address annotation
+pps8	1		$BC95	$BC96	2	Word declaration (review)	PPS8_BC95_BC96	1488	1488	
+pps8	1		$BC97	$BCDA	68	TERSE encoding or address word	MAIN_APPLICATION_AXIS_ANIMATION	1489	1523	Explicit token, operand or symbolic address annotation
+pps8	1		$BCDB	$BD11	55	TERSE encoding or address word	MAIN_PROGRESSION_TASK	1526	1554	Explicit token, operand or symbolic address annotation
+pps8	1		$BD12	$BD21	16	TERSE encoding or address word	MAIN_PROGRESSION_TASK_BR1	1556	1563	Explicit token, operand or symbolic address annotation
+pps8	1		$BD22	$BD29	8	TERSE encoding or address word	MAIN_PROGRESSION_TASK_BR2	1565	1568	Explicit token, operand or symbolic address annotation
+pps8	1		$BD2A	$BD5B	50	TERSE encoding or address word	MAIN_PROGRESSION_TASK_BR3	1570	1594	Explicit token, operand or symbolic address annotation
+pps8	1		$BD5C	$BD81	38	TERSE encoding or address word	MAIN_PROGRESSION_TASK_BR4	1596	1614	Explicit token, operand or symbolic address annotation
+pps8	1		$BD82	$BD91	16	TERSE encoding or address word	MAIN_PROGRESSION_TASK_BR5	1616	1623	Explicit token, operand or symbolic address annotation
+pps8	1		$BD92	$BDA5	20	TERSE encoding or address word	MAIN_PROGRESSION_TASK_BR6	1625	1634	Explicit token, operand or symbolic address annotation
+pps8	1		$BDA6	$BDB5	16	TERSE encoding or address word	MAIN_PROGRESSION_TASK_BR7	1636	1643	Explicit token, operand or symbolic address annotation
+pps8	1		$BDB6	$BDC3	14	TERSE encoding or address word	MAIN_PROGRESSION_TASK_BR8	1645	1651	Explicit token, operand or symbolic address annotation
+pps8	1		$BDC4	$BDE2	31	Byte declaration (review)	PPS8_BDC4_BDE2	1652	1653	
+pps8	1		$BDE3	$BE34	82	TERSE encoding or address word	TERSE_COLON_BDE3	1655	1698	Explicit token, operand or symbolic address annotation
+pps8	1		$BE35	$BE44	16	Native Z80 mnemonic	UPDATE_RANDOM_SEED	1700	1711	
+pps8	1		$BE45	$BE4E	10	Native Z80 mnemonic	CHECKSUM_ADDRESS_SPACE	1716	1719	
+pps8	1		$BE4F	$BE60	18	Native Z80 mnemonic	ADDRESS_SUM_CHECKSUM_LOOP	1721	1732	
+pps8	1		$BE61	$BE65	5	Native Z80 mnemonic	REINITIALIZE_BOOKKEEPING_STATE	1736	1737	
+pps8	1		$BE66	$BE7A	21	TERSE encoding or address word	MAIN_APPLICATION	1739	1750	Explicit token, operand or symbolic address annotation
+pps8	1		$BE7B	$BE7E	4	Word declaration (review)	PPS8_BE7B_BE7E	1751	1752	
+pps8	1		$BE7F	$BE84	6	TERSE encoding or address word	MAIN_APPLICATION	1753	1755	Explicit token, operand or symbolic address annotation
+pps8	1		$BE85	$BEB2	46	TERSE encoding or address word	LBE85	1757	1779	Explicit token, operand or symbolic address annotation
+pps8	1		$BEB3	$BEB4	2	Word declaration (review)	PPS8_BEB3_BEB4	1781	1781	
+pps8	1		$BEB5	$BECB	23	TERSE encoding or address word	LBEB3	1782	1793	Explicit token, operand or symbolic address annotation
+pps8	1		$BECC	$BECD	2	Word declaration (review)	PPS8_BECC_BECD	1794	1794	
+pps8	1		$BECE	$BED7	10	TERSE encoding or address word	LBEB3	1795	1799	Explicit token, operand or symbolic address annotation
+pps8	1		$BED8	$BED9	2	Word declaration (review)	PPS8_BED8_BED9	1800	1800	
+pps8	1		$BEDA	$BEF9	32	TERSE encoding or address word	LBEB3	1801	1816	Explicit token, operand or symbolic address annotation
+pps8	1		$BEFA	$BEFB	2	Word declaration (review)	PPS8_BEFA_BEFB	1817	1817	
+pps8	1		$BEFC	$BF1F	36	TERSE encoding or address word	LBEFC	1819	1836	Explicit token, operand or symbolic address annotation
+pps8	1		$BF20	$BF23	4	TERSE encoding or address word	LBF20	1838	1839	Explicit token, operand or symbolic address annotation
+pps8	1		$BF24	$BFFF	220	Uniform byte declaration (review)	PPS8_BF24_BFFF	1840	1853	
 pps9	fixed		$C000	$C031	50	Byte declaration (review)	PPS9_C000_C031	10	13	
 pps9	fixed		$C032	$C05B	42	TERSE encoding or address word	TERSE_COLON_C032	15	36	Explicit token, operand or symbolic address annotation
 pps9	fixed		$C05C	$C078	29	TERSE encoding or address word	ROUND_STATUS_DISPLAY_TASK	39	53	Explicit token, operand or symbolic address annotation

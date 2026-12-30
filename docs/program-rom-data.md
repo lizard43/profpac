@@ -42,18 +42,18 @@ record count and geometry.
 
 ## Direct Image and Text Records
 
-Fifteen directly referenced program images occupy 2,655 bytes across PPS2,
+The initial fifteen directly referenced program images occupy 2,655 bytes across PPS2,
 PPS3, PPS4, PPS7, PPS8 and PPS9. Each record has a four-byte header followed
 by width-times-height packed bytes. A source label identifies each record,
 and its comment records the literal operand that reaches the native
 descriptor installer or draw wrapper.
 
-Three counted glyph strings (52 bytes including length bytes) have direct
+The initial three counted glyph strings (52 bytes including length bytes) have direct
 consumers: PPS3:$90DE, PPS8:$AFD2 and PPS8:$B7B5. The first byte gives
 character count; the following bytes are consumed by the glyph renderer.
 
 The extended descriptor installer at $1CB4 examines bit 7 of offset +2.
-Twelve directly referenced extended prefixes are named in source (36 bytes).
+The initial twelve directly referenced extended prefixes are named in source (36 bytes).
 Their variable payloads remain separate format-review ranges. The
 [graphics and animation reference](graphics_animation.md) describes the
 shared renderer and installer.
@@ -74,3 +74,39 @@ diagnostic contracts.
 PPS6:$6E33-$7FFF is a contiguous 4,557-byte range of $FF values. The
 source names the physical tail and the audit checks every byte. Its format
 is established; the range remains in review for consumer/use classification.
+
+## Bank-Scoped Image Records
+
+The configuration-0 question-round graph establishes the callers of an
+additional 21 direct images in PPS3 and PPS4. The round-status task and the
+response-display task use fixed-ROM execution words with data residing in the
+configuration-0 upper banked window. Seven additional direct images reside in
+configuration 1 (PPS7 and PPS8), selected by the attract and game-over tasks.
+Together these 28 records add 8,676 bytes to the image inventory. The source
+comments identify the fixed or bank-local consumer and literal cell.
+
+### Image spanning two physical ROMs
+
+The configuration-1 attract task passes address $9D7F at PPS8:$B74E to the
+descriptor-and-position helper at $B750 and draws at $B752. Its native image
+header specifies 56 source bytes per row and 37 rows. The resulting 2,076-byte
+record (4 header bytes and 2,072 raster bytes) crosses the $A000 device boundary.
+
+| Physical segment | CPU range | Bytes |
+| --- | --- | ---: |
+| PPS7, header and initial raster | $9D7F-$9FFF | 641 |
+| PPS8, remaining raster | $A000-$A59A | 1,435 |
+| Total | $9D7F-$A59A | 2,076 |
+
+Both ROMs are simultaneously mapped in configuration 1. The native renderer
+can traverse the contiguous CPU address range with a single image pointer.
+The leaf physical segments retain distinct labels and the listing audit
+checks that their concatenated length equals the original image geometry.
+
+This record demonstrates why the data object boundary and physical device
+boundary are separate concepts. See [DNA design reference](dna-design-reference.md)
+for application to future banked TERSE systems.
+
+The pass also identifies a counted string at PPS8:$B5B6 (26 bytes) and three
+extended descriptor prefixes (9 bytes). Their exact source and consumer
+locations remain in the inventory.
