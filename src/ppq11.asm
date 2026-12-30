@@ -1,8 +1,8 @@
 ; Professor Pac-Man question ROM PPQ11
 ; CPU address $4000-$7FFF when selected through port $F3
-; The root directory, rooted TERSE initializers, and complete reachable family
-; action graphs are structured symbolically. Unclassified data retains its
-; original addressed byte representation.
+; City object count and city scene reasoning.
+; Root directory, TERSE initializers, reachable action threads and image records.
+; See docs/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_question_common.include"
 
@@ -14,22 +14,31 @@ PPQ11_CITY_REASONING_ACTIONS                 equ     $7675
 
 QUESTION_BANK_HEADER:
         dw      QUESTION_ROOT_DIRECTORY                                         ; $4000 root-directory pointer
-        db      $0B,$0C,$06,$1A,$00,$3F,$FF,$FC,$00,$00,$03,$FF,$FF,$FF,$C0,$00 ; $4002
-        db      $0F,$FF,$FF,$FF,$F0,$00,$3F,$FF,$FF,$FF,$FC,$00,$3F,$FA,$AA,$AF ; $4012
-        db      $FE,$40,$FF,$E9,$55,$57,$FF,$50,$FF,$E5,$55,$57,$FF,$90,$FF,$E5 ; $4022
-        db      $40,$03,$FF,$94,$FF,$E5,$00,$03,$FF,$94,$FF,$E5,$00,$03,$FF,$94 ; $4032
-        db      $FF,$E5,$00,$03,$FF,$94,$FF,$E5,$00,$03,$FF,$94,$FF,$E5,$00,$03 ; $4042
-        db      $FF,$94,$FF,$E5,$00,$03,$FF,$94,$FF,$E5,$00,$03,$FF,$94,$FF,$E5 ; $4052
-        db      $00,$03,$FF,$94,$FF,$E5,$00,$03,$FF,$94,$FF,$E5,$00,$03,$FF,$94 ; $4062
-        db      $3F,$F5,$00,$0F,$FE,$94,$3F,$FF,$FF,$FF,$FE,$54,$0F,$FF,$FF,$FF ; $4072
-        db      $FA,$54,$03,$FF,$FF,$FF,$E9,$50,$01,$BF,$FF,$FE,$A5,$50,$00,$5A ; $4082
-        db      $AA,$AA,$55,$40,$00,$55,$55,$55,$55,$00,$00,$05,$55,$55,$50,$00 ; $4092
-        db      $05,$0C,$03,$1A,$3F,$F0,$00,$3F,$F8,$00,$3F,$F9,$00,$3F,$F9,$00 ; $40A2
-        db      $3F,$F9,$00,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F ; $40B2
-        db      $F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9 ; $40C2
-        db      $40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40 ; $40D2
-        db      $3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$0A,$A9,$40,$01,$55,$40,$01 ; $40E2
-        db      $55,$40                                                         ; $40F2 preserved bytes
+; Complete byte-identical image record: PPQ2:$4002 (PICTURE_COUNT_IMG_01).
+; Four-byte geometry and packed raster; local action ownership remains a separate reference.
+REPLICATED_IMAGE_4002:
+        db      $0B,$0C,$06,$1A                                                 ; $4002 X reference, Y reference, source-byte width, height
+        db      $00,$3F,$FF,$FC,$00,$00,$03,$FF,$FF,$FF,$C0,$00,$0F,$FF,$FF,$FF ; $4006
+        db      $F0,$00,$3F,$FF,$FF,$FF,$FC,$00,$3F,$FA,$AA,$AF,$FE,$40,$FF,$E9 ; $4016
+        db      $55,$57,$FF,$50,$FF,$E5,$55,$57,$FF,$90,$FF,$E5,$40,$03,$FF,$94 ; $4026
+        db      $FF,$E5,$00,$03,$FF,$94,$FF,$E5,$00,$03,$FF,$94,$FF,$E5,$00,$03 ; $4036
+        db      $FF,$94,$FF,$E5,$00,$03,$FF,$94,$FF,$E5,$00,$03,$FF,$94,$FF,$E5 ; $4046
+        db      $00,$03,$FF,$94,$FF,$E5,$00,$03,$FF,$94,$FF,$E5,$00,$03,$FF,$94 ; $4056
+        db      $FF,$E5,$00,$03,$FF,$94,$FF,$E5,$00,$03,$FF,$94,$3F,$F5,$00,$0F ; $4066
+        db      $FE,$94,$3F,$FF,$FF,$FF,$FE,$54,$0F,$FF,$FF,$FF,$FA,$54,$03,$FF ; $4076
+        db      $FF,$FF,$E9,$50,$01,$BF,$FF,$FE,$A5,$50,$00,$5A,$AA,$AA,$55,$40 ; $4086
+        db      $00,$55,$55,$55,$55,$00,$00,$05,$55,$55,$50,$00                 ; $4096
+REPLICATED_IMAGE_4002_END:
+; Complete byte-identical image record: PPQ2:$40A2 (PPQ2_SHARED_IMG_01).
+; Four-byte geometry and packed raster; local action ownership remains a separate reference.
+REPLICATED_IMAGE_40A2:
+        db      $05,$0C,$03,$1A                                                 ; $40A2 X reference, Y reference, source-byte width, height
+        db      $3F,$F0,$00,$3F,$F8,$00,$3F,$F9,$00,$3F,$F9,$00,$3F,$F9,$00,$3F ; $40A6
+        db      $F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9 ; $40B6
+        db      $40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40 ; $40C6
+        db      $3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F ; $40D6
+        db      $F9,$40,$3F,$F9,$40,$0A,$A9,$40,$01,$55,$40,$01,$55,$40         ; $40E6
+REPLICATED_IMAGE_40A2_END:
 ; -----------------------------------------------------------------------------
 ; CITY_OBJECT_COUNT native 2-bpp image
 ; 6 bytes/row = 24 pixels, 26 rows; 156 packed pixel bytes
@@ -1155,7 +1164,7 @@ CITY_OBJECT_COUNT_SETUP_ACTION:
         dw      XT_ARRAY                                                        ; $6F78 execution token
         dw      QUESTION_SLOT_TASK_TABLE_ADDR                                   ; $6F7A inline word
         dw      XT_at                                                           ; $6F7C execution token
-        dw      $1608                                                           ; $6F7E execution token
+        dw      XT_REFRESH_TASK_DELAY                                                           ; $6F7E execution token
         dw      XT_LOOP                                                         ; $6F80 execution token
         dw      XT_WAIT_FOR_CHILD_ACTIONS                                       ; $6F82 execution token
         dw      XT_YIELD_ACTION_TASK                                            ; $6F84 execution token
@@ -1515,7 +1524,7 @@ CITY_REASONING_SETUP_ACTION:
         dw      XT_ARRAY                                                        ; $75F2 execution token
         dw      QUESTION_SLOT_TASK_TABLE_ADDR                                   ; $75F4 inline word
         dw      XT_at                                                           ; $75F6 execution token
-        dw      $1608                                                           ; $75F8 execution token
+        dw      XT_REFRESH_TASK_DELAY                                                           ; $75F8 execution token
         dw      XT_LOOP                                                         ; $75FA execution token
         dw      XT_WAIT_FOR_CHILD_ACTIONS                                       ; $75FC execution token
         dw      XT_YIELD_ACTION_TASK                                            ; $75FE execution token

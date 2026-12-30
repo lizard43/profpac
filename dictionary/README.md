@@ -15,8 +15,8 @@ stack contracts.
 | --- | --- |
 | [runtime.json](runtime.json) | Original colon entry, INIT, NEXT, kernel and bank layout |
 | [root-words.json](root-words.json) | 100 native root words with names, byte spans and stack contracts |
-| [platform-words.json](platform-words.json) | 147 platform execution aliases |
-| [game-words.json](game-words.json) | 436 program colon definitions, scoped by ROM and configuration |
+| [platform-words.json](platform-words.json) | 149 platform execution aliases |
+| [game-words.json](game-words.json) | 437 program colon definitions, scoped by ROM and configuration |
 | [question-words.json](question-words.json) | 535 colon definitions (130 initializers, 401 reachable action definitions, four additional source-labeled definitions), 201 tier references and 14 bank directories |
 | [compatibility.json](compatibility.json) | Original program and question ROM hashes and bank layout |
 

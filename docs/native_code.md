@@ -10,7 +10,7 @@ native helpers.
 
 | ROM | CPU mapping | Native bytes | Role |
 | --- | --- | ---: | --- |
-| `pps1` | `$0000-$1FFF` fixed | 6,153 | Reset, TERSE kernel and primitives, interrupts, banking, video and object engine |
+| `pps1` | `$0000-$1FFF` fixed | 6,199 | Reset, TERSE kernel and primitives, interrupts, banking, video and object engine |
 | `pps2` | `$2000-$3FFF` fixed | 825 | Fixed-ROM continuation, numeric and I/O helpers |
 | `pps3` | `$8000-$9FFF`, bank configuration 0 | 0 | Graphics, text and threaded data |
 | `pps4` | `$A000-$BFFF`, bank configuration 0 | 0 | Graphics and threaded data |
@@ -181,6 +181,16 @@ Three following TERSE definitions, formerly raw bytes at
 ### PPS8 Diagnostics
 
 `CHECKSUM_ADDRESS_SPACE` at $BE45 sums the selected address space; loop $BE4F. The wrapper at $BE61 calls the persistent bookkeeping reset at $0673 and resumes TERSE.
+
+## Task and Object Continuations
+
+- PPS1:$15F7, `XT_YIELD_ACTION_TASK`: saves BC in the current object at
+  +2/+3, sets flag bit 3 at +4 and rejoins the scheduler.
+- PPS1:$1608, `XT_REFRESH_TASK_DELAY` (task --): exchanges IY with the task
+  pointer, tests flag bit 3, conditionally refreshes delay +$0A from $FEA0
+  minus one, clears the flag, restores BC/IY and resumes dispatch.
+- PPS2:$2630, `XT_DRAW_OBJECT_AND_SAVE_AXES` ( -- ): threaded composition of
+  masked draw, current-task axis A/B fetches and current-object pair store.
 
 ## Native Animation Selector
 

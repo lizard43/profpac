@@ -256,3 +256,11 @@ The presentation tasks invoke PPS1's object setter/getter words with these nativ
 The [bank-aware dictionary](../dictionary/README.md) records these effects. The coordinate accessor quartet is documented in [Graphics, Text and Animation](graphics_animation.md#animation-axes-and-display-hardware).
 
 For the conditional task-entry ABI and deterministic resumed-body effects, see [TERSE runtime](terse.md#scheduler-task-entry).
+
+## Task and Object Words
+
+| Address | Execution alias | Stack effect | Operation |
+| --- | --- | --- | --- |
+| `$15F7` | `XT_YIELD_ACTION_TASK` | scheduler continuation | Save threaded IP in current object and yield |
+| `$1608` | `XT_REFRESH_TASK_DELAY` | ( task -- ) | Refresh flagged task delay and resume dispatcher |
+| `$2630` | `XT_DRAW_OBJECT_AND_SAVE_AXES` | ( -- ) | Draw current object and save axis A/B values |

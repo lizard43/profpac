@@ -1,7 +1,8 @@
 ; Professor Pac-Man program ROM PPS1
 ; Fixed CPU address $0000-$1FFF
-; Native Z80 uses mnemonics; TERSE threads use structured tokens and operands.
-; Graphics and unclassified data retain addressed DB definitions.
+; Reset, TERSE kernel, interrupts, native scheduler, rendering and object engine.
+; Native mnemonics, threaded tokens, structured records and addressed data.
+; See docs/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_common.include"
 
@@ -3063,9 +3064,32 @@ RESCHEDULE_CURRENT_OBJECT:
         ld (iy+3),b                     ; $15EE
         call NATIVE_0D4A                ; $15F1
         jp L157E                        ; $15F4
-        db      $FD,$2A,$8F,$FE,$FD,$71,$02,$FD,$70,$03,$FD,$CB,$04,$DE,$C3,$7E ; $15F7
-        db      $15,$FD,$E3,$C5,$FD,$CB,$04,$5E,$CA,$20,$16,$CD,$4A,$0D,$3A,$A0 ; $1607
-        db      $FE,$3D,$FD,$77,$0A,$FD,$CB,$04,$9E,$C1,$FD,$E1,$FD,$E9,$08,$C5 ; $1617
+; Yield saves the current threaded continuation, marks object flag bit 3
+; and rejoins the scheduler. BC is the threaded IP; IY becomes the object.
+YIELD_ACTION_TASK:
+        ld iy,(CURRENT_OBJECT_PTR_ADDR) ; $15F7
+        ld (iy+2),c                      ; $15FB
+        ld (iy+3),b                      ; $15FE
+        set 3,(iy+4)                     ; $1601
+        jp L157E                         ; $1605
+; ( task -- ) Exchange task pointer for dispatcher IY; preserve BC.
+; If flag bit 3 is set, refresh the delay at +$0A from $FEA0 minus one,
+; clear the flag, restore the dispatcher, and resume the caller's thread.
+REFRESH_TASK_DELAY:
+        ex (sp),iy                       ; $1608
+        push bc                          ; $160A
+        bit 3,(iy+4)                     ; $160B
+        jp z,REFRESH_TASK_DELAY_DONE     ; $160F
+        call NATIVE_0D4A                 ; $1612
+        ld a,($fea0)                     ; $1615
+        dec a                            ; $1618
+        ld (iy+10),a                     ; $1619
+        res 3,(iy+4)                     ; $161C
+REFRESH_TASK_DELAY_DONE:
+        pop bc                           ; $1620
+        pop iy                           ; $1621
+        jp (iy)                          ; $1623
+        db      $08,$C5                  ; $1625
         db      $78,$FD,$66,$1A,$FD,$6E,$19,$FD,$56,$24,$FD,$5E,$23,$FD,$46,$26 ; $1627
         db      $FD,$4E,$25,$D9,$FD,$66,$1C,$FD,$6E,$1B,$FD,$56,$28,$FD,$5E,$27 ; $1637
         db      $FD,$46,$2A,$FD,$4E,$29,$EB,$09,$EB,$19,$D9,$EB,$09,$EB,$19,$D9 ; $1647

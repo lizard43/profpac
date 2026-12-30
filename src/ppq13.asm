@@ -1,8 +1,8 @@
 ; Professor Pac-Man question ROM PPQ13
 ; CPU address $4000-$7FFF when selected through port $F3
-; The root directory, rooted TERSE initializers, and complete reachable family
-; action graphs are structured symbolically. Unclassified data retains its
-; original addressed byte representation.
+; Cube count, odd one out and visual progression.
+; Root directory, TERSE initializers, reachable action threads and image records.
+; See docs/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_question_common.include"
 

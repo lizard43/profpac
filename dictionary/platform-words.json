@@ -186,6 +186,21 @@
       "source": "src/profpac_common.include"
     },
     {
+      "symbol": "XT_REFRESH_TASK_DELAY",
+      "address": 5640,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps1",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include",
+      "stackEffect": "( task -- )",
+      "nativeEvidence": "PPS1:$1608-$1624 exchanges IY with task; tests bit 3, refreshes +$0A, restores BC/IY."
+    },
+    {
       "symbol": "XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5",
       "address": 6633,
       "kind": "execution-alias",
@@ -927,6 +942,21 @@
         }
       ],
       "source": "src/profpac_common.include"
+    },
+    {
+      "symbol": "XT_DRAW_OBJECT_AND_SAVE_AXES",
+      "address": 9776,
+      "kind": "execution-alias",
+      "layer": "platform",
+      "bankContexts": [
+        {
+          "rom": "pps2",
+          "configuration": "fixed"
+        }
+      ],
+      "source": "src/profpac_common.include",
+      "stackEffect": "( -- )",
+      "nativeEvidence": "PPS2:$2630-$263E colon: masked draw, fetch current task A/B, store current object value pair."
     },
     {
       "symbol": "XT_SOUND_WRITE_REGISTER_08",

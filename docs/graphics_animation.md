@@ -256,6 +256,16 @@ The A/B axes correspond to two native presentation dimensions. Mapping these axe
 
 The two task roots and their physical state-reference ledger are described in [TERSE runtime](terse.md#scheduler-task-entry) and [the shared-state trace](reference/shared-state-trace.md).
 
+## Replicated Question Images
+
+Twenty-eight additional image records in PPQ4, PPQ6, PPQ8, PPQ9, PPQ11 and
+PPQ14 match complete decoded records in other question ROMs, totaling 4,848
+bytes. Each source block names the matching physical device and address.
+The listing audit checks all four header bytes, the raster geometry and
+whole-record equality to the independently decoded image. This establishes
+replicated image storage; individual local action references remain indexed
+for further tracing.
+
 ## Source Verification
 
-The PPQ image checker validates 193 question images, their headers, pixel geometry and source annotations. The listing-derived audit validates program image geometry, glyph pointers, counted text, descriptor prefixes and cross-device image extents. Run the full [build](build.md) to execute both checks.
+The PPQ image checker validates 193 question images, their headers, pixel geometry and source annotations. The listing-derived audit validates the 28 replicated question images, program image geometry, glyph pointers, counted text, descriptor prefixes and cross-device image extents. Run the full [build](build.md) to execute both checks.

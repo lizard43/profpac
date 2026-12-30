@@ -1,8 +1,8 @@
 ; Professor Pac-Man question ROM PPQ12
 ; CPU address $4000-$7FFF when selected through port $F3
-; The root directory, rooted TERSE initializers, and complete reachable family
-; action graphs are structured symbolically. Unclassified data retains its
-; original addressed byte representation.
+; Group membership.
+; Root directory, TERSE initializers, reachable action threads and image records.
+; See docs/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_question_common.include"
 
@@ -1200,7 +1200,7 @@ GROUP_MEMBERSHIP_SETUP_ACTION_C_2:
         dw      XT_ARRAY                                                        ; $78C9 execution token
         dw      QUESTION_SLOT_TASK_TABLE_ADDR                                   ; $78CB inline word
         dw      XT_at                                                           ; $78CD execution token
-        dw      $1608                                                           ; $78CF execution token
+        dw      XT_REFRESH_TASK_DELAY                                                           ; $78CF execution token
         dw      XT_LOOP                                                         ; $78D1 execution token
         dw      XT_LIT                                                          ; $78D3 execution token
         dw      $FFAB                                                           ; $78D5 inline word

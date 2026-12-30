@@ -1,8 +1,8 @@
 ; Professor Pac-Man question ROM PPQ2
 ; CPU address $4000-$7FFF when selected through port $F3
-; The root directory, rooted TERSE initializers, and complete reachable family
-; action graphs are structured symbolically. Unclassified data retains its
-; original addressed byte representation.
+; Circle count, line intersections, figure mirror, picture count and image mirror.
+; Root directory, TERSE initializers, reachable action threads and image records.
+; See docs/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_question_common.include"
 
@@ -918,7 +918,7 @@ LINE_COUNT_SETUP_THREAD:
         dw      XT_plus                                                         ; $5B12 execution token
         dw      XT_Bat                                                          ; $5B14 execution token
         dw      XT_STORE_CURRENT_OBJECT_BYTE_18                                 ; $5B16 execution token
-        dw      $2630                                                           ; $5B18 execution token
+        dw      XT_DRAW_OBJECT_AND_SAVE_AXES                                                           ; $5B18 execution token
         dw      XT_LOOP                                                         ; $5B1A execution token
         dw      XT_RESET_OBJECT_DRAW_STATE                                      ; $5B1C execution token
         dw      XT_RETURN                                                       ; $5B1E execution token
@@ -2534,7 +2534,7 @@ PICTURE_COUNT_SETUP_ACTION:
         dw      XT_ARRAY                                                        ; $7944 execution token
         dw      QUESTION_SLOT_TASK_TABLE_ADDR                                   ; $7946 inline word
         dw      XT_at                                                           ; $7948 execution token
-        dw      $1608                                                           ; $794A execution token
+        dw      XT_REFRESH_TASK_DELAY                                                           ; $794A execution token
         dw      XT_LOOP                                                         ; $794C execution token
         dw      XT_WAIT_FOR_CHILD_ACTIONS                                       ; $794E execution token
         dw      XT_YIELD_ACTION_TASK                                            ; $7950 execution token

@@ -1,8 +1,8 @@
 ; Professor Pac-Man question ROM PPQ5
 ; CPU address $4000-$7FFF when selected through port $F3
-; The root directory, rooted TERSE initializers, and complete reachable family
-; action graphs are structured symbolically. Unclassified data retains its
-; original addressed byte representation.
+; Visual analogy, operation sequence, number transformation/progression and image mirror.
+; Root directory, TERSE initializers, reachable action threads and image records.
+; See docs/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_question_common.include"
 
@@ -1786,7 +1786,7 @@ NUMBER_TRANSFORM_SETUP_THREAD:
         dw      XT_LIT                                                          ; $6B41 execution token
         dw      $FFBF                                                           ; $6B43 inline word
         dw      XT_SET_CURRENT_OBJECT_AXIS_B                                    ; $6B45 execution token
-        dw      $2630                                                           ; $6B47 execution token
+        dw      XT_DRAW_OBJECT_AND_SAVE_AXES                                                           ; $6B47 execution token
         dw      XT_LIT                                                          ; $6B49 execution token
         dw      $FFF9                                                           ; $6B4B inline word
         dw      XT_SET_CURRENT_OBJECT_VALUE_1                                   ; $6B4D execution token
@@ -1796,7 +1796,7 @@ NUMBER_TRANSFORM_SETUP_THREAD:
         dw      XT_LIT                                                          ; $6B55 execution token
         dw      $FFFE                                                           ; $6B57 inline word
         dw      XT_SET_CURRENT_OBJECT_AXIS_B                                    ; $6B59 execution token
-        dw      $2630                                                           ; $6B5B execution token
+        dw      XT_DRAW_OBJECT_AND_SAVE_AXES                                                           ; $6B5B execution token
         dw      XT_LIT                                                          ; $6B5D execution token
         dw      $FFFF                                                           ; $6B5F inline word
         dw      XT_SET_CURRENT_OBJECT_VALUE_2                                   ; $6B61 execution token
@@ -1806,7 +1806,7 @@ NUMBER_TRANSFORM_SETUP_THREAD:
         dw      XT_LIT                                                          ; $6B69 execution token
         dw      $FF70                                                           ; $6B6B inline word
         dw      XT_SET_CURRENT_OBJECT_AXIS_A                                    ; $6B6D execution token
-        dw      $2630                                                           ; $6B6F execution token
+        dw      XT_DRAW_OBJECT_AND_SAVE_AXES                                                           ; $6B6F execution token
         dw      XT_LIT                                                          ; $6B71 execution token
         dw      $FF6F                                                           ; $6B73 inline word
         dw      XT_SET_CURRENT_OBJECT_VALUE_1                                   ; $6B75 execution token
@@ -1816,7 +1816,7 @@ NUMBER_TRANSFORM_SETUP_THREAD:
         dw      XT_LIT                                                          ; $6B7D execution token
         dw      $FFBF                                                           ; $6B7F inline word
         dw      XT_SET_CURRENT_OBJECT_AXIS_B                                    ; $6B81 execution token
-        dw      $2630                                                           ; $6B83 execution token
+        dw      XT_DRAW_OBJECT_AND_SAVE_AXES                                                           ; $6B83 execution token
         dw      XT_LIT                                                          ; $6B85 execution token
         dw      $FF6E                                                           ; $6B87 inline word
         dw      XT_SET_CURRENT_OBJECT_VALUE_1                                   ; $6B89 execution token
@@ -1829,7 +1829,7 @@ NUMBER_TRANSFORM_SETUP_THREAD:
         dw      XT_LIT                                                          ; $6B97 execution token
         dw      $FFBD                                                           ; $6B99 inline word
         dw      XT_SET_CURRENT_OBJECT_AXIS_B                                    ; $6B9B execution token
-        dw      $2630                                                           ; $6B9D execution token
+        dw      XT_DRAW_OBJECT_AND_SAVE_AXES                                                           ; $6B9D execution token
         dw      XT_LIT                                                          ; $6B9F execution token
         dw      $FFFB                                                           ; $6BA1 inline word
         dw      XT_SET_CURRENT_OBJECT_VALUE_1                                   ; $6BA3 execution token
@@ -1838,7 +1838,7 @@ NUMBER_TRANSFORM_SETUP_THREAD:
         dw      XT_SET_CURRENT_OBJECT_AXIS_A                                    ; $6BA9 execution token
         dw      XT_0                                                            ; $6BAB execution token
         dw      XT_SET_CURRENT_OBJECT_AXIS_B                                    ; $6BAD execution token
-        dw      $2630                                                           ; $6BAF execution token
+        dw      XT_DRAW_OBJECT_AND_SAVE_AXES                                                           ; $6BAF execution token
         dw      XT_1                                                            ; $6BB1 execution token
         dw      XT_SET_CURRENT_OBJECT_VALUE_2                                   ; $6BB3 execution token
         dw      XT_1                                                            ; $6BB5 execution token
@@ -1846,7 +1846,7 @@ NUMBER_TRANSFORM_SETUP_THREAD:
         dw      XT_LIT                                                          ; $6BB9 execution token
         dw      $FF6E                                                           ; $6BBB inline word
         dw      XT_SET_CURRENT_OBJECT_AXIS_A                                    ; $6BBD execution token
-        dw      $2630                                                           ; $6BBF execution token
+        dw      XT_DRAW_OBJECT_AND_SAVE_AXES                                                           ; $6BBF execution token
         dw      XT_LIT                                                          ; $6BC1 execution token
         dw      $FF6D                                                           ; $6BC3 inline word
         dw      XT_SET_CURRENT_OBJECT_VALUE_1                                   ; $6BC5 execution token
@@ -1856,7 +1856,7 @@ NUMBER_TRANSFORM_SETUP_THREAD:
         dw      XT_LIT                                                          ; $6BCD execution token
         dw      $FFBD                                                           ; $6BCF inline word
         dw      XT_SET_CURRENT_OBJECT_AXIS_B                                    ; $6BD1 execution token
-        dw      $2630                                                           ; $6BD3 execution token
+        dw      XT_DRAW_OBJECT_AND_SAVE_AXES                                                           ; $6BD3 execution token
         dw      XT_RESET_OBJECT_DRAW_STATE                                      ; $6BD5 execution token
         dw      XT_RETURN                                                       ; $6BD7 execution token
 
@@ -1947,7 +1947,7 @@ NUMBER_TRANSFORM_SETUP_ACTION:
         dw      XT_ARRAY                                                        ; $6DB2 execution token
         dw      QUESTION_SLOT_TASK_TABLE_ADDR                                   ; $6DB4 inline word
         dw      XT_at                                                           ; $6DB6 execution token
-        dw      $1608                                                           ; $6DB8 execution token
+        dw      XT_REFRESH_TASK_DELAY                                                           ; $6DB8 execution token
         dw      XT_LOOP                                                         ; $6DBA execution token
         dw      XT_WAIT_FOR_CHILD_ACTIONS                                       ; $6DBC execution token
         dw      XT_YIELD_ACTION_TASK                                            ; $6DBE execution token

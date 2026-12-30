@@ -1,8 +1,8 @@
 ; Professor Pac-Man question ROM PPQ4
 ; CPU address $4000-$7FFF when selected through port $F3
-; The root directory, rooted TERSE initializers, and complete reachable family
-; action graphs are structured symbolically. Unclassified data retains its
-; original addressed byte representation.
+; Complete figure and left/right turns.
+; Root directory, TERSE initializers, reachable action threads and image records.
+; See docs/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_question_common.include"
 
@@ -68,18 +68,23 @@ COMPLETE_FIGURE_A_IMG_01:
         db      $00,$0F,$A9,$56,$BC,$00,$00                                     ; $41D6 row 22: ......3322211112233.........
         db      $00,$00,$FA,$AA,$C0,$00,$00                                     ; $41DD row 23: ........332222223...........
         db      $00,$00,$0F,$FC,$00,$00,$00                                     ; $41E4 row 24: ..........33333.............
-        db      $0C,$0C,$07,$19,$00,$00,$0F                                     ; $41EB preserved bytes
-        db      $FC,$00,$00,$00,$00,$00,$FA,$AC,$C0,$00,$00,$00,$0F,$AA,$AC,$FC ; $41F2
-        db      $00,$00,$00,$3A,$AA,$AC,$EB,$00,$00,$00,$EA,$AA,$AC,$EA,$C0,$00 ; $4202
-        db      $03,$AA,$AA,$AC,$EA,$B0,$00,$0E,$AA,$AA,$AC,$EA,$AC,$00,$0E,$AA ; $4212
-        db      $AA,$AC,$EA,$AC,$00,$3A,$AA,$FF,$FC,$EA,$AB,$00,$3A,$AA,$C0,$00 ; $4222
-        db      $EA,$AB,$00,$E9,$56,$CF,$FF,$EA,$AA,$C0,$E5,$F5,$CE,$AA,$AA,$AA ; $4232
-        db      $C0,$E7,$FD,$CE,$55,$AA,$AA,$C0,$E7,$FD,$CD,$7D,$6A,$AA,$C0,$E5 ; $4242
-        db      $F5,$CD,$FF,$6A,$AA,$C0,$29,$56,$CD,$FF,$6A,$AB,$00,$3A,$AA,$CD ; $4252
-        db      $7D,$6A,$AB,$00,$0E,$AA,$CE,$55,$AA,$AC,$00,$0E,$AA,$CE,$AA,$AA ; $4262
-        db      $AC,$00,$03,$AA,$CE,$AA,$AA,$B0,$00,$00,$EA,$CE,$AA,$AA,$C0,$00 ; $4272
-        db      $00,$3A,$CE,$AA,$AB,$00,$00,$00,$0F,$CE,$AA,$BC,$00,$00,$00,$00 ; $4282
-        db      $CE,$AB,$C0,$00,$00,$00,$00,$0F,$FC,$00,$00,$00,$0C,$0C,$07,$19 ; $4292
+; Complete byte-identical image record: PPQ6:$642B (HAND_MEMORY_IMG_02).
+; Four-byte geometry and packed raster; local action ownership remains a separate reference.
+REPLICATED_IMAGE_41EB:
+        db      $0C,$0C,$07,$19                                                 ; $41EB X reference, Y reference, source-byte width, height
+        db      $00,$00,$0F,$FC,$00,$00,$00,$00,$00,$FA,$AC,$C0,$00,$00,$00,$0F ; $41EF
+        db      $AA,$AC,$FC,$00,$00,$00,$3A,$AA,$AC,$EB,$00,$00,$00,$EA,$AA,$AC ; $41FF
+        db      $EA,$C0,$00,$03,$AA,$AA,$AC,$EA,$B0,$00,$0E,$AA,$AA,$AC,$EA,$AC ; $420F
+        db      $00,$0E,$AA,$AA,$AC,$EA,$AC,$00,$3A,$AA,$FF,$FC,$EA,$AB,$00,$3A ; $421F
+        db      $AA,$C0,$00,$EA,$AB,$00,$E9,$56,$CF,$FF,$EA,$AA,$C0,$E5,$F5,$CE ; $422F
+        db      $AA,$AA,$AA,$C0,$E7,$FD,$CE,$55,$AA,$AA,$C0,$E7,$FD,$CD,$7D,$6A ; $423F
+        db      $AA,$C0,$E5,$F5,$CD,$FF,$6A,$AA,$C0,$29,$56,$CD,$FF,$6A,$AB,$00 ; $424F
+        db      $3A,$AA,$CD,$7D,$6A,$AB,$00,$0E,$AA,$CE,$55,$AA,$AC,$00,$0E,$AA ; $425F
+        db      $CE,$AA,$AA,$AC,$00,$03,$AA,$CE,$AA,$AA,$B0,$00,$00,$EA,$CE,$AA ; $426F
+        db      $AA,$C0,$00,$00,$3A,$CE,$AA,$AB,$00,$00,$00,$0F,$CE,$AA,$BC,$00 ; $427F
+        db      $00,$00,$00,$CE,$AB,$C0,$00,$00,$00,$00,$0F,$FC,$00,$00,$00     ; $428F
+REPLICATED_IMAGE_41EB_END:
+        db      $0C,$0C,$07,$19                                                 ; $429E
         db      $00,$00,$0F,$FC,$00,$00,$00,$00,$00,$EA,$AB,$C0,$00,$00,$00,$0F ; $42A2
         db      $A5,$5A,$BC,$00,$00,$00,$3A,$97,$D6,$AB,$00,$00,$00,$EA,$9F,$F6 ; $42B2
         db      $AA,$C0,$00,$03,$AA,$9F,$F6,$AA,$B0,$00,$0E,$AA,$97,$D6,$AA,$AC ; $42C2
@@ -1985,7 +1990,7 @@ LEFT_RIGHT_TURNS_SETUP_ACTION_C_4:
         dw      XT_ARRAY                                                        ; $72E6 execution token
         dw      QUESTION_SLOT_TASK_TABLE_ADDR                                   ; $72E8 inline word
         dw      XT_at                                                           ; $72EA execution token
-        dw      $1608                                                           ; $72EC execution token
+        dw      XT_REFRESH_TASK_DELAY                                                           ; $72EC execution token
         dw      XT_LOOP                                                         ; $72EE execution token
         dw      XT_WAIT_FOR_CHILD_ACTIONS                                       ; $72F0 execution token
         dw      XT_YIELD_ACTION_TASK                                            ; $72F2 execution token

@@ -1,8 +1,8 @@
 ; Professor Pac-Man question ROM PPQ7
 ; CPU address $4000-$7FFF when selected through port $F3
-; The root directory, rooted TERSE initializers, and complete reachable family
-; action graphs are structured symbolically. Unclassified data retains its
-; original addressed byte representation.
+; Box membership, image mirror pair and object count.
+; Root directory, TERSE initializers, reachable action threads and image records.
+; See docs/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_question_common.include"
 
@@ -707,7 +707,7 @@ BOX_MEMBERSHIP_SETUP_THREAD:
         dw      $5FF1                                                           ; $61DB inline word
         dw      XT_Bat                                                          ; $61DD execution token
         dw      XT_STORE_CURRENT_OBJECT_BYTE_18                                 ; $61DF execution token
-        dw      $2630                                                           ; $61E1 execution token
+        dw      XT_DRAW_OBJECT_AND_SAVE_AXES                                                           ; $61E1 execution token
         dw      XT_LOOP                                                         ; $61E3 execution token
         dw      XT_RESET_OBJECT_DRAW_STATE                                      ; $61E5 execution token
         dw      XT_RETURN                                                       ; $61E7 execution token
@@ -2036,7 +2036,7 @@ OBJECT_COUNT_SETUP_ACTION:
         dw      XT_ARRAY                                                        ; $7C8F execution token
         dw      QUESTION_SLOT_TASK_TABLE_ADDR                                   ; $7C91 inline word
         dw      XT_at                                                           ; $7C93 execution token
-        dw      $1608                                                           ; $7C95 execution token
+        dw      XT_REFRESH_TASK_DELAY                                                           ; $7C95 execution token
         dw      XT_LOOP                                                         ; $7C97 execution token
         dw      XT_LIT                                                          ; $7C99 execution token
         dw      $FFA6                                                           ; $7C9B inline word

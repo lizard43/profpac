@@ -1,7 +1,8 @@
 ; Professor Pac-Man program ROM PPS6
 ; Bank configuration 1, CPU address $6000-$7FFF
-; Native Z80 uses mnemonics; TERSE threads use structured tokens and operands.
-; Graphics and unclassified data retain addressed DB definitions.
+; Configuration-1 operator/self-test control, tables and ROM tail.
+; Native mnemonics, threaded tokens, structured records and addressed data.
+; See docs/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_common.include"
 

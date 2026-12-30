@@ -308,6 +308,16 @@
       "source": "src/pps2.asm"
     },
     {
+      "id": "pps2-2630",
+      "symbol": "DRAW_OBJECT_AND_SAVE_AXES",
+      "address": 9776,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
       "id": "pps2-2645",
       "symbol": "TERSE_COLON_2645",
       "address": 9797,

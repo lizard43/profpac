@@ -1,7 +1,8 @@
 ; Professor Pac-Man program ROM PPS2
 ; Fixed CPU address $2000-$3FFF
-; Native Z80 uses mnemonics; TERSE threads use structured tokens and operands.
-; Graphics and unclassified data retain addressed DB definitions.
+; Fixed native and TERSE object, numeric, memory and I/O services.
+; Native mnemonics, threaded tokens, structured records and addressed data.
+; See docs/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_common.include"
 
@@ -498,8 +499,17 @@ NATIVE_OBJECT_MASKED_DRAW_25BB:
         db      $25,$E3,$D9,$CD,$1D,$25,$08,$38,$01,$EB,$E5,$D9,$30,$01,$EB,$E1 ; $25F9
         db      $CD,$A1,$0D,$08,$E5,$DD,$E1,$D1,$E1,$E5,$A7,$ED,$52,$E1,$38,$09 ; $2609
         db      $EB,$CD,$2D,$25,$CD,$6D,$25,$18,$06,$CD,$2D,$25,$CD,$93,$25,$DD ; $2619
-        db      $E1,$FD,$E1,$C1,$FB,$FD,$E9,$CF,$BB,$25,$0E,$1F,$96,$1C,$0E,$1F ; $2629
-        db      $A5,$1C,$54,$1D,$FD,$00                                         ; $2639
+        db      $E1,$FD,$E1,$C1,$FB,$FD,$E9 ; $2629
+; ( -- ) Draw the current object, fetch axes A and B and save the value pair.
+DRAW_OBJECT_AND_SAVE_AXES:
+        rst     $08                      ; $2630 colon entry
+        dw      XT_OBJECT_MASKED_DRAW    ; $2631 execution token
+        dw      XT_GET_CURRENT_TASK      ; $2633 execution token
+        dw      XT_GET_OBJECT_AXIS_A     ; $2635 execution token
+        dw      XT_GET_CURRENT_TASK      ; $2637 execution token
+        dw      XT_GET_OBJECT_AXIS_B     ; $2639 execution token
+        dw      XT_SET_CURRENT_OBJECT_VALUE_PAIR ; $263B execution token
+        dw      XT_RETURN               ; $263D execution token
 NATIVE_263F:
         ld ($fe8d),iy                   ; $263F
         jp (iy)                         ; $2643
@@ -1576,7 +1586,7 @@ TERSE_COLON_36D5:
         dw      XT_LIT                  ; $36EF _LIT
         dw      $FF9C                ; $36F1 inline word
         dw      XT_SET_CURRENT_OBJECT_AXIS_B; $36F3 execution token
-        dw      $2630                ; $36F5 execution token $2630
+        dw      XT_DRAW_OBJECT_AND_SAVE_AXES                ; $36F5 execution token
         dw      XT_LIT                  ; $36F7 _LIT
         dw      $009C                ; $36F9 inline word
         dw      XT_DUP                  ; $36FB _DUP
@@ -1585,7 +1595,7 @@ TERSE_COLON_36D5:
         dw      XT_LITbyte              ; $3701 _LITbyte
         db      $2D                  ; $3703 inline byte
         dw      XT_SET_CURRENT_OBJECT_AXIS_B; $3704 execution token
-        dw      $2630                ; $3706 execution token $2630
+        dw      XT_DRAW_OBJECT_AND_SAVE_AXES                ; $3706 execution token
         dw      XT_LITbyte              ; $3708 _LITbyte
         db      $2E                  ; $370A inline byte
         dw      XT_SET_CURRENT_OBJECT_VALUE_2; $370B execution token
@@ -1595,7 +1605,7 @@ TERSE_COLON_36D5:
         dw      XT_LIT                  ; $3712 _LIT
         dw      $FF64                ; $3714 inline word
         dw      XT_SET_CURRENT_OBJECT_AXIS_A; $3716 execution token
-        dw      $2630                ; $3718 execution token $2630
+        dw      XT_DRAW_OBJECT_AND_SAVE_AXES                ; $3718 execution token
         dw      XT_LIT                  ; $371A _LIT
         dw      $FF63                ; $371C inline word
         dw      XT_SET_CURRENT_OBJECT_VALUE_1; $371E execution token
@@ -1605,7 +1615,7 @@ TERSE_COLON_36D5:
         dw      XT_LIT                  ; $3726 _LIT
         dw      $FF9C                ; $3728 inline word
         dw      XT_SET_CURRENT_OBJECT_AXIS_B; $372A execution token
-        dw      $2630                ; $372C execution token $2630
+        dw      XT_DRAW_OBJECT_AND_SAVE_AXES                ; $372C execution token
         dw      TERSE_COLON_2C93     ; $372E TERSE_COLON_2C93
         dw      XT_RETURN               ; $3730 _RETURN
 ; Direct 2-bpp object image; four-byte geometry, 3 source bytes per row, 10 rows; descriptor operand pps9:$CAD3.

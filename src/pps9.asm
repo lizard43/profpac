@@ -1,7 +1,8 @@
 ; Professor Pac-Man program ROM PPS9
 ; Fixed CPU address $C000-$DFFF
-; Native Z80 uses mnemonics; TERSE threads use structured tokens and operands.
-; Graphics and unclassified data retain addressed DB definitions.
+; Fixed game presentation, task control, credit handling and ROM checksum tables.
+; Native mnemonics, threaded tokens, structured records and addressed data.
+; See docs/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_common.include"
 

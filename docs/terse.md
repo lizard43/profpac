@@ -98,7 +98,7 @@ symbolic without linking the nine overlapping physical ROM units together.
 
 ## Threaded application coverage
 
-The [bank-aware dictionary](../dictionary/README.md) indexes 436 program colon definitions; the original structural analyzer identifies the threaded execution cells in the program ROMs. Threads are represented as `RST $08`
+The [bank-aware dictionary](../dictionary/README.md) indexes 437 program colon definitions; the original structural analyzer identifies the threaded execution cells in the program ROMs. Threads are represented as `RST $08`
 entries, `DW` execution tokens and word operands, `DB` byte operands and
 counted strings, and labeled branch/`CASES` targets. The complete coverage,
 initial and service roots, bank contexts, and thread-proven native entries are

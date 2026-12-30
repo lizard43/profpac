@@ -37,45 +37,42 @@ DNA hardware, bank switching and TERSE.
 
 | Work Package | Status |
 | --- | --- |
-| WP1 — Symbolic resolution | Bounded reference review complete; semantic exceptions tracked |
-| WP2 — Data classification | Physical inventory complete; program and question format review active |
-| WP3 — Source readability | Planned bounded source review |
-| WP4 — Technical documentation | Maintained guides consolidated; final coverage and shared DNA reference review |
-| WP5 — Release qualification | Native build passes; remaining release checks tracked |
+| WP1 — Symbolic resolution | Complete — reference ledger maintained |
+| WP2 — Data classification | Complete — all physical ranges reviewed and preserved |
+| WP3 — Source readability | Complete — all 23 source units reviewed for roles, headers and established symbols |
+| WP4 — Technical documentation | Complete — canonical guides, dictionary and reference tables |
+| WP5 — Release qualification | Native qualification complete; release review pending |
 
 | Metric | Sprint baseline | Current |
 | --- | ---: | ---: |
 | Direct numeric native calls/jumps | 35 | 0 |
-| Explicit numeric execution-token cells | 2,924 | 383 |
-| Platform dictionary aliases | 54 | 147 |
-| Root / program / question dictionary records | 100 / 436 / 130 | 100 / 436 / 535 |
-| Program ROM source-typed bytes | 30,728 | 52,884 |
-| Full ROM source-typed bytes | 111,637 | 133,793 |
+| Explicit numeric execution-token cells | 2,924 | 353 |
+| Platform dictionary aliases | 54 | 149 |
+| Root / program / question dictionary records | 100 / 436 / 130 | 100 / 437 / 535 |
+| Program ROM source-typed bytes | 30,728 | 52,945 |
+| Full ROM source-typed bytes | 111,637 | 138,702 |
 | Full ROM physical bytes inventoried | 303,104 | 303,104 |
 | Native ROM images matching original | 23/23 | 23/23 |
 
 The source-typed baseline is the first physical range audit, after WP1. The
 [ROM inventory](rom-range-inventory.md) maintains current per-device coverage.
 
-## Remaining Work
+## Release Review and Follow-Up
 
-- WP1 reference exceptions: 383 token cells, 866 direct/explicit RAM operands
-  and five immediate ports; resolve by established consumer or field role in
-  WP2/WP3. Source locations are in the [reference ledger](reference/release-reference-review.md).
-- WP2: 20,844 program-ROM and 148,467 question-ROM review bytes. Review the
-  remaining program tables and descriptor payloads, then question families.
-  Each reviewed range receives a name and structure where established.
-  Remaining ranges retain precise physical bounds and follow-up.
-- WP3: review 23 assembly files for block headers, routine and register
-  contracts, stack effects, labels and useful comments.
-- WP4: maintain one canonical guide per subject, keep machine-generated
-  evidence in reference data, remove superseded documents, and index
-  applicable [DNA design patterns](dna-design-reference.md) in the shared
-  Astrocadester DNA Design Reference with stable IDs and source links.
-- WP5: repeat native assembly and verification, review documentation and
-  links, qualify additional hosts and runtime as available, review release
-  before merge and ownership transfer.
+The two bounded source and physical reviews are complete. The final native
+build qualifies the complete ROM archive; the maintained reference ledger
+and physical range inventory identify the remaining semantic research.
 
-The latest [build qualification](build.md) and [technical debt](TECHNICAL-DEBT.md)
-define the remaining acceptance boundary. Prior checkpoints remain in the
-[PR history](https://github.com/lizard43/profpac/pull/8).
+- Review and merge PR #8 before transferring ownership.
+- Runtime qualification: MAME, Windows and physical boards, plus WB and ICEBOX
+  synchronization, are separate from native assembly qualification.
+- Research: 353 explicit numeric token cells, 867 explicit RAM operands, five
+  immediate ports, and 164,402 format/consumer review bytes remain indexed
+  by physical ROM, address and source location. Continue deeper naming and
+  data-format research from those exact locations.
+- Shared DNA design-reference rollout is checkpointed separately from this
+  release. The Professor Pac-Man reference remains in the maintained guide.
+
+See [build qualification](build.md), [technical debt](TECHNICAL-DEBT.md),
+[reference review](reference/release-reference-review.md) and the
+[ROM inventory](rom-range-inventory.md).

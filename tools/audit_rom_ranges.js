@@ -37,6 +37,7 @@ function classify(layout, address, statement, label, bytes) {
     if (label === 'MOTION_QUARTER_WAVE_TABLE') return 'Motion quarter-wave magnitude table';
     if (/^GLYPH_RECORD_[0-9A-F]{4}$/.test(label)) return 'Glyph record';
     if (/^PROGRAM_IMAGE_SPAN_9D7F_(HEAD|TAIL)$/.test(label)) return 'Cross-ROM image segment';
+    if (/^REPLICATED_IMAGE_[0-9A-F]{4}$/.test(label)) return 'Replicated question image record';
     if (/^PROGRAM_IMAGE_[0-9A-F]{4}$/.test(label)) return 'Native 2-bpp image record';
     if (/^PROGRAM_TEXT_[0-9A-F]{4}$/.test(label)) return 'Counted text';
     if (/^PROGRAM_FRAME_LIST_[0-9A-F]{4}$/.test(label)) return 'Animation frame list';
@@ -116,6 +117,16 @@ function recordBytes(r) {
     const layout=layouts.find(l=>l.rom===r.rom);
     return read('roms/'+r.rom).subarray(r.start-layout.start,r.end-layout.start+1);
 }
+const replicas=ranges.filter(r=>r.kind==='Replicated question image record');
+const originalImages=ranges.filter(r=>r.rom.startsWith('ppq')&&r.kind==='Native 2-bpp image record');
+for(const r of replicas) {
+    const b=recordBytes(r);
+    assert.equal(b.length,4+b[2]*b[3],r.anchor+' geometry');
+    const match=originalImages.find(o=>o.rom!==r.rom&&o.bytes===r.bytes&&recordBytes(o).equals(b));
+    assert.ok(match,r.rom+':'+r.anchor+' original record match');
+    r.replicaOf=match.rom.toUpperCase()+':'+hex(match.start)+' ('+match.anchor+')';
+}
+console.log('Replicated question image records: '+replicas.length+'; '+replicas.reduce((n,r)=>n+r.bytes,0)+' bytes; exact geometry and cross-bank equality.');
 const motion = ranges.find(r=>r.anchor==='MOTION_QUARTER_WAVE_TABLE');
 assert.equal(motion.start,0x17D0);
 assert.equal(motion.end,0x1810);
@@ -172,8 +183,24 @@ assert.equal(ranges.find(r=>r.anchor==='QUESTION_ROM_CHECKSUM_TABLE').bytes,14*2
 const total=ranges.reduce((n,r)=>n+r.bytes,0);assert.equal(total,303104);
 const perRom={};
 for(const r of ranges){const p=perRom[r.rom]||={bytes:0,reviewBytes:0,ranges:0};p.bytes+=r.bytes;p.ranges++;if(/review\)$/.test(r.kind))p.reviewBytes+=r.bytes;}
+// Final physical review: record repeated complete spans in question devices
+// and uniform values. Exact equality establishes storage reuse, not local use.
+const questionROMs=layouts.filter(l=>l.rom.startsWith('ppq')).map(l=>({rom:l.rom,data:read('roms/'+l.rom)}));
+for(const r of ranges.filter(r=>/review\)$/.test(r.kind))) {
+    const b=recordBytes(r);
+    if(b.every(v=>v===b[0])) r.reviewEvidence='Uniform '+hex(b[0]).slice(2)+' values; consumer review';
+    else if(r.rom.startsWith('ppq')&&r.bytes>=32) {
+        const matches=questionROMs.filter(q=>q.rom!==r.rom).flatMap(q=>{
+            const offset=q.data.indexOf(b);
+            return offset<0?[]:[q.rom.toUpperCase()+':'+hex(0x4000+offset)];
+        });
+        if(matches.length)r.reviewEvidence='Complete byte-identical span: '+matches.join(', ')+'; format/consumer review';
+    }
+    r.reviewEvidence||='Physical boundary confirmed; format or consumer review';
+}
 function evidence(r) {
     switch(r.kind) {
+    case 'Replicated question image record': return 'Exact complete image record match '+r.replicaOf+'; local action ownership tracked separately';
     case 'Cross-ROM image segment': return 'Configuration 1: PPS7:$9D7F through PPS8:$A59A; draw operand pps8:$B74E';
     case 'Motion quarter-wave magnitude table': return '65 magnitude coefficients; phase reflection and signed projection PPS1:$1811-$1879';
     case 'Glyph pointer table': return 'Character code minus $20; $09A0/$09AE and native renderer $1FDD';
@@ -186,9 +213,9 @@ function evidence(r) {
     case 'Sound pattern data': return 'SOUND_APPLY_PATTERN_* and paired sound-state update words';
     case 'Directory or action-list record': return 'Root, tier, initializer or action-list source annotation';
     case 'Counted text': return 'Counted-string source annotation';
-    case 'Program data (format review)': return 'PPS7 data inventory; format and consumers under review';
+    case 'Program data (format review)': return r.reviewEvidence;
     case 'TERSE encoding or address word': return 'Explicit token, operand or symbolic address annotation';
-    default: return '';
+    default: return r.reviewEvidence||'';
     }
 }
 const tsv=[columns.join('\t'),...ranges.map(r=>[r.rom,r.configuration,r.selector===''?'':hex(r.selector),hex(r.start),hex(r.end),r.bytes,r.kind,r.anchor,r.firstLine,r.lastLine,evidence(r)].join('\t'))].join('\n')+'\n';

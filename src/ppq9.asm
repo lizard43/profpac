@@ -1,8 +1,8 @@
 ; Professor Pac-Man question ROM PPQ9
 ; CPU address $4000-$7FFF when selected through port $F3
-; The root directory, rooted TERSE initializers, and complete reachable family
-; action graphs are structured symbolically. Unclassified data retains its
-; original addressed byte representation.
+; Five complete-figure families.
+; Root directory, TERSE initializers, reachable action threads and image records.
+; See docs/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_question_common.include"
 
@@ -1179,18 +1179,23 @@ COMPLETE_FIGURE_A_IMG_01:
         db      $B5,$00,$01,$7B,$50,$00,$5E,$AA,$D4,$00,$00,$5F,$50,$00,$5E,$AB ; $4F32
         db      $50,$00,$00,$17,$50,$00,$5E,$AD,$40,$00,$00,$05,$50,$00,$5F,$F5 ; $4F42
         db      $00,$00,$00,$01,$50,$00,$55,$54,$00,$00,$00,$00,$50,$00,$55,$50 ; $4F52
-        db      $00,$00,$0C,$0C,$07,$19,$00,$00,$55,$55,$40,$00,$00,$00,$01,$55 ; $4F62
-        db      $55,$50,$00,$00,$00,$05,$FF,$FF,$D4,$00,$00,$00,$17,$AA,$AA,$B5 ; $4F72
-        db      $00,$00,$00,$5E,$AA,$AA,$AD,$40,$00,$01,$7A,$AA,$AA,$AB,$50,$00 ; $4F82
-        db      $05,$EA,$AA,$AA,$AA,$D4,$00,$17,$FF,$FF,$FF,$EA,$B5,$00,$55,$55 ; $4F92
-        db      $55,$55,$EA,$AD,$40,$55,$55,$55,$55,$EA,$AD,$40,$00,$00,$00,$05 ; $4FA2
-        db      $EA,$AD,$40,$55,$55,$55,$45,$EA,$AD,$40,$55,$55,$55,$45,$FF,$FD ; $4FB2
-        db      $40,$5F,$FF,$FD,$45,$55,$55,$40,$5E,$AA,$AD,$45,$55,$55,$40,$5E ; $4FC2
-        db      $AA,$AD,$40,$00,$00,$00,$5E,$AA,$AD,$55,$55,$55,$40,$17,$AA,$AD ; $4FD2
-        db      $55,$55,$55,$00,$05,$EA,$AF,$FF,$FF,$D4,$00,$01,$7A,$AA,$AA,$AB ; $4FE2
-        db      $50,$00,$00,$5E,$AA,$AA,$AD,$40,$00,$00,$17,$AA,$AA,$B5,$00,$00 ; $4FF2
-        db      $00,$05,$FF,$FF,$D4,$00,$00,$00,$01,$55,$55,$50,$00,$00,$00,$00 ; $5002
-        db      $55,$55,$40,$00,$00                                             ; $5012 preserved bytes
+        db      $00,$00                                                         ; $4F62
+; Complete byte-identical image record: PPQ6:$69C3 (HAND_MEMORY_IMG_10).
+; Four-byte geometry and packed raster; local action ownership remains a separate reference.
+REPLICATED_IMAGE_4F64:
+        db      $0C,$0C,$07,$19                                                 ; $4F64 X reference, Y reference, source-byte width, height
+        db      $00,$00,$55,$55,$40,$00,$00,$00,$01,$55,$55,$50,$00,$00,$00,$05 ; $4F68
+        db      $FF,$FF,$D4,$00,$00,$00,$17,$AA,$AA,$B5,$00,$00,$00,$5E,$AA,$AA ; $4F78
+        db      $AD,$40,$00,$01,$7A,$AA,$AA,$AB,$50,$00,$05,$EA,$AA,$AA,$AA,$D4 ; $4F88
+        db      $00,$17,$FF,$FF,$FF,$EA,$B5,$00,$55,$55,$55,$55,$EA,$AD,$40,$55 ; $4F98
+        db      $55,$55,$55,$EA,$AD,$40,$00,$00,$00,$05,$EA,$AD,$40,$55,$55,$55 ; $4FA8
+        db      $45,$EA,$AD,$40,$55,$55,$55,$45,$FF,$FD,$40,$5F,$FF,$FD,$45,$55 ; $4FB8
+        db      $55,$40,$5E,$AA,$AD,$45,$55,$55,$40,$5E,$AA,$AD,$40,$00,$00,$00 ; $4FC8
+        db      $5E,$AA,$AD,$55,$55,$55,$40,$17,$AA,$AD,$55,$55,$55,$00,$05,$EA ; $4FD8
+        db      $AF,$FF,$FF,$D4,$00,$01,$7A,$AA,$AA,$AB,$50,$00,$00,$5E,$AA,$AA ; $4FE8
+        db      $AD,$40,$00,$00,$17,$AA,$AA,$B5,$00,$00,$00,$05,$FF,$FF,$D4,$00 ; $4FF8
+        db      $00,$00,$01,$55,$55,$50,$00,$00,$00,$00,$55,$55,$40,$00,$00     ; $5008
+REPLICATED_IMAGE_4F64_END:
 ; -----------------------------------------------------------------------------
 ; COMPLETE_FIGURE_A native 2-bpp image
 ; 7 bytes/row = 28 pixels, 25 rows; 175 packed pixel bytes
@@ -1415,18 +1420,22 @@ COMPLETE_FIGURE_E_IMG_01:
         db      $00,$33,$AA,$AA,$AB,$00,$00                                     ; $565F row 22: .....3.3222222222223........
         db      $00,$03,$AA,$AA,$AC,$00,$00                                     ; $5666 row 23: .......322222222223.........
         db      $00,$03,$FF,$FF,$F0,$00,$00                                     ; $566D row 24: .......33333333333..........
-        db      $0C,$0C,$07,$19,$00,$03,$FF,$FF,$F0,$00,$00,$00,$0E,$AA         ; $5674 preserved bytes
-        db      $AA,$AC,$00,$00,$00,$3A,$AA,$AA,$AB,$00,$00,$00,$EA,$AA,$AA,$AA ; $5682
-        db      $C0,$00,$03,$AA,$AA,$AA,$AA,$B0,$00,$0F,$FF,$FF,$FF,$AA,$AC,$00 ; $5692
-        db      $00,$00,$00,$00,$EA,$AB,$00,$FF,$FF,$FC,$FF,$3A,$AA,$C0,$EA,$AA ; $56A2
-        db      $AC,$EA,$CE,$AA,$C0,$EA,$AA,$AC,$EA,$B3,$AA,$C0,$EA,$55,$AC,$EA ; $56B2
-        db      $AC,$EA,$C0,$E9,$7D,$6C,$EA,$AB,$3A,$C0,$E9,$FF,$6C,$EA,$AA,$CE ; $56C2
-        db      $C0,$E9,$FF,$6C,$EA,$AA,$B3,$C0,$E9,$7D,$6C,$EA,$AA,$AC,$C0,$EA ; $56D2
-        db      $55,$AC,$E9,$56,$AB,$00,$EA,$AA,$AC,$E5,$F5,$AA,$C0,$EA,$AA,$AC ; $56E2
-        db      $E7,$FD,$AA,$C0,$3A,$AA,$AC,$E7,$FD,$AB,$00,$0E,$AA,$AC,$E5,$F5 ; $56F2
-        db      $AC,$00,$03,$AA,$AC,$E9,$56,$B0,$00,$00,$EA,$AC,$EA,$AA,$C0,$00 ; $5702
-        db      $00,$3A,$AC,$EA,$AB,$00,$00,$00,$0E,$AC,$EA,$AC,$00,$00,$00,$03 ; $5712
-        db      $FC,$FF,$F0,$00,$00                                             ; $5722 preserved bytes
+; Complete byte-identical image record: PPQ6:$6591 (HAND_MEMORY_IMG_04).
+; Four-byte geometry and packed raster; local action ownership remains a separate reference.
+REPLICATED_IMAGE_5674:
+        db      $0C,$0C,$07,$19                                                 ; $5674 X reference, Y reference, source-byte width, height
+        db      $00,$03,$FF,$FF,$F0,$00,$00,$00,$0E,$AA,$AA,$AC,$00,$00,$00,$3A ; $5678
+        db      $AA,$AA,$AB,$00,$00,$00,$EA,$AA,$AA,$AA,$C0,$00,$03,$AA,$AA,$AA ; $5688
+        db      $AA,$B0,$00,$0F,$FF,$FF,$FF,$AA,$AC,$00,$00,$00,$00,$00,$EA,$AB ; $5698
+        db      $00,$FF,$FF,$FC,$FF,$3A,$AA,$C0,$EA,$AA,$AC,$EA,$CE,$AA,$C0,$EA ; $56A8
+        db      $AA,$AC,$EA,$B3,$AA,$C0,$EA,$55,$AC,$EA,$AC,$EA,$C0,$E9,$7D,$6C ; $56B8
+        db      $EA,$AB,$3A,$C0,$E9,$FF,$6C,$EA,$AA,$CE,$C0,$E9,$FF,$6C,$EA,$AA ; $56C8
+        db      $B3,$C0,$E9,$7D,$6C,$EA,$AA,$AC,$C0,$EA,$55,$AC,$E9,$56,$AB,$00 ; $56D8
+        db      $EA,$AA,$AC,$E5,$F5,$AA,$C0,$EA,$AA,$AC,$E7,$FD,$AA,$C0,$3A,$AA ; $56E8
+        db      $AC,$E7,$FD,$AB,$00,$0E,$AA,$AC,$E5,$F5,$AC,$00,$03,$AA,$AC,$E9 ; $56F8
+        db      $56,$B0,$00,$00,$EA,$AC,$EA,$AA,$C0,$00,$00,$3A,$AC,$EA,$AB,$00 ; $5708
+        db      $00,$00,$0E,$AC,$EA,$AC,$00,$00,$00,$03,$FC,$FF,$F0,$00,$00     ; $5718
+REPLICATED_IMAGE_5674_END:
 ; -----------------------------------------------------------------------------
 ; COMPLETE_FIGURE_E native 2-bpp image
 ; 7 bytes/row = 28 pixels, 25 rows; 175 packed pixel bytes
@@ -1782,18 +1791,23 @@ COMPLETE_FIGURE_C_IMG_01:
         db      $00,$00,$0D,$5C,$00,$00,$00                                     ; $6120 row 22: ..........31113.............
         db      $00,$00,$0D,$5C,$00,$00,$00                                     ; $6127 row 23: ..........31113.............
         db      $00,$00,$0F,$FC,$00,$00,$00                                     ; $612E row 24: ..........33333.............
-        db      $0C,$0C,$07,$19,$00,$00,$0F,$FC,$00,$00,$00,$00,$00             ; $6135 preserved bytes
-        db      $0D,$5C,$00,$00,$00,$00,$00,$0D,$5C,$00,$00,$00,$00,$00,$0D,$5C ; $6142
-        db      $00,$00,$00,$00,$00,$3F,$FF,$00,$00,$00,$00,$00,$EA,$AB,$00,$00 ; $6152
-        db      $00,$00,$03,$AA,$AB,$30,$00,$00,$00,$0E,$AA,$AB,$3C,$00,$00,$00 ; $6162
-        db      $3A,$AA,$AB,$3B,$00,$00,$00,$EA,$FF,$FF,$3A,$C0,$00,$FF,$EA,$C0 ; $6172
-        db      $00,$3A,$FF,$C0,$D5,$EA,$CF,$FF,$FA,$D5,$C0,$D5,$EA,$CE,$AA,$AA ; $6182
-        db      $D5,$C0,$D5,$EA,$CE,$AA,$AA,$D5,$C0,$FF,$EA,$CF,$FF,$FA,$FF,$C0 ; $6192
-        db      $00,$EA,$C0,$00,$3A,$C0,$00,$00,$3A,$FF,$FF,$3B,$00,$00,$00,$0E ; $61A2
-        db      $AA,$AB,$3C,$00,$00,$00,$03,$AA,$AB,$30,$00,$00,$00,$00,$EA,$AB ; $61B2
-        db      $00,$00,$00,$00,$00,$3F,$FF,$00,$00,$00,$00,$00,$0D,$5C,$00,$00 ; $61C2
-        db      $00,$00,$00,$0D,$5C,$00,$00,$00,$00,$00,$0D,$5C,$00,$00,$00,$00 ; $61D2
-        db      $00,$0F,$FC,$00,$00,$00,$0E,$0F,$08,$1C,$00,$00,$00,$FF,$C0,$00 ; $61E2
+; Complete byte-identical image record: PPQ6:$685D (HAND_MEMORY_IMG_08).
+; Four-byte geometry and packed raster; local action ownership remains a separate reference.
+REPLICATED_IMAGE_6135:
+        db      $0C,$0C,$07,$19                                                 ; $6135 X reference, Y reference, source-byte width, height
+        db      $00,$00,$0F,$FC,$00,$00,$00,$00,$00,$0D,$5C,$00,$00,$00,$00,$00 ; $6139
+        db      $0D,$5C,$00,$00,$00,$00,$00,$0D,$5C,$00,$00,$00,$00,$00,$3F,$FF ; $6149
+        db      $00,$00,$00,$00,$00,$EA,$AB,$00,$00,$00,$00,$03,$AA,$AB,$30,$00 ; $6159
+        db      $00,$00,$0E,$AA,$AB,$3C,$00,$00,$00,$3A,$AA,$AB,$3B,$00,$00,$00 ; $6169
+        db      $EA,$FF,$FF,$3A,$C0,$00,$FF,$EA,$C0,$00,$3A,$FF,$C0,$D5,$EA,$CF ; $6179
+        db      $FF,$FA,$D5,$C0,$D5,$EA,$CE,$AA,$AA,$D5,$C0,$D5,$EA,$CE,$AA,$AA ; $6189
+        db      $D5,$C0,$FF,$EA,$CF,$FF,$FA,$FF,$C0,$00,$EA,$C0,$00,$3A,$C0,$00 ; $6199
+        db      $00,$3A,$FF,$FF,$3B,$00,$00,$00,$0E,$AA,$AB,$3C,$00,$00,$00,$03 ; $61A9
+        db      $AA,$AB,$30,$00,$00,$00,$00,$EA,$AB,$00,$00,$00,$00,$00,$3F,$FF ; $61B9
+        db      $00,$00,$00,$00,$00,$0D,$5C,$00,$00,$00,$00,$00,$0D,$5C,$00,$00 ; $61C9
+        db      $00,$00,$00,$0D,$5C,$00,$00,$00,$00,$00,$0F,$FC,$00,$00,$00     ; $61D9
+REPLICATED_IMAGE_6135_END:
+        db      $0E,$0F,$08,$1C,$00,$00,$00,$FF,$C0,$00                         ; $61E8
         db      $00,$00,$00,$00,$00,$D5,$C0,$00,$00,$00,$30,$00,$00,$D5,$C0,$00 ; $61F2
         db      $00,$00,$00,$00,$00,$D5,$C0,$00,$00,$00,$03,$00,$03,$FF,$F0,$00 ; $6202
         db      $03,$00,$00,$00,$0E,$AA,$AC,$00,$30,$00,$C0,$C0,$3A,$AA,$AB,$00 ; $6212

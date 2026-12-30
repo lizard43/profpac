@@ -1,8 +1,8 @@
 ; Professor Pac-Man question ROM PPQ3
 ; CPU address $4000-$7FFF when selected through port $F3
-; The root directory, rooted TERSE initializers, and complete reachable family
-; action graphs are structured symbolically. Unclassified data retains its
-; original addressed byte representation.
+; Complete figure, image mirror and juggler memory.
+; Root directory, TERSE initializers, reachable action threads and image records.
+; See docs/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_question_common.include"
 
@@ -2407,7 +2407,7 @@ JUGGLER_MEMORY_SETUP_ACTION:
         dw      XT_ARRAY                                                        ; $784C execution token
         dw      QUESTION_SLOT_TASK_TABLE_ADDR                                   ; $784E inline word
         dw      XT_at                                                           ; $7850 execution token
-        dw      $1608                                                           ; $7852 execution token
+        dw      XT_REFRESH_TASK_DELAY                                                           ; $7852 execution token
         dw      XT_LOOP                                                         ; $7854 execution token
         dw      XT_WAIT_FOR_CHILD_ACTIONS                                       ; $7856 execution token
         dw      XT_YIELD_ACTION_TASK                                            ; $7858 execution token

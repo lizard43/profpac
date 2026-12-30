@@ -1,8 +1,8 @@
 ; Professor Pac-Man question ROM PPQ8
 ; CPU address $4000-$7FFF when selected through port $F3
-; The root directory, rooted TERSE initializers, and complete reachable family
-; action graphs are structured symbolically. Unclassified data retains its
-; original addressed byte representation.
+; Visual progression, image mirror and table setting memory.
+; Root directory, TERSE initializers, reachable action threads and image records.
+; See docs/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_question_common.include"
 
@@ -145,43 +145,63 @@ QUESTION_BANK_HEADER:
         db      $01,$00,$12,$01,$00,$2E,$2B,$12,$01,$04,$A8,$2B,$8C,$2B,$FD,$00 ; $47F2
         db      $CF,$20,$47,$A6,$47,$FD,$00,$CF,$99,$15,$34,$8B,$A8,$1E,$02,$48 ; $4802
         db      $09,$01,$0E,$47,$B4,$1C,$12,$01,$3C,$DF,$1B,$E9,$19,$F3,$1D,$12 ; $4812
-        db      $01,$0C,$DF,$1B,$2C,$1A,$02,$23,$54,$22,$FD,$00,$01,$09,$48,$0B ; $4822
-        db      $0C,$06,$1A,$00,$3F,$FF,$FC,$00,$00,$03,$FF,$FF,$FF,$C0,$00,$0F ; $4832
-        db      $FF,$FF,$FF,$F0,$00,$3F,$FF,$FF,$FF,$FC,$00,$3F,$FA,$AA,$AF,$FE ; $4842
-        db      $40,$FF,$E9,$55,$57,$FF,$50,$FF,$E5,$55,$57,$FF,$90,$FF,$E5,$40 ; $4852
-        db      $03,$FF,$94,$FF,$E5,$00,$03,$FF,$94,$FF,$E5,$00,$03,$FF,$94,$FF ; $4862
-        db      $E5,$00,$03,$FF,$94,$FF,$E5,$00,$03,$FF,$94,$FF,$E5,$00,$03,$FF ; $4872
-        db      $94,$FF,$E5,$00,$03,$FF,$94,$FF,$E5,$00,$03,$FF,$94,$FF,$E5,$00 ; $4882
-        db      $03,$FF,$94,$FF,$E5,$00,$03,$FF,$94,$FF,$E5,$00,$03,$FF,$94,$3F ; $4892
-        db      $F5,$00,$0F,$FE,$94,$3F,$FF,$FF,$FF,$FE,$54,$0F,$FF,$FF,$FF,$FA ; $48A2
-        db      $54,$03,$FF,$FF,$FF,$E9,$50,$01,$BF,$FF,$FE,$A5,$50,$00,$5A,$AA ; $48B2
-        db      $AA,$55,$40,$00,$55,$55,$55,$55,$00,$00,$05,$55,$55,$50,$00,$05 ; $48C2
-        db      $0C,$03,$1A,$3F,$F0,$00,$3F,$F8,$00,$3F,$F9,$00,$3F,$F9,$00,$3F ; $48D2
-        db      $F9,$00,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9 ; $48E2
-        db      $40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40 ; $48F2
-        db      $3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F ; $4902
-        db      $F9,$40,$3F,$F9,$40,$3F,$F9,$40,$0A,$A9,$40,$01,$55,$40,$01,$55 ; $4912
-        db      $40,$0B,$0C,$06,$1A,$00,$3F,$FF,$FC,$00,$00,$03,$FF,$FF,$FF,$C0 ; $4922
-        db      $00,$0F,$FF,$FF,$FF,$F0,$00,$3F,$FF,$FF,$FF,$FC,$00,$3F,$FA,$AA ; $4932
-        db      $AF,$FE,$40,$FF,$E9,$55,$57,$FF,$50,$FF,$E5,$55,$57,$FF,$90,$2A ; $4942
-        db      $A5,$40,$03,$FF,$94,$05,$55,$00,$0F,$FF,$94,$05,$7F,$FF,$FF,$FE ; $4952
-        db      $94,$03,$FF,$FF,$FF,$FE,$94,$0F,$FF,$FF,$FF,$FA,$54,$3F,$FF,$FF ; $4962
-        db      $FF,$A5,$54,$3F,$FE,$AA,$AA,$95,$50,$FF,$FA,$55,$55,$55,$00,$FF ; $4972
-        db      $E9,$55,$55,$54,$00,$FF,$E5,$50,$00,$00,$00,$FF,$E5,$40,$00,$00 ; $4982
-        db      $00,$FF,$E5,$00,$00,$00,$00,$FF,$FF,$FF,$FF,$FF,$80,$FF,$FF,$FF ; $4992
-        db      $FF,$FF,$94,$FF,$FF,$FF,$FF,$FF,$94,$FF,$FF,$FF,$FF,$FF,$94,$2A ; $49A2
-        db      $AA,$AA,$AA,$AA,$94,$05,$55,$55,$55,$55,$54,$05,$55,$55,$55,$55 ; $49B2
-        db      $54,$0B,$0C,$06,$1A,$00,$3F,$FF,$FC,$00,$00,$03,$FF,$FF,$FF,$C0 ; $49C2
-        db      $00,$0F,$FF,$FF,$FF,$F0,$00,$3F,$FF,$FF,$FF,$FC,$00,$3F,$FA,$AA ; $49D2
-        db      $AF,$FE,$40,$FF,$E9,$55,$57,$FF,$50,$FF,$E5,$55,$57,$FF,$90,$2A ; $49E2
-        db      $A5,$40,$03,$FF,$94,$05,$55,$00,$0F,$FF,$94,$05,$57,$FF,$FF,$FE ; $49F2
-        db      $94,$00,$03,$FF,$FF,$FE,$54,$00,$03,$FF,$FF,$FA,$50,$00,$03,$FF ; $4A02
-        db      $FF,$FD,$50,$00,$00,$AA,$AF,$FE,$40,$00,$00,$15,$57,$FF,$50,$00 ; $4A12
-        db      $00,$15,$57,$FF,$90,$FF,$C0,$00,$03,$FF,$94,$FF,$E0,$00,$03,$FF ; $4A22
-        db      $94,$3F,$F5,$00,$0F,$FE,$94,$3F,$FF,$FF,$FF,$FE,$54,$0F,$FF,$FF ; $4A32
-        db      $FF,$FA,$54,$07,$FF,$FF,$FF,$E9,$50,$01,$BF,$FF,$FE,$A5,$40,$00 ; $4A42
-        db      $5A,$AA,$AA,$55,$00,$00,$05,$55,$55,$54,$00,$00,$01,$55,$55,$40 ; $4A52
-        db      $00,$80,$40,$60,$40,$FF,$80,$28,$30,$28,$30,$28,$30,$28,$30,$28 ; $4A62
+        db      $01,$0C,$DF,$1B,$2C,$1A,$02,$23,$54,$22,$FD,$00,$01,$09,$48     ; $4822
+; Complete byte-identical image record: PPQ2:$4002 (PICTURE_COUNT_IMG_01).
+; Four-byte geometry and packed raster; local action ownership remains a separate reference.
+REPLICATED_IMAGE_4831:
+        db      $0B,$0C,$06,$1A                                                 ; $4831 X reference, Y reference, source-byte width, height
+        db      $00,$3F,$FF,$FC,$00,$00,$03,$FF,$FF,$FF,$C0,$00,$0F,$FF,$FF,$FF ; $4835
+        db      $F0,$00,$3F,$FF,$FF,$FF,$FC,$00,$3F,$FA,$AA,$AF,$FE,$40,$FF,$E9 ; $4845
+        db      $55,$57,$FF,$50,$FF,$E5,$55,$57,$FF,$90,$FF,$E5,$40,$03,$FF,$94 ; $4855
+        db      $FF,$E5,$00,$03,$FF,$94,$FF,$E5,$00,$03,$FF,$94,$FF,$E5,$00,$03 ; $4865
+        db      $FF,$94,$FF,$E5,$00,$03,$FF,$94,$FF,$E5,$00,$03,$FF,$94,$FF,$E5 ; $4875
+        db      $00,$03,$FF,$94,$FF,$E5,$00,$03,$FF,$94,$FF,$E5,$00,$03,$FF,$94 ; $4885
+        db      $FF,$E5,$00,$03,$FF,$94,$FF,$E5,$00,$03,$FF,$94,$3F,$F5,$00,$0F ; $4895
+        db      $FE,$94,$3F,$FF,$FF,$FF,$FE,$54,$0F,$FF,$FF,$FF,$FA,$54,$03,$FF ; $48A5
+        db      $FF,$FF,$E9,$50,$01,$BF,$FF,$FE,$A5,$50,$00,$5A,$AA,$AA,$55,$40 ; $48B5
+        db      $00,$55,$55,$55,$55,$00,$00,$05,$55,$55,$50,$00                 ; $48C5
+REPLICATED_IMAGE_4831_END:
+; Complete byte-identical image record: PPQ2:$40A2 (PPQ2_SHARED_IMG_01).
+; Four-byte geometry and packed raster; local action ownership remains a separate reference.
+REPLICATED_IMAGE_48D1:
+        db      $05,$0C,$03,$1A                                                 ; $48D1 X reference, Y reference, source-byte width, height
+        db      $3F,$F0,$00,$3F,$F8,$00,$3F,$F9,$00,$3F,$F9,$00,$3F,$F9,$00,$3F ; $48D5
+        db      $F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9 ; $48E5
+        db      $40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40 ; $48F5
+        db      $3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F,$F9,$40,$3F ; $4905
+        db      $F9,$40,$3F,$F9,$40,$0A,$A9,$40,$01,$55,$40,$01,$55,$40         ; $4915
+REPLICATED_IMAGE_48D1_END:
+; Complete byte-identical image record: PPQ2:$40F4 (PPQ2_SHARED_IMG_02).
+; Four-byte geometry and packed raster; local action ownership remains a separate reference.
+REPLICATED_IMAGE_4923:
+        db      $0B,$0C,$06,$1A                                                 ; $4923 X reference, Y reference, source-byte width, height
+        db      $00,$3F,$FF,$FC,$00,$00,$03,$FF,$FF,$FF,$C0,$00,$0F,$FF,$FF,$FF ; $4927
+        db      $F0,$00,$3F,$FF,$FF,$FF,$FC,$00,$3F,$FA,$AA,$AF,$FE,$40,$FF,$E9 ; $4937
+        db      $55,$57,$FF,$50,$FF,$E5,$55,$57,$FF,$90,$2A,$A5,$40,$03,$FF,$94 ; $4947
+        db      $05,$55,$00,$0F,$FF,$94,$05,$7F,$FF,$FF,$FE,$94,$03,$FF,$FF,$FF ; $4957
+        db      $FE,$94,$0F,$FF,$FF,$FF,$FA,$54,$3F,$FF,$FF,$FF,$A5,$54,$3F,$FE ; $4967
+        db      $AA,$AA,$95,$50,$FF,$FA,$55,$55,$55,$00,$FF,$E9,$55,$55,$54,$00 ; $4977
+        db      $FF,$E5,$50,$00,$00,$00,$FF,$E5,$40,$00,$00,$00,$FF,$E5,$00,$00 ; $4987
+        db      $00,$00,$FF,$FF,$FF,$FF,$FF,$80,$FF,$FF,$FF,$FF,$FF,$94,$FF,$FF ; $4997
+        db      $FF,$FF,$FF,$94,$FF,$FF,$FF,$FF,$FF,$94,$2A,$AA,$AA,$AA,$AA,$94 ; $49A7
+        db      $05,$55,$55,$55,$55,$54,$05,$55,$55,$55,$55,$54                 ; $49B7
+REPLICATED_IMAGE_4923_END:
+; Complete byte-identical image record: PPQ2:$4194 (PPQ2_SHARED_IMG_03).
+; Four-byte geometry and packed raster; local action ownership remains a separate reference.
+REPLICATED_IMAGE_49C3:
+        db      $0B,$0C,$06,$1A                                                 ; $49C3 X reference, Y reference, source-byte width, height
+        db      $00,$3F,$FF,$FC,$00,$00,$03,$FF,$FF,$FF,$C0,$00,$0F,$FF,$FF,$FF ; $49C7
+        db      $F0,$00,$3F,$FF,$FF,$FF,$FC,$00,$3F,$FA,$AA,$AF,$FE,$40,$FF,$E9 ; $49D7
+        db      $55,$57,$FF,$50,$FF,$E5,$55,$57,$FF,$90,$2A,$A5,$40,$03,$FF,$94 ; $49E7
+        db      $05,$55,$00,$0F,$FF,$94,$05,$57,$FF,$FF,$FE,$94,$00,$03,$FF,$FF ; $49F7
+        db      $FE,$54,$00,$03,$FF,$FF,$FA,$50,$00,$03,$FF,$FF,$FD,$50,$00,$00 ; $4A07
+        db      $AA,$AF,$FE,$40,$00,$00,$15,$57,$FF,$50,$00,$00,$15,$57,$FF,$90 ; $4A17
+        db      $FF,$C0,$00,$03,$FF,$94,$FF,$E0,$00,$03,$FF,$94,$3F,$F5,$00,$0F ; $4A27
+        db      $FE,$94,$3F,$FF,$FF,$FF,$FE,$54,$0F,$FF,$FF,$FF,$FA,$54,$07,$FF ; $4A37
+        db      $FF,$FF,$E9,$50,$01,$BF,$FF,$FE,$A5,$40,$00,$5A,$AA,$AA,$55,$00 ; $4A47
+        db      $00,$05,$55,$55,$54,$00,$00,$01,$55,$55,$40,$00                 ; $4A57
+REPLICATED_IMAGE_49C3_END:
+        db      $80,$40,$60,$40,$FF,$80,$28,$30,$28,$30,$28,$30,$28,$30,$28     ; $4A63
         db      $30,$28,$30,$28,$30,$28,$30                                     ; $4A72 preserved bytes
 
 VISUAL_PROGRESSION_CORRECT_LOOP_1:
@@ -1135,22 +1155,28 @@ VISUAL_PROGRESSION_IMG_06:
         db      $00,$88,$00,$00,$08,$74,$74,$AA,$AA,$AA,$8A,$AA,$AA,$A8,$74,$74 ; $5C62
         db      $00,$00,$00,$00,$00,$00,$00,$74,$75,$55,$55,$55,$55,$55,$55,$55 ; $5C72
         db      $74,$7F,$FF,$FF,$FF,$FF,$FF,$FF,$FF,$F4,$55,$55,$55,$55,$55,$55 ; $5C82
-        db      $55,$55,$54,$11,$08,$09,$1A,$00,$00,$00,$0A,$A8,$00,$00,$00,$00 ; $5C92
-        db      $00,$00,$00,$2A,$AA,$00,$00,$00,$00,$00,$00,$00,$A0,$02,$80,$00 ; $5CA2
-        db      $00,$00,$00,$00,$02,$80,$00,$A0,$00,$00,$00,$00,$00,$02,$80,$00 ; $5CB2
-        db      $A0,$00,$00,$00,$00,$00,$00,$00,$00,$A0,$00,$00,$00,$00,$00,$00 ; $5CC2
-        db      $00,$00,$A0,$00,$00,$00,$00,$00,$00,$00,$00,$A0,$00,$00,$00,$00 ; $5CD2
-        db      $00,$00,$00,$02,$80,$00,$00,$00,$00,$00,$00,$00,$0A,$00,$00,$00 ; $5CE2
-        db      $00,$00,$00,$00,$00,$28,$00,$00,$00,$00,$00,$00,$00,$00,$A0,$00 ; $5CF2
-        db      $00,$00,$00,$00,$00,$00,$02,$80,$00,$00,$00,$00,$00,$00,$00,$02 ; $5D02
-        db      $80,$00,$00,$00,$00,$00,$00,$00,$02,$80,$00,$00,$00,$00,$00,$00 ; $5D12
-        db      $00,$02,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00 ; $5D22
-        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$02,$80,$00,$00 ; $5D32
-        db      $00,$00,$00,$00,$00,$02,$80,$00,$00,$00,$00,$00,$00,$00,$00,$00 ; $5D42
-        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00 ; $5D52
-        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00 ; $5D62
-        db      $00,$00,$00,$00,$00,$00,$00,$00,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$AA ; $5D72
-        db      $A8,$05,$00,$81,$14,$25,$55,$14,$F9,$53,$14,$CD,$52,$14,$A1,$51 ; $5D82
+        db      $55,$55,$54                                                     ; $5C92
+; Complete byte-identical image record: PPQ5:$5106 (VISUAL_ANALOGY_IMG_06).
+; Four-byte geometry and packed raster; local action ownership remains a separate reference.
+REPLICATED_IMAGE_5C95:
+        db      $11,$08,$09,$1A                                                 ; $5C95 X reference, Y reference, source-byte width, height
+        db      $00,$00,$00,$0A,$A8,$00,$00,$00,$00,$00,$00,$00,$2A,$AA,$00,$00 ; $5C99
+        db      $00,$00,$00,$00,$00,$A0,$02,$80,$00,$00,$00,$00,$00,$02,$80,$00 ; $5CA9
+        db      $A0,$00,$00,$00,$00,$00,$02,$80,$00,$A0,$00,$00,$00,$00,$00,$00 ; $5CB9
+        db      $00,$00,$A0,$00,$00,$00,$00,$00,$00,$00,$00,$A0,$00,$00,$00,$00 ; $5CC9
+        db      $00,$00,$00,$00,$A0,$00,$00,$00,$00,$00,$00,$00,$02,$80,$00,$00 ; $5CD9
+        db      $00,$00,$00,$00,$00,$0A,$00,$00,$00,$00,$00,$00,$00,$00,$28,$00 ; $5CE9
+        db      $00,$00,$00,$00,$00,$00,$00,$A0,$00,$00,$00,$00,$00,$00,$00,$02 ; $5CF9
+        db      $80,$00,$00,$00,$00,$00,$00,$00,$02,$80,$00,$00,$00,$00,$00,$00 ; $5D09
+        db      $00,$02,$80,$00,$00,$00,$00,$00,$00,$00,$02,$80,$00,$00,$00,$00 ; $5D19
+        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00 ; $5D29
+        db      $00,$00,$00,$00,$00,$02,$80,$00,$00,$00,$00,$00,$00,$00,$02,$80 ; $5D39
+        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00 ; $5D49
+        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00 ; $5D59
+        db      $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00 ; $5D69
+        db      $00,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$AA,$A8                         ; $5D79
+REPLICATED_IMAGE_5C95_END:
+        db      $05,$00,$81,$14,$25,$55,$14,$F9,$53,$14,$CD,$52,$14,$A1,$51     ; $5D83
         db      $14,$75,$50,$00,$86,$5D,$25,$55,$F9,$53,$CD,$52,$A1,$51,$00,$00 ; $5D92
         db      $00,$00,$04,$00,$89,$00,$2C,$51,$56,$00,$2C,$99,$57,$C0,$2C,$51 ; $5DA2
         db      $56,$C0,$2C,$99,$57,$00,$00,$A7,$5D,$04,$00,$89,$00,$2C,$17,$5A ; $5DB2
@@ -1221,7 +1247,7 @@ VISUAL_PROGRESSION_PRESENT_THREAD:
         dw      XT_LIT                                                          ; $5EDE execution token
         dw      $FFEE                                                           ; $5EE0 inline word
         dw      XT_SET_CURRENT_OBJECT_AXIS_B                                    ; $5EE2 execution token
-        dw      $2630                                                           ; $5EE4 execution token
+        dw      XT_DRAW_OBJECT_AND_SAVE_AXES                                                           ; $5EE4 execution token
         dw      XT_RESET_OBJECT_DRAW_STATE                                      ; $5EE6 execution token
         dw      XT_RETURN                                                       ; $5EE8 execution token
 
@@ -1756,116 +1782,149 @@ IMAGE_MIRROR_V0_1_T0_2_INIT:
         dw      XT_LIT                                                          ; $6AE0
         dw      PPQ8_IMAGE_MIRROR_ACTIONS                                       ; $6AE2
         dw      XT_RETURN                                                       ; $6AE4
-        db      $0E,$0E                                                         ; $6AE6
-        db      $08,$1E,$55,$55,$55,$55,$55,$55,$55,$50,$40,$00,$00,$00,$00,$00 ; $6AE8
-        db      $00,$10,$4F,$FF,$FF,$FF,$FF,$FF,$FF,$10,$4C,$00,$00,$00,$00,$00 ; $6AF8
-        db      $03,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA ; $6B08
-        db      $A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA ; $6B18
-        db      $A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA ; $6B28
-        db      $A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA ; $6B38
-        db      $A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA ; $6B48
-        db      $A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA ; $6B58
-        db      $A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA ; $6B68
-        db      $A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA ; $6B78
-        db      $A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA ; $6B88
-        db      $A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA ; $6B98
-        db      $A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA ; $6BA8
-        db      $A3,$10,$4C,$00,$00,$00,$00,$00,$03,$10,$4F,$FF,$FF,$FF,$FF,$FF ; $6BB8
-        db      $FF,$10,$40,$00,$00,$00,$00,$00,$00,$10,$55,$55,$55,$55,$55,$55 ; $6BC8
-        db      $55,$50,$0E,$0E,$08,$1D,$00,$00,$00,$05,$00,$00,$00,$00,$00,$00 ; $6BD8
-        db      $00,$10,$40,$00,$00,$00,$00,$00,$00,$10,$40,$00,$00,$00,$00,$00 ; $6BE8
-        db      $00,$4F,$10,$00,$00,$00,$00,$00,$00,$4F,$10,$00,$00,$00,$00,$00 ; $6BF8
-        db      $01,$30,$C4,$00,$00,$00,$00,$00,$01,$30,$C4,$00,$00,$00,$00,$00 ; $6C08
-        db      $04,$CA,$31,$00,$00,$00,$00,$00,$04,$CA,$31,$00,$00,$00,$00,$00 ; $6C18
-        db      $13,$2A,$8C,$40,$00,$00,$00,$00,$13,$2A,$8C,$40,$00,$00,$00,$00 ; $6C28
-        db      $4C,$AA,$A3,$10,$00,$00,$00,$00,$4C,$AA,$A3,$10,$00,$00,$00,$01 ; $6C38
-        db      $32,$AA,$A8,$C4,$00,$00,$00,$01,$32,$AA,$A8,$C4,$00,$00,$00,$04 ; $6C48
-        db      $CA,$AA,$AA,$31,$00,$00,$00,$04,$CA,$AA,$AA,$31,$00,$00,$00,$13 ; $6C58
-        db      $2A,$AA,$AA,$8C,$40,$00,$00,$13,$2A,$AA,$AA,$8C,$40,$00,$00,$4C ; $6C68
-        db      $AA,$AA,$AA,$A3,$10,$00,$00,$4C,$AA,$AA,$AA,$A3,$10,$00,$01,$32 ; $6C78
-        db      $AA,$AA,$AA,$A8,$C4,$00,$01,$32,$AA,$AA,$AA,$A8,$C4,$00,$04,$CA ; $6C88
-        db      $AA,$AA,$AA,$AA,$31,$00,$04,$CA,$AA,$AA,$AA,$AA,$31,$00,$13,$00 ; $6C98
-        db      $00,$00,$00,$00,$0C,$40,$13,$FF,$FF,$FF,$FF,$FF,$FC,$40,$40,$00 ; $6CA8
-        db      $00,$00,$00,$00,$00,$10,$55,$55,$55,$55,$55,$55,$55,$50,$0F,$0F ; $6CB8
-        db      $08,$20,$00,$00,$00,$01,$40,$00,$00,$00,$00,$00,$00,$04,$10,$00 ; $6CC8
-        db      $00,$00,$00,$00,$00,$13,$C4,$00,$00,$00,$00,$00,$00,$4C,$31,$00 ; $6CD8
-        db      $00,$00,$00,$00,$01,$32,$8C,$40,$00,$00,$00,$00,$04,$CA,$A3,$10 ; $6CE8
-        db      $00,$00,$00,$00,$13,$2A,$A8,$C4,$00,$00,$00,$00,$4C,$AA,$AA,$31 ; $6CF8
-        db      $00,$00,$00,$01,$32,$AA,$AA,$8C,$40,$00,$00,$04,$CA,$AA,$AA,$A3 ; $6D08
-        db      $10,$00,$00,$13,$2A,$AA,$AA,$A8,$C4,$00,$00,$4C,$AA,$AA,$AA,$AA ; $6D18
-        db      $31,$00,$01,$32,$AA,$AA,$AA,$AA,$8C,$40,$04,$CA,$AA,$AA,$AA,$AA ; $6D28
-        db      $A3,$10,$13,$2A,$AA,$AA,$AA,$AA,$A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA ; $6D38
-        db      $AA,$31,$4C,$AA,$AA,$AA,$AA,$AA,$AA,$31,$13,$2A,$AA,$AA,$AA,$AA ; $6D48
-        db      $A8,$C4,$04,$CA,$AA,$AA,$AA,$AA,$A3,$10,$01,$32,$AA,$AA,$AA,$AA ; $6D58
-        db      $8C,$40,$00,$4C,$AA,$AA,$AA,$AA,$31,$00,$00,$13,$2A,$AA,$AA,$A8 ; $6D68
-        db      $C4,$00,$00,$04,$CA,$AA,$AA,$A3,$10,$00,$00,$01,$32,$AA,$AA,$8C ; $6D78
-        db      $40,$00,$00,$00,$4C,$AA,$AA,$31,$00,$00,$00,$00,$13,$2A,$A8,$C4 ; $6D88
-        db      $00,$00,$00,$00,$04,$CA,$A3,$10,$00,$00,$00,$00,$01,$32,$8C,$40 ; $6D98
-        db      $00,$00,$00,$00,$00,$4C,$31,$00,$00,$00,$00,$00,$00,$13,$C4,$00 ; $6DA8
-        db      $00,$00,$00,$00,$00,$04,$10,$00,$00,$00,$00,$00,$00,$01,$40,$00 ; $6DB8
-        db      $00,$00,$0F,$0F,$08,$1F,$00,$00,$00,$55,$54,$00,$00,$00,$00,$00 ; $6DC8
-        db      $05,$40,$05,$40,$00,$00,$00,$00,$54,$3F,$F0,$54,$00,$00,$00,$01 ; $6DD8
-        db      $43,$C0,$0F,$05,$00,$00,$00,$05,$3C,$2A,$A0,$F1,$40,$00,$00,$14 ; $6DE8
-        db      $C2,$AA,$AA,$0C,$50,$00,$00,$53,$2A,$AA,$AA,$A3,$14,$00,$01,$4C ; $6DF8
-        db      $AA,$AA,$AA,$A8,$C5,$00,$05,$32,$AA,$AA,$AA,$AA,$31,$40,$04,$CA ; $6E08
-        db      $AA,$AA,$AA,$AA,$8C,$40,$14,$CA,$AA,$AA,$AA,$AA,$8C,$50,$13,$2A ; $6E18
-        db      $AA,$AA,$AA,$AA,$A3,$10,$53,$2A,$AA,$AA,$AA,$AA,$A3,$14,$4C,$AA ; $6E28
-        db      $AA,$AA,$AA,$AA,$A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4,$4C,$AA ; $6E38
-        db      $AA,$AA,$AA,$AA,$A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4,$4C,$AA ; $6E48
-        db      $AA,$AA,$AA,$AA,$A8,$C4,$53,$2A,$AA,$AA,$AA,$AA,$A3,$14,$13,$2A ; $6E58
-        db      $AA,$AA,$AA,$AA,$A3,$10,$14,$CA,$AA,$AA,$AA,$AA,$8C,$50,$04,$CA ; $6E68
-        db      $AA,$AA,$AA,$AA,$8C,$40,$05,$32,$AA,$AA,$AA,$AA,$31,$40,$01,$4C ; $6E78
-        db      $AA,$AA,$AA,$A8,$C5,$00,$00,$53,$2A,$AA,$AA,$A3,$14,$00,$00,$14 ; $6E88
-        db      $C2,$AA,$AA,$0C,$50,$00,$00,$05,$3C,$2A,$A0,$F1,$40,$00,$00,$01 ; $6E98
-        db      $43,$C0,$0F,$05,$00,$00,$00,$00,$54,$3F,$F0,$54,$00,$00,$00,$00 ; $6EA8
-        db      $05,$40,$05,$40,$00,$00,$00,$00,$00,$55,$54,$00,$00,$00,$0F,$0F ; $6EB8
-        db      $08,$1F,$00,$00,$15,$55,$55,$50,$00,$00,$00,$00,$40,$00,$00,$04 ; $6EC8
-        db      $00,$00,$00,$01,$3F,$FF,$FF,$F1,$00,$00,$00,$04,$C0,$00,$00,$0C ; $6ED8
-        db      $40,$00,$00,$13,$2A,$AA,$AA,$A3,$10,$00,$00,$4C,$AA,$AA,$AA,$A8 ; $6EE8
-        db      $C4,$00,$01,$32,$AA,$AA,$AA,$AA,$31,$00,$04,$CA,$AA,$AA,$AA,$AA ; $6EF8
-        db      $8C,$40,$13,$2A,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA ; $6F08
-        db      $A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA ; $6F18
-        db      $A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA ; $6F28
-        db      $A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA ; $6F38
-        db      $A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA ; $6F48
-        db      $A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA ; $6F58
-        db      $A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA ; $6F68
-        db      $A8,$C4,$13,$2A,$AA,$AA,$AA,$AA,$A3,$10,$04,$CA,$AA,$AA,$AA,$AA ; $6F78
-        db      $8C,$40,$01,$32,$AA,$AA,$AA,$AA,$31,$00,$00,$4C,$AA,$AA,$AA,$A8 ; $6F88
-        db      $C4,$00,$00,$13,$2A,$AA,$AA,$A3,$10,$00,$00,$04,$C0,$00,$00,$0C ; $6F98
-        db      $40,$00,$00,$01,$3F,$FF,$FF,$F1,$00,$00,$00,$00,$40,$00,$00,$04 ; $6FA8
-        db      $00,$00,$00,$00,$15,$55,$55,$50,$00,$00,$0E,$0E,$08,$1E,$00,$00 ; $6FB8
-        db      $00,$05,$00,$00,$00,$00,$00,$00,$00,$50,$50,$00,$00,$00,$00,$00 ; $6FC8
-        db      $05,$0F,$05,$00,$00,$00,$00,$00,$50,$F0,$F0,$50,$00,$00,$00,$05 ; $6FD8
-        db      $0F,$0A,$0F,$05,$00,$00,$00,$50,$F0,$AA,$A0,$F0,$50,$00,$05,$0F ; $6FE8
-        db      $0A,$AA,$AA,$0F,$05,$00,$10,$F0,$AA,$AA,$AA,$A0,$F0,$40,$4F,$0A ; $6FF8
-        db      $AA,$AA,$AA,$AA,$0F,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA ; $7008
-        db      $AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA ; $7018
-        db      $AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA ; $7028
-        db      $AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA ; $7038
-        db      $AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA ; $7048
-        db      $AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA ; $7058
-        db      $AA,$AA,$AA,$AA,$A3,$10,$4F,$0A,$AA,$AA,$AA,$AA,$0F,$10,$10,$F0 ; $7068
-        db      $AA,$AA,$AA,$A0,$F0,$40,$05,$0F,$0A,$AA,$AA,$0F,$05,$00,$00,$50 ; $7078
-        db      $F0,$AA,$A0,$F0,$50,$00,$00,$05,$0F,$0A,$0F,$05,$00,$00,$00,$00 ; $7088
-        db      $50,$F0,$F0,$50,$00,$00,$00,$00,$05,$0F,$05,$00,$00,$00,$00,$00 ; $7098
-        db      $00,$50,$50,$00,$00,$00,$00,$00,$00,$05,$00,$00,$00,$00,$0F,$0E ; $70A8
-        db      $08,$1E,$00,$00,$55,$55,$55,$54,$00,$00,$00,$01,$00,$00,$00,$01 ; $70B8
-        db      $00,$00,$00,$04,$FF,$FF,$FF,$FC,$40,$00,$00,$04,$C0,$00,$00,$0C ; $70C8
-        db      $40,$00,$00,$13,$2A,$AA,$AA,$A3,$10,$00,$00,$13,$2A,$AA,$AA,$A3 ; $70D8
-        db      $10,$00,$00,$4C,$AA,$AA,$AA,$A8,$C4,$00,$00,$4C,$AA,$AA,$AA,$A8 ; $70E8
-        db      $C4,$00,$01,$32,$AA,$AA,$AA,$AA,$31,$00,$01,$32,$AA,$AA,$AA,$AA ; $70F8
-        db      $31,$00,$04,$CA,$AA,$AA,$AA,$AA,$8C,$40,$04,$CA,$AA,$AA,$AA,$AA ; $7108
-        db      $8C,$40,$13,$2A,$AA,$AA,$AA,$AA,$A3,$10,$13,$2A,$AA,$AA,$AA,$AA ; $7118
-        db      $A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA ; $7128
-        db      $A8,$C4,$13,$2A,$AA,$AA,$AA,$AA,$A3,$10,$13,$2A,$AA,$AA,$AA,$AA ; $7138
-        db      $A3,$10,$04,$CA,$AA,$AA,$AA,$AA,$8C,$40,$04,$CA,$AA,$AA,$AA,$AA ; $7148
-        db      $8C,$40,$01,$32,$AA,$AA,$AA,$AA,$31,$00,$01,$32,$AA,$AA,$AA,$AA ; $7158
-        db      $31,$00,$00,$4C,$AA,$AA,$AA,$A8,$C4,$00,$00,$4C,$AA,$AA,$AA,$A8 ; $7168
-        db      $C4,$00,$00,$13,$2A,$AA,$AA,$A3,$10,$00,$00,$13,$2A,$AA,$AA,$A3 ; $7178
-        db      $10,$00,$00,$04,$C0,$00,$00,$0C,$40,$00,$00,$04,$FF,$FF,$FF,$FC ; $7188
-        db      $40,$00,$00,$01,$00,$00,$00,$01,$00,$00,$00,$00,$55,$55,$55,$54 ; $7198
-        db      $00,$00                                                         ; $71A8 preserved bytes
+; Complete byte-identical image record: PPQ6:$6A76 (HAND_MEMORY_IMG_11).
+; Four-byte geometry and packed raster; local action ownership remains a separate reference.
+REPLICATED_IMAGE_6AE6:
+        db      $0E,$0E,$08,$1E                                                 ; $6AE6 X reference, Y reference, source-byte width, height
+        db      $55,$55,$55,$55,$55,$55,$55,$50,$40,$00,$00,$00,$00,$00,$00,$10 ; $6AEA
+        db      $4F,$FF,$FF,$FF,$FF,$FF,$FF,$10,$4C,$00,$00,$00,$00,$00,$03,$10 ; $6AFA
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10 ; $6B0A
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10 ; $6B1A
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10 ; $6B2A
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10 ; $6B3A
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10 ; $6B4A
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10 ; $6B5A
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10 ; $6B6A
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10 ; $6B7A
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10 ; $6B8A
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10 ; $6B9A
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10 ; $6BAA
+        db      $4C,$00,$00,$00,$00,$00,$03,$10,$4F,$FF,$FF,$FF,$FF,$FF,$FF,$10 ; $6BBA
+        db      $40,$00,$00,$00,$00,$00,$00,$10,$55,$55,$55,$55,$55,$55,$55,$50 ; $6BCA
+REPLICATED_IMAGE_6AE6_END:
+; Complete byte-identical image record: PPQ6:$6B6A (HAND_MEMORY_IMG_12).
+; Four-byte geometry and packed raster; local action ownership remains a separate reference.
+REPLICATED_IMAGE_6BDA:
+        db      $0E,$0E,$08,$1D                                                 ; $6BDA X reference, Y reference, source-byte width, height
+        db      $00,$00,$00,$05,$00,$00,$00,$00,$00,$00,$00,$10,$40,$00,$00,$00 ; $6BDE
+        db      $00,$00,$00,$10,$40,$00,$00,$00,$00,$00,$00,$4F,$10,$00,$00,$00 ; $6BEE
+        db      $00,$00,$00,$4F,$10,$00,$00,$00,$00,$00,$01,$30,$C4,$00,$00,$00 ; $6BFE
+        db      $00,$00,$01,$30,$C4,$00,$00,$00,$00,$00,$04,$CA,$31,$00,$00,$00 ; $6C0E
+        db      $00,$00,$04,$CA,$31,$00,$00,$00,$00,$00,$13,$2A,$8C,$40,$00,$00 ; $6C1E
+        db      $00,$00,$13,$2A,$8C,$40,$00,$00,$00,$00,$4C,$AA,$A3,$10,$00,$00 ; $6C2E
+        db      $00,$00,$4C,$AA,$A3,$10,$00,$00,$00,$01,$32,$AA,$A8,$C4,$00,$00 ; $6C3E
+        db      $00,$01,$32,$AA,$A8,$C4,$00,$00,$00,$04,$CA,$AA,$AA,$31,$00,$00 ; $6C4E
+        db      $00,$04,$CA,$AA,$AA,$31,$00,$00,$00,$13,$2A,$AA,$AA,$8C,$40,$00 ; $6C5E
+        db      $00,$13,$2A,$AA,$AA,$8C,$40,$00,$00,$4C,$AA,$AA,$AA,$A3,$10,$00 ; $6C6E
+        db      $00,$4C,$AA,$AA,$AA,$A3,$10,$00,$01,$32,$AA,$AA,$AA,$A8,$C4,$00 ; $6C7E
+        db      $01,$32,$AA,$AA,$AA,$A8,$C4,$00,$04,$CA,$AA,$AA,$AA,$AA,$31,$00 ; $6C8E
+        db      $04,$CA,$AA,$AA,$AA,$AA,$31,$00,$13,$00,$00,$00,$00,$00,$0C,$40 ; $6C9E
+        db      $13,$FF,$FF,$FF,$FF,$FF,$FC,$40,$40,$00,$00,$00,$00,$00,$00,$10 ; $6CAE
+        db      $55,$55,$55,$55,$55,$55,$55,$50                                 ; $6CBE
+REPLICATED_IMAGE_6BDA_END:
+; Complete byte-identical image record: PPQ6:$6C56 (HAND_MEMORY_IMG_13).
+; Four-byte geometry and packed raster; local action ownership remains a separate reference.
+REPLICATED_IMAGE_6CC6:
+        db      $0F,$0F,$08,$20                                                 ; $6CC6 X reference, Y reference, source-byte width, height
+        db      $00,$00,$00,$01,$40,$00,$00,$00,$00,$00,$00,$04,$10,$00,$00,$00 ; $6CCA
+        db      $00,$00,$00,$13,$C4,$00,$00,$00,$00,$00,$00,$4C,$31,$00,$00,$00 ; $6CDA
+        db      $00,$00,$01,$32,$8C,$40,$00,$00,$00,$00,$04,$CA,$A3,$10,$00,$00 ; $6CEA
+        db      $00,$00,$13,$2A,$A8,$C4,$00,$00,$00,$00,$4C,$AA,$AA,$31,$00,$00 ; $6CFA
+        db      $00,$01,$32,$AA,$AA,$8C,$40,$00,$00,$04,$CA,$AA,$AA,$A3,$10,$00 ; $6D0A
+        db      $00,$13,$2A,$AA,$AA,$A8,$C4,$00,$00,$4C,$AA,$AA,$AA,$AA,$31,$00 ; $6D1A
+        db      $01,$32,$AA,$AA,$AA,$AA,$8C,$40,$04,$CA,$AA,$AA,$AA,$AA,$A3,$10 ; $6D2A
+        db      $13,$2A,$AA,$AA,$AA,$AA,$A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA,$AA,$31 ; $6D3A
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$AA,$31,$13,$2A,$AA,$AA,$AA,$AA,$A8,$C4 ; $6D4A
+        db      $04,$CA,$AA,$AA,$AA,$AA,$A3,$10,$01,$32,$AA,$AA,$AA,$AA,$8C,$40 ; $6D5A
+        db      $00,$4C,$AA,$AA,$AA,$AA,$31,$00,$00,$13,$2A,$AA,$AA,$A8,$C4,$00 ; $6D6A
+        db      $00,$04,$CA,$AA,$AA,$A3,$10,$00,$00,$01,$32,$AA,$AA,$8C,$40,$00 ; $6D7A
+        db      $00,$00,$4C,$AA,$AA,$31,$00,$00,$00,$00,$13,$2A,$A8,$C4,$00,$00 ; $6D8A
+        db      $00,$00,$04,$CA,$A3,$10,$00,$00,$00,$00,$01,$32,$8C,$40,$00,$00 ; $6D9A
+        db      $00,$00,$00,$4C,$31,$00,$00,$00,$00,$00,$00,$13,$C4,$00,$00,$00 ; $6DAA
+        db      $00,$00,$00,$04,$10,$00,$00,$00,$00,$00,$00,$01,$40,$00,$00,$00 ; $6DBA
+REPLICATED_IMAGE_6CC6_END:
+; Complete byte-identical image record: PPQ6:$6D5A (HAND_MEMORY_IMG_14).
+; Four-byte geometry and packed raster; local action ownership remains a separate reference.
+REPLICATED_IMAGE_6DCA:
+        db      $0F,$0F,$08,$1F                                                 ; $6DCA X reference, Y reference, source-byte width, height
+        db      $00,$00,$00,$55,$54,$00,$00,$00,$00,$00,$05,$40,$05,$40,$00,$00 ; $6DCE
+        db      $00,$00,$54,$3F,$F0,$54,$00,$00,$00,$01,$43,$C0,$0F,$05,$00,$00 ; $6DDE
+        db      $00,$05,$3C,$2A,$A0,$F1,$40,$00,$00,$14,$C2,$AA,$AA,$0C,$50,$00 ; $6DEE
+        db      $00,$53,$2A,$AA,$AA,$A3,$14,$00,$01,$4C,$AA,$AA,$AA,$A8,$C5,$00 ; $6DFE
+        db      $05,$32,$AA,$AA,$AA,$AA,$31,$40,$04,$CA,$AA,$AA,$AA,$AA,$8C,$40 ; $6E0E
+        db      $14,$CA,$AA,$AA,$AA,$AA,$8C,$50,$13,$2A,$AA,$AA,$AA,$AA,$A3,$10 ; $6E1E
+        db      $53,$2A,$AA,$AA,$AA,$AA,$A3,$14,$4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4 ; $6E2E
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4 ; $6E3E
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4 ; $6E4E
+        db      $53,$2A,$AA,$AA,$AA,$AA,$A3,$14,$13,$2A,$AA,$AA,$AA,$AA,$A3,$10 ; $6E5E
+        db      $14,$CA,$AA,$AA,$AA,$AA,$8C,$50,$04,$CA,$AA,$AA,$AA,$AA,$8C,$40 ; $6E6E
+        db      $05,$32,$AA,$AA,$AA,$AA,$31,$40,$01,$4C,$AA,$AA,$AA,$A8,$C5,$00 ; $6E7E
+        db      $00,$53,$2A,$AA,$AA,$A3,$14,$00,$00,$14,$C2,$AA,$AA,$0C,$50,$00 ; $6E8E
+        db      $00,$05,$3C,$2A,$A0,$F1,$40,$00,$00,$01,$43,$C0,$0F,$05,$00,$00 ; $6E9E
+        db      $00,$00,$54,$3F,$F0,$54,$00,$00,$00,$00,$05,$40,$05,$40,$00,$00 ; $6EAE
+        db      $00,$00,$00,$55,$54,$00,$00,$00                                 ; $6EBE
+REPLICATED_IMAGE_6DCA_END:
+; Complete byte-identical image record: PPQ6:$6E56 (HAND_MEMORY_IMG_15).
+; Four-byte geometry and packed raster; local action ownership remains a separate reference.
+REPLICATED_IMAGE_6EC6:
+        db      $0F,$0F,$08,$1F                                                 ; $6EC6 X reference, Y reference, source-byte width, height
+        db      $00,$00,$15,$55,$55,$50,$00,$00,$00,$00,$40,$00,$00,$04,$00,$00 ; $6ECA
+        db      $00,$01,$3F,$FF,$FF,$F1,$00,$00,$00,$04,$C0,$00,$00,$0C,$40,$00 ; $6EDA
+        db      $00,$13,$2A,$AA,$AA,$A3,$10,$00,$00,$4C,$AA,$AA,$AA,$A8,$C4,$00 ; $6EEA
+        db      $01,$32,$AA,$AA,$AA,$AA,$31,$00,$04,$CA,$AA,$AA,$AA,$AA,$8C,$40 ; $6EFA
+        db      $13,$2A,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4 ; $6F0A
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4 ; $6F1A
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4 ; $6F2A
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4 ; $6F3A
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4 ; $6F4A
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4 ; $6F5A
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4 ; $6F6A
+        db      $13,$2A,$AA,$AA,$AA,$AA,$A3,$10,$04,$CA,$AA,$AA,$AA,$AA,$8C,$40 ; $6F7A
+        db      $01,$32,$AA,$AA,$AA,$AA,$31,$00,$00,$4C,$AA,$AA,$AA,$A8,$C4,$00 ; $6F8A
+        db      $00,$13,$2A,$AA,$AA,$A3,$10,$00,$00,$04,$C0,$00,$00,$0C,$40,$00 ; $6F9A
+        db      $00,$01,$3F,$FF,$FF,$F1,$00,$00,$00,$00,$40,$00,$00,$04,$00,$00 ; $6FAA
+        db      $00,$00,$15,$55,$55,$50,$00,$00                                 ; $6FBA
+REPLICATED_IMAGE_6EC6_END:
+; Complete byte-identical image record: PPQ6:$6F52 (HAND_MEMORY_IMG_16).
+; Four-byte geometry and packed raster; local action ownership remains a separate reference.
+REPLICATED_IMAGE_6FC2:
+        db      $0E,$0E,$08,$1E                                                 ; $6FC2 X reference, Y reference, source-byte width, height
+        db      $00,$00,$00,$05,$00,$00,$00,$00,$00,$00,$00,$50,$50,$00,$00,$00 ; $6FC6
+        db      $00,$00,$05,$0F,$05,$00,$00,$00,$00,$00,$50,$F0,$F0,$50,$00,$00 ; $6FD6
+        db      $00,$05,$0F,$0A,$0F,$05,$00,$00,$00,$50,$F0,$AA,$A0,$F0,$50,$00 ; $6FE6
+        db      $05,$0F,$0A,$AA,$AA,$0F,$05,$00,$10,$F0,$AA,$AA,$AA,$A0,$F0,$40 ; $6FF6
+        db      $4F,$0A,$AA,$AA,$AA,$AA,$0F,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10 ; $7006
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10 ; $7016
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10 ; $7026
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10 ; $7036
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10 ; $7046
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4C,$AA,$AA,$AA,$AA,$AA,$A3,$10 ; $7056
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A3,$10,$4F,$0A,$AA,$AA,$AA,$AA,$0F,$10 ; $7066
+        db      $10,$F0,$AA,$AA,$AA,$A0,$F0,$40,$05,$0F,$0A,$AA,$AA,$0F,$05,$00 ; $7076
+        db      $00,$50,$F0,$AA,$A0,$F0,$50,$00,$00,$05,$0F,$0A,$0F,$05,$00,$00 ; $7086
+        db      $00,$00,$50,$F0,$F0,$50,$00,$00,$00,$00,$05,$0F,$05,$00,$00,$00 ; $7096
+        db      $00,$00,$00,$50,$50,$00,$00,$00,$00,$00,$00,$05,$00,$00,$00,$00 ; $70A6
+REPLICATED_IMAGE_6FC2_END:
+; Complete byte-identical image record: PPQ6:$7046 (HAND_MEMORY_IMG_17).
+; Four-byte geometry and packed raster; local action ownership remains a separate reference.
+REPLICATED_IMAGE_70B6:
+        db      $0F,$0E,$08,$1E                                                 ; $70B6 X reference, Y reference, source-byte width, height
+        db      $00,$00,$55,$55,$55,$54,$00,$00,$00,$01,$00,$00,$00,$01,$00,$00 ; $70BA
+        db      $00,$04,$FF,$FF,$FF,$FC,$40,$00,$00,$04,$C0,$00,$00,$0C,$40,$00 ; $70CA
+        db      $00,$13,$2A,$AA,$AA,$A3,$10,$00,$00,$13,$2A,$AA,$AA,$A3,$10,$00 ; $70DA
+        db      $00,$4C,$AA,$AA,$AA,$A8,$C4,$00,$00,$4C,$AA,$AA,$AA,$A8,$C4,$00 ; $70EA
+        db      $01,$32,$AA,$AA,$AA,$AA,$31,$00,$01,$32,$AA,$AA,$AA,$AA,$31,$00 ; $70FA
+        db      $04,$CA,$AA,$AA,$AA,$AA,$8C,$40,$04,$CA,$AA,$AA,$AA,$AA,$8C,$40 ; $710A
+        db      $13,$2A,$AA,$AA,$AA,$AA,$A3,$10,$13,$2A,$AA,$AA,$AA,$AA,$A3,$10 ; $711A
+        db      $4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4,$4C,$AA,$AA,$AA,$AA,$AA,$A8,$C4 ; $712A
+        db      $13,$2A,$AA,$AA,$AA,$AA,$A3,$10,$13,$2A,$AA,$AA,$AA,$AA,$A3,$10 ; $713A
+        db      $04,$CA,$AA,$AA,$AA,$AA,$8C,$40,$04,$CA,$AA,$AA,$AA,$AA,$8C,$40 ; $714A
+        db      $01,$32,$AA,$AA,$AA,$AA,$31,$00,$01,$32,$AA,$AA,$AA,$AA,$31,$00 ; $715A
+        db      $00,$4C,$AA,$AA,$AA,$A8,$C4,$00,$00,$4C,$AA,$AA,$AA,$A8,$C4,$00 ; $716A
+        db      $00,$13,$2A,$AA,$AA,$A3,$10,$00,$00,$13,$2A,$AA,$AA,$A3,$10,$00 ; $717A
+        db      $00,$04,$C0,$00,$00,$0C,$40,$00,$00,$04,$FF,$FF,$FF,$FC,$40,$00 ; $718A
+        db      $00,$01,$00,$00,$00,$01,$00,$00,$00,$00,$55,$55,$55,$54,$00,$00 ; $719A
+REPLICATED_IMAGE_70B6_END:
 ; -----------------------------------------------------------------------------
 ; TABLE_SETTING_MEMORY native 2-bpp image
 ; 4 bytes/row = 16 pixels, 31 rows; 124 packed pixel bytes
@@ -2252,7 +2311,7 @@ TABLE_MEMORY_SETUP_ACTION_C_2:
         dw      XT_ARRAY                                                        ; $7CB6 execution token
         dw      QUESTION_SLOT_TASK_TABLE_ADDR                                   ; $7CB8 inline word
         dw      XT_at                                                           ; $7CBA execution token
-        dw      $1608                                                           ; $7CBC execution token
+        dw      XT_REFRESH_TASK_DELAY                                                           ; $7CBC execution token
         dw      XT_LOOP                                                         ; $7CBE execution token
         dw      XT_WAIT_FOR_CHILD_ACTIONS                                       ; $7CC0 execution token
         dw      XT_YIELD_ACTION_TASK                                            ; $7CC2 execution token
