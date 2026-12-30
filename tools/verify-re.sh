@@ -1,22 +1,31 @@
 #!/bin/sh
 set -eu
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 deep=0
 verbose=0
 for option in "$@"; do
     case "$option" in
         --deep) deep=1 ;;
         -v|--verbose) verbose=1 ;;
-        -h|--help) echo "Usage: ./verify.sh [--deep] [--verbose]"; exit 0 ;;
+        -h|--help) echo "Usage: ./tools/verify-re.sh [--deep] [--verbose]"; exit 0 ;;
         *) echo "Unknown option: $option" >&2; exit 2 ;;
     esac
 done
 archive=roms/profpac.zip
 baseline=roms/original/profpac.zip
-[ -f "$archive" ] && cmp -s "$archive" "$baseline" || {
+[ -f "$archive" ] || {
     echo "Run ./build.sh first to produce the qualified archive and listings." >&2
     exit 1
 }
+# Compare the generated archive's complete payloads with the original.
+stage=$(mktemp -d build/re-verify.XXXXXX)
+trap 'rm -rf "$stage"' EXIT
+unzip -q "$archive" -d "$stage"
+members=$(unzip -Z1 "$baseline" | LC_ALL=C sort)
+[ "$members" = "$(unzip -Z1 "$archive" | LC_ALL=C sort)" ]
+for name in $members; do
+    unzip -p "$baseline" "$name" | cmp -s - "$stage/$name"
+done
 command -v node >/dev/null 2>&1 || { echo "Node.js is required" >&2; exit 1; }
 mkdir -p build
 check()

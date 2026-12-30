@@ -99,7 +99,7 @@ Each TSV row records the physical ROM, configuration, selector, inclusive addres
 - [question-rom-ranges-6-10.tsv](question-rom-ranges-6-10.tsv)
 - [question-rom-ranges-11-14.tsv](question-rom-ranges-11-14.tsv)
 
-Run `./build.sh` followed by `./verify.sh` from the repository root to regenerate the full listing-derived inventory in `build/rom-ranges.tsv` and the aggregate counts in `build/rom-range-summary.json`.
+Run `./build.sh` followed by `./tools/verify-re.sh` from the repository root to regenerate the full listing-derived inventory in `build/rom-ranges.tsv` and the aggregate counts in `build/rom-range-summary.json`.
 
 ## Diagnostic Tables
 

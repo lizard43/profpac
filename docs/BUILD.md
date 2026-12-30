@@ -1,34 +1,35 @@
 # Build and Verification
 
-The original zmac 1.3 assembler builds each physical ROM separately from
+The original zmac 1.3 assembles each physical ROM independently from
 `src/`. The original reference archive is `roms/original/profpac.zip`.
-Linux requires Bash or a POSIX shell, Node.js, zmac and the standard
-`cmp`, `sha1sum` and `unzip` utilities. Windows uses Git for Windows
-(Git Bash), Node.js and the bundled Windows zmac executable.
 
 ## Build
+
+Linux uses bundled `tools/zmac` and standard shell utilities `sha1sum`,
+`cmp`, `zip` and `unzip`:
 
 ```sh
 ./build.sh
 ```
 
-On Windows, run `build.bat`. The scripts use the bundled assembler by
-default; set `ZMAC` to an alternative native zmac 1.3 executable if needed.
-Use `./build.sh --verbose` to see the assembler output and
-`./build.sh --clean` to clear generated source-directory output.
+Windows uses `build.bat`, the bundled `tools\zmac.exe`, native Windows
+binary comparison and built-in PowerShell for SHA-1 and ZIP operations.
+
+On Linux, set `ZMAC` to an alternative native executable built from the
+included, unmodified zmac 1.3 source if needed.
 
 The build assembles nine 8 KiB program ROMs and fourteen 16 KiB question
-ROMs, compares each against its original SHA-1 and corresponding archive
-member, then packages the assembled ROMs with ten original PLD fuse maps.
-The Node.js TorrentZip packager uses the bundled Pako 1.0.11 deflate
-implementation for the original compressed representation. It verifies the
-complete archive byte for byte before publishing it.
+ROMs, compares every device against its original SHA-1 and archive member,
+then packages the assembled ROMs with the ten original PLD fuse maps.
+All 33 archive member names and payloads are verified. The original
+TorrentZip archive remains unchanged; the generated MAME ZIP uses the
+operating system's ZIP format and compression.
 
 | Artifact | Location |
 | --- | --- |
 | Assembled ROMs and MAME archive | `roms/` |
-| Assembler listings and logs | `build/` |
-| Final archive | `roms/profpac.zip` |
+| Assembler listings | `build/` |
+| MAME archive | `roms/profpac.zip` |
 | Original archive SHA-1 | `fc2c27f04a1a173ae79b5fb91c69ff85cc479c9c` |
 
 Start the generated ROM set in MAME:
@@ -37,27 +38,24 @@ Start the generated ROM set in MAME:
 mame profpac -window -rompath roms
 ```
 
-## Verification
+## Optional RE Research
 
-Run the separate verification command after assembly:
+The normal build and ROM verification use native zmac and operating-system
+utilities. Independent research tools can be run separately when needed:
 
 ```sh
-./verify.sh
-./verify.sh --deep
+./tools/verify-re.sh
+./tools/verify-re.sh --deep
 ```
 
-The regular verification uses Node.js to check device signatures, RAM and
-I/O references, scheduler and stack contracts, the TERSE dictionary, and
-complete listing-derived ROM coverage. The inventory is generated in
-`build/rom-ranges.tsv` and `build/rom-range-summary.json`.
-
-The optional deep mode uses Python 3 for independent examination of
-question families, graphics, the question-round controller, game progression
-and the PLD equations. These tools support continued reverse engineering.
-Both modes write their individual logs under `build/`; add `--verbose`
-to display the results. The normal build requires Node.js and zmac.
+The regular research checks use Node.js to examine ROM signatures,
+RAM and I/O, scheduler and stack contracts, the TERSE dictionary, and
+listing-derived ROM coverage. Deep mode uses Python 3 for independent
+analysis of question families, graphics, game progression, the question
+controller and PLD equations. These tools are outside the normal build.
+Results and logs go under `build/`; add `--verbose` to display details.
 
 The [ROM range inventory](reference/rom-range-inventory.md) and
-[symbolic-reference ledger](reference/release-reference-review.md)
-retain the source coverage and further research locations. See the
+[symbolic-reference ledger](reference/release-reference-review.md) preserve
+source coverage and further research locations. See the
 [architecture](ARCHITECTURE.md) for the original execution contracts.

@@ -16,12 +16,11 @@ engineering techniques from the original game.
 
 ```sh
 ./build.sh
-./verify.sh
 mame profpac -window -rompath roms
 ```
 
-On Windows, use `build.bat`. The build uses zmac 1.3 and Node.js, assembling
-all 23 ROMs and producing a byte-identical 33-member `roms/profpac.zip`.
+On Windows, use `build.bat`. The build uses native zmac 1.3 and operating-system utilities,
+assembling all 23 ROMs and verifying all 33 members of `roms/profpac.zip`.
 See [Build and Verification](docs/BUILD.md) for prerequisites and optional
 deep analysis.
 
