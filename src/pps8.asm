@@ -2,7 +2,7 @@
 ; Bank configuration 1, CPU address $A000-$BFFF
 ; Configuration-1 attract and game progression, graphics and native leaves.
 ; Native mnemonics, threaded tokens, structured records and addressed data.
-; See docs/rom-range-inventory.md for physical ranges and source evidence.
+; See docs/reference/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_common.include"
 

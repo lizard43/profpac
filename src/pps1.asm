@@ -2,7 +2,7 @@
 ; Fixed CPU address $0000-$1FFF
 ; Reset, TERSE kernel, interrupts, native scheduler, rendering and object engine.
 ; Native mnemonics, threaded tokens, structured records and addressed data.
-; See docs/rom-range-inventory.md for physical ranges and source evidence.
+; See docs/reference/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_common.include"
 

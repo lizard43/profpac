@@ -2,7 +2,7 @@
 ; Fixed CPU address $2000-$3FFF
 ; Fixed native and TERSE object, numeric, memory and I/O services.
 ; Native mnemonics, threaded tokens, structured records and addressed data.
-; See docs/rom-range-inventory.md for physical ranges and source evidence.
+; See docs/reference/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_common.include"
 

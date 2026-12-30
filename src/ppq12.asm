@@ -2,7 +2,7 @@
 ; CPU address $4000-$7FFF when selected through port $F3
 ; Group membership.
 ; Root directory, TERSE initializers, reachable action threads and image records.
-; See docs/rom-range-inventory.md for physical ranges and source evidence.
+; See docs/reference/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_question_common.include"
 

@@ -7,7 +7,7 @@
 3. **Host-tool boundary.** JavaScript, Node.js, Python and shell may launch original tools, transport source blocks unchanged, package native output, hash and independently verify. They must NOT parse/reconstruct TERSE definitions or DATA, invent dictionary/word maps, assign compiled-word addresses, translate/reimplement gameplay, synthesize source semantics or rewrite XC execution tokens.
 4. **No shortcuts.** Before any architecture/toolchain deviation, STOP, document the precise original-method obstacle and alternatives, and obtain explicit user authorization. No silent workaround even if it passes tests.
 5. **Verified progress only.** Distinguish source audit, native XC build, ROM integrity, MAME execution and physical testing. Never claim a stage complete or tests passed without actual execution evidence.
-6. **Documentation.** Project README describes the project/build/architecture, not a progress log. Use docs/SPRINT-PLAN.md for approved staged work, docs/TECHNICAL-DEBT.md for issues/deviations and closure evidence.
+6. **Documentation.** Project README describes the project/build/architecture, not a progress log. Track approved work and follow-up research in pull requests and repository issues.
 7. **PR gate.** Each engineering PR identifies original source/toolchain, exact source changes, hardware adaptations, approval for deviations, native build and target execution evidence. Passing tests cannot waive the rules.
 
 These are enforceable stop-work instructions, not preferences. Existing original artifacts and previous approved work must be preserved. The rules apply to every developer and coding assistant.

@@ -3,7 +3,7 @@ setlocal
 cd /d "%~dp0"
 
 rem Windows entry point for the same reproducible build and quiet logging
-rem as build.sh. Requires Git for Windows (Git Bash) and Python 3.
+rem as build.sh. Requires Git for Windows (Git Bash) and Node.js.
 rem zmac.exe is the Windows edition of the bundled zmac v1.3.
 
 set "GIT_BASH=%ProgramFiles%\Git\bin\bash.exe"

@@ -528,7 +528,7 @@ def render_report(families: list[Family]) -> str:
         "cooperative yield, and action completion.",
         "",
         "The fixed-ROM words behind that contract are decoded in",
-        "[`question_presentation.md`](question_presentation.md).",
+        "[Architecture](ARCHITECTURE.md#software).",
         "",
         "| Bank | Family | Action list | Initializers | Tiers | Variant setup | Prompts reached directly |",
         "| --- | --- | ---: | ---: | --- | --- | --- |",

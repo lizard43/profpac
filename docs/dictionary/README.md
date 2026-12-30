@@ -13,7 +13,7 @@ and applicable bank configuration or question selector.
 | [question-words.json](question-words.json) | 535 colon definitions, 201 tier references and 14 bank directories |
 | [compatibility.json](compatibility.json) | Original ROM hashes and bank layout |
 
-The [TERSE glossary](terse_vocabulary.md) explains word names, semantics and
+The [TERSE glossary](GLOSSARY.md) explains word names, semantics and
 stack effects. The assembly units and shared include files establish each
 symbol and bank context. Paths within the JSON metadata are relative to the
 repository root. The schemas and original binary compatibility identity remain

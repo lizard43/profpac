@@ -67,7 +67,7 @@ The original zmac listing accounts for each byte of the 23 physical ROMs. The ra
 
 The image, sound, directory and text types are established by existing source annotations. TERSE token, operand and symbolic address word counts describe the explicit source representation. Uniform byte declarations describe observed contents. Format review identifies physical regions that retain their original bytes and require further semantic classification.
 
-The [graphics and animation guide](graphics_animation.md) describes the glyph dispatch table, image records, counted text and descriptor prefixes.
+The [graphics and animation guide](../ARCHITECTURE.md#graphics-and-sound) describes the glyph dispatch table, image records, counted text and descriptor prefixes.
 
 ## Final Physical Review
 
@@ -94,12 +94,12 @@ post-release research inventory.
 
 Each TSV row records the physical ROM, configuration, selector, inclusive address range, size, source representation, source label or stable range identifier, first and last source line, and known consumer or annotation.
 
-- [program-rom-ranges.tsv](reference/program-rom-ranges.tsv)
-- [question-rom-ranges-1-5.tsv](reference/question-rom-ranges-1-5.tsv)
-- [question-rom-ranges-6-10.tsv](reference/question-rom-ranges-6-10.tsv)
-- [question-rom-ranges-11-14.tsv](reference/question-rom-ranges-11-14.tsv)
+- [program-rom-ranges.tsv](program-rom-ranges.tsv)
+- [question-rom-ranges-1-5.tsv](question-rom-ranges-1-5.tsv)
+- [question-rom-ranges-6-10.tsv](question-rom-ranges-6-10.tsv)
+- [question-rom-ranges-11-14.tsv](question-rom-ranges-11-14.tsv)
 
-Run `./build.sh` from the repository root to regenerate the full listing-derived inventory in `build/rom-ranges.tsv` and the aggregate counts in `build/rom-range-summary.json`.
+Run `./build.sh` followed by `./verify.sh` from the repository root to regenerate the full listing-derived inventory in `build/rom-ranges.tsv` and the aggregate counts in `build/rom-range-summary.json`.
 
 ## Diagnostic Tables
 
@@ -109,7 +109,7 @@ Run `./build.sh` from the repository root to regenerate the full listing-derived
 | PPS9:$DF38-$DF53 | 14 little-endian question-ROM checksum complements | PPS5:$49B5 |
 
 The diagnostics calculate the byte sum and add the stored complement and
-one. The [hardware reference](hardware.md) explains the bank-selection and
+one. The [hardware reference](../ARCHITECTURE.md#hardware) explains the bank-selection and
 diagnostic contracts.
 
 ## Uniform Tail

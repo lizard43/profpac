@@ -2,7 +2,7 @@
 ; Bank configuration 1, CPU address $8000-$9FFF
 ; Configuration-1 presentation images, animation lists and associated data.
 ; Native mnemonics, threaded tokens, structured records and addressed data.
-; See docs/rom-range-inventory.md for physical ranges and source evidence.
+; See docs/reference/rom-range-inventory.md for physical ranges and source evidence.
 
         include "src/profpac_common.include"
 

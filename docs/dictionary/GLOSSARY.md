@@ -230,7 +230,7 @@ entries remain address-exact in a single physical source image.
 
 For the wider shared control-flow and state-update families
 (`$BA31–$BBA6`, `$BBE8–$BCDA`), see
-[Main Game Progression](../game_progression.md#animation-and-shared-state). The
+[Main Game Progression](../ARCHITECTURE.md#software). The
 standalone Node.js analyzer can derive a table from the original ROM
 with `node tools/analyze_shared_threads.js --markdown`.
 
@@ -251,9 +251,9 @@ The presentation tasks invoke PPS1's object setter/getter words with these nativ
 | `$1E7D` | Object byte-18 setter | `( byte -- )` | `POP DE`, write E to current record `+24` |
 | `$1E8E` | Object word-1D setter | `( word -- )` | `POP DE`, write E/D to current record `+29/+30` |
 
-The [bank-aware dictionary](README.md) records these effects. The coordinate accessor quartet is documented in [Graphics, Text and Animation](../graphics_animation.md#animation-axes-and-display-hardware).
+The [bank-aware dictionary](README.md) records these effects. The coordinate accessor quartet is documented in [Graphics, Text and Animation](../ARCHITECTURE.md#graphics-and-sound).
 
-For the conditional task-entry ABI and deterministic resumed-body effects, see [TERSE runtime](../terse.md#scheduler-task-entry).
+For the conditional task-entry ABI and deterministic resumed-body effects, see [TERSE runtime](../ARCHITECTURE.md#terse).
 
 ## Task and Object Words
 

@@ -4804,7 +4804,7 @@
     "pps2MaskedScreenAction": 11563,
     "pps2GlyphRefreshNative": 8323,
     "stage5StackProof": "tools/audit_stage5_stack.js",
-    "stage5SchedulerABI": "docs/terse.md",
-    "stage5Acceptance": "docs/build.md"
+    "stage5SchedulerABI": "docs/ARCHITECTURE.md",
+    "stage5Acceptance": "docs/BUILD.md"
   }
 }
