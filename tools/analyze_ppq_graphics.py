@@ -15,6 +15,7 @@ from analyze_question_families import (
     AddressSpace,
     FAMILY_SYMBOL_PREFIXES,
     decode_families,
+    native_source_rows,
 )
 
 
@@ -77,21 +78,12 @@ def image_end(space: AddressSpace, address: int) -> int:
 
 
 def existing_labels(source: Path) -> dict[int, str]:
-    labels: dict[int, str] = {}
-    pending: list[str] = []
-    for line in source.read_text(encoding="utf-8").splitlines():
-        match = LABEL_LINE.match(line)
-        if match:
-            pending.append(match.group(1))
-            continue
-        data = DB_LINE.match(line)
-        if data and pending:
-            if not GENERATED_IMAGE_LABEL.match(pending[-1]):
-                labels[int(data.group("address"), 16)] = pending[-1]
-            pending = []
-        elif line.strip() and not line.lstrip().startswith(";"):
-            pending = []
-    return labels
+    statements, labels = native_source_rows(source.parent.parent, source.stem)
+    return {
+        address: label for address, label in labels.items()
+        if statements.get(address, "").lower().startswith("db ")
+        and not GENERATED_IMAGE_LABEL.match(label)
+    }
 
 
 def discover_images(archive_path: Path, source_root: Path) -> list[Image]:
@@ -226,32 +218,23 @@ def check_sources(root: Path, images: list[Image]) -> None:
     for image in images:
         by_bank[image.bank].append(image)
     for bank, bank_images in by_bank.items():
-        text = (root / f"src/ppq{bank}.asm").read_text(encoding="utf-8")
+        statements, labels = native_source_rows(root, f"ppq{bank}")
+        def check_row(address, values):
+            statement = statements.get(address, "")
+            expected = "db" + ",".join(f"${value:02X}" for value in values)
+            if re.sub(r"\s+", "", statement).lower() != expected.lower():
+                raise ValueError(f"ppq{bank}:${address:04X} image row mismatch")
         for image in bank_images:
-            if f"{image.symbol}:" not in text:
+            if labels.get(image.address) != image.symbol:
                 raise ValueError(
                     f"ppq{bank}:${image.address:04X} lacks image label {image.symbol}"
                 )
-            header = db_line(
-                bytes((image.x_reference, image.y_reference,
-                       image.width_bytes, image.height)),
-                image.address,
-                "X reference, Y reference, source-byte width, height",
-            )
-            if header not in text:
-                raise ValueError(f"ppq{bank}:${image.address:04X} lacks decoded header")
+            check_row(image.address, bytes((image.x_reference, image.y_reference,
+                                            image.width_bytes, image.height)))
             for row_number in range(image.height):
                 start = row_number * image.width_bytes
-                row = image.data[start:start + image.width_bytes]
-                expected = db_line(
-                    row,
-                    image.address + 4 + start,
-                    f"row {row_number:02d}: {pixels(row)}",
-                )
-                if expected not in text:
-                    raise ValueError(
-                        f"ppq{bank}:${image.address:04X} row {row_number} is not decoded exactly"
-                    )
+                check_row(image.address + 4 + start,
+                          image.data[start:start + image.width_bytes])
 
 
 def render_report(images: list[Image]) -> str:

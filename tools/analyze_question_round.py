@@ -18,6 +18,7 @@ from analyze_question_families import (  # noqa: E402
     definition_is_promoted,
     emitted_range,
     existing_definition_labels,
+    native_source_rows,
     raw_bytes,
     render_definition,
     source_equates,
@@ -343,10 +344,9 @@ def rewrite_sources(root: Path, decoded: dict[str, dict[int, Definition]], space
 
 def check_sources(root: Path, decoded: dict[str, dict[int, Definition]]) -> None:
     for rom, definitions in decoded.items():
-        lines = (root / "src" / f"{rom}.asm").read_text(encoding="utf-8").splitlines()
+        statements, _ = native_source_rows(root, rom)
         for definition in definitions.values():
-            end = max(cell.end for cell in definition.cells)
-            if not definition_is_promoted(lines, definition.address):
+            if not statements.get(definition.address, "").lower().startswith("rst"):
                 raise ValueError(f"src/{rom}.asm:${definition.address:04X} is not structured")
     for item in ACTION_LISTS:
         rom = (
@@ -354,8 +354,11 @@ def check_sources(root: Path, decoded: dict[str, dict[int, Definition]]) -> None
             ("pps8" if item.configuration else "pps4")
             if 0xA000 <= item.address < 0xC000 else "pps9"
         )
-        lines = (root / "src" / f"{rom}.asm").read_text(encoding="utf-8").splitlines()
-        if not action_list_is_structured(lines, item):
+        statements, labels = native_source_rows(root, rom)
+        if labels.get(item.address) != item.name or any(
+            not statements.get(item.address + 1 + 2 * index, "").lower().startswith("dw")
+            for index in range(len(item.actions))
+        ):
             raise ValueError(f"src/{rom}.asm:${item.address:04X} action list is not structured")
 
 

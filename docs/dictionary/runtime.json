@@ -1,0 +1,119 @@
+{
+  "schema": "dna-terse-runtime-component-v1",
+  "id": "profpac-direct-threaded",
+  "version": "v20261229-0001",
+  "compatibilityId": "z80-direct16-profpac-v20261102-0008-pps1-f7a9606ce6d66c3e6d210cc25572904aeab2b6c8",
+  "identity": {
+    "originGame": "Professor Pac-Man",
+    "originYear": 1983,
+    "historicalProductName": null,
+    "historicalRuntimeVersion": null,
+    "currentLibraryVersion": "v20261229-0001"
+  },
+  "provenance": {
+    "repository": ".",
+    "commit": "dc9dfcaa6a14414caa6f4534ce2922aa12deec4d",
+    "source": "roms/original/profpac.zip",
+    "archiveSha1": "fc2c27f04a1a173ae79b5fb91c69ff85cc479c9c",
+    "rom": {
+      "file": "pps1",
+      "bytes": 8192,
+      "sha1": "f7a9606ce6d66c3e6d210cc25572904aeab2b6c8"
+    },
+    "revisionSource": "2026-11-02 original-ROM branch-path stack simulation: 140 feedback + 92 application token cells; post-scheduler stack zero delta, native scheduler branches retained"
+  },
+  "implementation": {
+    "cpu": "z80",
+    "language": "assembly",
+    "threading": "direct-address16",
+    "cellBytes": 2,
+    "byteOrder": "little-endian",
+    "registers": {
+      "instructionPointer": "BC",
+      "dataStack": "SP",
+      "controlStack": "IX",
+      "continuation": "IY"
+    },
+    "colonEntry": 8,
+    "dispatchInit": 242,
+    "dispatch": 246,
+    "defaultStacks": {
+      "data": 61440,
+      "control": 61264
+    },
+    "hardwareIO": true,
+    "relocation": "fixed-address",
+    "residentNameDictionary": false
+  },
+  "segments": [
+    {
+      "address": 8,
+      "length": 13,
+      "bytesHex": "dd2bdd7000dd2bdd7100c1fde9",
+      "purpose": "RST $08 colon-entry"
+    },
+    {
+      "address": 242,
+      "length": 1222,
+      "bytesHex": "fd21f6000a036f0a0367e9dd4e00dd23dd4600dd23fde90a036f0a0367e5fde90a036f2600e5fde9e10a035f0a035719e5fde9e129c31b01210000e5fde9210100e5fde9e1e5e5fde9e1d1d5e5d5e5fde9e1fde9e1d1e5d5fde9e15e2356d5fde9e15e1600d5fde9d1e119e5fde9d1e1afed52e5fde9d121000018f4d11318f77ba55f7aa457c9d1e1cd7201d5fde97bb55f7ab457c9d1e1cd8101d5fde9e12be5fde9e123e5fde9e12323e5fde9e12b2be5fde9e129e5fde9e1cb2ccb1de5fde9e1cb7cf2c001eb210000afed52e5fde9e17e23e56fcbbd2600e5fde9d1e1afed52210000c2db0123e5fde911000018ed18f9d1e1afed52210000caf10123e5fde911000018edd1e1afed52210000d2050223e5fde9d1e1afed52110000f5e17de684ea190213d5fde9e1d118ea11000018e421000018f3d1e1afed52110000f5e17de684e23b0213d5fde911000018e8e1d118e521000018f8e1e57cb5ca5402e5fde9d1e17dab6f7caa67e5fde9d9c1d1e178b1ca6c02edb0d9fde911faffdd19e1d1dd7500dd7401dd7302dd7203dd7104dd7005fde9dd6e00dd660123dd7500dd7401dd5e02dd5603afed52f5e17de684e2b002110600dd19c3b602dd4e04dd4605fde9dd6e00dd6601e5fde9dd6e06dd6607e5fde9e1d1d5e5d5fde9e15d6c63e5fde9d9c1e1ed69d9fde9d9c1ed682600e5d9fde9d1e1e3d5e5fde9e12b29395e2356d5fde9e1e1fde9d9d1c1210000cb38cb19d20d031978b1ca1903cb23cb12c30503e5d9fde978acf5accb7fca2d03782f47792f4f03cb7cca39037c2f677d2f6f233e01110000cb78c24b03cb21cb103cc33e03b7ed42d25303091b133dca6303cb23cb12cb38cb19c34b03f1cb7fca77037c2f677d2f6f237a2f577b2f5f13c9d9c1e1cd1d03e5d5d9fde9d9c1e1cd1d03e5d9fde9d9c1e1cd1d03d5d9fde9e17cdd5e00dd560119dd7500dd7401dd5e02dd5603b7ed52f5e1cb7f7dcacd03e684eac403110600dd19c3ca03dd4e04dd4605c3e003e684e2da03110600dd19c3e003dd4e04dd4605fde90a5f030a474bfde9e17cb5caf4030303fde9c3e203dd7e00dd7702dd7e01dd7703fde9c50a036f260009444dfde9e1d1b7ed52c21c040303fde90a6f030a474dd5fde9d9c1d16960b7ed52d232045950d5d9fde90a5f030a5703e1cb25cb1409424bebb7ed52da5404ca54041a6f131a67e9fde92afdfee5ed73fdfe2afdfe19f9fde92afdfee5ed73fdfefde911feff18e211fcff18dded7bfdfee122fdfeeb39f9fde911000018ee11020018e911040018e42afdfe19e5fde9110200c39504110400c3950411060018e811feff18e311fcff18de2afdfe195e2356d5fde911feff18f111fcff18ec11060018e7110200c3b704110400c3b704d5eb2100e2b7ed52ebd1c9d5b711ff00ed52d1c9f33ea5d35b7323d35b72c9f33ea5d35b73c9cddc04da1705e5cdf0042bcde704cdf004e1c31b057323722bc9cddc04da3005e5cdfb04cde704cdfb04e1c3310573c9e1d1cd1c05fbfde9e11e0118f5e11e0018f0e15e1d18ebe15e1c18e6e17ed1835f18dfe17ed1935f18d8d1e1c33405e1d1cd0205fbfde9e111000018f4e111010018eee15e23562b1b18e6e15e23562be319ebe118dbe15e23562b1318d3e15e23562be3ebb7ed52ebe118c5d1e1c36305d9c1e1d11a13d55fcd1c05d1eda1eaa705d9fbfde9",
+      "purpose": "TERSE NEXT, native field and internal helper code"
+    }
+  ],
+  "binary": "pps1.bin",
+  "bankLayout": [
+    {
+      "rom": "pps1",
+      "start": 0,
+      "end": 8191,
+      "configuration": "fixed"
+    },
+    {
+      "rom": "pps2",
+      "start": 8192,
+      "end": 16383,
+      "configuration": "fixed"
+    },
+    {
+      "rom": "pps3",
+      "start": 32768,
+      "end": 40959,
+      "configuration": 0
+    },
+    {
+      "rom": "pps4",
+      "start": 40960,
+      "end": 49151,
+      "configuration": 0
+    },
+    {
+      "rom": "pps5",
+      "start": 16384,
+      "end": 24575,
+      "configuration": 1
+    },
+    {
+      "rom": "pps6",
+      "start": 24576,
+      "end": 32767,
+      "configuration": 1
+    },
+    {
+      "rom": "pps7",
+      "start": 32768,
+      "end": 40959,
+      "configuration": 1
+    },
+    {
+      "rom": "pps8",
+      "start": 40960,
+      "end": 49151,
+      "configuration": 1
+    },
+    {
+      "rom": "pps9",
+      "start": 49152,
+      "end": 57343,
+      "configuration": "fixed"
+    }
+  ]
+}

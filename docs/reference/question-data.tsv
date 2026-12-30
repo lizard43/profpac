@@ -1,0 +1,21 @@
+Type	ROMs	Start (physical offset for shared spans; CPU address otherwise)	End (exclusive CPU address)	Bytes	Root	Root End
+Shared span	PPQ10 / PPQ12	$0002		5437		
+Shared span	PPQ5 / PPQ14	$3221		3213		
+Shared span	PPQ3 / PPQ4	$3497		2583		
+Shared span	PPQ8 / PPQ13	$0001		2096		
+Shared span	PPQ1 / PPQ3	$0002		2095		
+Shared span	PPQ9 / PPQ11	$371A		1940		
+Post-root	PPQ1	$7b70	$7eae	830	$7b60	$7b70
+Post-root	PPQ2	$7d07	$7eae	423	$7cf7	$7d07
+Post-root	PPQ3	$79b2	$7eae	1276	$79a2	$79b2
+Post-root	PPQ4	$7497	$7eae	2583	$7487	$7497
+Post-root	PPQ5	$7ec0	$7ec0	0	$7eb0	$7ec0
+Post-root	PPQ6	$7b86	$7ebe	824	$7b76	$7b86
+Post-root	PPQ7	$7dff	$7eae	175	$7def	$7dff
+Post-root	PPQ8	$7e47	$7ebe	119	$7e37	$7e47
+Post-root	PPQ9	$7e05	$7eae	169	$7df5	$7e05
+Post-root	PPQ10	$782c	$7ebe	1682	$781c	$782c
+Post-root	PPQ11	$771a	$7eae	1940	$770a	$771a
+Post-root	PPQ12	$7a3c	$7ebe	1154	$7a2c	$7a3c
+Post-root	PPQ13	$7ea5	$7eae	9	$7e95	$7ea5
+Post-root	PPQ14	$7221	$7ec0	3231	$7211	$7221

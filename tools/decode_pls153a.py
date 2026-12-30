@@ -169,7 +169,7 @@ def main() -> int:
         description="Decode Professor Pac-Man PLS153A raw fuse maps"
     )
     parser.add_argument(
-        "input", nargs="?", type=Path, default=Path("roms/orig/profpac.zip"),
+        "input", nargs="?", type=Path, default=Path("roms/original/profpac.zip"),
         help="MAME ZIP or directory containing the ten PLS153A dumps",
     )
     parser.add_argument(

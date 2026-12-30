@@ -168,11 +168,14 @@ function inventory(archive, checkSources) {
   }
   if (checkSources) {
     for (const rom of Object.keys(banks)) {
-      const source = fs.readFileSync(path.join(ROOT, 'src', rom + '.asm'), 'utf8');
+      const listing = fs.readFileSync(path.join(ROOT,'build','professor_pacman_'+rom+'.lst'),'utf8');
       for (const def of all.filter(item => item.rom === rom)) {
         const addr = hx(def.entry).slice(1);
-        const pattern = new RegExp('^\\s*rst\\s+\\$08\\b[^\\n]*; \\$' + addr + '\\b', 'mi');
-        if (!pattern.test(source))
+        const found = listing.split(/\r?\n/).some(line => {
+          const m=line.match(/^\s*\d+:\t([0-9a-f]{4})[ ]+CF[ ]*\t\s*rst\s+\$08\b/i);
+          return m && parseInt(m[1],16)===def.entry;
+        });
+        if (!found)
           die('Source lacks named RST $08 entry: ' + rom + ':' + hx(def.entry));
       }
     }
@@ -444,10 +447,10 @@ function report(result, markdown) {
 function main(args) {
   for (const a of args) if (a.startsWith('-') && !OPTIONS.has(a)) die('Unknown option ' + a);
   if (args.includes('--help')) {
-    console.log('Usage: node tools/analyze_shared_threads.js [roms/orig/profpac.zip] [--check-sources] [--markdown|--state|--state-detail|--state-audit|--token-map] [--state-check]');
+    console.log('Usage: node tools/analyze_shared_threads.js [roms/original/profpac.zip] [--check-sources] [--markdown|--state|--state-detail|--state-audit|--token-map] [--state-check]');
     return;
   }
-  const archiveName = args.find(a => !a.startsWith('-')) || 'roms/orig/profpac.zip';
+  const archiveName = args.find(a => !a.startsWith('-')) || 'roms/original/profpac.zip';
   const result = inventory(fs.readFileSync(path.resolve(ROOT, archiveName)),
     args.includes('--check-sources'));
   if (args.includes('--token-map')) stateTokenMap(result);

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Decode and validate Professor Pac-Man PPQ bank directories.
 
-Reconstructed from docs/question_roms.md and the consuming interface in
+Reconstructed from docs/ARCHITECTURE.md and the consuming interface in
 analyze_question_families.py. No archived implementation was available.
 This is a strict ROM decoder, not a stub: it checks the layout, addresses,
 colon entry opcode, and the independently documented inventory.
@@ -20,7 +20,7 @@ PPQ_COUNT = 14
 ROOT_SLOTS = 8
 
 # Root, bucket counts, total references, unique initializers.
-# Independently documented in docs/question_roms.md.
+# Independently documented in docs/ARCHITECTURE.md.
 EXPECTED = {
     1: (0x7B60, (1, 2, 3, 2, 2, 2, 2, 1), 15, 8),
     2: (0x7CF7, (3, 3, 2, 4, 2, 3, 3, 3), 23, 16),

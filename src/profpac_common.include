@@ -235,6 +235,8 @@ XT_RANDOM_BELOW        equ     $1B32
 XT_START_COUNTED_ACTION_LIST equ $22BB
 XT_ENTER_ACTION_TASK   equ     $1599
 XT_YIELD_ACTION_TASK   equ     $15F7
+XT_REFRESH_TASK_DELAY  equ     $1608
+XT_DRAW_OBJECT_AND_SAVE_AXES equ $2630
 XT_SET_TASK_VECTOR_0D  equ     $1BDF
 XT_RENDER_CURRENT_OBJECT equ   $1DF3
 XT_SET_OBJECT_MODE_1   equ     $1ECF
@@ -355,3 +357,176 @@ ANIM_AXIS_A_TARGET_ADDR   equ $F718
 ANIM_FEEDBACK_B_STEP_ADDR equ $F71A
 ANIM_AXIS_A_STEP_ADDR     equ $F71C
 ANIM_PHASE_COUNTER_ADDR   equ $F6EB
+
+; Fixed PPS1 native routine entry points used across physical ROM units.
+FIXED_CHECK_BANKED_ROM                        equ $0095
+FIXED_RESET_BOOKKEEPING_CONTROL_BYTES         equ $0673
+FIXED_NVRAM_STORE_WORD                        equ $05DD
+FIXED_ACCOUNT_TIME_IN_90_UNIT_BUCKETS         equ $07FE
+FIXED_ACCOUNT_TIME_IN_180_UNIT_BUCKETS        equ $0813
+FIXED_ACCOUNT_ONE_OR_TWO_PLAYER_SCORES        equ $07E7
+
+; Fixed ROM cross-unit native entry points for glyph, bitmap and checksum services.
+FIXED_SELECT_8K_CHECKSUM_LENGTH             equ $00A2
+FIXED_CONFIGURE_INTERCEPT_AND_EXPANSION     equ $0E48
+FIXED_MAKE_BIT_MASK_FROM_INDEX               equ $1A77
+FIXED_DRAW_POSITIONED_GLYPH_ROW              equ $1F8A
+FIXED_RENDER_CURRENT_GLYPH_STRING            equ $1FC4
+FIXED_GLYPH_NEXT_CHARACTER                   equ $1FD5
+FIXED_GLYPH_HORIZONTAL_SCALE                 equ $2003
+
+XT_TERSE_DISABLE_INTERRUPTS                   equ $0C2F
+XT_INSTALL_OBJECT_UPDATE_CLEAR_FLAG5          equ $19E9
+XT_INSTALL_OBJECT_UPDATE_SET_FLAG5            equ $1A2C
+XT_CLEAR_OBJ_WORDS_23_25_27_29                equ $1DE0
+XT_STORE_CURRENT_OBJECT_BYTE_18               equ $1E5C
+XT_SET_CURRENT_OBJECT_MODE_1                  equ $1E9B
+XT_CLEAR_CURRENT_OBJECT_MODE_BITS             equ $1EDC
+XT_SET_CURRENT_OBJECT_FLAGS_6_7               equ $1EE9
+XT_CLEAR_CURRENT_OBJECT_FLAGS_6_7             equ $1EF6
+XT_STORE_CURRENT_OBJECT_FLAGS_17              equ $1F03
+XT_SOUND_WRITE_REGISTER_08                    equ $2AF2
+XT_SOUND_WRITE_REGISTER_01                    equ $2B01
+XT_SOUND_WRITE_REGISTER_PAIR_02_03            equ $2B2E
+XT_SOUND_WRITE_REGISTER_04                    equ $2B35
+XT_SOUND_WRITE_REGISTER_07                    equ $2B44
+XT_SOUND_WRITE_REGISTER_06                    equ $2B53
+XT_SOUND_WRITE_REGISTER_05                    equ $2B62
+XT_SOUND_WRITE_REGISTER_TRIO_05_07            equ $2B71
+XT_SOUND_REFRESH_CHANNEL_STATE                equ $2B8C
+XT_SOUND_SET_CHANNEL_WORD_10                  equ $2BA8
+XT_SOUND_LOAD_SIX_STATE_BYTES                 equ $2BBB
+XT_SOUND_RECORD_CHANNEL_STATE                 equ $2BEF
+XT_SOUND_SETUP_BOTH_CHANNELS                  equ $2C1A
+XT_SCREEN_INTERCEPT_DRAW_NATIVE_2D08          equ $2D08
+XT_LOAD_PRESENTATION_30_AND_SET_FDAF          equ $2D7C
+XT_SOUND_PAIR_17_DD                           equ $3FA6
+XT_SOUND_PAIR_0F_0F                           equ $3FB2
+XT_SOUND_PAIR_0F_F0                           equ $3FC8
+XT_SOUND_PAIR_0F_00                           equ $3FDF
+XT_SOUND_PAIR_00_00                           equ $3FEA
+XT_ROUND_TERSE_C5ED                           equ $C5ED
+XT_DRAW_INITIALS_ENTRY_INSTRUCTIONS           equ $D66C
+XT_ROUND_TERSE_D851                           equ $D851
+XT_ROUND_TERSE_D885                           equ $D885
+XT_ROUND_TERSE_D8CD                           equ $D8CD
+XT_ROUND_TERSE_D96B                           equ $D96B
+XT_ROUND_TERSE_DA22                           equ $DA22
+XT_INSERT_HIGH_SCORE_ENTRY                    equ $DA55
+
+; Fixed-ROM object and presentation references.
+XT_BLANK_LEADING_ASCII_ZEROES                  equ $2186
+XT_RESCHEDULE_CURRENT_OBJECT                   equ $15E7
+XT_UPDATE_OBJECT_POSITION_DRAW                 equ $1E34
+XT_SET_OBJ_WORD_13_AND_FLAG1                   equ $1C1D
+XT_SET_OBJ_DELAY_FROM_FEA0                     equ $1F21
+XT_READ_PORT_AND_DISCARD                       equ $1F4B
+XT_STORE_CURRENT_OBJECT_BYTE_0B                equ $1F2F
+XT_SET_OBJECT_FLAGS_0F_10_BIT3                 equ $1C43
+XT_SET_OBJ_FLAG7_CLEAR_FLAG6                   equ $1EC2
+XT_STORE_CONVERTED_OBJ_WORD_23                 equ $1D5B
+XT_TEST_INDEXED_BIT                            equ $1A80
+XT_DRAW_CURRENT_GLYPH_STRING                   equ $207E
+XT_SWAP_LOW_BYTE_NIBBLES                       equ $2CB9
+XT_FETCH_BYTE_F727                             equ $2CD4
+XT_SET_OBJ_WORD_1D_INIT_DRAW                   equ $2D00
+XT_SET_OBJ_WORD_48_INCREMENTED                 equ $2CDD
+
+; Configuration-1 diagnostics vocabulary.
+CFG1_XT_DIAG_STORE_FEA8_08                  equ $4502
+CFG1_XT_DIAG_TEXT_POSITION_13B0                equ $4686
+CFG1_XT_DIAG_CLEAR_FIELD_AND_ADVANCE           equ $4813
+CFG1_XT_DIAG_ADVANCE_TEXT_ROW                  equ $441E
+CFG1_XT_DIAG_DRAW_COUNTED_TEXT                 equ $44EA
+CFG1_XT_DIAG_TEXT_POSITION_0B40                equ $467D
+CFG1_XT_DIAG_TEXT_POSITION_3640                equ $468F
+CFG1_XT_DIAG_INCREMENT_FEAA                    equ $47D3
+
+XT_TEST_CURRENT_OBJ_FLAG11_BIT4                equ $1C30
+XT_TEST_CURRENT_OBJ_FLAG11_BIT2                equ $1C83
+XT_CLEAR_RENDER_CONTROL_FDAA                   equ $1F69
+XT_SOUND_LOAD_STATE_PROFILE_03                 equ $3E73
+XT_SOUND_PAIR_00_0F                            equ $3FD4
+XT_SOUND_PAIR_00_F0                            equ $3FBC
+XT_SOUND_REG4_A0_PAIR_0F                       equ $3F78
+XT_FETCH_TWO_ADJACENT_WORDS                    equ $20A2
+XT_DRAW_DESCRIPTOR_37A7_TWO_MODES              equ $3CDE
+XT_READ_PORT_SET_TASK_VECTOR_0B                equ $3CEF
+XT_SCREEN_INTERCEPT_DRAW_ACTION                equ $2D3B
+XT_SCREEN_INTERCEPT_FIXED_ARGS                 equ $2D40
+CFG0_XT_SOUND_WRITE_REG5_FROM_F5FB             equ $8540
+CFG0_XT_SOUND_WRITE_REG5_FROM_F5F8             equ $85DF
+CFG0_XT_SOUND_PAIR_0F_FF                       equ $897F
+CFG0_XT_SOUND_ADVANCE_F5F8_F5F7                equ $85EA
+CFG0_XT_SOUND_RETREAT_F5F8_ADVANCE_F5F6        equ $8608
+CFG0_XT_SOUND_ADVANCE_F5FB_F5FA                equ $854B
+CFG0_XT_SOUND_RETREAT_F5FB_ADVANCE_F5F9        equ $8569
+CFG1_XT_DIAG_SET_HALF_ROW_POSITION             equ $443B
+CFG1_XT_DIAG_TEXT_POSITION_0200                equ $442B
+CFG1_XT_DIAG_SET_FEA9_ONE                      equ $4779
+CFG1_XT_DIAG_STORE_FEA8_07                     equ $44FA
+CFG1_XT_DIAG_STORE_FEA8_09                     equ $4522
+CFG1_XT_DIAG_STORE_FEA8_0A                     equ $452A
+CFG1_XT_DIAG_STORE_FEA8_05                     equ $450A
+CFG1_XT_DIAG_STORE_FEA8                        equ $44F1
+CFG1_XT_DIAG_DRAW_THREE_SPACES                 equ $4808
+CFG1_XT_DIAG_NEXT_ROW_POSITION_0200            equ $4434
+CFG1_XT_APPLY_DESCRIPTOR_AND_SET_VALUES        equ $B5D0
+XT_FETCH_BYTE_F6DA                             equ $D7C3
+
+; Established task/sound pointers and native scheduler restoration cells.
+CURRENT_OBJECT_PTR_ADDR                equ $FE8F
+CURRENT_SOUND_CHANNEL_PTR_ADDR         equ $FD81
+SCHEDULER_SAVED_SP_ADDR                equ $FE87
+SCHEDULER_SAVED_IX_ADDR                equ $FE89
+
+; Color registers and battery-backed write-control port.
+PORT_COLOR_REGISTER_0                  equ $00
+PORT_COLOR_REGISTER_4                  equ $04
+PORT_NVRAM_WRITE_CONTROL               equ $5B
+
+; Physical frame image addresses used across program ROM units.
+PPS2_FRAME_3732_ADDR                  equ $3732
+PPS3_FRAME_9715_ADDR                  equ $9715
+PPS3_FRAME_9914_ADDR                  equ $9914
+PPS3_FRAME_9B13_ADDR                  equ $9B13
+PPS3_FRAME_9C94_ADDR                  equ $9C94
+PPS3_FRAME_9E15_ADDR                  equ $9E15
+PPS4_FRAME_B3D3_ADDR                  equ $B3D3
+PPS4_FRAME_B497_ADDR                  equ $B497
+PPS4_FRAME_B520_ADDR                  equ $B520
+PPS4_FRAME_B5DD_ADDR                  equ $B5DD
+PPS4_FRAME_B69A_ADDR                  equ $B69A
+PPS4_FRAME_B73D_ADDR                  equ $B73D
+PPS4_FRAME_B7C6_ADDR                  equ $B7C6
+PPS4_FRAME_B869_ADDR                  equ $B869
+PPS4_FRAME_B8ED_ADDR                  equ $B8ED
+PPS4_FRAME_B97B_ADDR                  equ $B97B
+PPS4_FRAME_BBFC_ADDR                  equ $BBFC
+PPS4_FRAME_BC1B_ADDR                  equ $BC1B
+PPS4_FRAME_BC4A_ADDR                  equ $BC4A
+PPS7_FRAME_9AFF_ADDR                  equ $9AFF
+
+; Fixed presentation and sound services shared by the question banks.
+FIXED_PRESENTATION_PATTERN equ $2D8C
+XT_SOUND_PROFILE_TRIO_80_40_60 equ $3EEC
+SOUND_FIRST_CHANNEL_STATE_ADDR equ $FD6D
+SOUND_SECOND_CHANNEL_STATE_ADDR equ $FD3D
+FIXED_PRESENTATION_RESTORE_TABLE equ $2D95
+XT_SOUND_PROFILE_REG8_4A equ $3E8B
+XT_SOUND_PROFILE_TRIO_80_40_20 equ $3EAD
+XT_SOUND_PROFILE_PAIR_00_0F_TRIO_80 equ $3F38
+XT_SOUND_PROFILE_REG4_88_PAIR_0F equ $3F56
+XT_SOUND_PROFILE_TRIO_80_60_40 equ $3F89
+
+; Nonzero while a second bitmap plane remains to be transferred.
+DUAL_PLANE_PENDING_MASK_ADDR equ $FE82
+
+; Shared program presentation services.
+XT_ASSIGN_AVAILABLE_PRESENTATION_SLOT equ $22AB
+XT_INSTALL_APPLICATION_INTERRUPTS equ $2779
+CFG0_XT_QUESTION_PRESENTATION_SOUND equ $866C
+
+; Alternate video interrupt and native dispatch entry.
+ALTERNATE_VIDEO_INTERRUPT_ADDR equ $1405
+XT_SAVE_TERSE_THREAD_AND_DISPATCH equ $14D6

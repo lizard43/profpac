@@ -11,7 +11,7 @@ const root = path.resolve(__dirname, '..');
 const assert = (condition, message) => { if (!condition) throw Error(message); };
 const sha1 = data => crypto.createHash('sha1').update(data).digest('hex');
 const hex = n => '$' + n.toString(16).toUpperCase().padStart(4,'0');
-const originalArchive = path.join(root, 'roms/orig/profpac.zip');
+const originalArchive = path.join(root, 'roms/original/profpac.zip');
 const zip = fs.readFileSync(originalArchive);
 const script = fs.readFileSync(path.join(root,'build.sh'),'utf8');
 const archiveHash = script.match(/^EXPECTED_ZIP_SHA1=([a-f0-9]{40})$/m)?.[1];
@@ -46,32 +46,17 @@ assert(expected.length===23,'Expected 23 original program/question ROM hashes');
 for(const [,name,hash] of expected)assert(sha1(extract(name))===hash,'Original ROM hash: '+name);
 const pps8=extract('pps8'),pps2=extract('pps2'),pps1=extract('pps1');
 assert(pps8.length===8192&&pps2.length===8192,'Program ROM not 8 KB');
-const include=fs.readFileSync(path.join(root,'src/profpac_common.include'),'utf8');
-const equates=new Map();
-for(const match of include.matchAll(/^\s*([A-Za-z_]\w*)\s+equ\s+\$([0-9a-f]{1,4})/gim))
-  equates.set(match[1],parseInt(match[2],16));
-function resolvedWord(raw) {
-  const expr=raw.trim(),literal=expr.match(/^\$([0-9a-f]+)$/i),
-    addressLabel=expr.match(/_([0-9a-f]{4})$/i);
-  if(literal)return parseInt(literal[1],16);
-  if(equates.has(expr))return equates.get(expr);
-  if(addressLabel)return parseInt(addressLabel[1],16);
-  throw Error('Unsupported address expression in decoded source: '+expr);
-}
 function compareSource(source,rom,base,segments) {
   const output=new Map();
-  for(const line of fs.readFileSync(path.join(root,source),'utf8').split(/\r?\n/)) {
-    const m=line.match(/^\s*(db|dw|rst)\s+([^;]+);\s*\$([0-9a-f]{4})/i);
+  const name=path.basename(source,'.asm');
+  const listing=fs.readFileSync(path.join(root,'build','professor_pacman_'+name+'.lst'),'utf8');
+  const body=listing.split('**** '+source+' ****')[1];
+  for(const line of body.split(/\r?\n/)) {
+    const m=line.match(/^\s*\d+:\t([0-9a-f]{4})[ ]+([0-9a-f]+)[ ]*\t\s*(db|dw|rst)\b/i);
     if(!m)continue;
-    let address=parseInt(m[3],16);
+    let address=parseInt(m[1],16);
     if(!segments.some(([start,end])=>address>=start&&address<end))continue;
-    const op=m[1].toLowerCase();
-    for(const part of m[2].split(',')) {
-      const value=op==='rst'?0xcf:resolvedWord(part);
-      if(op==='rst')assert(resolvedWord(part)===8,'Non-$08 RST at '+hex(address));
-      output.set(address++,value&255);
-      if(op==='dw')output.set(address++,value>>8&255);
-    }
+    for(const byte of Buffer.from(m[2],'hex'))output.set(address++,byte);
   }
   let checked=0;
   for(const [start,end] of segments)for(let addr=start;addr<end;addr++) {

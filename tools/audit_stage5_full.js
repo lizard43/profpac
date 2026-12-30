@@ -10,7 +10,7 @@
  */
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const {readZipMember,decode,inventory}=require('./analyze_shared_threads.js');
-const root=path.resolve(__dirname,'..'),zipPath=process.argv[2]||path.join(root,'roms/orig/profpac.zip');
+const root=path.resolve(__dirname,'..'),zipPath=process.argv[2]||path.join(root,'roms/original/profpac.zip');
 const zip=fs.readFileSync(zipPath),h=n=>'$'+n.toString(16).toUpperCase().padStart(4,'0');
 const hash=data=>crypto.createHash('sha1').update(data).digest('hex');
 function check(test,msg){if(!test)throw Error(msg)}

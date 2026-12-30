@@ -4,7 +4,7 @@ roms/pps*
 roms/*.zip
 
 !.gitignore
-!roms/orig/profpac.zip
+!roms/original/profpac.zip
 
 # zmac v1.3 default output names; generated files never belong in src/
 src/*.bin
@@ -17,3 +17,10 @@ zout/
 roms/ppq*
 __pycache__/
 *.py[cod]
+
+# Local emulator state and native assembler build artifacts
+nvram/
+sta/
+snap/
+ini/
+.native-tools/
