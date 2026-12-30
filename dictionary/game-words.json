@@ -1,0 +1,4800 @@
+{
+  "schema": "dna-terse-dictionary-component-v1",
+  "id": "profpac-game",
+  "version": "v20261102-0008",
+  "compatibilityId": "z80-direct16-profpac-v20261102-0008-pps1-f7a9606ce6d66c3e6d210cc25572904aeab2b6c8",
+  "encoding": "execution-address16",
+  "layers": [
+    "game"
+  ],
+  "bankLayouts": [
+    {
+      "rom": "pps1",
+      "start": 0,
+      "end": 8191,
+      "configuration": "fixed"
+    },
+    {
+      "rom": "pps2",
+      "start": 8192,
+      "end": 16383,
+      "configuration": "fixed"
+    },
+    {
+      "rom": "pps3",
+      "start": 32768,
+      "end": 40959,
+      "configuration": 0
+    },
+    {
+      "rom": "pps4",
+      "start": 40960,
+      "end": 49151,
+      "configuration": 0
+    },
+    {
+      "rom": "pps5",
+      "start": 16384,
+      "end": 24575,
+      "configuration": 1
+    },
+    {
+      "rom": "pps6",
+      "start": 24576,
+      "end": 32767,
+      "configuration": 1
+    },
+    {
+      "rom": "pps7",
+      "start": 32768,
+      "end": 40959,
+      "configuration": 1
+    },
+    {
+      "rom": "pps8",
+      "start": 40960,
+      "end": 49151,
+      "configuration": 1
+    },
+    {
+      "rom": "pps9",
+      "start": 49152,
+      "end": 57343,
+      "configuration": "fixed"
+    }
+  ],
+  "source": "assembled program ROM source colon markers",
+  "words": [
+    {
+      "id": "pps1-0980",
+      "symbol": "TERSE_COLON_0980",
+      "address": 2432,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps1",
+      "configuration": "fixed",
+      "source": "src/pps1.asm"
+    },
+    {
+      "id": "pps1-0C3F",
+      "symbol": "TERSE_COLON_0C3F",
+      "address": 3135,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps1",
+      "configuration": "fixed",
+      "source": "src/pps1.asm"
+    },
+    {
+      "id": "pps1-1AA4",
+      "symbol": "TERSE_COLON_1AA4",
+      "address": 6820,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps1",
+      "configuration": "fixed",
+      "source": "src/pps1.asm"
+    },
+    {
+      "id": "pps1-1D54",
+      "symbol": "TERSE_COLON_1D54",
+      "address": 7508,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps1",
+      "configuration": "fixed",
+      "source": "src/pps1.asm",
+      "stackEffect": "( input-value1 input-value2 -- )",
+      "nativeEvidence": "pps1:$1D54 calls $1D3C then $1D24; each consumes one parameter"
+    },
+    {
+      "id": "pps1-1DD5",
+      "symbol": "TERSE_COLON_1DD5",
+      "address": 7637,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps1",
+      "configuration": "fixed",
+      "source": "src/pps1.asm"
+    },
+    {
+      "id": "pps1-1DE0",
+      "symbol": "TERSE_COLON_1DE0",
+      "address": 7648,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps1",
+      "configuration": "fixed",
+      "source": "src/pps1.asm"
+    },
+    {
+      "id": "pps1-1F52",
+      "symbol": "TERSE_COLON_1F52",
+      "address": 8018,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps1",
+      "configuration": "fixed",
+      "source": "src/pps1.asm"
+    },
+    {
+      "id": "pps1-1F69",
+      "symbol": "TERSE_COLON_1F69",
+      "address": 8041,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps1",
+      "configuration": "fixed",
+      "source": "src/pps1.asm"
+    },
+    {
+      "id": "pps1-1F72",
+      "symbol": "TERSE_COLON_1F72",
+      "address": 8050,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps1",
+      "configuration": "fixed",
+      "source": "src/pps1.asm"
+    },
+    {
+      "id": "pps1-1F7E",
+      "symbol": "TERSE_COLON_1F7E",
+      "address": 8062,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps1",
+      "configuration": "fixed",
+      "source": "src/pps1.asm"
+    },
+    {
+      "id": "pps2-21AF",
+      "symbol": "TERSE_COLON_21AF",
+      "address": 8623,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2290",
+      "symbol": "TERSE_COLON_2290",
+      "address": 8848,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-22BB",
+      "symbol": "TERSE_COLON_22BB",
+      "address": 8891,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2329",
+      "symbol": "TERSE_COLON_2329",
+      "address": 9001,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2347",
+      "symbol": "TERSE_COLON_2347",
+      "address": 9031,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2350",
+      "symbol": "TERSE_COLON_2350",
+      "address": 9040,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2355",
+      "symbol": "TERSE_COLON_2355",
+      "address": 9045,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2364",
+      "symbol": "TERSE_COLON_2364",
+      "address": 9060,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2373",
+      "symbol": "TERSE_COLON_2373",
+      "address": 9075,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2396",
+      "symbol": "TERSE_COLON_2396",
+      "address": 9110,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-23A1",
+      "symbol": "TERSE_COLON_23A1",
+      "address": 9121,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-23AC",
+      "symbol": "TERSE_COLON_23AC",
+      "address": 9132,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-23B7",
+      "symbol": "TERSE_COLON_23B7",
+      "address": 9143,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-23C0",
+      "symbol": "TERSE_COLON_23C0",
+      "address": 9152,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2645",
+      "symbol": "TERSE_COLON_2645",
+      "address": 9797,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2770",
+      "symbol": "TERSE_COLON_2770",
+      "address": 10096,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2773",
+      "symbol": "TERSE_COLON_2773",
+      "address": 10099,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2776",
+      "symbol": "TERSE_COLON_2776",
+      "address": 10102,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2784",
+      "symbol": "TERSE_COLON_2784",
+      "address": 10116,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2789",
+      "symbol": "TERSE_COLON_2789",
+      "address": 10121,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2B2E",
+      "symbol": "SOUND_WRITE_REGISTER_PAIR_02_03",
+      "address": 11054,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2B71",
+      "symbol": "SOUND_WRITE_REGISTER_TRIO_05_07",
+      "address": 11121,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2C00",
+      "symbol": "SOUND_SETUP_CHANNEL_FD6D",
+      "address": 11264,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2C0D",
+      "symbol": "SOUND_SETUP_CHANNEL_FD3D",
+      "address": 11277,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2C1A",
+      "symbol": "SOUND_SETUP_BOTH_CHANNELS",
+      "address": 11290,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2C8A",
+      "symbol": "TERSE_COLON_2C8A",
+      "address": 11402,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2C93",
+      "symbol": "TERSE_COLON_2C93",
+      "address": 11411,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2CA4",
+      "symbol": "TERSE_COLON_2CA4",
+      "address": 11428,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2CC3",
+      "symbol": "TERSE_COLON_2CC3",
+      "address": 11459,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2CD4",
+      "symbol": "TERSE_COLON_2CD4",
+      "address": 11476,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2CDD",
+      "symbol": "TERSE_COLON_2CDD",
+      "address": 11485,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2CEB",
+      "symbol": "TERSE_COLON_2CEB",
+      "address": 11499,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2CF2",
+      "symbol": "TERSE_COLON_2CF2",
+      "address": 11506,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2CF7",
+      "symbol": "TERSE_COLON_2CF7",
+      "address": 11511,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2D00",
+      "symbol": "TERSE_COLON_2D00",
+      "address": 11520,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2D2B",
+      "symbol": "SCREEN_INTERCEPT_ACTION_2D2B",
+      "address": 11563,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm",
+      "stackEffect": "( -- )",
+      "stage5": {
+        "role": "masked screen-intercept action called by normal-application animation at PPS8:$BBF4",
+        "directCallers": [
+          {
+            "word": "pps8-BBE8",
+            "cell": 48116
+          }
+        ],
+        "screenIO": [
+          "PORT_SCREEN_INTERCEPT $C3",
+          "PORT_SCREEN_WRITE_MASK $C5"
+        ],
+        "evidence": "PPS2 physical colon body and native $2D08 output; ROM-byte-preserving symbolic source"
+      }
+    },
+    {
+      "id": "pps2-2D52",
+      "symbol": "TERSE_COLON_2D52",
+      "address": 11602,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2D6B",
+      "symbol": "TERSE_COLON_2D6B",
+      "address": 11627,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-2D7C",
+      "symbol": "TERSE_COLON_2D7C",
+      "address": 11644,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-33B1",
+      "symbol": "TERSE_COLON_33B1",
+      "address": 13233,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-33BC",
+      "symbol": "TERSE_COLON_33BC",
+      "address": 13244,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-34A8",
+      "symbol": "TERSE_COLON_34A8",
+      "address": 13480,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-34B1",
+      "symbol": "TERSE_COLON_34B1",
+      "address": 13489,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-34C3",
+      "symbol": "TERSE_COLON_34C3",
+      "address": 13507,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-34FB",
+      "symbol": "TERSE_COLON_34FB",
+      "address": 13563,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-36C8",
+      "symbol": "TERSE_COLON_36C8",
+      "address": 14024,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-36D5",
+      "symbol": "TERSE_COLON_36D5",
+      "address": 14037,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-3CDE",
+      "symbol": "TERSE_COLON_3CDE",
+      "address": 15582,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-3CEF",
+      "symbol": "TERSE_COLON_3CEF",
+      "address": 15599,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-3CF9",
+      "symbol": "TERSE_COLON_3CF9",
+      "address": 15609,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-3D1C",
+      "symbol": "TERSE_COLON_3D1C",
+      "address": 15644,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-3D30",
+      "symbol": "TERSE_COLON_3D30",
+      "address": 15664,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-3D53",
+      "symbol": "TERSE_COLON_3D53",
+      "address": 15699,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-3D67",
+      "symbol": "SOUND_UPDATE_STATE_F6E2",
+      "address": 15719,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-3DE7",
+      "symbol": "SOUND_UPDATE_STATE_F6E0",
+      "address": 15847,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-3E73",
+      "symbol": "TERSE_COLON_3E73",
+      "address": 15987,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-3F20",
+      "symbol": "TERSE_COLON_3F20",
+      "address": 16160,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-3F78",
+      "symbol": "TERSE_COLON_3F78",
+      "address": 16248,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-3FA6",
+      "symbol": "TERSE_COLON_3FA6",
+      "address": 16294,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-3FB2",
+      "symbol": "TERSE_COLON_3FB2",
+      "address": 16306,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-3FBC",
+      "symbol": "TERSE_COLON_3FBC",
+      "address": 16316,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-3FC8",
+      "symbol": "TERSE_COLON_3FC8",
+      "address": 16328,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-3FD4",
+      "symbol": "TERSE_COLON_3FD4",
+      "address": 16340,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-3FDF",
+      "symbol": "TERSE_COLON_3FDF",
+      "address": 16351,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-3FEA",
+      "symbol": "TERSE_COLON_3FEA",
+      "address": 16362,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps2-3FF4",
+      "symbol": "TERSE_COLON_3FF4",
+      "address": 16372,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps2",
+      "configuration": "fixed",
+      "source": "src/pps2.asm"
+    },
+    {
+      "id": "pps3-82E0",
+      "symbol": "SOUND_UPDATE_BOTH_CHANNEL_STATES",
+      "address": 33504,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-82E9",
+      "symbol": "SOUND_APPLY_PATTERN_818C",
+      "address": 33513,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8302",
+      "symbol": "SOUND_APPLY_PATTERN_82D6",
+      "address": 33538,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-830B",
+      "symbol": "SOUND_APPLY_PATTERN_82F8",
+      "address": 33547,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-841E",
+      "symbol": "SOUND_APPLY_PATTERN_8414",
+      "address": 33822,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8439",
+      "symbol": "ROUND_TERSE_8439",
+      "address": 33849,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-84A6",
+      "symbol": "ROUND_TERSE_84A6",
+      "address": 33958,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-851A",
+      "symbol": "TERSE_COLON_851A",
+      "address": 34074,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8521",
+      "symbol": "ROUND_TERSE_8521",
+      "address": 34081,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8540",
+      "symbol": "TERSE_COLON_8540",
+      "address": 34112,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-854B",
+      "symbol": "TERSE_COLON_854B",
+      "address": 34123,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8569",
+      "symbol": "TERSE_COLON_8569",
+      "address": 34153,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8587",
+      "symbol": "ROUND_TERSE_8587",
+      "address": 34183,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-85C0",
+      "symbol": "ROUND_TERSE_85C0",
+      "address": 34240,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-85DF",
+      "symbol": "TERSE_COLON_85DF",
+      "address": 34271,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-85EA",
+      "symbol": "TERSE_COLON_85EA",
+      "address": 34282,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8608",
+      "symbol": "TERSE_COLON_8608",
+      "address": 34312,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8626",
+      "symbol": "ROUND_TERSE_8626",
+      "address": 34342,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-866C",
+      "symbol": "TERSE_COLON_866C",
+      "address": 34412,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-86BB",
+      "symbol": "ROUND_TERSE_86BB",
+      "address": 34491,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8720",
+      "symbol": "ROUND_TERSE_8720",
+      "address": 34592,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8798",
+      "symbol": "TERSE_COLON_8798",
+      "address": 34712,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-879F",
+      "symbol": "ROUND_TERSE_879F",
+      "address": 34719,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-87E1",
+      "symbol": "ROUND_TERSE_87E1",
+      "address": 34785,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8816",
+      "symbol": "TERSE_COLON_8816",
+      "address": 34838,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8895",
+      "symbol": "ROUND_TERSE_8895",
+      "address": 34965,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-88FA",
+      "symbol": "ROUND_TERSE_88FA",
+      "address": 35066,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-896C",
+      "symbol": "TERSE_COLON_896C",
+      "address": 35180,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8973",
+      "symbol": "TERSE_COLON_8973",
+      "address": 35187,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-897F",
+      "symbol": "TERSE_COLON_897F",
+      "address": 35199,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-898B",
+      "symbol": "ROUND_TERSE_898B",
+      "address": 35211,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8A51",
+      "symbol": "ROUND_TERSE_8A51",
+      "address": 35409,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8B24",
+      "symbol": "TERSE_COLON_8B24",
+      "address": 35620,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8B2B",
+      "symbol": "TERSE_COLON_8B2B",
+      "address": 35627,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8B34",
+      "symbol": "TERSE_COLON_8B34",
+      "address": 35636,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8B4F",
+      "symbol": "TERSE_COLON_8B4F",
+      "address": 35663,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8B7B",
+      "symbol": "TERSE_COLON_8B7B",
+      "address": 35707,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8BC4",
+      "symbol": "TERSE_COLON_8BC4",
+      "address": 35780,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8BEE",
+      "symbol": "TERSE_COLON_8BEE",
+      "address": 35822,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8C12",
+      "symbol": "TERSE_COLON_8C12",
+      "address": 35858,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8C37",
+      "symbol": "TERSE_COLON_8C37",
+      "address": 35895,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8C61",
+      "symbol": "TERSE_COLON_8C61",
+      "address": 35937,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8CC5",
+      "symbol": "TERSE_COLON_8CC5",
+      "address": 36037,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8CD0",
+      "symbol": "TERSE_COLON_8CD0",
+      "address": 36048,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-8CF2",
+      "symbol": "TERSE_COLON_8CF2",
+      "address": 36082,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-909F",
+      "symbol": "PLAYER_PROMPT_TASK",
+      "address": 37023,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-90FE",
+      "symbol": "ROUND_TERSE_90FE",
+      "address": 37118,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-9149",
+      "symbol": "TERSE_COLON_9149",
+      "address": 37193,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-91AF",
+      "symbol": "ANSWER_INPUT_GATE_TASK",
+      "address": 37295,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-9207",
+      "symbol": "ROUND_TERSE_9207",
+      "address": 37383,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-927F",
+      "symbol": "TERSE_COLON_927F",
+      "address": 37503,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-928D",
+      "symbol": "ROUND_TERSE_928D",
+      "address": 37517,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-92D2",
+      "symbol": "TERSE_COLON_92D2",
+      "address": 37586,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-92F4",
+      "symbol": "TERSE_COLON_92F4",
+      "address": 37620,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-9318",
+      "symbol": "TERSE_COLON_9318",
+      "address": 37656,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-9322",
+      "symbol": "TERSE_COLON_9322",
+      "address": 37666,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-9363",
+      "symbol": "TERSE_COLON_9363",
+      "address": 37731,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-9394",
+      "symbol": "TERSE_COLON_9394",
+      "address": 37780,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-93B1",
+      "symbol": "TERSE_COLON_93B1",
+      "address": 37809,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps3-93E6",
+      "symbol": "ANSWER_SELECTION_TASK",
+      "address": 37862,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps3",
+      "configuration": 0,
+      "source": "src/pps3.asm"
+    },
+    {
+      "id": "pps4-BD98",
+      "symbol": "ROUND_TERSE_BD98",
+      "address": 48536,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps4",
+      "configuration": 0,
+      "source": "src/pps4.asm"
+    },
+    {
+      "id": "pps4-BDA9",
+      "symbol": "ROUND_TERSE_BDA9",
+      "address": 48553,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps4",
+      "configuration": 0,
+      "source": "src/pps4.asm"
+    },
+    {
+      "id": "pps4-BE47",
+      "symbol": "ROUND_TERSE_BE47",
+      "address": 48711,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps4",
+      "configuration": 0,
+      "source": "src/pps4.asm"
+    },
+    {
+      "id": "pps4-BEDE",
+      "symbol": "ROUND_TERSE_BEDE",
+      "address": 48862,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps4",
+      "configuration": 0,
+      "source": "src/pps4.asm"
+    },
+    {
+      "id": "pps4-BF5C",
+      "symbol": "ROUND_TERSE_BF5C",
+      "address": 48988,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps4",
+      "configuration": 0,
+      "source": "src/pps4.asm"
+    },
+    {
+      "id": "pps4-BF94",
+      "symbol": "ROUND_TERSE_BF94",
+      "address": 49044,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps4",
+      "configuration": 0,
+      "source": "src/pps4.asm"
+    },
+    {
+      "id": "pps4-BFC9",
+      "symbol": "TERSE_COLON_BFC9",
+      "address": 49097,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps4",
+      "configuration": 0,
+      "source": "src/pps4.asm"
+    },
+    {
+      "id": "pps4-BFDB",
+      "symbol": "TERSE_COLON_BFDB",
+      "address": 49115,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps4",
+      "configuration": 0,
+      "source": "src/pps4.asm"
+    },
+    {
+      "id": "pps5-4203",
+      "symbol": "TERSE_COLON_4203",
+      "address": 16899,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4256",
+      "symbol": "TERSE_COLON_4256",
+      "address": 16982,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4266",
+      "symbol": "TERSE_COLON_4266",
+      "address": 16998,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-438B",
+      "symbol": "TERSE_COLON_438B",
+      "address": 17291,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-43A4",
+      "symbol": "TERSE_COLON_43A4",
+      "address": 17316,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-43D0",
+      "symbol": "TERSE_COLON_43D0",
+      "address": 17360,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-43FF",
+      "symbol": "TERSE_COLON_43FF",
+      "address": 17407,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4408",
+      "symbol": "TERSE_COLON_4408",
+      "address": 17416,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4413",
+      "symbol": "TERSE_COLON_4413",
+      "address": 17427,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-441E",
+      "symbol": "TERSE_COLON_441E",
+      "address": 17438,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-442B",
+      "symbol": "TERSE_COLON_442B",
+      "address": 17451,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4434",
+      "symbol": "TERSE_COLON_4434",
+      "address": 17460,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-443B",
+      "symbol": "TERSE_COLON_443B",
+      "address": 17467,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-444C",
+      "symbol": "TERSE_COLON_444C",
+      "address": 17484,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-445F",
+      "symbol": "TERSE_COLON_445F",
+      "address": 17503,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-446A",
+      "symbol": "TERSE_COLON_446A",
+      "address": 17514,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-447F",
+      "symbol": "TERSE_COLON_447F",
+      "address": 17535,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-44D7",
+      "symbol": "TERSE_COLON_44D7",
+      "address": 17623,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-44EA",
+      "symbol": "TERSE_COLON_44EA",
+      "address": 17642,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-44F1",
+      "symbol": "TERSE_COLON_44F1",
+      "address": 17649,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-44FA",
+      "symbol": "TERSE_COLON_44FA",
+      "address": 17658,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4502",
+      "symbol": "TERSE_COLON_4502",
+      "address": 17666,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-450A",
+      "symbol": "TERSE_COLON_450A",
+      "address": 17674,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4512",
+      "symbol": "TERSE_COLON_4512",
+      "address": 17682,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-451A",
+      "symbol": "TERSE_COLON_451A",
+      "address": 17690,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4522",
+      "symbol": "TERSE_COLON_4522",
+      "address": 17698,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-452A",
+      "symbol": "TERSE_COLON_452A",
+      "address": 17706,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4532",
+      "symbol": "TERSE_COLON_4532",
+      "address": 17714,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4553",
+      "symbol": "TERSE_COLON_4553",
+      "address": 17747,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4576",
+      "symbol": "TERSE_COLON_4576",
+      "address": 17782,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4581",
+      "symbol": "TERSE_COLON_4581",
+      "address": 17793,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4589",
+      "symbol": "TERSE_COLON_4589",
+      "address": 17801,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4596",
+      "symbol": "TERSE_COLON_4596",
+      "address": 17814,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-45AA",
+      "symbol": "TERSE_COLON_45AA",
+      "address": 17834,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-45FB",
+      "symbol": "TERSE_COLON_45FB",
+      "address": 17915,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4607",
+      "symbol": "TERSE_COLON_4607",
+      "address": 17927,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-467D",
+      "symbol": "TERSE_COLON_467D",
+      "address": 18045,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4686",
+      "symbol": "TERSE_COLON_4686",
+      "address": 18054,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-468F",
+      "symbol": "TERSE_COLON_468F",
+      "address": 18063,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4698",
+      "symbol": "TERSE_COLON_4698",
+      "address": 18072,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-46A1",
+      "symbol": "TERSE_COLON_46A1",
+      "address": 18081,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-46A8",
+      "symbol": "TERSE_COLON_46A8",
+      "address": 18088,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-46E7",
+      "symbol": "TERSE_COLON_46E7",
+      "address": 18151,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-46F2",
+      "symbol": "TERSE_COLON_46F2",
+      "address": 18162,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4744",
+      "symbol": "TERSE_COLON_4744",
+      "address": 18244,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-475E",
+      "symbol": "TERSE_COLON_475E",
+      "address": 18270,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4770",
+      "symbol": "TERSE_COLON_4770",
+      "address": 18288,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4779",
+      "symbol": "TERSE_COLON_4779",
+      "address": 18297,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4782",
+      "symbol": "TERSE_COLON_4782",
+      "address": 18306,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4792",
+      "symbol": "TERSE_COLON_4792",
+      "address": 18322,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-47B3",
+      "symbol": "TERSE_COLON_47B3",
+      "address": 18355,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-47BA",
+      "symbol": "TERSE_COLON_47BA",
+      "address": 18362,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-47C5",
+      "symbol": "TERSE_COLON_47C5",
+      "address": 18373,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-47D3",
+      "symbol": "TERSE_COLON_47D3",
+      "address": 18387,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-47DC",
+      "symbol": "TERSE_COLON_47DC",
+      "address": 18396,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-47E9",
+      "symbol": "TERSE_COLON_47E9",
+      "address": 18409,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4808",
+      "symbol": "TERSE_COLON_4808",
+      "address": 18440,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4813",
+      "symbol": "TERSE_COLON_4813",
+      "address": 18451,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4828",
+      "symbol": "TERSE_COLON_4828",
+      "address": 18472,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-48B1",
+      "symbol": "TERSE_COLON_48B1",
+      "address": 18609,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4911",
+      "symbol": "TERSE_COLON_4911",
+      "address": 18705,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-492C",
+      "symbol": "TERSE_COLON_492C",
+      "address": 18732,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4986",
+      "symbol": "TERSE_COLON_4986",
+      "address": 18822,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-49DB",
+      "symbol": "TERSE_COLON_49DB",
+      "address": 18907,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4A0D",
+      "symbol": "TERSE_COLON_4A0D",
+      "address": 18957,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4A1C",
+      "symbol": "TERSE_COLON_4A1C",
+      "address": 18972,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4A26",
+      "symbol": "TERSE_COLON_4A26",
+      "address": 18982,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4A30",
+      "symbol": "TERSE_COLON_4A30",
+      "address": 18992,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4A39",
+      "symbol": "TERSE_COLON_4A39",
+      "address": 19001,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4A45",
+      "symbol": "TERSE_COLON_4A45",
+      "address": 19013,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4A4E",
+      "symbol": "TERSE_COLON_4A4E",
+      "address": 19022,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4B19",
+      "symbol": "TERSE_COLON_4B19",
+      "address": 19225,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4B79",
+      "symbol": "TERSE_COLON_4B79",
+      "address": 19321,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4BC1",
+      "symbol": "TERSE_COLON_4BC1",
+      "address": 19393,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4C15",
+      "symbol": "TERSE_COLON_4C15",
+      "address": 19477,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4CA2",
+      "symbol": "TERSE_COLON_4CA2",
+      "address": 19618,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4CBC",
+      "symbol": "TERSE_COLON_4CBC",
+      "address": 19644,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4D7F",
+      "symbol": "TERSE_COLON_4D7F",
+      "address": 19839,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4D92",
+      "symbol": "TERSE_COLON_4D92",
+      "address": 19858,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4DAB",
+      "symbol": "TERSE_COLON_4DAB",
+      "address": 19883,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4DC1",
+      "symbol": "TERSE_COLON_4DC1",
+      "address": 19905,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4DCC",
+      "symbol": "TERSE_COLON_4DCC",
+      "address": 19916,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4DED",
+      "symbol": "TERSE_COLON_4DED",
+      "address": 19949,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4E15",
+      "symbol": "TERSE_COLON_4E15",
+      "address": 19989,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4E1E",
+      "symbol": "TERSE_COLON_4E1E",
+      "address": 19998,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4E47",
+      "symbol": "TERSE_COLON_4E47",
+      "address": 20039,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4F13",
+      "symbol": "TERSE_COLON_4F13",
+      "address": 20243,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4F55",
+      "symbol": "TERSE_COLON_4F55",
+      "address": 20309,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4F63",
+      "symbol": "TERSE_COLON_4F63",
+      "address": 20323,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4F81",
+      "symbol": "TERSE_COLON_4F81",
+      "address": 20353,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4F9A",
+      "symbol": "TERSE_COLON_4F9A",
+      "address": 20378,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4FC6",
+      "symbol": "TERSE_COLON_4FC6",
+      "address": 20422,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4FD6",
+      "symbol": "TERSE_COLON_4FD6",
+      "address": 20438,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-4FEE",
+      "symbol": "TERSE_COLON_4FEE",
+      "address": 20462,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5048",
+      "symbol": "TERSE_COLON_5048",
+      "address": 20552,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5059",
+      "symbol": "TERSE_COLON_5059",
+      "address": 20569,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5068",
+      "symbol": "TERSE_COLON_5068",
+      "address": 20584,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-507F",
+      "symbol": "TERSE_COLON_507F",
+      "address": 20607,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5092",
+      "symbol": "TERSE_COLON_5092",
+      "address": 20626,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-509E",
+      "symbol": "TERSE_COLON_509E",
+      "address": 20638,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-50B0",
+      "symbol": "TERSE_COLON_50B0",
+      "address": 20656,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-50C4",
+      "symbol": "TERSE_COLON_50C4",
+      "address": 20676,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-50D8",
+      "symbol": "TERSE_COLON_50D8",
+      "address": 20696,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-50EE",
+      "symbol": "TERSE_COLON_50EE",
+      "address": 20718,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5209",
+      "symbol": "TERSE_COLON_5209",
+      "address": 21001,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5214",
+      "symbol": "TERSE_COLON_5214",
+      "address": 21012,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-522F",
+      "symbol": "TERSE_COLON_522F",
+      "address": 21039,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5266",
+      "symbol": "TERSE_COLON_5266",
+      "address": 21094,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-52CB",
+      "symbol": "TERSE_COLON_52CB",
+      "address": 21195,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-52D0",
+      "symbol": "TERSE_COLON_52D0",
+      "address": 21200,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-52E4",
+      "symbol": "TERSE_COLON_52E4",
+      "address": 21220,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-52EB",
+      "symbol": "TERSE_COLON_52EB",
+      "address": 21227,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-52F2",
+      "symbol": "TERSE_COLON_52F2",
+      "address": 21234,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-52FD",
+      "symbol": "TERSE_COLON_52FD",
+      "address": 21245,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5311",
+      "symbol": "TERSE_COLON_5311",
+      "address": 21265,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-53B7",
+      "symbol": "TERSE_COLON_53B7",
+      "address": 21431,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-53D6",
+      "symbol": "TERSE_COLON_53D6",
+      "address": 21462,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-540C",
+      "symbol": "TERSE_COLON_540C",
+      "address": 21516,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5423",
+      "symbol": "TERSE_COLON_5423",
+      "address": 21539,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-542B",
+      "symbol": "TERSE_COLON_542B",
+      "address": 21547,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5433",
+      "symbol": "TERSE_COLON_5433",
+      "address": 21555,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5469",
+      "symbol": "TERSE_COLON_5469",
+      "address": 21609,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5576",
+      "symbol": "TERSE_COLON_5576",
+      "address": 21878,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5650",
+      "symbol": "TERSE_COLON_5650",
+      "address": 22096,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5820",
+      "symbol": "TERSE_COLON_5820",
+      "address": 22560,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-58ED",
+      "symbol": "TERSE_COLON_58ED",
+      "address": 22765,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5A3A",
+      "symbol": "TERSE_COLON_5A3A",
+      "address": 23098,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5A92",
+      "symbol": "TERSE_COLON_5A92",
+      "address": 23186,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5AA1",
+      "symbol": "TERSE_COLON_5AA1",
+      "address": 23201,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5AB6",
+      "symbol": "TERSE_COLON_5AB6",
+      "address": 23222,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5AC3",
+      "symbol": "TERSE_COLON_5AC3",
+      "address": 23235,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5C19",
+      "symbol": "TERSE_COLON_5C19",
+      "address": 23577,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5C7A",
+      "symbol": "TERSE_COLON_5C7A",
+      "address": 23674,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5CDC",
+      "symbol": "TERSE_COLON_5CDC",
+      "address": 23772,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5DF7",
+      "symbol": "TERSE_COLON_5DF7",
+      "address": 24055,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5E3A",
+      "symbol": "TERSE_COLON_5E3A",
+      "address": 24122,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5EDD",
+      "symbol": "TERSE_COLON_5EDD",
+      "address": 24285,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5EF3",
+      "symbol": "TERSE_COLON_5EF3",
+      "address": 24307,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5F9C",
+      "symbol": "TERSE_COLON_5F9C",
+      "address": 24476,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps5-5FB2",
+      "symbol": "TERSE_COLON_5FB2",
+      "address": 24498,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps5",
+      "configuration": 1,
+      "source": "src/pps5.asm"
+    },
+    {
+      "id": "pps6-6067",
+      "symbol": "TERSE_COLON_6067",
+      "address": 24679,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6387",
+      "symbol": "TERSE_COLON_6387",
+      "address": 25479,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6450",
+      "symbol": "TERSE_COLON_6450",
+      "address": 25680,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6469",
+      "symbol": "TERSE_COLON_6469",
+      "address": 25705,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-64A5",
+      "symbol": "TERSE_COLON_64A5",
+      "address": 25765,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-64C3",
+      "symbol": "TERSE_COLON_64C3",
+      "address": 25795,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-64E7",
+      "symbol": "TERSE_COLON_64E7",
+      "address": 25831,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-64FF",
+      "symbol": "TERSE_COLON_64FF",
+      "address": 25855,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6529",
+      "symbol": "TERSE_COLON_6529",
+      "address": 25897,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-663E",
+      "symbol": "TERSE_COLON_663E",
+      "address": 26174,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-666B",
+      "symbol": "TERSE_COLON_666B",
+      "address": 26219,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-669C",
+      "symbol": "TERSE_COLON_669C",
+      "address": 26268,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-66A5",
+      "symbol": "TERSE_COLON_66A5",
+      "address": 26277,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-66AE",
+      "symbol": "TERSE_COLON_66AE",
+      "address": 26286,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-66B7",
+      "symbol": "TERSE_COLON_66B7",
+      "address": 26295,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-66C0",
+      "symbol": "TERSE_COLON_66C0",
+      "address": 26304,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-66C9",
+      "symbol": "TERSE_COLON_66C9",
+      "address": 26313,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-66D2",
+      "symbol": "TERSE_COLON_66D2",
+      "address": 26322,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-66DB",
+      "symbol": "TERSE_COLON_66DB",
+      "address": 26331,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-66E4",
+      "symbol": "TERSE_COLON_66E4",
+      "address": 26340,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-66ED",
+      "symbol": "TERSE_COLON_66ED",
+      "address": 26349,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6700",
+      "symbol": "TERSE_COLON_6700",
+      "address": 26368,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6712",
+      "symbol": "TERSE_COLON_6712",
+      "address": 26386,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6739",
+      "symbol": "TERSE_COLON_6739",
+      "address": 26425,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6750",
+      "symbol": "TERSE_COLON_6750",
+      "address": 26448,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6767",
+      "symbol": "TERSE_COLON_6767",
+      "address": 26471,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-677E",
+      "symbol": "TERSE_COLON_677E",
+      "address": 26494,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-67A9",
+      "symbol": "TERSE_COLON_67A9",
+      "address": 26537,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-67D4",
+      "symbol": "TERSE_COLON_67D4",
+      "address": 26580,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6847",
+      "symbol": "TERSE_COLON_6847",
+      "address": 26695,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-68E4",
+      "symbol": "TERSE_COLON_68E4",
+      "address": 26852,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-68FD",
+      "symbol": "TERSE_COLON_68FD",
+      "address": 26877,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-69D8",
+      "symbol": "TERSE_COLON_69D8",
+      "address": 27096,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-69F9",
+      "symbol": "TERSE_COLON_69F9",
+      "address": 27129,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6A2B",
+      "symbol": "TERSE_COLON_6A2B",
+      "address": 27179,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6A38",
+      "symbol": "TERSE_COLON_6A38",
+      "address": 27192,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6A94",
+      "symbol": "TERSE_COLON_6A94",
+      "address": 27284,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6A9D",
+      "symbol": "TERSE_COLON_6A9D",
+      "address": 27293,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6AA6",
+      "symbol": "TERSE_COLON_6AA6",
+      "address": 27302,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6AC3",
+      "symbol": "TERSE_COLON_6AC3",
+      "address": 27331,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6AE9",
+      "symbol": "TERSE_COLON_6AE9",
+      "address": 27369,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6B16",
+      "symbol": "TERSE_COLON_6B16",
+      "address": 27414,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6B45",
+      "symbol": "TERSE_COLON_6B45",
+      "address": 27461,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6B7E",
+      "symbol": "TERSE_COLON_6B7E",
+      "address": 27518,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6C17",
+      "symbol": "TERSE_COLON_6C17",
+      "address": 27671,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6C2E",
+      "symbol": "TERSE_COLON_6C2E",
+      "address": 27694,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6C59",
+      "symbol": "TERSE_COLON_6C59",
+      "address": 27737,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6C86",
+      "symbol": "TERSE_COLON_6C86",
+      "address": 27782,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6CB3",
+      "symbol": "TERSE_COLON_6CB3",
+      "address": 27827,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6CE2",
+      "symbol": "TERSE_COLON_6CE2",
+      "address": 27874,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6D0F",
+      "symbol": "TERSE_COLON_6D0F",
+      "address": 27919,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6D3E",
+      "symbol": "TERSE_COLON_6D3E",
+      "address": 27966,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6DA7",
+      "symbol": "TERSE_COLON_6DA7",
+      "address": 28071,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps6-6DD1",
+      "symbol": "INITIAL_THREAD_WORD",
+      "address": 28113,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps6",
+      "configuration": 1,
+      "source": "src/pps6.asm"
+    },
+    {
+      "id": "pps8-AFF1",
+      "symbol": "ATTRACT_SCREEN_ACTION_ENTRY",
+      "address": 45041,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps8",
+      "configuration": 1,
+      "source": "src/pps8.asm"
+    },
+    {
+      "id": "pps8-B41C",
+      "symbol": "ATTRACT_DEMO_STAGE_ENTRY",
+      "address": 46108,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps8",
+      "configuration": 1,
+      "source": "src/pps8.asm"
+    },
+    {
+      "id": "pps8-B465",
+      "symbol": "ATTRACT_DEMO_SHARED_CONTINUATION",
+      "address": 46181,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps8",
+      "configuration": 1,
+      "source": "src/pps8.asm"
+    },
+    {
+      "id": "pps8-B499",
+      "symbol": "ATTRACT_DEMO_SECOND_ACTION",
+      "address": 46233,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps8",
+      "configuration": 1,
+      "source": "src/pps8.asm"
+    },
+    {
+      "id": "pps8-B4C5",
+      "symbol": "ATTRACT_DEMO_THIRD_ACTION",
+      "address": 46277,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps8",
+      "configuration": 1,
+      "source": "src/pps8.asm"
+    },
+    {
+      "id": "pps8-B4FC",
+      "symbol": "ATTRACT_DEMO_QUESTION_TASK",
+      "address": 46332,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps8",
+      "configuration": 1,
+      "source": "src/pps8.asm"
+    },
+    {
+      "id": "pps8-B5D0",
+      "symbol": "TERSE_COLON_B5D0",
+      "address": 46544,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps8",
+      "configuration": 1,
+      "source": "src/pps8.asm"
+    },
+    {
+      "id": "pps8-B5D7",
+      "symbol": "ROUND_TERSE_B5D7",
+      "address": 46551,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps8",
+      "configuration": 1,
+      "source": "src/pps8.asm"
+    },
+    {
+      "id": "pps8-B613",
+      "symbol": "ATTRACT_PROMPT_STAGE_ENTRY",
+      "address": 46611,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps8",
+      "configuration": 1,
+      "source": "src/pps8.asm"
+    },
+    {
+      "id": "pps8-B63B",
+      "symbol": "TERSE_COLON_B63B",
+      "address": 46651,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps8",
+      "configuration": 1,
+      "source": "src/pps8.asm"
+    },
+    {
+      "id": "pps8-B642",
+      "symbol": "ATTRACT_PROMPT_SECOND_ACTION",
+      "address": 46658,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps8",
+      "configuration": 1,
+      "source": "src/pps8.asm"
+    },
+    {
+      "id": "pps8-B67F",
+      "symbol": "ATTRACT_PROMPT_THIRD_ACTION",
+      "address": 46719,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps8",
+      "configuration": 1,
+      "source": "src/pps8.asm"
+    },
+    {
+      "id": "pps8-B6C9",
+      "symbol": "ATTRACT_CHALLENGE_PROMPT_TASK",
+      "address": 46793,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps8",
+      "configuration": 1,
+      "source": "src/pps8.asm"
+    },
+    {
+      "id": "pps8-B83B",
+      "symbol": "TERSE_COLON_B83B",
+      "address": 47163,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps8",
+      "configuration": 1,
+      "source": "src/pps8.asm"
+    },
+    {
+      "id": "pps8-B846",
+      "symbol": "CREDIT_PROMPT_STAGE_ENTRY",
+      "address": 47174,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps8",
+      "configuration": 1,
+      "source": "src/pps8.asm"
+    },
+    {
+      "id": "pps8-B8B4",
+      "symbol": "CREDIT_START_PROMPT_TASK",
+      "address": 47284,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps8",
+      "configuration": 1,
+      "source": "src/pps8.asm"
+    },
+    {
+      "id": "pps8-B952",
+      "symbol": "TERSE_COLON_B952",
+      "address": 47442,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps8",
+      "configuration": 1,
+      "source": "src/pps8.asm"
+    },
+    {
+      "id": "pps8-B9FF",
+      "symbol": "TERSE_COLON_B9FF",
+      "address": 47615,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps8",
+      "configuration": 1,
+      "source": "src/pps8.asm"
+    },
+    {
+      "id": "pps8-BA31",
+      "symbol": "CORRECT_FEEDBACK_AXIS_ANIMATION",
+      "address": 47665,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps8",
+      "configuration": 1,
+      "source": "src/pps8.asm",
+      "stage5": {
+        "role": "correct-answer feedback animation coordinate interpolation",
+        "observedRam": [
+          63211,
+          63254,
+          63256,
+          63258,
+          63260
+        ],
+        "directCallers": [
+          {
+            "word": "pps8-BBB8",
+            "cell": 48078
+          }
+        ],
+        "directCallees": [
+          {
+            "symbol": "XT_ENTER_ACTION_TASK",
+            "address": 5529
+          },
+          {
+            "symbol": "XT_OBJECT_DRAW_SOURCE",
+            "address": 6956
+          },
+          {
+            "symbol": "XT_OBJECT_MASKED_DRAW",
+            "address": 9659
+          },
+          {
+            "symbol": "TERSE_COLON_B9FF",
+            "address": 47615
+          },
+          {
+            "symbol": "TERSE_COLON_2789",
+            "address": 10121
+          }
+        ],
+        "stackEffect": null,
+        "evidence": "two physical PPS8 RST $08 definitions; $01CF equal tokens are not colon entries",
+        "reachableTokenCells": 140,
+        "physicalRamAudit": "lizard43/profpac/docs/STAGE5-PHYSICAL-TRACE.md",
+        "verifiedConstantStores": [
+          {
+            "ram": 63258,
+            "width": 16,
+            "value": 65535,
+            "producerCell": 47668,
+            "storeCell": 47676
+          },
+          {
+            "ram": 63260,
+            "width": 16,
+            "value": 1,
+            "producerCell": 47678,
+            "storeCell": 47684
+          },
+          {
+            "ram": 63211,
+            "width": 8,
+            "value": 0,
+            "producerCell": 47697,
+            "storeCell": 47701
+          },
+          {
+            "ram": 63256,
+            "width": 16,
+            "value": 150,
+            "producerCell": 47703,
+            "storeCell": 47711
+          },
+          {
+            "ram": 63254,
+            "width": 16,
+            "value": 0,
+            "producerCell": 47713,
+            "storeCell": 47719
+          }
+        ],
+        "statePreset": "feedback",
+        "fieldSemantics": {
+          "63211": "feedback animation phase count, incremented and tested 1/2/3/4",
+          "63254": "axis-B terminal target (compared with getter $1CA5)",
+          "63256": "axis-A terminal target (compared with getter $1C96)",
+          "63258": "feedback axis-B movement step, multiplied by 2",
+          "63260": "feedback axis-A movement step / application common movement step"
+        },
+        "objectAxisVocabulary": [
+          7263,
+          7281,
+          7318,
+          7333
+        ],
+        "description": "Feedback task uses two object presentation axes with a phase counter and per-axis step/target tracking; compound task stack contract not proven",
+        "taskControlContract": {
+          "kind": "conditional-task-entry",
+          "entryNative": 5529,
+          "input": {
+            "dataStackTop": "task-context pointer exchanged with IY via EX (SP),IY",
+            "threadedIP": "BC",
+            "continuation": "IY",
+            "controlStack": "IX"
+          },
+          "effects": [
+            "Save BC to task record offsets +0/+1",
+            "Update task flags at +4 and +10",
+            "Compare active task reference at $FE8F"
+          ],
+          "paths": [
+            {
+              "condition": "active context different from $FE8F",
+              "entry": 5593,
+              "operation": "POP IY, load BC from IX, advance IX twice, JP (IY)",
+              "returnMode": "resumed threaded continuation"
+            },
+            {
+              "condition": "current context equals $FE8F",
+              "entry": 5586,
+              "operation": "CALL $0D4A, POP HL, JP $157E",
+              "returnMode": "nonlocal task-scheduler transfer"
+            }
+          ],
+          "fixedForthStackEffect": null,
+          "reason": "resume/scheduler paths execute under distinct task stacks; cannot assign unconditional ordinary ( -- )"
+        },
+        "audioEvidence": {
+          "directSoundOutpCount": 0,
+          "screenPagePort": 191,
+          "soundPortsReviewed": [
+            16,
+            80
+          ],
+          "fullROMCandidateScan": "lizard43/profpac/tools/audit_stage5_full.js"
+        },
+        "postSchedulerStackEffect": "( -- )",
+        "stackPathProof": {
+          "source": "lizard43/profpac/tools/audit_stage5_stack.js",
+          "reachableCells": 140,
+          "initialDepth": 0,
+          "returnDepth": 0,
+          "conflictingBranchJoins": 0,
+          "underflows": 0,
+          "sourceROM": "original PPS8",
+          "schedulerTransfer": "XT_ENTER_ACTION_TASK $1599 modeled separately"
+        }
+      }
+    },
+    {
+      "id": "pps8-BBA7",
+      "symbol": "TERSE_COLON_BBA7",
+      "address": 48039,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps8",
+      "configuration": 1,
+      "source": "src/pps8.asm"
+    },
+    {
+      "id": "pps8-BBB8",
+      "symbol": "CORRECT_FEEDBACK_TASK",
+      "address": 48056,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps8",
+      "configuration": 1,
+      "source": "src/pps8.asm",
+      "stage5": {
+        "role": "correct-answer feedback task",
+        "observedRam": [
+          63320
+        ],
+        "directCallers": [],
+        "directCallees": [
+          {
+            "word": "pps8-BA31",
+            "cell": 48078
+          }
+        ],
+        "stackEffect": null,
+        "evidence": "original PPS8 source, Stage 4/5 ROM analysis",
+        "physicalRamAudit": "lizard43/profpac/docs/STAGE5-PHYSICAL-TRACE.md"
+      }
+    },
+    {
+      "id": "pps8-BBE8",
+      "symbol": "MAIN_APPLICATION_AXIS_ANIMATION",
+      "address": 48104,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps8",
+      "configuration": 1,
+      "source": "src/pps8.asm",
+      "stage5": {
+        "role": "normal-application animation coordinate interpolation",
+        "observedRam": [
+          63254,
+          63256,
+          63260
+        ],
+        "directCallers": [
+          {
+            "word": "pps8-BE66",
+            "cell": 48866
+          }
+        ],
+        "directCallees": [
+          {
+            "symbol": "XT_ENTER_ACTION_TASK",
+            "address": 5529
+          },
+          {
+            "symbol": "XT_SCREEN_INTERCEPT_ACTION",
+            "address": 11563
+          },
+          {
+            "symbol": "XT_OBJECT_DRAW_SOURCE",
+            "address": 6956
+          },
+          {
+            "symbol": "XT_OBJECT_MASKED_DRAW",
+            "address": 9659
+          },
+          {
+            "symbol": "XT_UPDATE_OBJECT_GLYPH",
+            "address": 8323
+          },
+          {
+            "symbol": "TERSE_COLON_2789",
+            "address": 10121
+          }
+        ],
+        "stackEffect": null,
+        "evidence": "two physical PPS8 RST $08 definitions; $01CF equal tokens are not colon entries",
+        "reachableTokenCells": 92,
+        "physicalRamAudit": "lizard43/profpac/docs/STAGE5-PHYSICAL-TRACE.md",
+        "verifiedConstantStores": [
+          {
+            "ram": 63260,
+            "width": 16,
+            "value": 65535,
+            "producerCell": 48118,
+            "storeCell": 48126
+          },
+          {
+            "ram": 63256,
+            "width": 16,
+            "value": 65380,
+            "producerCell": 48138,
+            "storeCell": 48146
+          },
+          {
+            "ram": 63254,
+            "width": 16,
+            "value": 65437,
+            "producerCell": 48148,
+            "storeCell": 48156
+          }
+        ],
+        "statePreset": "application",
+        "fieldSemantics": {
+          "63211": "feedback animation phase count, incremented and tested 1/2/3/4",
+          "63254": "axis-B terminal target (compared with getter $1CA5)",
+          "63256": "axis-A terminal target (compared with getter $1C96)",
+          "63258": "feedback axis-B movement step, multiplied by 2",
+          "63260": "feedback axis-A movement step / application common movement step"
+        },
+        "objectAxisVocabulary": [
+          7263,
+          7281,
+          7318,
+          7333
+        ],
+        "description": "Normal application draws glyphs via PPS2 and interpolates both presentation axes to terminal targets",
+        "taskControlContract": {
+          "kind": "conditional-task-entry",
+          "entryNative": 5529,
+          "input": {
+            "dataStackTop": "task-context pointer exchanged with IY via EX (SP),IY",
+            "threadedIP": "BC",
+            "continuation": "IY",
+            "controlStack": "IX"
+          },
+          "effects": [
+            "Save BC to task record offsets +0/+1",
+            "Update task flags at +4 and +10",
+            "Compare active task reference at $FE8F"
+          ],
+          "paths": [
+            {
+              "condition": "active context different from $FE8F",
+              "entry": 5593,
+              "operation": "POP IY, load BC from IX, advance IX twice, JP (IY)",
+              "returnMode": "resumed threaded continuation"
+            },
+            {
+              "condition": "current context equals $FE8F",
+              "entry": 5586,
+              "operation": "CALL $0D4A, POP HL, JP $157E",
+              "returnMode": "nonlocal task-scheduler transfer"
+            }
+          ],
+          "fixedForthStackEffect": null,
+          "reason": "resume/scheduler paths execute under distinct task stacks; cannot assign unconditional ordinary ( -- )"
+        },
+        "audioEvidence": {
+          "directSoundOutpCount": 0,
+          "screenPagePort": 191,
+          "soundPortsReviewed": [
+            16,
+            80
+          ],
+          "fullROMCandidateScan": "lizard43/profpac/tools/audit_stage5_full.js"
+        },
+        "postSchedulerStackEffect": "( -- )",
+        "stackPathProof": {
+          "source": "lizard43/profpac/tools/audit_stage5_stack.js",
+          "reachableCells": 92,
+          "initialDepth": 0,
+          "returnDepth": 0,
+          "conflictingBranchJoins": 0,
+          "underflows": 0,
+          "sourceROM": "original PPS8",
+          "schedulerTransfer": "XT_ENTER_ACTION_TASK $1599 modeled separately"
+        }
+      }
+    },
+    {
+      "id": "pps8-BCDB",
+      "symbol": "MAIN_PROGRESSION_TASK",
+      "address": 48347,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps8",
+      "configuration": 1,
+      "source": "src/pps8.asm"
+    },
+    {
+      "id": "pps8-BDE3",
+      "symbol": "TERSE_COLON_BDE3",
+      "address": 48611,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps8",
+      "configuration": 1,
+      "source": "src/pps8.asm"
+    },
+    {
+      "id": "pps8-BE66",
+      "symbol": "MAIN_APPLICATION",
+      "address": 48742,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps8",
+      "configuration": 1,
+      "source": "src/pps8.asm",
+      "stage5": {
+        "role": "normal-play application root",
+        "observedRam": [],
+        "directCallers": [],
+        "directCallees": [
+          {
+            "word": "pps8-BBE8",
+            "cell": 48866
+          }
+        ],
+        "stackEffect": null,
+        "evidence": "original PPS8 source, Stage 4/5 ROM analysis",
+        "physicalRamAudit": "lizard43/profpac/docs/STAGE5-PHYSICAL-TRACE.md"
+      }
+    },
+    {
+      "id": "pps9-C032",
+      "symbol": "TERSE_COLON_C032",
+      "address": 49202,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-C05C",
+      "symbol": "ROUND_STATUS_DISPLAY_TASK",
+      "address": 49244,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-C266",
+      "symbol": "ROUND_TERSE_C266",
+      "address": 49766,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-C28C",
+      "symbol": "ROUND_TERSE_C28C",
+      "address": 49804,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-C2B0",
+      "symbol": "RESPONSE_FEEDBACK_TASK",
+      "address": 49840,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-C487",
+      "symbol": "QUESTION_ROUND_OPEN_TASK",
+      "address": 50311,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-C5ED",
+      "symbol": "ROUND_TERSE_C5ED",
+      "address": 50669,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-C606",
+      "symbol": "TERSE_COLON_C606",
+      "address": 50694,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-C693",
+      "symbol": "RESPONSE_TIMER_TASK",
+      "address": 50835,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-C8B2",
+      "symbol": "RESPONSE_CONTROL_TASK",
+      "address": 51378,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-C9D6",
+      "symbol": "RESPONSE_DISPLAY_TASK",
+      "address": 51670,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-CB1A",
+      "symbol": "QUESTION_BANK_WINDOW_TASK",
+      "address": 51994,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-CB75",
+      "symbol": "ROUND_TERSE_CB75",
+      "address": 52085,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-CD01",
+      "symbol": "ANSWER_CURSOR_TASK",
+      "address": 52481,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-CE48",
+      "symbol": "TERSE_COLON_CE48",
+      "address": 52808,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-CEBF",
+      "symbol": "READ_SELECTED_QUESTION_BANK_STATE",
+      "address": 52927,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-CEC8",
+      "symbol": "SELECT_RANDOM_POPULATED_QUESTION_BANK",
+      "address": 52936,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-CEF9",
+      "symbol": "TERSE_COLON_CEF9",
+      "address": 52985,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-CF02",
+      "symbol": "TERSE_COLON_CF02",
+      "address": 52994,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-CF33",
+      "symbol": "TERSE_COLON_CF33",
+      "address": 53043,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-CF48",
+      "symbol": "TERSE_COLON_CF48",
+      "address": 53064,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-CF59",
+      "symbol": "TERSE_COLON_CF59",
+      "address": 53081,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-CF7B",
+      "symbol": "TERSE_COLON_CF7B",
+      "address": 53115,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-CFA1",
+      "symbol": "TERSE_COLON_CFA1",
+      "address": 53153,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-CFE2",
+      "symbol": "ROUND_TERSE_CFE2",
+      "address": 53218,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D020",
+      "symbol": "TERSE_COLON_D020",
+      "address": 53280,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D027",
+      "symbol": "TERSE_COLON_D027",
+      "address": 53287,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D036",
+      "symbol": "TERSE_COLON_D036",
+      "address": 53302,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D0B0",
+      "symbol": "TERSE_COLON_D0B0",
+      "address": 53424,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D0C9",
+      "symbol": "SELECT_SUPER_GAME_CONFIGURATION_0",
+      "address": 53449,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D0D4",
+      "symbol": "SELECT_SUPER_GAME_CONFIGURATION_1",
+      "address": 53460,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D0E5",
+      "symbol": "TERSE_COLON_D0E5",
+      "address": 53477,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D0F9",
+      "symbol": "QUESTION_ROUND_CONTROLLER",
+      "address": 53497,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D36F",
+      "symbol": "QUESTION_SCENE_OPEN_TASK",
+      "address": 54127,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D426",
+      "symbol": "GAME_TERSE_D426",
+      "address": 54310,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D430",
+      "symbol": "COIN_CREDIT_CONTROL_TASK",
+      "address": 54320,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D489",
+      "symbol": "ATTRACT_SOUND_TASK",
+      "address": 54409,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D4DF",
+      "symbol": "START_GAME_CONTROL_TASK",
+      "address": 54495,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D612",
+      "symbol": "TERSE_COLON_D612",
+      "address": 54802,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D61D",
+      "symbol": "TERSE_COLON_D61D",
+      "address": 54813,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D628",
+      "symbol": "TERSE_COLON_D628",
+      "address": 54824,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D66C",
+      "symbol": "DRAW_INITIALS_ENTRY_INSTRUCTIONS",
+      "address": 54892,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D6C1",
+      "symbol": "ROUND_TERSE_D6C1",
+      "address": 54977,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D6CA",
+      "symbol": "ROUND_TERSE_D6CA",
+      "address": 54986,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D703",
+      "symbol": "ROUND_TERSE_D703",
+      "address": 55043,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D72A",
+      "symbol": "TERSE_COLON_D72A",
+      "address": 55082,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D740",
+      "symbol": "TERSE_COLON_D740",
+      "address": 55104,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D752",
+      "symbol": "TERSE_COLON_D752",
+      "address": 55122,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D76B",
+      "symbol": "TERSE_COLON_D76B",
+      "address": 55147,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D781",
+      "symbol": "TERSE_COLON_D781",
+      "address": 55169,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D790",
+      "symbol": "TERSE_COLON_D790",
+      "address": 55184,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D7A1",
+      "symbol": "TERSE_COLON_D7A1",
+      "address": 55201,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D7B2",
+      "symbol": "TERSE_COLON_D7B2",
+      "address": 55218,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D7C3",
+      "symbol": "TERSE_COLON_D7C3",
+      "address": 55235,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D7CC",
+      "symbol": "ROUND_TERSE_D7CC",
+      "address": 55244,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D7EB",
+      "symbol": "TERSE_COLON_D7EB",
+      "address": 55275,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D804",
+      "symbol": "TERSE_COLON_D804",
+      "address": 55300,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D80F",
+      "symbol": "ROUND_TERSE_D80F",
+      "address": 55311,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D82B",
+      "symbol": "TERSE_COLON_D82B",
+      "address": 55339,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D838",
+      "symbol": "TERSE_COLON_D838",
+      "address": 55352,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D845",
+      "symbol": "TERSE_COLON_D845",
+      "address": 55365,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D851",
+      "symbol": "ROUND_TERSE_D851",
+      "address": 55377,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D885",
+      "symbol": "ROUND_TERSE_D885",
+      "address": 55429,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D8C6",
+      "symbol": "TERSE_COLON_D8C6",
+      "address": 55494,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D8CD",
+      "symbol": "ROUND_TERSE_D8CD",
+      "address": 55501,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-D96B",
+      "symbol": "ROUND_TERSE_D96B",
+      "address": 55659,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-DA16",
+      "symbol": "TERSE_COLON_DA16",
+      "address": 55830,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-DA22",
+      "symbol": "ROUND_TERSE_DA22",
+      "address": 55842,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-DA55",
+      "symbol": "INSERT_HIGH_SCORE_ENTRY",
+      "address": 55893,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-DAD3",
+      "symbol": "TERSE_COLON_DAD3",
+      "address": 56019,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-DAF6",
+      "symbol": "ROUND_TERSE_DAF6",
+      "address": 56054,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-DB1B",
+      "symbol": "GAME_OVER_HIGH_SCORE_TASK",
+      "address": 56091,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    },
+    {
+      "id": "pps9-DEBD",
+      "symbol": "SERVICE_THREAD_WORD",
+      "address": 57021,
+      "kind": "colon",
+      "layer": "game",
+      "rom": "pps9",
+      "configuration": "fixed",
+      "source": "src/pps9.asm"
+    }
+  ],
+  "notes": "Physical ROM+address identifies each entry. Bank 0 and bank 1 are separate; semantic names may evolve independently.",
+  "semanticRevision": "Stage 5 232-cell path-complete body stack proof, explicit two-outcome native scheduler contract, current working baseline",
+  "semanticEvidence": {
+    "sourceRepo": "lizard43/profpac",
+    "stage5PhysicalTrace": "docs/STAGE5-PHYSICAL-TRACE.md",
+    "stage5TokenMap": "docs/STAGE5-TOKEN-MAP.md",
+    "stage5TokenCells": 232,
+    "stage5GenuineColonRoots": 2,
+    "stage5FalseRSTMarkers": 7,
+    "stage5PhysicalLiteralReferences": 33,
+    "stage5ProvenConstantStores": 8,
+    "stage5SymbolicallyPromotedTokenCells": 232,
+    "stage5RamSemantics": {
+      "63211": "feedback animation phase count, incremented and tested 1/2/3/4",
+      "63254": "axis-B terminal target (compared with getter $1CA5)",
+      "63256": "axis-A terminal target (compared with getter $1C96)",
+      "63258": "feedback axis-B movement step, multiplied by 2",
+      "63260": "feedback axis-A movement step / application common movement step"
+    },
+    "platformObjectAxisXTs": [
+      7263,
+      7281,
+      7318,
+      7333
+    ],
+    "screenPagePort": 191,
+    "screenPageWrites": [
+      {
+        "at": 48066,
+        "value": 21
+      },
+      {
+        "at": 48114,
+        "value": 42
+      },
+      {
+        "at": 48339,
+        "value": 0
+      }
+    ],
+    "pps2MaskedScreenAction": 11563,
+    "pps2GlyphRefreshNative": 8323,
+    "stage5StackProof": "lizard43/profpac/tools/audit_stage5_stack.js",
+    "stage5SchedulerABI": "lizard43/profpac/docs/STAGE5-STACK-HARDWARE-AUDIT.md",
+    "stage5Acceptance": "lizard43/profpac/docs/STAGE5-ACCEPTANCE.md"
+  }
+}

@@ -139,7 +139,7 @@ execution tokens use explicit `CFG0_` or `CFG1_` aliases.
 Run the focused check directly with:
 
 ```sh
-python3 tools/analyze_question_round.py --check-sources roms/profpac.zip
+python3 tools/analyze_question_round.py --check-sources roms/original/profpac.zip
 ```
 
 `build.sh` runs the same check after assembling all 23 processor-visible ROMs,

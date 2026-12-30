@@ -119,5 +119,5 @@ Prompt text is listed only when the action graph reaches its counted
 string through a direct literal. A dash does not mean that a family has no
 prompt; several families select text indirectly through variant tables.
 
-Run `python3 tools/analyze_question_families.py roms/profpac.zip` to
+Run `python3 tools/analyze_question_families.py roms/original/profpac.zip` to
 validate the inventory and reproduce this report.

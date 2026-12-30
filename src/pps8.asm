@@ -1690,7 +1690,7 @@ ADDRESS_SUM_CHECKSUM_LOOP:
 ; TERSE native wrapper: CALL protected NVRAM bookkeeping reset at $0673
 ; and resume through JP (IY). Invoked by service application.
 REINITIALIZE_BOOKKEEPING_STATE:
-        call $0673                      ; $BE61
+        call FIXED_RESET_BOOKKEEPING_CONTROL_BYTES; $BE61
         jp (iy)                         ; $BE64
 MAIN_APPLICATION:
         rst     $08                             ; $BE66 colon entry

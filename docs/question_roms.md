@@ -249,5 +249,5 @@ contract, extracts directly referenced counted prompts, and checks both the
 canonical initializer source and every structured action graph:
 
 ```sh
-python3 tools/analyze_question_families.py --check-sources roms/profpac.zip
+python3 tools/analyze_question_families.py --check-sources roms/original/profpac.zip
 ```

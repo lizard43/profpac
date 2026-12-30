@@ -15,39 +15,39 @@
         db      $5F,$50,$60,$60,$6F,$7F,$7C,$70,$80,$8A,$8F,$9F,$9C,$99,$AF,$A7 ; $4050
         db      $A0,$B0,$BF,$BC,$C3,$C3,$C9,$DF,$DF,$D4,$EF,$E8,$E8,$F8,$FD,$F5 ; $4060
 ALIAS_SBbang:
-        jp $0532                        ; $4070
+        jp XT_SBbang                    ; $4070
 ALIAS_BONE:
-        jp $053a                        ; $4073
+        jp XT_BONE                      ; $4073
 ALIAS_BZERO:
-        jp $053f                        ; $4076
+        jp XT_BZERO                     ; $4076
 ALIAS_1minusBbang:
-        jp $0544                        ; $4079
+        jp XT_1minusBbang               ; $4079
 ALIAS_1plusBbang:
-        jp $0549                        ; $407C
+        jp XT_1plusBbang                ; $407C
 ALIAS_plusBbang:
-        jp $054e                        ; $407F
+        jp XT_plusBbang                 ; $407F
 ALIAS_minusBbang:
-        jp $0555                        ; $4082
+        jp XT_minusBbang                ; $4082
 ALIAS_MOVE:
-        jp $05a3                        ; $4085
+        jp XT_MOVE                      ; $4085
 ALIAS_Bbang:
-        jp $055c                        ; $4088
+        jp XT_Bbang                     ; $4088
 ALIAS_bang:
-        jp $0561                        ; $408B
+        jp XT_bang                      ; $408B
 ALIAS_ONE:
-        jp $056f                        ; $408E
+        jp XT_ONE                       ; $408E
 ALIAS_ZERO:
-        jp $0569                        ; $4091
+        jp XT_ZERO                      ; $4091
 ALIAS_1minusbang:
-        jp $0575                        ; $4094
+        jp XT_1minusbang                ; $4094
 ALIAS_1plusbang:
-        jp $0588                        ; $4097
+        jp XT_1plusbang                 ; $4097
 ALIAS_plusbang:
-        jp $057d                        ; $409A
+        jp XT_plusbang                  ; $409A
 ALIAS_minusbang:
-        jp $0590                        ; $409D
+        jp XT_minusbang                 ; $409D
 ALIAS_Sbang:
-        jp $059e                        ; $40A0
+        jp XT_Sbang                     ; $40A0
         db      $06,$00,$00,$01,$0A,$78,$CC,$CC,$CC,$CC,$FC,$CC,$CC,$CC,$CC,$06 ; $40A3
         db      $00,$00,$01,$0A,$F8,$CC,$CC,$CC,$F8,$CC,$CC,$CC,$CC,$F8,$06,$00 ; $40B3
         db      $00,$01,$0A,$78,$CC,$CC,$C0,$C0,$C0,$C0,$CC,$CC,$78,$06,$00,$00 ; $40C3
@@ -1472,7 +1472,7 @@ CHECKSUM_SELECTED_PROGRAM_BANK:
         ld d,(hl)                       ; $49BE
         pop hl                          ; $49BF
         push bc                         ; $49C0
-        jp $0095                        ; $49C1
+        jp FIXED_CHECK_BANKED_ROM       ; $49C1
 COUNT_BYTE_MISMATCHES:
         exx                             ; $49C4
         in a,(PORT_INPUT_PRIMARY)       ; $49C5

@@ -165,6 +165,8 @@ The original archive is the reference for verification. The generated
 
 ## Documentation
 
+The [TERSE dictionary](dictionary/README.md) provides the bank-aware runtime, root, platform, game and question components.
+
 The [Documentation Index](docs/README.md) organizes the maintained architecture,
 ROM inventory, original references and historical research checkpoints.
 

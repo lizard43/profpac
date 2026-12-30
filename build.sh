@@ -295,4 +295,6 @@ run_analysis "TERSE state" analysis_terse_state node tools/analyze_shared_thread
 echo "  TERSE state:         two colon roots / seven XT_equal / RAM quartet OK"
 run_analysis "PLD" analysis_pld python3 "$PLD_ANALYZER" --check "$OUTPUT"
 echo "  PLD:                 OK"
+run_analysis "TERSE dictionary" analysis_dictionary node tools/verify_dictionary.js
+echo "  TERSE dictionary:    100 root / 54 platform / 436 game / 130 question records OK"
 echo "SUCCESS: 23 ROMs and MAME ZIP match original (SHA-1 $package_sha1)"

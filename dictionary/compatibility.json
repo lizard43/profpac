@@ -1,0 +1,108 @@
+{
+  "schema": "dna-terse-compatibility-v1",
+  "id": "z80-direct16-profpac-v20261102-0008-pps1-f7a9606ce6d66c3e6d210cc25572904aeab2b6c8",
+  "version": "v20261102-0008",
+  "cpu": "z80",
+  "threading": "direct-address16",
+  "fixedAddress": true,
+  "hostInterpreter": null,
+  "xc": null,
+  "romArchiveSha1": "fc2c27f04a1a173ae79b5fb91c69ff85cc479c9c",
+  "requiredROMs": {
+    "program": {
+      "pps1": "f7a9606ce6d66c3e6d210cc25572904aeab2b6c8",
+      "pps2": "b730b24088dcfddbe954670ff9212b7383c923f6",
+      "pps3": "ffbb156f417d20478117b39de28a15680993b528",
+      "pps4": "33c797c690801afded45091d822347e1ecc72b54",
+      "pps5": "fb4d3ba40697425d69ee19bfdcf00aea1df5fa80",
+      "pps6": "f706cef6518b7d839377aa8a7c75fdeed4985c57",
+      "pps7": "201b930cca9669114ffc97978cade69587e34a0f",
+      "pps8": "786b30cd7a7db55bdde05909d7a1a7f122b6e546",
+      "pps9": "8b7ed84090dbc5181deef6f55ec755c05d4c0d5e"
+    },
+    "questions": {
+      "ppq1": "d81caaa639f63d971a0d3199b9da6359211edf3d",
+      "ppq2": "f9455868c70f479ede0e0621f21f69da165d9b7a",
+      "ppq3": "24fb14c6b31b7f27e0737605cfbf963d29dd3fc5",
+      "ppq4": "92d2391e4c8aef46cc8e92b8cf9a8ec9a1b5ff68",
+      "ppq5": "d5d6afaadb022b109c14c3911eceb0769204df6c",
+      "ppq6": "45b4925709da6790676319268398f6cfcf12794b",
+      "ppq7": "f2f09fdb13920012a6a43958b640d7a06c0c8e69",
+      "ppq8": "e8fe02c85e90320680a14ad560204d5c235730ad",
+      "ppq9": "2f03f799c319309b5ebf9a5299891d1824398ba5",
+      "ppq10": "db991b93001d2da16b398ee8e9b01b8f0dfe5740",
+      "ppq11": "7f68a8b89117b7ab8724869401a861fe7cff28d9",
+      "ppq12": "c7052bf9ce9d2006dda5ddc07ad164d0119b86ea",
+      "ppq13": "d47655300c8747698a46f30deb65fe762073e869",
+      "ppq14": "73d28a79b76795d3016dd608f9ab3d255f40e477"
+    }
+  },
+  "bankLayouts": [
+    {
+      "rom": "pps1",
+      "start": 0,
+      "end": 8191,
+      "configuration": "fixed"
+    },
+    {
+      "rom": "pps2",
+      "start": 8192,
+      "end": 16383,
+      "configuration": "fixed"
+    },
+    {
+      "rom": "pps3",
+      "start": 32768,
+      "end": 40959,
+      "configuration": 0
+    },
+    {
+      "rom": "pps4",
+      "start": 40960,
+      "end": 49151,
+      "configuration": 0
+    },
+    {
+      "rom": "pps5",
+      "start": 16384,
+      "end": 24575,
+      "configuration": 1
+    },
+    {
+      "rom": "pps6",
+      "start": 24576,
+      "end": 32767,
+      "configuration": 1
+    },
+    {
+      "rom": "pps7",
+      "start": 32768,
+      "end": 40959,
+      "configuration": 1
+    },
+    {
+      "rom": "pps8",
+      "start": 40960,
+      "end": 49151,
+      "configuration": 1
+    },
+    {
+      "rom": "pps9",
+      "start": 49152,
+      "end": 57343,
+      "configuration": "fixed"
+    }
+  ],
+  "questionSelector": {
+    "port": 243,
+    "configuration": 0,
+    "window": [
+      16384,
+      32767
+    ],
+    "first": 128,
+    "last": 141
+  },
+  "notes": "No automatic token renumbering, cross-bank alias collapsing or compiler binding. Source environment and XC are distinct.",
+  "compatibilityId": "z80-direct16-profpac-v20261102-0008-pps1-f7a9606ce6d66c3e6d210cc25572904aeab2b6c8"
+}

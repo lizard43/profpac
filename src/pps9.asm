@@ -1269,11 +1269,11 @@ NATIVE_CB66:
         pop hl                          ; $CB67
         ex (sp),hl                      ; $CB68
         ex de,hl                        ; $CB69
-        call $05dd                      ; $CB6A
+        call FIXED_NVRAM_STORE_WORD     ; $CB6A
         inc hl                          ; $CB6D
         inc hl                          ; $CB6E
         pop de                          ; $CB6F
-        call $05dd                      ; $CB70
+        call FIXED_NVRAM_STORE_WORD     ; $CB70
         jp (iy)                         ; $CB73
 ; Recovered reachable question-round TERSE word.
 ROUND_TERSE_CB75:
@@ -1985,13 +1985,13 @@ TERSE_COLON_D036:
         dw      XT_BONE                 ; $D09D _BONE
         dw      XT_RETURN               ; $D09F _RETURN
 NATIVE_D0A1:
-        call $07fe                      ; $D0A1
+        call FIXED_ACCOUNT_TIME_IN_90_UNIT_BUCKETS; $D0A1
         jp (iy)                         ; $D0A4
 NATIVE_D0A6:
-        call $0813                      ; $D0A6
+        call FIXED_ACCOUNT_TIME_IN_180_UNIT_BUCKETS; $D0A6
         jp (iy)                         ; $D0A9
 NATIVE_D0AB:
-        call $07e7                      ; $D0AB
+        call FIXED_ACCOUNT_ONE_OR_TWO_PLAYER_SCORES; $D0AB
         jp (iy)                         ; $D0AE
 TERSE_COLON_D0B0:
         rst     $08                             ; $D0B0 colon entry
@@ -2027,7 +2027,7 @@ SELECT_SUPER_GAME_CONFIGURATION_1:
         dw      XT_OUTP                 ; $D0DC _OUTP
         dw      XT_RETURN               ; $D0DE _RETURN
 NATIVE_D0E0:
-        call $0673                      ; $D0E0
+        call FIXED_RESET_BOOKKEEPING_CONTROL_BYTES; $D0E0
         jp (iy)                         ; $D0E3
 TERSE_COLON_D0E5:
         rst     $08                             ; $D0E5 colon entry

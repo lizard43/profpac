@@ -94,7 +94,7 @@ vehicles, table-setting objects, and mirrored dog/deer figures. Inline
 rows make the exact stored image readable without assigning palette
 colors that the record does not own.
 
-Run `python3 tools/analyze_ppq_graphics.py roms/profpac.zip --check-sources`
+Run `python3 tools/analyze_ppq_graphics.py roms/original/profpac.zip --check-sources`
 to validate the record geometry, range separation, and inline source
 annotations.
 

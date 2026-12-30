@@ -1,0 +1,3613 @@
+{
+  "schema": "dna-terse-dictionary-component-v1",
+  "id": "profpac-question",
+  "version": "v20261102-0008",
+  "compatibilityId": "z80-direct16-profpac-v20261102-0008-pps1-f7a9606ce6d66c3e6d210cc25572904aeab2b6c8",
+  "encoding": "execution-address16",
+  "layers": [
+    "question"
+  ],
+  "counts": {
+    "banks": 14,
+    "tiers": 112,
+    "references": 201,
+    "uniqueInitializers": 130,
+    "actionFamilies": 45,
+    "reachableActionDefinitions": 401
+  },
+  "provenance": {
+    "repository": "lizard43/profpac",
+    "commit": "dc9dfcaa6a14414caa6f4534ce2922aa12deec4d",
+    "source": "structured PPQ assembly root and tier tables",
+    "archive": "roms/orig/profpac.zip"
+  },
+  "bankMapping": {
+    "selectionPort": 243,
+    "programConfiguration": 0,
+    "window": [
+      16384,
+      32767
+    ]
+  },
+  "banks": [
+    {
+      "rom": "ppq1",
+      "sha1": "d81caaa639f63d971a0d3199b9da6359211edf3d",
+      "bytes": 16384,
+      "rootDirectory": 31584,
+      "selector": 128,
+      "configuration": 0,
+      "window": [
+        16384,
+        32767
+      ],
+      "buckets": [
+        {
+          "tier": 0,
+          "bucketAddress": 31546,
+          "initializers": [
+            {
+              "symbol": "MIRROR_FLOCK_V0_1_T0_2_INIT",
+              "address": 21406
+            }
+          ]
+        },
+        {
+          "tier": 1,
+          "bucketAddress": 31549,
+          "initializers": [
+            {
+              "symbol": "DIALED_NUMBER_T1_INIT",
+              "address": 31482
+            },
+            {
+              "symbol": "FILL_BLANK_V0_3_T1_2_INIT",
+              "address": 22974
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "bucketAddress": 31554,
+          "initializers": [
+            {
+              "symbol": "MIRROR_FLOCK_V0_1_T0_2_INIT",
+              "address": 21406
+            },
+            {
+              "symbol": "DIALED_NUMBER_T2_3_INIT",
+              "address": 31498
+            },
+            {
+              "symbol": "FILL_BLANK_V0_3_T1_2_INIT",
+              "address": 22974
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "bucketAddress": 31561,
+          "initializers": [
+            {
+              "symbol": "DIALED_NUMBER_T2_3_INIT",
+              "address": 31498
+            },
+            {
+              "symbol": "FILL_BLANK_V4_7_T3_4_INIT",
+              "address": 22988
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "bucketAddress": 31566,
+          "initializers": [
+            {
+              "symbol": "DIALED_NUMBER_T4_5_INIT",
+              "address": 31514
+            },
+            {
+              "symbol": "FILL_BLANK_V4_7_T3_4_INIT",
+              "address": 22988
+            }
+          ]
+        },
+        {
+          "tier": 5,
+          "bucketAddress": 31571,
+          "initializers": [
+            {
+              "symbol": "DIALED_NUMBER_T4_5_INIT",
+              "address": 31514
+            },
+            {
+              "symbol": "FILL_BLANK_V8_12_T5_6_INIT",
+              "address": 23007
+            }
+          ]
+        },
+        {
+          "tier": 6,
+          "bucketAddress": 31576,
+          "initializers": [
+            {
+              "symbol": "DIALED_NUMBER_T6_7_INIT",
+              "address": 31530
+            },
+            {
+              "symbol": "FILL_BLANK_V8_12_T5_6_INIT",
+              "address": 23007
+            }
+          ]
+        },
+        {
+          "tier": 7,
+          "bucketAddress": 31581,
+          "initializers": [
+            {
+              "symbol": "DIALED_NUMBER_T6_7_INIT",
+              "address": 31530
+            }
+          ]
+        }
+      ],
+      "uniqueInitializers": 8
+    },
+    {
+      "rom": "ppq2",
+      "sha1": "f9455868c70f479ede0e0621f21f69da165d9b7a",
+      "bytes": 16384,
+      "rootDirectory": 31991,
+      "selector": 129,
+      "configuration": 0,
+      "window": [
+        16384,
+        32767
+      ],
+      "buckets": [
+        {
+          "tier": 0,
+          "bucketAddress": 31937,
+          "initializers": [
+            {
+              "symbol": "LINE_COUNT_V0_1_T0_INIT",
+              "address": 23610
+            },
+            {
+              "symbol": "FIGURE_MIRROR_V0_1_T0_3_INIT",
+              "address": 26542
+            },
+            {
+              "symbol": "CIRCLE_COUNT_V0_1_T0_INIT",
+              "address": 22654
+            }
+          ]
+        },
+        {
+          "tier": 1,
+          "bucketAddress": 31944,
+          "initializers": [
+            {
+              "symbol": "LINE_COUNT_V2_4_T1_INIT",
+              "address": 23630
+            },
+            {
+              "symbol": "CIRCLE_COUNT_V2_3_T1_INIT",
+              "address": 22672
+            },
+            {
+              "symbol": "IMAGE_MIRROR_V0_3_T1_4_6_INIT",
+              "address": 31919
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "bucketAddress": 31951,
+          "initializers": [
+            {
+              "symbol": "LINE_COUNT_V5_7_T2_INIT",
+              "address": 23655
+            },
+            {
+              "symbol": "PICTURE_COUNT_V0_7_T2_INIT",
+              "address": 31271
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "bucketAddress": 31956,
+          "initializers": [
+            {
+              "symbol": "LINE_COUNT_V4_15_T3_6_7_INIT",
+              "address": 23730
+            },
+            {
+              "symbol": "FIGURE_MIRROR_V0_1_T0_3_INIT",
+              "address": 26542
+            },
+            {
+              "symbol": "CIRCLE_COUNT_V4_5_T3_INIT",
+              "address": 22695
+            },
+            {
+              "symbol": "PICTURE_COUNT_V8_15_T3_INIT",
+              "address": 31289
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "bucketAddress": 31965,
+          "initializers": [
+            {
+              "symbol": "LINE_COUNT_V8_11_T4_INIT",
+              "address": 23680
+            },
+            {
+              "symbol": "IMAGE_MIRROR_V0_3_T1_4_6_INIT",
+              "address": 31919
+            }
+          ]
+        },
+        {
+          "tier": 5,
+          "bucketAddress": 31970,
+          "initializers": [
+            {
+              "symbol": "LINE_COUNT_V12_15_T5_INIT",
+              "address": 23705
+            },
+            {
+              "symbol": "CIRCLE_COUNT_V6_7_T5_7_INIT",
+              "address": 22718
+            },
+            {
+              "symbol": "PICTURE_COUNT_V16_23_T5_INIT",
+              "address": 31312
+            }
+          ]
+        },
+        {
+          "tier": 6,
+          "bucketAddress": 31977,
+          "initializers": [
+            {
+              "symbol": "LINE_COUNT_V4_15_T3_6_7_INIT",
+              "address": 23730
+            },
+            {
+              "symbol": "IMAGE_MIRROR_V0_3_T1_4_6_INIT",
+              "address": 31919
+            },
+            {
+              "symbol": "PICTURE_COUNT_V24_31_T6_7_INIT",
+              "address": 31335
+            }
+          ]
+        },
+        {
+          "tier": 7,
+          "bucketAddress": 31984,
+          "initializers": [
+            {
+              "symbol": "LINE_COUNT_V4_15_T3_6_7_INIT",
+              "address": 23730
+            },
+            {
+              "symbol": "CIRCLE_COUNT_V6_7_T5_7_INIT",
+              "address": 22718
+            },
+            {
+              "symbol": "PICTURE_COUNT_V24_31_T6_7_INIT",
+              "address": 31335
+            }
+          ]
+        }
+      ],
+      "uniqueInitializers": 16
+    },
+    {
+      "rom": "ppq3",
+      "sha1": "24fb14c6b31b7f27e0737605cfbf963d29dd3fc5",
+      "bytes": 16384,
+      "rootDirectory": 31138,
+      "selector": 130,
+      "configuration": 0,
+      "window": [
+        16384,
+        32767
+      ],
+      "buckets": [
+        {
+          "tier": 0,
+          "bucketAddress": 31108,
+          "initializers": [
+            {
+              "symbol": "COMPLETE_FIGURE_A_T0_4_INIT",
+              "address": 20971
+            }
+          ]
+        },
+        {
+          "tier": 1,
+          "bucketAddress": 31111,
+          "initializers": [
+            {
+              "symbol": "JUGGLER_MEMORY_V4_6_T1_INIT",
+              "address": 31037
+            },
+            {
+              "symbol": "IMAGE_MIRROR_B_V1_T1_4_INIT",
+              "address": 26413
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "bucketAddress": 31116,
+          "initializers": [
+            {
+              "symbol": "IMAGE_MIRROR_A_V0_3_T2_6_INIT",
+              "address": 23907
+            },
+            {
+              "symbol": "IMAGE_MIRROR_B_VFIXED_T2_INIT",
+              "address": 26400
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "bucketAddress": 31121,
+          "initializers": [
+            {
+              "symbol": "JUGGLER_MEMORY_V0_3_T3_INIT",
+              "address": 31056
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "bucketAddress": 31124,
+          "initializers": [
+            {
+              "symbol": "COMPLETE_FIGURE_A_T0_4_INIT",
+              "address": 20971
+            },
+            {
+              "symbol": "IMAGE_MIRROR_B_V1_T1_4_INIT",
+              "address": 26413
+            }
+          ]
+        },
+        {
+          "tier": 5,
+          "bucketAddress": 31129,
+          "initializers": [
+            {
+              "symbol": "JUGGLER_MEMORY_V12_15_T5_INIT",
+              "address": 31070
+            }
+          ]
+        },
+        {
+          "tier": 6,
+          "bucketAddress": 31132,
+          "initializers": [
+            {
+              "symbol": "IMAGE_MIRROR_A_V0_3_T2_6_INIT",
+              "address": 23907
+            }
+          ]
+        },
+        {
+          "tier": 7,
+          "bucketAddress": 31135,
+          "initializers": [
+            {
+              "symbol": "JUGGLER_MEMORY_V7_11_T7_INIT",
+              "address": 31089
+            }
+          ]
+        }
+      ],
+      "uniqueInitializers": 8
+    },
+    {
+      "rom": "ppq4",
+      "sha1": "92d2391e4c8aef46cc8e92b8cf9a8ec9a1b5ff68",
+      "bytes": 16384,
+      "rootDirectory": 29831,
+      "selector": 131,
+      "configuration": 0,
+      "window": [
+        16384,
+        32767
+      ],
+      "buckets": [
+        {
+          "tier": 0,
+          "bucketAddress": 29795,
+          "initializers": [
+            {
+              "symbol": "LEFT_RIGHT_TURNS_V0_T0_INIT",
+              "address": 29701
+            },
+            {
+              "symbol": "COMPLETE_FIGURE_A_T0_2_4_INIT",
+              "address": 20029
+            }
+          ]
+        },
+        {
+          "tier": 1,
+          "bucketAddress": 29800,
+          "initializers": [
+            {
+              "symbol": "LEFT_RIGHT_TURNS_V1_T1_INIT",
+              "address": 29712
+            },
+            {
+              "symbol": "COMPLETE_FIGURE_B_T1_3_5_INIT",
+              "address": 22576
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "bucketAddress": 29805,
+          "initializers": [
+            {
+              "symbol": "LEFT_RIGHT_TURNS_V2_T2_INIT",
+              "address": 29723
+            },
+            {
+              "symbol": "COMPLETE_FIGURE_A_T0_2_4_INIT",
+              "address": 20029
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "bucketAddress": 29810,
+          "initializers": [
+            {
+              "symbol": "LEFT_RIGHT_TURNS_V3_T3_INIT",
+              "address": 29735
+            },
+            {
+              "symbol": "COMPLETE_FIGURE_B_T1_3_5_INIT",
+              "address": 22576
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "bucketAddress": 29815,
+          "initializers": [
+            {
+              "symbol": "LEFT_RIGHT_TURNS_V4_T4_INIT",
+              "address": 29747
+            },
+            {
+              "symbol": "COMPLETE_FIGURE_A_T0_2_4_INIT",
+              "address": 20029
+            }
+          ]
+        },
+        {
+          "tier": 5,
+          "bucketAddress": 29820,
+          "initializers": [
+            {
+              "symbol": "LEFT_RIGHT_TURNS_V5_T5_INIT",
+              "address": 29759
+            },
+            {
+              "symbol": "COMPLETE_FIGURE_B_T1_3_5_INIT",
+              "address": 22576
+            }
+          ]
+        },
+        {
+          "tier": 6,
+          "bucketAddress": 29825,
+          "initializers": [
+            {
+              "symbol": "LEFT_RIGHT_TURNS_V6_T6_INIT",
+              "address": 29771
+            }
+          ]
+        },
+        {
+          "tier": 7,
+          "bucketAddress": 29828,
+          "initializers": [
+            {
+              "symbol": "LEFT_RIGHT_TURNS_V7_T7_INIT",
+              "address": 29783
+            }
+          ]
+        }
+      ],
+      "uniqueInitializers": 10
+    },
+    {
+      "rom": "ppq5",
+      "sha1": "d5d6afaadb022b109c14c3911eceb0769204df6c",
+      "bytes": 16384,
+      "rootDirectory": 32432,
+      "selector": 132,
+      "configuration": 0,
+      "window": [
+        16384,
+        32767
+      ],
+      "buckets": [
+        {
+          "tier": 0,
+          "bucketAddress": 32386,
+          "initializers": [
+            {
+              "symbol": "NUMBER_TRANSFORM_V0_1_T0_INIT",
+              "address": 28320
+            },
+            {
+              "symbol": "IMAGE_MIRROR_V0_3_T0_2_INIT",
+              "address": 32372
+            }
+          ]
+        },
+        {
+          "tier": 1,
+          "bucketAddress": 32391,
+          "initializers": [
+            {
+              "symbol": "NUMBER_TRANSFORM_V2_3_T1_INIT",
+              "address": 28345
+            },
+            {
+              "symbol": "NUMBER_PROGRESSION_T1_4_INIT",
+              "address": 31135
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "bucketAddress": 32396,
+          "initializers": [
+            {
+              "symbol": "NUMBER_TRANSFORM_V4_5_T2_INIT",
+              "address": 28375
+            },
+            {
+              "symbol": "VISUAL_ANALOGY_V0_1_T2_INIT",
+              "address": 21612
+            },
+            {
+              "symbol": "IMAGE_MIRROR_V0_3_T0_2_INIT",
+              "address": 32372
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "bucketAddress": 32403,
+          "initializers": [
+            {
+              "symbol": "NUMBER_TRANSFORM_V6_7_T3_INIT",
+              "address": 28405
+            },
+            {
+              "symbol": "VISUAL_ANALOGY_V2_3_T3_INIT",
+              "address": 21630
+            },
+            {
+              "symbol": "OPERATION_SEQUENCE_T3_5_6_7_INIT",
+              "address": 26667
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "bucketAddress": 32410,
+          "initializers": [
+            {
+              "symbol": "NUMBER_TRANSFORM_V8_9_T4_INIT",
+              "address": 28435
+            },
+            {
+              "symbol": "VISUAL_ANALOGY_V4_5_T4_INIT",
+              "address": 21653
+            },
+            {
+              "symbol": "NUMBER_PROGRESSION_T1_4_INIT",
+              "address": 31135
+            }
+          ]
+        },
+        {
+          "tier": 5,
+          "bucketAddress": 32417,
+          "initializers": [
+            {
+              "symbol": "NUMBER_TRANSFORM_V10_11_T5_INIT",
+              "address": 28465
+            },
+            {
+              "symbol": "OPERATION_SEQUENCE_T3_5_6_7_INIT",
+              "address": 26667
+            }
+          ]
+        },
+        {
+          "tier": 6,
+          "bucketAddress": 32422,
+          "initializers": [
+            {
+              "symbol": "NUMBER_TRANSFORM_V12_13_T6_INIT",
+              "address": 28495
+            },
+            {
+              "symbol": "OPERATION_SEQUENCE_T3_5_6_7_INIT",
+              "address": 26667
+            }
+          ]
+        },
+        {
+          "tier": 7,
+          "bucketAddress": 32427,
+          "initializers": [
+            {
+              "symbol": "NUMBER_TRANSFORM_V4_13_T7_INIT",
+              "address": 28525
+            },
+            {
+              "symbol": "OPERATION_SEQUENCE_T3_5_6_7_INIT",
+              "address": 26667
+            }
+          ]
+        }
+      ],
+      "uniqueInitializers": 14
+    },
+    {
+      "rom": "ppq6",
+      "sha1": "45b4925709da6790676319268398f6cfcf12794b",
+      "bytes": 16384,
+      "rootDirectory": 31606,
+      "selector": 133,
+      "configuration": 0,
+      "window": [
+        16384,
+        32767
+      ],
+      "buckets": [
+        {
+          "tier": 0,
+          "bucketAddress": 31564,
+          "initializers": [
+            {
+              "symbol": "FIGURE_MEMORY_V0_4_T0_INIT",
+              "address": 30555
+            }
+          ]
+        },
+        {
+          "tier": 1,
+          "bucketAddress": 31567,
+          "initializers": [
+            {
+              "symbol": "HAND_MEMORY_V0_1_T1_INIT",
+              "address": 25341
+            },
+            {
+              "symbol": "FIGURE_MEMORY_V0_4_T1_INIT",
+              "address": 31470
+            },
+            {
+              "symbol": "FIGURE_MEMORY_V10_14_T1_INIT",
+              "address": 31075
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "bucketAddress": 31574,
+          "initializers": [
+            {
+              "symbol": "HAND_MEMORY_V2_3_T2_INIT",
+              "address": 25355
+            },
+            {
+              "symbol": "FIGURE_MEMORY_V5_9_T2_INIT",
+              "address": 31498
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "bucketAddress": 31579,
+          "initializers": [
+            {
+              "symbol": "HAND_MEMORY_V4_6_T3_INIT",
+              "address": 25374
+            },
+            {
+              "symbol": "FIGURE_MEMORY_V5_9_T3_INIT",
+              "address": 30583
+            },
+            {
+              "symbol": "FIGURE_MEMORY_V0_4_T3_INIT",
+              "address": 31108
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "bucketAddress": 31586,
+          "initializers": [
+            {
+              "symbol": "HAND_MEMORY_V7_9_T4_INIT",
+              "address": 25393
+            },
+            {
+              "symbol": "FIGURE_MEMORY_V10_15_T4_INIT",
+              "address": 30616
+            }
+          ]
+        },
+        {
+          "tier": 5,
+          "bucketAddress": 31591,
+          "initializers": [
+            {
+              "symbol": "HAND_MEMORY_V10_12_T5_INIT",
+              "address": 25412
+            },
+            {
+              "symbol": "FIGURE_MEMORY_V15_20_T5_INIT",
+              "address": 31136
+            }
+          ]
+        },
+        {
+          "tier": 6,
+          "bucketAddress": 31596,
+          "initializers": [
+            {
+              "symbol": "HAND_MEMORY_V13_15_T6_INIT",
+              "address": 25431
+            },
+            {
+              "symbol": "FIGURE_MEMORY_V5_9_T6_INIT",
+              "address": 31169
+            }
+          ]
+        },
+        {
+          "tier": 7,
+          "bucketAddress": 31601,
+          "initializers": [
+            {
+              "symbol": "HAND_MEMORY_V0_15_T7_INIT",
+              "address": 25450
+            },
+            {
+              "symbol": "FIGURE_MEMORY_V10_15_T7_INIT",
+              "address": 31531
+            }
+          ]
+        }
+      ],
+      "uniqueInitializers": 17
+    },
+    {
+      "rom": "ppq7",
+      "sha1": "f2f09fdb13920012a6a43958b640d7a06c0c8e69",
+      "bytes": 16384,
+      "rootDirectory": 32239,
+      "selector": 134,
+      "configuration": 0,
+      "window": [
+        16384,
+        32767
+      ],
+      "buckets": [
+        {
+          "tier": 0,
+          "bucketAddress": 32205,
+          "initializers": [
+            {
+              "symbol": "IMAGE_MIRROR_PAIR_V0_3_T0_3_INIT",
+              "address": 28220
+            }
+          ]
+        },
+        {
+          "tier": 1,
+          "bucketAddress": 32208,
+          "initializers": [
+            {
+              "symbol": "BOX_MEMBERSHIP_V0_4_T1_INIT",
+              "address": 25484
+            },
+            {
+              "symbol": "OBJECT_COUNT_V0_12_T1_INIT",
+              "address": 32118
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "bucketAddress": 32213,
+          "initializers": [
+            {
+              "symbol": "OBJECT_COUNT_V13_25_T2_3_INIT",
+              "address": 32136
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "bucketAddress": 32216,
+          "initializers": [
+            {
+              "symbol": "IMAGE_MIRROR_PAIR_V0_3_T0_3_INIT",
+              "address": 28220
+            },
+            {
+              "symbol": "BOX_MEMBERSHIP_V5_7_T3_INIT",
+              "address": 25498
+            },
+            {
+              "symbol": "OBJECT_COUNT_V13_25_T2_3_INIT",
+              "address": 32136
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "bucketAddress": 32223,
+          "initializers": [
+            {
+              "symbol": "OBJECT_COUNT_V26_38_T4_5_INIT",
+              "address": 32159
+            }
+          ]
+        },
+        {
+          "tier": 5,
+          "bucketAddress": 32226,
+          "initializers": [
+            {
+              "symbol": "BOX_MEMBERSHIP_V8_10_T5_INIT",
+              "address": 25517
+            },
+            {
+              "symbol": "OBJECT_COUNT_V26_38_T4_5_INIT",
+              "address": 32159
+            }
+          ]
+        },
+        {
+          "tier": 6,
+          "bucketAddress": 32231,
+          "initializers": [
+            {
+              "symbol": "BOX_MEMBERSHIP_V10_14_T6_INIT",
+              "address": 25536
+            },
+            {
+              "symbol": "OBJECT_COUNT_V39_51_T6_7_INIT",
+              "address": 32182
+            }
+          ]
+        },
+        {
+          "tier": 7,
+          "bucketAddress": 32236,
+          "initializers": [
+            {
+              "symbol": "OBJECT_COUNT_V39_51_T6_7_INIT",
+              "address": 32182
+            }
+          ]
+        }
+      ],
+      "uniqueInitializers": 9
+    },
+    {
+      "rom": "ppq8",
+      "sha1": "e8fe02c85e90320680a14ad560204d5c235730ad",
+      "bytes": 16384,
+      "rootDirectory": 32311,
+      "selector": 135,
+      "configuration": 0,
+      "window": [
+        16384,
+        32767
+      ],
+      "buckets": [
+        {
+          "tier": 0,
+          "bucketAddress": 32285,
+          "initializers": [
+            {
+              "symbol": "IMAGE_MIRROR_V0_1_T0_2_INIT",
+              "address": 27352
+            }
+          ]
+        },
+        {
+          "tier": 1,
+          "bucketAddress": 32288,
+          "initializers": [
+            {
+              "symbol": "VISUAL_PROGRESSION_V2_T1_INIT",
+              "address": 24631
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "bucketAddress": 32291,
+          "initializers": [
+            {
+              "symbol": "IMAGE_MIRROR_V0_1_T0_2_INIT",
+              "address": 27352
+            },
+            {
+              "symbol": "TABLE_MEMORY_V10_19_T2_INIT",
+              "address": 32214
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "bucketAddress": 32296,
+          "initializers": [
+            {
+              "symbol": "VISUAL_PROGRESSION_VFIXED_T3_INIT",
+              "address": 24605
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "bucketAddress": 32299,
+          "initializers": [
+            {
+              "symbol": "TABLE_MEMORY_V5_19_T4_INIT",
+              "address": 32233
+            }
+          ]
+        },
+        {
+          "tier": 5,
+          "bucketAddress": 32302,
+          "initializers": [
+            {
+              "symbol": "VISUAL_PROGRESSION_VFIXED_T5_INIT",
+              "address": 24618
+            }
+          ]
+        },
+        {
+          "tier": 6,
+          "bucketAddress": 32305,
+          "initializers": [
+            {
+              "symbol": "TABLE_MEMORY_V14_19_T6_INIT",
+              "address": 32266
+            }
+          ]
+        },
+        {
+          "tier": 7,
+          "bucketAddress": 32308,
+          "initializers": [
+            {
+              "symbol": "TABLE_MEMORY_V0_9_T7_INIT",
+              "address": 32252
+            }
+          ]
+        }
+      ],
+      "uniqueInitializers": 8
+    },
+    {
+      "rom": "ppq9",
+      "sha1": "2f03f799c319309b5ebf9a5299891d1824398ba5",
+      "bytes": 16384,
+      "rootDirectory": 32245,
+      "selector": 136,
+      "configuration": 0,
+      "window": [
+        16384,
+        32767
+      ],
+      "buckets": [
+        {
+          "tier": 0,
+          "bucketAddress": 32193,
+          "initializers": [
+            {
+              "symbol": "COMPLETE_FIGURE_D_T0_1_2_5_6_INIT",
+              "address": 31297
+            },
+            {
+              "symbol": "COMPLETE_FIGURE_E_T0_1_5_6_INIT",
+              "address": 32186
+            },
+            {
+              "symbol": "COMPLETE_FIGURE_A_T0_3_4_7_INIT",
+              "address": 29456
+            },
+            {
+              "symbol": "COMPLETE_FIGURE_C_T0_1_5_6_INIT",
+              "address": 30660
+            },
+            {
+              "symbol": "COMPLETE_FIGURE_B_T0_1_2_5_6_INIT",
+              "address": 30029
+            }
+          ]
+        },
+        {
+          "tier": 1,
+          "bucketAddress": 32204,
+          "initializers": [
+            {
+              "symbol": "COMPLETE_FIGURE_D_T0_1_2_5_6_INIT",
+              "address": 31297
+            },
+            {
+              "symbol": "COMPLETE_FIGURE_E_T0_1_5_6_INIT",
+              "address": 32186
+            },
+            {
+              "symbol": "COMPLETE_FIGURE_C_T0_1_5_6_INIT",
+              "address": 30660
+            },
+            {
+              "symbol": "COMPLETE_FIGURE_B_T0_1_2_5_6_INIT",
+              "address": 30029
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "bucketAddress": 32213,
+          "initializers": [
+            {
+              "symbol": "COMPLETE_FIGURE_D_T0_1_2_5_6_INIT",
+              "address": 31297
+            },
+            {
+              "symbol": "COMPLETE_FIGURE_B_T0_1_2_5_6_INIT",
+              "address": 30029
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "bucketAddress": 32218,
+          "initializers": [
+            {
+              "symbol": "COMPLETE_FIGURE_A_T0_3_4_7_INIT",
+              "address": 29456
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "bucketAddress": 32221,
+          "initializers": [
+            {
+              "symbol": "COMPLETE_FIGURE_A_T0_3_4_7_INIT",
+              "address": 29456
+            }
+          ]
+        },
+        {
+          "tier": 5,
+          "bucketAddress": 32224,
+          "initializers": [
+            {
+              "symbol": "COMPLETE_FIGURE_D_T0_1_2_5_6_INIT",
+              "address": 31297
+            },
+            {
+              "symbol": "COMPLETE_FIGURE_E_T0_1_5_6_INIT",
+              "address": 32186
+            },
+            {
+              "symbol": "COMPLETE_FIGURE_C_T0_1_5_6_INIT",
+              "address": 30660
+            },
+            {
+              "symbol": "COMPLETE_FIGURE_B_T0_1_2_5_6_INIT",
+              "address": 30029
+            }
+          ]
+        },
+        {
+          "tier": 6,
+          "bucketAddress": 32233,
+          "initializers": [
+            {
+              "symbol": "COMPLETE_FIGURE_D_T0_1_2_5_6_INIT",
+              "address": 31297
+            },
+            {
+              "symbol": "COMPLETE_FIGURE_E_T0_1_5_6_INIT",
+              "address": 32186
+            },
+            {
+              "symbol": "COMPLETE_FIGURE_C_T0_1_5_6_INIT",
+              "address": 30660
+            },
+            {
+              "symbol": "COMPLETE_FIGURE_B_T0_1_2_5_6_INIT",
+              "address": 30029
+            }
+          ]
+        },
+        {
+          "tier": 7,
+          "bucketAddress": 32242,
+          "initializers": [
+            {
+              "symbol": "COMPLETE_FIGURE_A_T0_3_4_7_INIT",
+              "address": 29456
+            }
+          ]
+        }
+      ],
+      "uniqueInitializers": 5
+    },
+    {
+      "rom": "ppq10",
+      "sha1": "db991b93001d2da16b398ee8e9b01b8f0dfe5740",
+      "bytes": 16384,
+      "rootDirectory": 30748,
+      "selector": 137,
+      "configuration": 0,
+      "window": [
+        16384,
+        32767
+      ],
+      "buckets": [
+        {
+          "tier": 0,
+          "bucketAddress": 30718,
+          "initializers": [
+            {
+              "symbol": "VISUAL_ANALOGY_V0_1_T0_INIT",
+              "address": 30666
+            }
+          ]
+        },
+        {
+          "tier": 1,
+          "bucketAddress": 30721,
+          "initializers": [
+            {
+              "symbol": "VISUAL_ANALOGY_V2_3_T1_4_INIT",
+              "address": 30680
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "bucketAddress": 30724,
+          "initializers": [
+            {
+              "symbol": "VISUAL_ANALOGY_V4_5_T2_6_INIT",
+              "address": 30699
+            },
+            {
+              "symbol": "UNFOLDED_DIE_T2_3_4_5_6_7_INIT",
+              "address": 26277
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "bucketAddress": 30729,
+          "initializers": [
+            {
+              "symbol": "UNFOLDED_DIE_T2_3_4_5_6_7_INIT",
+              "address": 26277
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "bucketAddress": 30732,
+          "initializers": [
+            {
+              "symbol": "VISUAL_ANALOGY_V2_3_T1_4_INIT",
+              "address": 30680
+            },
+            {
+              "symbol": "UNFOLDED_DIE_T2_3_4_5_6_7_INIT",
+              "address": 26277
+            }
+          ]
+        },
+        {
+          "tier": 5,
+          "bucketAddress": 30737,
+          "initializers": [
+            {
+              "symbol": "UNFOLDED_DIE_T2_3_4_5_6_7_INIT",
+              "address": 26277
+            }
+          ]
+        },
+        {
+          "tier": 6,
+          "bucketAddress": 30740,
+          "initializers": [
+            {
+              "symbol": "VISUAL_ANALOGY_V4_5_T2_6_INIT",
+              "address": 30699
+            },
+            {
+              "symbol": "UNFOLDED_DIE_T2_3_4_5_6_7_INIT",
+              "address": 26277
+            }
+          ]
+        },
+        {
+          "tier": 7,
+          "bucketAddress": 30745,
+          "initializers": [
+            {
+              "symbol": "UNFOLDED_DIE_T2_3_4_5_6_7_INIT",
+              "address": 26277
+            }
+          ]
+        }
+      ],
+      "uniqueInitializers": 4
+    },
+    {
+      "rom": "ppq11",
+      "sha1": "7f68a8b89117b7ab8724869401a861fe7cff28d9",
+      "bytes": 16384,
+      "rootDirectory": 30474,
+      "selector": 138,
+      "configuration": 0,
+      "window": [
+        16384,
+        32767
+      ],
+      "buckets": [
+        {
+          "tier": 0,
+          "bucketAddress": 30444,
+          "initializers": [
+            {
+              "symbol": "CITY_REASONING_V0_2_T0_INIT",
+              "address": 30334
+            }
+          ]
+        },
+        {
+          "tier": 1,
+          "bucketAddress": 30447,
+          "initializers": [
+            {
+              "symbol": "CITY_REASONING_V3_5_T1_INIT",
+              "address": 30352
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "bucketAddress": 30450,
+          "initializers": [
+            {
+              "symbol": "CITY_OBJECT_COUNT_V3_5_T2_6_INIT",
+              "address": 28844
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "bucketAddress": 30453,
+          "initializers": [
+            {
+              "symbol": "CITY_OBJECT_COUNT_V6_8_T3_7_INIT",
+              "address": 28867
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "bucketAddress": 30456,
+          "initializers": [
+            {
+              "symbol": "CITY_OBJECT_COUNT_V9_11_T4_INIT",
+              "address": 28890
+            }
+          ]
+        },
+        {
+          "tier": 5,
+          "bucketAddress": 30459,
+          "initializers": [
+            {
+              "symbol": "CITY_OBJECT_COUNT_V0_2_T5_INIT",
+              "address": 28826
+            },
+            {
+              "symbol": "CITY_REASONING_V6_8_T5_INIT",
+              "address": 30375
+            }
+          ]
+        },
+        {
+          "tier": 6,
+          "bucketAddress": 30464,
+          "initializers": [
+            {
+              "symbol": "CITY_OBJECT_COUNT_V3_5_T2_6_INIT",
+              "address": 28844
+            },
+            {
+              "symbol": "CITY_REASONING_V9_12_T6_INIT",
+              "address": 30398
+            }
+          ]
+        },
+        {
+          "tier": 7,
+          "bucketAddress": 30469,
+          "initializers": [
+            {
+              "symbol": "CITY_OBJECT_COUNT_V6_8_T3_7_INIT",
+              "address": 28867
+            },
+            {
+              "symbol": "CITY_REASONING_V12_15_T7_INIT",
+              "address": 30421
+            }
+          ]
+        }
+      ],
+      "uniqueInitializers": 9
+    },
+    {
+      "rom": "ppq12",
+      "sha1": "c7052bf9ce9d2006dda5ddc07ad164d0119b86ea",
+      "bytes": 16384,
+      "rootDirectory": 31276,
+      "selector": 139,
+      "configuration": 0,
+      "window": [
+        16384,
+        32767
+      ],
+      "buckets": [
+        {
+          "tier": 0,
+          "bucketAddress": 31270,
+          "initializers": [
+            {
+              "symbol": "GROUP_MEMBERSHIP_V0_5_T0_2_4_6_INIT",
+              "address": 31229
+            }
+          ]
+        },
+        {
+          "tier": 1,
+          "bucketAddress": 31273,
+          "initializers": [
+            {
+              "symbol": "GROUP_MEMBERSHIP_V6_11_T1_3_5_7_INIT",
+              "address": 31247
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "bucketAddress": 31270,
+          "initializers": [
+            {
+              "symbol": "GROUP_MEMBERSHIP_V0_5_T0_2_4_6_INIT",
+              "address": 31229
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "bucketAddress": 31273,
+          "initializers": [
+            {
+              "symbol": "GROUP_MEMBERSHIP_V6_11_T1_3_5_7_INIT",
+              "address": 31247
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "bucketAddress": 31270,
+          "initializers": [
+            {
+              "symbol": "GROUP_MEMBERSHIP_V0_5_T0_2_4_6_INIT",
+              "address": 31229
+            }
+          ]
+        },
+        {
+          "tier": 5,
+          "bucketAddress": 31273,
+          "initializers": [
+            {
+              "symbol": "GROUP_MEMBERSHIP_V6_11_T1_3_5_7_INIT",
+              "address": 31247
+            }
+          ]
+        },
+        {
+          "tier": 6,
+          "bucketAddress": 31270,
+          "initializers": [
+            {
+              "symbol": "GROUP_MEMBERSHIP_V0_5_T0_2_4_6_INIT",
+              "address": 31229
+            }
+          ]
+        },
+        {
+          "tier": 7,
+          "bucketAddress": 31273,
+          "initializers": [
+            {
+              "symbol": "GROUP_MEMBERSHIP_V6_11_T1_3_5_7_INIT",
+              "address": 31247
+            }
+          ]
+        }
+      ],
+      "uniqueInitializers": 2
+    },
+    {
+      "rom": "ppq13",
+      "sha1": "d47655300c8747698a46f30deb65fe762073e869",
+      "bytes": 16384,
+      "rootDirectory": 32405,
+      "selector": 140,
+      "configuration": 0,
+      "window": [
+        16384,
+        32767
+      ],
+      "buckets": [
+        {
+          "tier": 0,
+          "bucketAddress": 32367,
+          "initializers": [
+            {
+              "symbol": "ODD_ONE_OUT_V0_1_T0_INIT",
+              "address": 31387
+            },
+            {
+              "symbol": "VISUAL_PROGRESSION_T0_1_2_INIT",
+              "address": 32360
+            },
+            {
+              "symbol": "ODD_ONE_OUT_V2_3_T0_INIT",
+              "address": 31405
+            }
+          ]
+        },
+        {
+          "tier": 1,
+          "bucketAddress": 32374,
+          "initializers": [
+            {
+              "symbol": "ODD_ONE_OUT_V4_5_T1_INIT",
+              "address": 31428
+            },
+            {
+              "symbol": "VISUAL_PROGRESSION_T0_1_2_INIT",
+              "address": 32360
+            },
+            {
+              "symbol": "ODD_ONE_OUT_V6_7_T1_INIT",
+              "address": 31451
+            },
+            {
+              "symbol": "CUBE_COUNT_V0_2_T1_INIT",
+              "address": 20746
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "bucketAddress": 32383,
+          "initializers": [
+            {
+              "symbol": "ODD_ONE_OUT_V8_9_T2_INIT",
+              "address": 31474
+            },
+            {
+              "symbol": "VISUAL_PROGRESSION_T0_1_2_INIT",
+              "address": 32360
+            },
+            {
+              "symbol": "CUBE_COUNT_V3_4_T2_INIT",
+              "address": 20764
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "bucketAddress": 32390,
+          "initializers": [
+            {
+              "symbol": "CUBE_COUNT_V5_7_T3_INIT",
+              "address": 20787
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "bucketAddress": 32393,
+          "initializers": [
+            {
+              "symbol": "CUBE_COUNT_V8_9_T4_INIT",
+              "address": 20810
+            }
+          ]
+        },
+        {
+          "tier": 5,
+          "bucketAddress": 32396,
+          "initializers": [
+            {
+              "symbol": "CUBE_COUNT_V10_11_T5_INIT",
+              "address": 20833
+            }
+          ]
+        },
+        {
+          "tier": 6,
+          "bucketAddress": 32399,
+          "initializers": [
+            {
+              "symbol": "CUBE_COUNT_V12_13_T6_INIT",
+              "address": 20856
+            }
+          ]
+        },
+        {
+          "tier": 7,
+          "bucketAddress": 32402,
+          "initializers": [
+            {
+              "symbol": "CUBE_COUNT_V14_15_T7_INIT",
+              "address": 20879
+            }
+          ]
+        }
+      ],
+      "uniqueInitializers": 13
+    },
+    {
+      "rom": "ppq14",
+      "sha1": "73d28a79b76795d3016dd608f9ab3d255f40e477",
+      "bytes": 16384,
+      "rootDirectory": 29201,
+      "selector": 141,
+      "configuration": 0,
+      "window": [
+        16384,
+        32767
+      ],
+      "buckets": [
+        {
+          "tier": 0,
+          "bucketAddress": 29167,
+          "initializers": [
+            {
+              "symbol": "DOG_MIRROR_MATCH_V0_1_T0_2_4_INIT",
+              "address": 25468
+            },
+            {
+              "symbol": "DEER_MIRROR_MATCH_V0_1_T0_INIT",
+              "address": 29134
+            }
+          ]
+        },
+        {
+          "tier": 1,
+          "bucketAddress": 29172,
+          "initializers": [
+            {
+              "symbol": "VISUAL_PROGRESSION_VFIXED_T1_3_7_INIT",
+              "address": 21787
+            },
+            {
+              "symbol": "DEER_MIRROR_MATCH_V2_3_T1_INIT",
+              "address": 29148
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "bucketAddress": 29177,
+          "initializers": [
+            {
+              "symbol": "DOG_MIRROR_MATCH_V0_1_T0_2_4_INIT",
+              "address": 25468
+            },
+            {
+              "symbol": "VISUAL_PROGRESSION_VFIXED_T2_6_INIT",
+              "address": 21774
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "bucketAddress": 29182,
+          "initializers": [
+            {
+              "symbol": "VISUAL_ANALOGY_VFIXED_T3_7_INIT",
+              "address": 22375
+            },
+            {
+              "symbol": "VISUAL_PROGRESSION_VFIXED_T1_3_7_INIT",
+              "address": 21787
+            }
+          ]
+        },
+        {
+          "tier": 4,
+          "bucketAddress": 29187,
+          "initializers": [
+            {
+              "symbol": "DOG_MIRROR_MATCH_V0_1_T0_2_4_INIT",
+              "address": 25468
+            }
+          ]
+        },
+        {
+          "tier": 5,
+          "bucketAddress": 29190,
+          "initializers": [
+            {
+              "symbol": "VISUAL_ANALOGY_VFIXED_T5_INIT",
+              "address": 22362
+            }
+          ]
+        },
+        {
+          "tier": 6,
+          "bucketAddress": 29193,
+          "initializers": [
+            {
+              "symbol": "VISUAL_PROGRESSION_VFIXED_T2_6_INIT",
+              "address": 21774
+            }
+          ]
+        },
+        {
+          "tier": 7,
+          "bucketAddress": 29196,
+          "initializers": [
+            {
+              "symbol": "VISUAL_ANALOGY_VFIXED_T3_7_INIT",
+              "address": 22375
+            },
+            {
+              "symbol": "VISUAL_PROGRESSION_VFIXED_T1_3_7_INIT",
+              "address": 21787
+            }
+          ]
+        }
+      ],
+      "uniqueInitializers": 7
+    }
+  ],
+  "words": [
+    {
+      "id": "ppq1-539E",
+      "rom": "ppq1",
+      "address": 21406,
+      "symbol": "MIRROR_FLOCK_V0_1_T0_2_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 128,
+      "configuration": 0,
+      "tiers": [
+        0,
+        2
+      ],
+      "source": "src/ppq1.asm"
+    },
+    {
+      "id": "ppq1-7AFA",
+      "rom": "ppq1",
+      "address": 31482,
+      "symbol": "DIALED_NUMBER_T1_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 128,
+      "configuration": 0,
+      "tiers": [
+        1
+      ],
+      "source": "src/ppq1.asm"
+    },
+    {
+      "id": "ppq1-59BE",
+      "rom": "ppq1",
+      "address": 22974,
+      "symbol": "FILL_BLANK_V0_3_T1_2_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 128,
+      "configuration": 0,
+      "tiers": [
+        1,
+        2
+      ],
+      "source": "src/ppq1.asm"
+    },
+    {
+      "id": "ppq1-7B0A",
+      "rom": "ppq1",
+      "address": 31498,
+      "symbol": "DIALED_NUMBER_T2_3_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 128,
+      "configuration": 0,
+      "tiers": [
+        2,
+        3
+      ],
+      "source": "src/ppq1.asm"
+    },
+    {
+      "id": "ppq1-59CC",
+      "rom": "ppq1",
+      "address": 22988,
+      "symbol": "FILL_BLANK_V4_7_T3_4_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 128,
+      "configuration": 0,
+      "tiers": [
+        3,
+        4
+      ],
+      "source": "src/ppq1.asm"
+    },
+    {
+      "id": "ppq1-7B1A",
+      "rom": "ppq1",
+      "address": 31514,
+      "symbol": "DIALED_NUMBER_T4_5_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 128,
+      "configuration": 0,
+      "tiers": [
+        4,
+        5
+      ],
+      "source": "src/ppq1.asm"
+    },
+    {
+      "id": "ppq1-59DF",
+      "rom": "ppq1",
+      "address": 23007,
+      "symbol": "FILL_BLANK_V8_12_T5_6_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 128,
+      "configuration": 0,
+      "tiers": [
+        5,
+        6
+      ],
+      "source": "src/ppq1.asm"
+    },
+    {
+      "id": "ppq1-7B2A",
+      "rom": "ppq1",
+      "address": 31530,
+      "symbol": "DIALED_NUMBER_T6_7_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 128,
+      "configuration": 0,
+      "tiers": [
+        6,
+        7
+      ],
+      "source": "src/ppq1.asm"
+    },
+    {
+      "id": "ppq2-5C3A",
+      "rom": "ppq2",
+      "address": 23610,
+      "symbol": "LINE_COUNT_V0_1_T0_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 129,
+      "configuration": 0,
+      "tiers": [
+        0
+      ],
+      "source": "src/ppq2.asm"
+    },
+    {
+      "id": "ppq2-67AE",
+      "rom": "ppq2",
+      "address": 26542,
+      "symbol": "FIGURE_MIRROR_V0_1_T0_3_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 129,
+      "configuration": 0,
+      "tiers": [
+        0,
+        3
+      ],
+      "source": "src/ppq2.asm"
+    },
+    {
+      "id": "ppq2-587E",
+      "rom": "ppq2",
+      "address": 22654,
+      "symbol": "CIRCLE_COUNT_V0_1_T0_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 129,
+      "configuration": 0,
+      "tiers": [
+        0
+      ],
+      "source": "src/ppq2.asm"
+    },
+    {
+      "id": "ppq2-5C4E",
+      "rom": "ppq2",
+      "address": 23630,
+      "symbol": "LINE_COUNT_V2_4_T1_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 129,
+      "configuration": 0,
+      "tiers": [
+        1
+      ],
+      "source": "src/ppq2.asm"
+    },
+    {
+      "id": "ppq2-5890",
+      "rom": "ppq2",
+      "address": 22672,
+      "symbol": "CIRCLE_COUNT_V2_3_T1_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 129,
+      "configuration": 0,
+      "tiers": [
+        1
+      ],
+      "source": "src/ppq2.asm"
+    },
+    {
+      "id": "ppq2-7CAF",
+      "rom": "ppq2",
+      "address": 31919,
+      "symbol": "IMAGE_MIRROR_V0_3_T1_4_6_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 129,
+      "configuration": 0,
+      "tiers": [
+        1,
+        4,
+        6
+      ],
+      "source": "src/ppq2.asm"
+    },
+    {
+      "id": "ppq2-5C67",
+      "rom": "ppq2",
+      "address": 23655,
+      "symbol": "LINE_COUNT_V5_7_T2_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 129,
+      "configuration": 0,
+      "tiers": [
+        2
+      ],
+      "source": "src/ppq2.asm"
+    },
+    {
+      "id": "ppq2-7A27",
+      "rom": "ppq2",
+      "address": 31271,
+      "symbol": "PICTURE_COUNT_V0_7_T2_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 129,
+      "configuration": 0,
+      "tiers": [
+        2
+      ],
+      "source": "src/ppq2.asm"
+    },
+    {
+      "id": "ppq2-5CB2",
+      "rom": "ppq2",
+      "address": 23730,
+      "symbol": "LINE_COUNT_V4_15_T3_6_7_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 129,
+      "configuration": 0,
+      "tiers": [
+        3,
+        6,
+        7
+      ],
+      "source": "src/ppq2.asm"
+    },
+    {
+      "id": "ppq2-58A7",
+      "rom": "ppq2",
+      "address": 22695,
+      "symbol": "CIRCLE_COUNT_V4_5_T3_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 129,
+      "configuration": 0,
+      "tiers": [
+        3
+      ],
+      "source": "src/ppq2.asm"
+    },
+    {
+      "id": "ppq2-7A39",
+      "rom": "ppq2",
+      "address": 31289,
+      "symbol": "PICTURE_COUNT_V8_15_T3_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 129,
+      "configuration": 0,
+      "tiers": [
+        3
+      ],
+      "source": "src/ppq2.asm"
+    },
+    {
+      "id": "ppq2-5C80",
+      "rom": "ppq2",
+      "address": 23680,
+      "symbol": "LINE_COUNT_V8_11_T4_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 129,
+      "configuration": 0,
+      "tiers": [
+        4
+      ],
+      "source": "src/ppq2.asm"
+    },
+    {
+      "id": "ppq2-5C99",
+      "rom": "ppq2",
+      "address": 23705,
+      "symbol": "LINE_COUNT_V12_15_T5_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 129,
+      "configuration": 0,
+      "tiers": [
+        5
+      ],
+      "source": "src/ppq2.asm"
+    },
+    {
+      "id": "ppq2-58BE",
+      "rom": "ppq2",
+      "address": 22718,
+      "symbol": "CIRCLE_COUNT_V6_7_T5_7_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 129,
+      "configuration": 0,
+      "tiers": [
+        5,
+        7
+      ],
+      "source": "src/ppq2.asm"
+    },
+    {
+      "id": "ppq2-7A50",
+      "rom": "ppq2",
+      "address": 31312,
+      "symbol": "PICTURE_COUNT_V16_23_T5_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 129,
+      "configuration": 0,
+      "tiers": [
+        5
+      ],
+      "source": "src/ppq2.asm"
+    },
+    {
+      "id": "ppq2-7A67",
+      "rom": "ppq2",
+      "address": 31335,
+      "symbol": "PICTURE_COUNT_V24_31_T6_7_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 129,
+      "configuration": 0,
+      "tiers": [
+        6,
+        7
+      ],
+      "source": "src/ppq2.asm"
+    },
+    {
+      "id": "ppq3-51EB",
+      "rom": "ppq3",
+      "address": 20971,
+      "symbol": "COMPLETE_FIGURE_A_T0_4_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 130,
+      "configuration": 0,
+      "tiers": [
+        0,
+        4
+      ],
+      "source": "src/ppq3.asm"
+    },
+    {
+      "id": "ppq3-793D",
+      "rom": "ppq3",
+      "address": 31037,
+      "symbol": "JUGGLER_MEMORY_V4_6_T1_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 130,
+      "configuration": 0,
+      "tiers": [
+        1
+      ],
+      "source": "src/ppq3.asm"
+    },
+    {
+      "id": "ppq3-672D",
+      "rom": "ppq3",
+      "address": 26413,
+      "symbol": "IMAGE_MIRROR_B_V1_T1_4_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 130,
+      "configuration": 0,
+      "tiers": [
+        1,
+        4
+      ],
+      "source": "src/ppq3.asm"
+    },
+    {
+      "id": "ppq3-5D63",
+      "rom": "ppq3",
+      "address": 23907,
+      "symbol": "IMAGE_MIRROR_A_V0_3_T2_6_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 130,
+      "configuration": 0,
+      "tiers": [
+        2,
+        6
+      ],
+      "source": "src/ppq3.asm"
+    },
+    {
+      "id": "ppq3-6720",
+      "rom": "ppq3",
+      "address": 26400,
+      "symbol": "IMAGE_MIRROR_B_VFIXED_T2_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 130,
+      "configuration": 0,
+      "tiers": [
+        2
+      ],
+      "source": "src/ppq3.asm"
+    },
+    {
+      "id": "ppq3-7950",
+      "rom": "ppq3",
+      "address": 31056,
+      "symbol": "JUGGLER_MEMORY_V0_3_T3_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 130,
+      "configuration": 0,
+      "tiers": [
+        3
+      ],
+      "source": "src/ppq3.asm"
+    },
+    {
+      "id": "ppq3-795E",
+      "rom": "ppq3",
+      "address": 31070,
+      "symbol": "JUGGLER_MEMORY_V12_15_T5_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 130,
+      "configuration": 0,
+      "tiers": [
+        5
+      ],
+      "source": "src/ppq3.asm"
+    },
+    {
+      "id": "ppq3-7971",
+      "rom": "ppq3",
+      "address": 31089,
+      "symbol": "JUGGLER_MEMORY_V7_11_T7_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 130,
+      "configuration": 0,
+      "tiers": [
+        7
+      ],
+      "source": "src/ppq3.asm"
+    },
+    {
+      "id": "ppq4-7405",
+      "rom": "ppq4",
+      "address": 29701,
+      "symbol": "LEFT_RIGHT_TURNS_V0_T0_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 131,
+      "configuration": 0,
+      "tiers": [
+        0
+      ],
+      "source": "src/ppq4.asm"
+    },
+    {
+      "id": "ppq4-4E3D",
+      "rom": "ppq4",
+      "address": 20029,
+      "symbol": "COMPLETE_FIGURE_A_T0_2_4_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 131,
+      "configuration": 0,
+      "tiers": [
+        0,
+        2,
+        4
+      ],
+      "source": "src/ppq4.asm"
+    },
+    {
+      "id": "ppq4-7410",
+      "rom": "ppq4",
+      "address": 29712,
+      "symbol": "LEFT_RIGHT_TURNS_V1_T1_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 131,
+      "configuration": 0,
+      "tiers": [
+        1
+      ],
+      "source": "src/ppq4.asm"
+    },
+    {
+      "id": "ppq4-5830",
+      "rom": "ppq4",
+      "address": 22576,
+      "symbol": "COMPLETE_FIGURE_B_T1_3_5_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 131,
+      "configuration": 0,
+      "tiers": [
+        1,
+        3,
+        5
+      ],
+      "source": "src/ppq4.asm"
+    },
+    {
+      "id": "ppq4-741B",
+      "rom": "ppq4",
+      "address": 29723,
+      "symbol": "LEFT_RIGHT_TURNS_V2_T2_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 131,
+      "configuration": 0,
+      "tiers": [
+        2
+      ],
+      "source": "src/ppq4.asm"
+    },
+    {
+      "id": "ppq4-7427",
+      "rom": "ppq4",
+      "address": 29735,
+      "symbol": "LEFT_RIGHT_TURNS_V3_T3_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 131,
+      "configuration": 0,
+      "tiers": [
+        3
+      ],
+      "source": "src/ppq4.asm"
+    },
+    {
+      "id": "ppq4-7433",
+      "rom": "ppq4",
+      "address": 29747,
+      "symbol": "LEFT_RIGHT_TURNS_V4_T4_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 131,
+      "configuration": 0,
+      "tiers": [
+        4
+      ],
+      "source": "src/ppq4.asm"
+    },
+    {
+      "id": "ppq4-743F",
+      "rom": "ppq4",
+      "address": 29759,
+      "symbol": "LEFT_RIGHT_TURNS_V5_T5_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 131,
+      "configuration": 0,
+      "tiers": [
+        5
+      ],
+      "source": "src/ppq4.asm"
+    },
+    {
+      "id": "ppq4-744B",
+      "rom": "ppq4",
+      "address": 29771,
+      "symbol": "LEFT_RIGHT_TURNS_V6_T6_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 131,
+      "configuration": 0,
+      "tiers": [
+        6
+      ],
+      "source": "src/ppq4.asm"
+    },
+    {
+      "id": "ppq4-7457",
+      "rom": "ppq4",
+      "address": 29783,
+      "symbol": "LEFT_RIGHT_TURNS_V7_T7_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 131,
+      "configuration": 0,
+      "tiers": [
+        7
+      ],
+      "source": "src/ppq4.asm"
+    },
+    {
+      "id": "ppq5-6EA0",
+      "rom": "ppq5",
+      "address": 28320,
+      "symbol": "NUMBER_TRANSFORM_V0_1_T0_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 132,
+      "configuration": 0,
+      "tiers": [
+        0
+      ],
+      "source": "src/ppq5.asm"
+    },
+    {
+      "id": "ppq5-7E74",
+      "rom": "ppq5",
+      "address": 32372,
+      "symbol": "IMAGE_MIRROR_V0_3_T0_2_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 132,
+      "configuration": 0,
+      "tiers": [
+        0,
+        2
+      ],
+      "source": "src/ppq5.asm"
+    },
+    {
+      "id": "ppq5-6EB9",
+      "rom": "ppq5",
+      "address": 28345,
+      "symbol": "NUMBER_TRANSFORM_V2_3_T1_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 132,
+      "configuration": 0,
+      "tiers": [
+        1
+      ],
+      "source": "src/ppq5.asm"
+    },
+    {
+      "id": "ppq5-799F",
+      "rom": "ppq5",
+      "address": 31135,
+      "symbol": "NUMBER_PROGRESSION_T1_4_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 132,
+      "configuration": 0,
+      "tiers": [
+        1,
+        4
+      ],
+      "source": "src/ppq5.asm"
+    },
+    {
+      "id": "ppq5-6ED7",
+      "rom": "ppq5",
+      "address": 28375,
+      "symbol": "NUMBER_TRANSFORM_V4_5_T2_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 132,
+      "configuration": 0,
+      "tiers": [
+        2
+      ],
+      "source": "src/ppq5.asm"
+    },
+    {
+      "id": "ppq5-546C",
+      "rom": "ppq5",
+      "address": 21612,
+      "symbol": "VISUAL_ANALOGY_V0_1_T2_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 132,
+      "configuration": 0,
+      "tiers": [
+        2
+      ],
+      "source": "src/ppq5.asm"
+    },
+    {
+      "id": "ppq5-6EF5",
+      "rom": "ppq5",
+      "address": 28405,
+      "symbol": "NUMBER_TRANSFORM_V6_7_T3_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 132,
+      "configuration": 0,
+      "tiers": [
+        3
+      ],
+      "source": "src/ppq5.asm"
+    },
+    {
+      "id": "ppq5-547E",
+      "rom": "ppq5",
+      "address": 21630,
+      "symbol": "VISUAL_ANALOGY_V2_3_T3_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 132,
+      "configuration": 0,
+      "tiers": [
+        3
+      ],
+      "source": "src/ppq5.asm"
+    },
+    {
+      "id": "ppq5-682B",
+      "rom": "ppq5",
+      "address": 26667,
+      "symbol": "OPERATION_SEQUENCE_T3_5_6_7_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 132,
+      "configuration": 0,
+      "tiers": [
+        3,
+        5,
+        6,
+        7
+      ],
+      "source": "src/ppq5.asm"
+    },
+    {
+      "id": "ppq5-6F13",
+      "rom": "ppq5",
+      "address": 28435,
+      "symbol": "NUMBER_TRANSFORM_V8_9_T4_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 132,
+      "configuration": 0,
+      "tiers": [
+        4
+      ],
+      "source": "src/ppq5.asm"
+    },
+    {
+      "id": "ppq5-5495",
+      "rom": "ppq5",
+      "address": 21653,
+      "symbol": "VISUAL_ANALOGY_V4_5_T4_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 132,
+      "configuration": 0,
+      "tiers": [
+        4
+      ],
+      "source": "src/ppq5.asm"
+    },
+    {
+      "id": "ppq5-6F31",
+      "rom": "ppq5",
+      "address": 28465,
+      "symbol": "NUMBER_TRANSFORM_V10_11_T5_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 132,
+      "configuration": 0,
+      "tiers": [
+        5
+      ],
+      "source": "src/ppq5.asm"
+    },
+    {
+      "id": "ppq5-6F4F",
+      "rom": "ppq5",
+      "address": 28495,
+      "symbol": "NUMBER_TRANSFORM_V12_13_T6_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 132,
+      "configuration": 0,
+      "tiers": [
+        6
+      ],
+      "source": "src/ppq5.asm"
+    },
+    {
+      "id": "ppq5-6F6D",
+      "rom": "ppq5",
+      "address": 28525,
+      "symbol": "NUMBER_TRANSFORM_V4_13_T7_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 132,
+      "configuration": 0,
+      "tiers": [
+        7
+      ],
+      "source": "src/ppq5.asm"
+    },
+    {
+      "id": "ppq6-775B",
+      "rom": "ppq6",
+      "address": 30555,
+      "symbol": "FIGURE_MEMORY_V0_4_T0_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 133,
+      "configuration": 0,
+      "tiers": [
+        0
+      ],
+      "source": "src/ppq6.asm"
+    },
+    {
+      "id": "ppq6-62FD",
+      "rom": "ppq6",
+      "address": 25341,
+      "symbol": "HAND_MEMORY_V0_1_T1_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 133,
+      "configuration": 0,
+      "tiers": [
+        1
+      ],
+      "source": "src/ppq6.asm"
+    },
+    {
+      "id": "ppq6-7AEE",
+      "rom": "ppq6",
+      "address": 31470,
+      "symbol": "FIGURE_MEMORY_V0_4_T1_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 133,
+      "configuration": 0,
+      "tiers": [
+        1
+      ],
+      "source": "src/ppq6.asm"
+    },
+    {
+      "id": "ppq6-7963",
+      "rom": "ppq6",
+      "address": 31075,
+      "symbol": "FIGURE_MEMORY_V10_14_T1_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 133,
+      "configuration": 0,
+      "tiers": [
+        1
+      ],
+      "source": "src/ppq6.asm"
+    },
+    {
+      "id": "ppq6-630B",
+      "rom": "ppq6",
+      "address": 25355,
+      "symbol": "HAND_MEMORY_V2_3_T2_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 133,
+      "configuration": 0,
+      "tiers": [
+        2
+      ],
+      "source": "src/ppq6.asm"
+    },
+    {
+      "id": "ppq6-7B0A",
+      "rom": "ppq6",
+      "address": 31498,
+      "symbol": "FIGURE_MEMORY_V5_9_T2_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 133,
+      "configuration": 0,
+      "tiers": [
+        2
+      ],
+      "source": "src/ppq6.asm"
+    },
+    {
+      "id": "ppq6-631E",
+      "rom": "ppq6",
+      "address": 25374,
+      "symbol": "HAND_MEMORY_V4_6_T3_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 133,
+      "configuration": 0,
+      "tiers": [
+        3
+      ],
+      "source": "src/ppq6.asm"
+    },
+    {
+      "id": "ppq6-7777",
+      "rom": "ppq6",
+      "address": 30583,
+      "symbol": "FIGURE_MEMORY_V5_9_T3_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 133,
+      "configuration": 0,
+      "tiers": [
+        3
+      ],
+      "source": "src/ppq6.asm"
+    },
+    {
+      "id": "ppq6-7984",
+      "rom": "ppq6",
+      "address": 31108,
+      "symbol": "FIGURE_MEMORY_V0_4_T3_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 133,
+      "configuration": 0,
+      "tiers": [
+        3
+      ],
+      "source": "src/ppq6.asm"
+    },
+    {
+      "id": "ppq6-6331",
+      "rom": "ppq6",
+      "address": 25393,
+      "symbol": "HAND_MEMORY_V7_9_T4_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 133,
+      "configuration": 0,
+      "tiers": [
+        4
+      ],
+      "source": "src/ppq6.asm"
+    },
+    {
+      "id": "ppq6-7798",
+      "rom": "ppq6",
+      "address": 30616,
+      "symbol": "FIGURE_MEMORY_V10_15_T4_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 133,
+      "configuration": 0,
+      "tiers": [
+        4
+      ],
+      "source": "src/ppq6.asm"
+    },
+    {
+      "id": "ppq6-6344",
+      "rom": "ppq6",
+      "address": 25412,
+      "symbol": "HAND_MEMORY_V10_12_T5_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 133,
+      "configuration": 0,
+      "tiers": [
+        5
+      ],
+      "source": "src/ppq6.asm"
+    },
+    {
+      "id": "ppq6-79A0",
+      "rom": "ppq6",
+      "address": 31136,
+      "symbol": "FIGURE_MEMORY_V15_20_T5_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 133,
+      "configuration": 0,
+      "tiers": [
+        5
+      ],
+      "source": "src/ppq6.asm"
+    },
+    {
+      "id": "ppq6-6357",
+      "rom": "ppq6",
+      "address": 25431,
+      "symbol": "HAND_MEMORY_V13_15_T6_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 133,
+      "configuration": 0,
+      "tiers": [
+        6
+      ],
+      "source": "src/ppq6.asm"
+    },
+    {
+      "id": "ppq6-79C1",
+      "rom": "ppq6",
+      "address": 31169,
+      "symbol": "FIGURE_MEMORY_V5_9_T6_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 133,
+      "configuration": 0,
+      "tiers": [
+        6
+      ],
+      "source": "src/ppq6.asm"
+    },
+    {
+      "id": "ppq6-636A",
+      "rom": "ppq6",
+      "address": 25450,
+      "symbol": "HAND_MEMORY_V0_15_T7_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 133,
+      "configuration": 0,
+      "tiers": [
+        7
+      ],
+      "source": "src/ppq6.asm"
+    },
+    {
+      "id": "ppq6-7B2B",
+      "rom": "ppq6",
+      "address": 31531,
+      "symbol": "FIGURE_MEMORY_V10_15_T7_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 133,
+      "configuration": 0,
+      "tiers": [
+        7
+      ],
+      "source": "src/ppq6.asm"
+    },
+    {
+      "id": "ppq7-6E3C",
+      "rom": "ppq7",
+      "address": 28220,
+      "symbol": "IMAGE_MIRROR_PAIR_V0_3_T0_3_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 134,
+      "configuration": 0,
+      "tiers": [
+        0,
+        3
+      ],
+      "source": "src/ppq7.asm"
+    },
+    {
+      "id": "ppq7-638C",
+      "rom": "ppq7",
+      "address": 25484,
+      "symbol": "BOX_MEMBERSHIP_V0_4_T1_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 134,
+      "configuration": 0,
+      "tiers": [
+        1
+      ],
+      "source": "src/ppq7.asm"
+    },
+    {
+      "id": "ppq7-7D76",
+      "rom": "ppq7",
+      "address": 32118,
+      "symbol": "OBJECT_COUNT_V0_12_T1_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 134,
+      "configuration": 0,
+      "tiers": [
+        1
+      ],
+      "source": "src/ppq7.asm"
+    },
+    {
+      "id": "ppq7-7D88",
+      "rom": "ppq7",
+      "address": 32136,
+      "symbol": "OBJECT_COUNT_V13_25_T2_3_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 134,
+      "configuration": 0,
+      "tiers": [
+        2,
+        3
+      ],
+      "source": "src/ppq7.asm"
+    },
+    {
+      "id": "ppq7-639A",
+      "rom": "ppq7",
+      "address": 25498,
+      "symbol": "BOX_MEMBERSHIP_V5_7_T3_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 134,
+      "configuration": 0,
+      "tiers": [
+        3
+      ],
+      "source": "src/ppq7.asm"
+    },
+    {
+      "id": "ppq7-7D9F",
+      "rom": "ppq7",
+      "address": 32159,
+      "symbol": "OBJECT_COUNT_V26_38_T4_5_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 134,
+      "configuration": 0,
+      "tiers": [
+        4,
+        5
+      ],
+      "source": "src/ppq7.asm"
+    },
+    {
+      "id": "ppq7-63AD",
+      "rom": "ppq7",
+      "address": 25517,
+      "symbol": "BOX_MEMBERSHIP_V8_10_T5_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 134,
+      "configuration": 0,
+      "tiers": [
+        5
+      ],
+      "source": "src/ppq7.asm"
+    },
+    {
+      "id": "ppq7-63C0",
+      "rom": "ppq7",
+      "address": 25536,
+      "symbol": "BOX_MEMBERSHIP_V10_14_T6_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 134,
+      "configuration": 0,
+      "tiers": [
+        6
+      ],
+      "source": "src/ppq7.asm"
+    },
+    {
+      "id": "ppq7-7DB6",
+      "rom": "ppq7",
+      "address": 32182,
+      "symbol": "OBJECT_COUNT_V39_51_T6_7_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 134,
+      "configuration": 0,
+      "tiers": [
+        6,
+        7
+      ],
+      "source": "src/ppq7.asm"
+    },
+    {
+      "id": "ppq8-6AD8",
+      "rom": "ppq8",
+      "address": 27352,
+      "symbol": "IMAGE_MIRROR_V0_1_T0_2_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 135,
+      "configuration": 0,
+      "tiers": [
+        0,
+        2
+      ],
+      "source": "src/ppq8.asm"
+    },
+    {
+      "id": "ppq8-6037",
+      "rom": "ppq8",
+      "address": 24631,
+      "symbol": "VISUAL_PROGRESSION_V2_T1_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 135,
+      "configuration": 0,
+      "tiers": [
+        1
+      ],
+      "source": "src/ppq8.asm"
+    },
+    {
+      "id": "ppq8-7DD6",
+      "rom": "ppq8",
+      "address": 32214,
+      "symbol": "TABLE_MEMORY_V10_19_T2_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 135,
+      "configuration": 0,
+      "tiers": [
+        2
+      ],
+      "source": "src/ppq8.asm"
+    },
+    {
+      "id": "ppq8-601D",
+      "rom": "ppq8",
+      "address": 24605,
+      "symbol": "VISUAL_PROGRESSION_VFIXED_T3_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 135,
+      "configuration": 0,
+      "tiers": [
+        3
+      ],
+      "source": "src/ppq8.asm"
+    },
+    {
+      "id": "ppq8-7DE9",
+      "rom": "ppq8",
+      "address": 32233,
+      "symbol": "TABLE_MEMORY_V5_19_T4_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 135,
+      "configuration": 0,
+      "tiers": [
+        4
+      ],
+      "source": "src/ppq8.asm"
+    },
+    {
+      "id": "ppq8-602A",
+      "rom": "ppq8",
+      "address": 24618,
+      "symbol": "VISUAL_PROGRESSION_VFIXED_T5_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 135,
+      "configuration": 0,
+      "tiers": [
+        5
+      ],
+      "source": "src/ppq8.asm"
+    },
+    {
+      "id": "ppq8-7E0A",
+      "rom": "ppq8",
+      "address": 32266,
+      "symbol": "TABLE_MEMORY_V14_19_T6_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 135,
+      "configuration": 0,
+      "tiers": [
+        6
+      ],
+      "source": "src/ppq8.asm"
+    },
+    {
+      "id": "ppq8-7DFC",
+      "rom": "ppq8",
+      "address": 32252,
+      "symbol": "TABLE_MEMORY_V0_9_T7_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 135,
+      "configuration": 0,
+      "tiers": [
+        7
+      ],
+      "source": "src/ppq8.asm"
+    },
+    {
+      "id": "ppq9-7A41",
+      "rom": "ppq9",
+      "address": 31297,
+      "symbol": "COMPLETE_FIGURE_D_T0_1_2_5_6_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 136,
+      "configuration": 0,
+      "tiers": [
+        0,
+        1,
+        2,
+        5,
+        6
+      ],
+      "source": "src/ppq9.asm"
+    },
+    {
+      "id": "ppq9-7DBA",
+      "rom": "ppq9",
+      "address": 32186,
+      "symbol": "COMPLETE_FIGURE_E_T0_1_5_6_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 136,
+      "configuration": 0,
+      "tiers": [
+        0,
+        1,
+        5,
+        6
+      ],
+      "source": "src/ppq9.asm"
+    },
+    {
+      "id": "ppq9-7310",
+      "rom": "ppq9",
+      "address": 29456,
+      "symbol": "COMPLETE_FIGURE_A_T0_3_4_7_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 136,
+      "configuration": 0,
+      "tiers": [
+        0,
+        3,
+        4,
+        7
+      ],
+      "source": "src/ppq9.asm"
+    },
+    {
+      "id": "ppq9-77C4",
+      "rom": "ppq9",
+      "address": 30660,
+      "symbol": "COMPLETE_FIGURE_C_T0_1_5_6_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 136,
+      "configuration": 0,
+      "tiers": [
+        0,
+        1,
+        5,
+        6
+      ],
+      "source": "src/ppq9.asm"
+    },
+    {
+      "id": "ppq9-754D",
+      "rom": "ppq9",
+      "address": 30029,
+      "symbol": "COMPLETE_FIGURE_B_T0_1_2_5_6_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 136,
+      "configuration": 0,
+      "tiers": [
+        0,
+        1,
+        2,
+        5,
+        6
+      ],
+      "source": "src/ppq9.asm"
+    },
+    {
+      "id": "ppq10-77CA",
+      "rom": "ppq10",
+      "address": 30666,
+      "symbol": "VISUAL_ANALOGY_V0_1_T0_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 137,
+      "configuration": 0,
+      "tiers": [
+        0
+      ],
+      "source": "src/ppq10.asm"
+    },
+    {
+      "id": "ppq10-77D8",
+      "rom": "ppq10",
+      "address": 30680,
+      "symbol": "VISUAL_ANALOGY_V2_3_T1_4_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 137,
+      "configuration": 0,
+      "tiers": [
+        1,
+        4
+      ],
+      "source": "src/ppq10.asm"
+    },
+    {
+      "id": "ppq10-77EB",
+      "rom": "ppq10",
+      "address": 30699,
+      "symbol": "VISUAL_ANALOGY_V4_5_T2_6_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 137,
+      "configuration": 0,
+      "tiers": [
+        2,
+        6
+      ],
+      "source": "src/ppq10.asm"
+    },
+    {
+      "id": "ppq10-66A5",
+      "rom": "ppq10",
+      "address": 26277,
+      "symbol": "UNFOLDED_DIE_T2_3_4_5_6_7_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 137,
+      "configuration": 0,
+      "tiers": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source": "src/ppq10.asm"
+    },
+    {
+      "id": "ppq11-767E",
+      "rom": "ppq11",
+      "address": 30334,
+      "symbol": "CITY_REASONING_V0_2_T0_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 138,
+      "configuration": 0,
+      "tiers": [
+        0
+      ],
+      "source": "src/ppq11.asm"
+    },
+    {
+      "id": "ppq11-7690",
+      "rom": "ppq11",
+      "address": 30352,
+      "symbol": "CITY_REASONING_V3_5_T1_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 138,
+      "configuration": 0,
+      "tiers": [
+        1
+      ],
+      "source": "src/ppq11.asm"
+    },
+    {
+      "id": "ppq11-70AC",
+      "rom": "ppq11",
+      "address": 28844,
+      "symbol": "CITY_OBJECT_COUNT_V3_5_T2_6_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 138,
+      "configuration": 0,
+      "tiers": [
+        2,
+        6
+      ],
+      "source": "src/ppq11.asm"
+    },
+    {
+      "id": "ppq11-70C3",
+      "rom": "ppq11",
+      "address": 28867,
+      "symbol": "CITY_OBJECT_COUNT_V6_8_T3_7_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 138,
+      "configuration": 0,
+      "tiers": [
+        3,
+        7
+      ],
+      "source": "src/ppq11.asm"
+    },
+    {
+      "id": "ppq11-70DA",
+      "rom": "ppq11",
+      "address": 28890,
+      "symbol": "CITY_OBJECT_COUNT_V9_11_T4_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 138,
+      "configuration": 0,
+      "tiers": [
+        4
+      ],
+      "source": "src/ppq11.asm"
+    },
+    {
+      "id": "ppq11-709A",
+      "rom": "ppq11",
+      "address": 28826,
+      "symbol": "CITY_OBJECT_COUNT_V0_2_T5_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 138,
+      "configuration": 0,
+      "tiers": [
+        5
+      ],
+      "source": "src/ppq11.asm"
+    },
+    {
+      "id": "ppq11-76A7",
+      "rom": "ppq11",
+      "address": 30375,
+      "symbol": "CITY_REASONING_V6_8_T5_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 138,
+      "configuration": 0,
+      "tiers": [
+        5
+      ],
+      "source": "src/ppq11.asm"
+    },
+    {
+      "id": "ppq11-76BE",
+      "rom": "ppq11",
+      "address": 30398,
+      "symbol": "CITY_REASONING_V9_12_T6_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 138,
+      "configuration": 0,
+      "tiers": [
+        6
+      ],
+      "source": "src/ppq11.asm"
+    },
+    {
+      "id": "ppq11-76D5",
+      "rom": "ppq11",
+      "address": 30421,
+      "symbol": "CITY_REASONING_V12_15_T7_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 138,
+      "configuration": 0,
+      "tiers": [
+        7
+      ],
+      "source": "src/ppq11.asm"
+    },
+    {
+      "id": "ppq12-79FD",
+      "rom": "ppq12",
+      "address": 31229,
+      "symbol": "GROUP_MEMBERSHIP_V0_5_T0_2_4_6_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 139,
+      "configuration": 0,
+      "tiers": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "source": "src/ppq12.asm"
+    },
+    {
+      "id": "ppq12-7A0F",
+      "rom": "ppq12",
+      "address": 31247,
+      "symbol": "GROUP_MEMBERSHIP_V6_11_T1_3_5_7_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 139,
+      "configuration": 0,
+      "tiers": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "source": "src/ppq12.asm"
+    },
+    {
+      "id": "ppq13-7A9B",
+      "rom": "ppq13",
+      "address": 31387,
+      "symbol": "ODD_ONE_OUT_V0_1_T0_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 140,
+      "configuration": 0,
+      "tiers": [
+        0
+      ],
+      "source": "src/ppq13.asm"
+    },
+    {
+      "id": "ppq13-7E68",
+      "rom": "ppq13",
+      "address": 32360,
+      "symbol": "VISUAL_PROGRESSION_T0_1_2_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 140,
+      "configuration": 0,
+      "tiers": [
+        0,
+        1,
+        2
+      ],
+      "source": "src/ppq13.asm"
+    },
+    {
+      "id": "ppq13-7AAD",
+      "rom": "ppq13",
+      "address": 31405,
+      "symbol": "ODD_ONE_OUT_V2_3_T0_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 140,
+      "configuration": 0,
+      "tiers": [
+        0
+      ],
+      "source": "src/ppq13.asm"
+    },
+    {
+      "id": "ppq13-7AC4",
+      "rom": "ppq13",
+      "address": 31428,
+      "symbol": "ODD_ONE_OUT_V4_5_T1_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 140,
+      "configuration": 0,
+      "tiers": [
+        1
+      ],
+      "source": "src/ppq13.asm"
+    },
+    {
+      "id": "ppq13-7ADB",
+      "rom": "ppq13",
+      "address": 31451,
+      "symbol": "ODD_ONE_OUT_V6_7_T1_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 140,
+      "configuration": 0,
+      "tiers": [
+        1
+      ],
+      "source": "src/ppq13.asm"
+    },
+    {
+      "id": "ppq13-510A",
+      "rom": "ppq13",
+      "address": 20746,
+      "symbol": "CUBE_COUNT_V0_2_T1_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 140,
+      "configuration": 0,
+      "tiers": [
+        1
+      ],
+      "source": "src/ppq13.asm"
+    },
+    {
+      "id": "ppq13-7AF2",
+      "rom": "ppq13",
+      "address": 31474,
+      "symbol": "ODD_ONE_OUT_V8_9_T2_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 140,
+      "configuration": 0,
+      "tiers": [
+        2
+      ],
+      "source": "src/ppq13.asm"
+    },
+    {
+      "id": "ppq13-511C",
+      "rom": "ppq13",
+      "address": 20764,
+      "symbol": "CUBE_COUNT_V3_4_T2_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 140,
+      "configuration": 0,
+      "tiers": [
+        2
+      ],
+      "source": "src/ppq13.asm"
+    },
+    {
+      "id": "ppq13-5133",
+      "rom": "ppq13",
+      "address": 20787,
+      "symbol": "CUBE_COUNT_V5_7_T3_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 140,
+      "configuration": 0,
+      "tiers": [
+        3
+      ],
+      "source": "src/ppq13.asm"
+    },
+    {
+      "id": "ppq13-514A",
+      "rom": "ppq13",
+      "address": 20810,
+      "symbol": "CUBE_COUNT_V8_9_T4_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 140,
+      "configuration": 0,
+      "tiers": [
+        4
+      ],
+      "source": "src/ppq13.asm"
+    },
+    {
+      "id": "ppq13-5161",
+      "rom": "ppq13",
+      "address": 20833,
+      "symbol": "CUBE_COUNT_V10_11_T5_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 140,
+      "configuration": 0,
+      "tiers": [
+        5
+      ],
+      "source": "src/ppq13.asm"
+    },
+    {
+      "id": "ppq13-5178",
+      "rom": "ppq13",
+      "address": 20856,
+      "symbol": "CUBE_COUNT_V12_13_T6_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 140,
+      "configuration": 0,
+      "tiers": [
+        6
+      ],
+      "source": "src/ppq13.asm"
+    },
+    {
+      "id": "ppq13-518F",
+      "rom": "ppq13",
+      "address": 20879,
+      "symbol": "CUBE_COUNT_V14_15_T7_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 140,
+      "configuration": 0,
+      "tiers": [
+        7
+      ],
+      "source": "src/ppq13.asm"
+    },
+    {
+      "id": "ppq14-637C",
+      "rom": "ppq14",
+      "address": 25468,
+      "symbol": "DOG_MIRROR_MATCH_V0_1_T0_2_4_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 141,
+      "configuration": 0,
+      "tiers": [
+        0,
+        2,
+        4
+      ],
+      "source": "src/ppq14.asm"
+    },
+    {
+      "id": "ppq14-71CE",
+      "rom": "ppq14",
+      "address": 29134,
+      "symbol": "DEER_MIRROR_MATCH_V0_1_T0_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 141,
+      "configuration": 0,
+      "tiers": [
+        0
+      ],
+      "source": "src/ppq14.asm"
+    },
+    {
+      "id": "ppq14-551B",
+      "rom": "ppq14",
+      "address": 21787,
+      "symbol": "VISUAL_PROGRESSION_VFIXED_T1_3_7_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 141,
+      "configuration": 0,
+      "tiers": [
+        1,
+        3,
+        7
+      ],
+      "source": "src/ppq14.asm"
+    },
+    {
+      "id": "ppq14-71DC",
+      "rom": "ppq14",
+      "address": 29148,
+      "symbol": "DEER_MIRROR_MATCH_V2_3_T1_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 141,
+      "configuration": 0,
+      "tiers": [
+        1
+      ],
+      "source": "src/ppq14.asm"
+    },
+    {
+      "id": "ppq14-550E",
+      "rom": "ppq14",
+      "address": 21774,
+      "symbol": "VISUAL_PROGRESSION_VFIXED_T2_6_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 141,
+      "configuration": 0,
+      "tiers": [
+        2,
+        6
+      ],
+      "source": "src/ppq14.asm"
+    },
+    {
+      "id": "ppq14-5767",
+      "rom": "ppq14",
+      "address": 22375,
+      "symbol": "VISUAL_ANALOGY_VFIXED_T3_7_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 141,
+      "configuration": 0,
+      "tiers": [
+        3,
+        7
+      ],
+      "source": "src/ppq14.asm"
+    },
+    {
+      "id": "ppq14-575A",
+      "rom": "ppq14",
+      "address": 22362,
+      "symbol": "VISUAL_ANALOGY_VFIXED_T5_INIT",
+      "kind": "colon-initializer",
+      "layer": "question",
+      "selector": 141,
+      "configuration": 0,
+      "tiers": [
+        5
+      ],
+      "source": "src/ppq14.asm"
+    }
+  ]
+}

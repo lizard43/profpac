@@ -132,7 +132,7 @@ slot and the working buffer. Completion returns to the attract cycle.
 Run the focused graph check with:
 
 ```sh
-python3 tools/analyze_game_progression.py --check-sources roms/profpac.zip
+python3 tools/analyze_game_progression.py --check-sources roms/original/profpac.zip
 ```
 
 `build.sh` runs this check after all 23 ROMs have matched their member SHA-1s

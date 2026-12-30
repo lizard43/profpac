@@ -128,7 +128,7 @@ carry a bank-local `SHARED` prefix.
 Run:
 
 ```sh
-python3 tools/analyze_question_families.py roms/profpac.zip --check-sources --quiet
+python3 tools/analyze_question_families.py roms/original/profpac.zip --check-sources --quiet
 ./build.sh
 ```
 
