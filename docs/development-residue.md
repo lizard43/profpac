@@ -12,7 +12,7 @@ Revisit Professor Pac-Man with the newly established DNA host-development signat
 - [Demons & Dragons PR #1](https://github.com/lizard43/demndrgn/pull/1): X7 eleven named headers, ten exact predecessor links, host = offset + $16EA. All eleven align with original July 1982 FS.XC at +$000D in WB address space; 201 token occurrences (125 identical, 76 relocated). Seven X16 screens each consist of --> followed by 1021 spaces. X7 immediate --> implements file-aware screen continuation. See [body alignment](https://github.com/lizard43/demndrgn/blob/868613d3287873ae6ba7ea1d31b9ba323de4acd4/docs/x7-host-threads.md).
 - [Original WB FS.XC reference](https://github.com/lizard43/dnaTERSE-WB/blob/main/src/xc-1982/fs-xc-1982.asm). Compare Ice Terse V.19, Gas Root and Ms. Gorf as well.
 
-Professor Pac-Man already has an extensively reconstructed target interpreter, shared executive, scheduler and banked executable question modules. See [prior reassessment](PROFPAC-TERSE-REASSESSMENT-20261031.md). Host development remnants are a separate research question.
+Professor Pac-Man already has an extensively reconstructed target interpreter, shared executive, scheduler and banked executable question modules. See [TERSE runtime](terse.md). Host development remnants are a separate research question.
 
 ## Executed initial raw-ROM scan
 

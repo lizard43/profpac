@@ -119,7 +119,7 @@ branches, strings, and `CASES` tables use structured assembler directives.
 Graphics and unclassified tables retain addressed `DB` definitions.
 
 
-## Sound hardware RE additions (2026-11-01)
+## Sound Hardware
 
 `src/pps2.asm` now disassembles the previously raw instruction bytes at
 `$2AF2-$2B00` as `SOUND_WRITE_REGISTER_08`, completing the native
@@ -133,8 +133,7 @@ channel state through `$FD81`; the passed register offset determines the
 effective output port. `$3D67` and `$3DE7` are threaded audio state update
 words in fixed ROM, consumed by the configuration-0 program at `$82E0`.
 
-For exact source-level call relationships and retained data addresses, see
-[RE-PASS-20261101.md](RE-PASS-20261101.md).
+The [TERSE vocabulary](terse_vocabulary.md#sound-control-words) lists the sound-related words.
 
 
 ### Sound state native helper closure
@@ -152,16 +151,35 @@ Three following TERSE definitions, formerly raw bytes at
 `$FD6D` and `$FD3D`, and provide a common paired entry.
 
 
-## Stage 2 native naming and hardware tracing (2026-11-01)
+## Bookkeeping and Service Routines
 
-The second native RE pass identified and symbolically named the persistent
-bookkeeping and histogram routines in PPS1 (`$0673`, `$0791-$0828`),
-the pattern mover, text raster transfer and service input readers in PPS5
-(`$40FD`, `$422A-$4377`, `$4658-$467B`), and the checksum and
-bookkeeping-entry routines in PPS8 (`$BE45-$BE64`).
+| Address | Word | Verified code behavior |
+| --- | --- | --- |
+| `$0673` | `RESET_BOOKKEEPING_CONTROL_BYTES` | Protected writes to E1FF, E1EB, E1FD |
+| `$0791` | `ACCUMULATE_NV_SCORE_BUCKET` | Classifies an input value against a threshold and increments the corresponding persistent counter |
+| `$07BF` | `UPDATE_PERSISTENT_MAX_SCORE` | Compares score with persistent maximum at E196 and stores if greater |
+| `$07CF` | `ACCUMULATE_SCORE_IN_BUCKETS` | Maximum and score histogram update using E198 and $1388 width |
+| `$07E7` | `ACCOUNT_ONE_OR_TWO_PLAYER_SCORES` | Processes E1E2 and conditionally E1DE in two-player mode |
+| `$07FE` | `ACCOUNT_TIME_IN_90_UNIT_BUCKETS` | Updates E1C0 histogram with $005A stride |
+| `$0813` | `ACCOUNT_TIME_IN_180_UNIT_BUCKETS` | Updates E1AC histogram with $00B4 stride |
+| `$0828` | `CONVERT_PACKED_INDEX_TO_OFFSET` | Converts input bitfields to a 16-bit table offset in DE |
 
-The sources now include function headers describing register and stack
-behavior, hardware side effects, memory structures, and named internal
-branches. The changes are label/comment-only and designed to leave ROM bytes
-unchanged. See [Stage 2 native RE notes](STAGE2-NATIVE-Z80-RE-20261101.md)
-for the address map and next work items.
+### PPS5 Screen and Service Hardware
+
+| Address | Word | Verified code behavior |
+| --- | --- | --- |
+| `$40FD` | `PROGRAM_PATTERN_MOVER_TRANSFER` | Programs expand color, screen write control and pattern-mover ports |
+| `$422A` | `ROTATE_NIBBLES_IN_WORD_LOW_BYTE` | Nibble rotation in a TERSE stack word |
+| `$4234` | `DRAW_PATTERN_WORD_SET_MODE` | Invokes pattern mover from a TERSE drawing entry |
+| `$4296` | `COMPUTE_TEXT_RASTER_ADDRESS` | Produces raster destination address from coordinates |
+| `$42B1` | `COPY_EXPANDED_TEXT_RASTER` | Raster-copy loop doubling source bytes, advancing rows by $50 |
+| `$432E` | `READ_SERVICE_INPUT_BITS` | Reads service inputs and constructs a composite button bitmask |
+| `$436B` | `SET_SCREEN_WRITE_MASK_WORD` | Native TERSE write to screen mask port C5 |
+| `$4371` | `SET_SCREEN_INTERCEPT_WORD` | Native TERSE write to intercept control C3 |
+| `$4377` | `SET_SCREEN_PAGE_WORD` | Native TERSE write to screen-page selector BF |
+| `$4658` | `READ_INVERTED_GAME_OPTION_BIT` | Inverts low bit of E1D4 and pushes result |
+| `$4665` | `WRITE_THREE_SCREEN_CONTROL_REGS` | Writes C2, C1, C0 from transformed stack values |
+
+### PPS8 Diagnostics
+
+`CHECKSUM_ADDRESS_SPACE` at $BE45 sums the selected address space; loop $BE4F. The wrapper at $BE61 calls the persistent bookkeeping reset at $0673 and resumes TERSE.

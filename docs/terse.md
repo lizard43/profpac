@@ -98,8 +98,7 @@ symbolic without linking the nine overlapping physical ROM units together.
 
 ## Threaded application coverage
 
-The program ROMs contain 357 structurally validated colon definitions and
-4,925 decoded execution-token cells. Threads are represented as `RST $08`
+The [bank-aware dictionary](../dictionary/README.md) indexes 436 program colon definitions; the original structural analyzer identifies the threaded execution cells in the program ROMs. Threads are represented as `RST $08`
 entries, `DW` execution tokens and word operands, `DB` byte operands and
 counted strings, and labeled branch/`CASES` targets. The complete coverage,
 initial and service roots, bank contexts, and thread-proven native entries are
@@ -110,3 +109,40 @@ documented in [threaded_code.md](threaded_code.md).
 Professor Pac-Man is a TERSE-family game. Its direct-threaded dispatcher,
 separate native and threaded stacks, colon-word entry path, and native primitive
 field implement the DNA threaded architecture used by the game application.
+
+## Scheduler Task Entry
+
+The two PPS8 animation task words at $BA31 and $BBE8 begin with `XT_ENTER_ACTION_TASK` (`$1599`). This task-entry operation has a conditional scheduler-aware contract. The native task controller uses the Z80 parameter stack (`SP`), continuation (`IY`), return/control stack (`IX`) and threaded instruction pointer (`BC`) directly.
+
+| Native address | Recovered operation | Consequence |
+| --- | --- | --- |
+| `$1599` | `EX (SP),IY` | Exchange the data-stack top with the current continuation; task-context reference becomes IY |
+| `$159B–$159E` | `LD (IY+1),B`; `LD (IY+0),C` | Save the current threaded instruction pointer into task record offsets +0/+1 |
+| `$15A1–$15B6` | Test task flags; optionally invoke `$0D4A`; set task frame offset +10 | Task state/priority-dependent scheduler bookkeeping |
+| `$15B9–$15C4` | Clear task flag 3, set flags 1 and 0 | Mark active task continuation |
+| `$15C5–$15D1` | Compare current IY task pointer with `($FE8F)` | Select task-switch versus normal continuation |
+| `$15D2–$15D8` | Call `$0D4A`, discard one stack word, `JP $157E` | Nonlocal scheduler transfer |
+| `$15D9–$15E6` | `POP IY`, pop next BC from `(IX)`, advance IX by two, `JP (IY)` | Resume saved threaded execution/control continuation |
+
+**Operational stack contract of `XT_ENTER_ACTION_TASK`:** it expects a task-context pointer on the parameter-stack top; swaps that word with `IY`, stores BC in the task record, and selects one of the two continuations. On the resume path, it consumes the saved IY stack word and advances IX. On the scheduling path it transfers control to the task scheduler, whose stack and task-record state is managed by the scheduler rather than the caller. Both physical paths and their data/control-stack changes are now documented in `src/pps1.asm`.
+
+**Operational contracts of the two task roots:** `$BA31` and `$BBE8` are task-entry words. Their first action is the scheduler transition above. Once active, their branch graphs perform zero/one-value field mutation, axis projection and object drawing; their final `XT_RETURN` belongs to the task's resumed execution context. Their dictionary records express the scheduler ABI through a conditional `taskControlContract`; the whole-task `stackEffect` is null.
+
+The graphics subpath `$1B2C` executes `CALL $1AC3; PUSH HL; JP (IY)`, putting one computed value on the parameter stack; `$BA79/$BC37` immediately executes `DROP` before entering the screen-drawing helper `$25BB`. PPS1 contains both the named native routine and the byte-exact code.
+
+### Resumed Task Stack Contracts
+
+The branch-aware original-ROM stack simulation establishes the **complete deterministic data-stack effect of each task body after the native scheduler transition**:
+
+| Genuine task word | Executed token starts | Branch and loop joins | Data-stack underflows | Normal RETURN delta |
+| --- | ---: | --- | ---: | ---: |
+| `CORRECT_FEEDBACK_AXIS_ANIMATION` `$BA31` | 140 | All consistent | 0 | 0 |
+| `MAIN_APPLICATION_AXIS_ANIMATION` `$BBE8` | 92 | All consistent, including DO/LOOP | 0 | 0 |
+
+Thus both post-scheduler bodies have `( -- )` stack contracts. The *whole* task-entry contract is `task-context exchange → {resume | nonlocal scheduler transfer} → balanced animation body on resume`. The game dictionary records both `stage5.postSchedulerStackEffect` and the two-path `taskControlContract`; they deliberately retain `stackEffect: null` for whole task invocations.
+
+The proof uses the original PPS8 instruction-cell decoder and the *actual native* root effect of `XT_MINUS` `$0168`: `( n -- -n )`, **zero stack-depth change**, distinct from binary subtraction `XT_minussign` `$0160`: `( a b -- a-b )`. The native build runs `tools/audit_stage5_stack.js`; both roots return zero at all verified exits.
+
+The native masked renderer `$25BB` begins with `DI, PUSH BC, PUSH IY`, and saves/restores its CPU registers before returning; its data-stack effect is `( -- )`. The source producer `$1B2C` pushes one computed value, which the immediately following `DROP` consumes.
+
+See [the shared-state execution trace](reference/shared-state-trace.md) for physical call and RAM-cell details.

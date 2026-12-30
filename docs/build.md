@@ -29,9 +29,7 @@ checks the resulting SHA-1 and bytes. The verification tools independently
 inspect the existing ROMs and symbolic source. They do not generate or alter
 gameplay or target execution tokens.
 
-See [stage 5 acceptance](STAGE5-ACCEPTANCE.md) for the detailed original
-ROM and source checks. The [historical build checkpoint](BUILD-ROUND-RE-20261101.md)
-documents earlier source recovery and validation.
+The build executes the original ROM signatures, scheduler and hardware audit, and task stack audit before assembly. The [shared-state trace](reference/shared-state-trace.md) describes the corresponding static evidence. Cross-project WB and ICEBOX synchronization and runtime tests are recorded in [Technical Debt](TECHNICAL-DEBT.md).
 
 ## Release Qualification — v20261229-0001
 

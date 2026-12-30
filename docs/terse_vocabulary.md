@@ -165,7 +165,7 @@ distinguishing the compact 1978 Sea Wolf II kernel from the larger Gorf and
 Professor Pac-Man dictionaries.
 
 
-## Newly reconstructed sound-control words (2026-11-01)
+## Sound-control Words
 
 The source RE pass decoded two previously byte-defined fixed-ROM TERSE
 definitions and followed their configuration-0 callers. The execution tokens
@@ -208,7 +208,7 @@ data-flow roles without inventing sound-effect names.
 | `SOUND_UPDATE_CHANNEL_BOUNDS` `$2BCE` | Compare value against cached threshold and update channel-state fields | Native helper |
 
 
-## Stage 3 — configuration-1 game-action words (2026-11-01)
+## Configuration-1 Game Action Words
 
 These words are distinct from the core resident TERSE vocabulary. They are
 executable application definitions in the banked PPS8 ROM; their names are
@@ -232,44 +232,16 @@ entries remain address-exact in a single physical source image.
 
 For the wider shared control-flow and state-update families
 (`$BA31–$BBA6`, `$BBE8–$BCDA`), see
-[the stage 3 multi-entry analysis](SHARED-TERSE-ENTRYPOINTS.md). The
+[Main Game Progression](game_progression.md#animation-and-shared-state). The
 standalone Node.js analyzer can derive a table from the original ROM
 with `node tools/analyze_shared_threads.js --markdown`.
 
 Stack effects follow complete caller/callee traces; that
 is the next semantic reconstruction task.
 
+## Fixed-ROM Object Words
 
-## Stage 4 shared game-state vocabulary (2026-11-01)
-
-These are address-linked application words in PPS8 configuration 1. The labels
-describe verified memory access and call structure, with historical TERSE spelling retained for established names.
-
-| Entry | Name | Implementation / stack status | Caller or memory reference |
-| --- | --- | --- | --- |
-| $BA31 | GAME_STATE_WORD_TRANSFER_BA31 | Shared colon path; stack effect pending | CORRECT_FEEDBACK_TASK at $BBCE; word access $F716/$F718/$F71A/$F71C |
-| $BACD | GAME_STATE_SHARED_ENTRY_BACD | Shared colon path; stack effect pending | Backward branch into shared path at $BA79 |
-| $BAD9 | GAME_STATE_SHARED_ENTRY_BAD9 | Shared colon path; stack effect pending | Reads/writes state-word quartet |
-| $BAED | GAME_STATE_SHARED_ENTRY_BAED | Shared colon path; stack effect pending | Reads/writes state-word quartet |
-| $BB27 | GAME_STATE_SHARED_ENTRY_BB27 | Shared colon path; stack effect pending | Reads/writes state-word quartet |
-| $BB68 | GAME_STATE_SHARED_ENTRY_BB68 | Shared colon path; stack effect pending | Reads/writes state-word quartet |
-| $BBE8 | GAME_STATE_APPLICATION_INIT_BBE8 | Shared colon path; stack effect pending | MAIN_APPLICATION at $BEE2; uses $F716/$F718/$F71C |
-| $BC83 | GAME_STATE_CONTINUATION_BC83 | Shared colon continuation; stack effect pending | Rejoins $BBE8 branch path; uses $F716/$F71C |
-| $BC8F | GAME_STATE_CONTINUATION_BC8F | Shared colon continuation; stack effect pending | Rejoins $BBE8 branch path; writes $F716/$F71C |
-| $BBB8 | CORRECT_FEEDBACK_TASK | Colon word; stack effect pending | Embedded "correct" text, $F758 state, calls $BA31 |
-
-See [Stage 4 shared game-state RE](STAGE4-SHARED-GAME-STATE.md).
-Run node tools/analyze_shared_threads.js --state --check-sources for a
-reproducible RAM-literal and next-memory-operation inventory.
-
-
-## Stage 5 — physical shared-state tokens
-
-The configuration-1 PPS8 multi-entry streams `$BA31–$BBA6` and `$BBE8–$BCDA` now expose 184 byte-preserving symbolic TERSE token cells in `src/pps8.asm`, with unmatched or overlapping boundary bytes retained as raw data. Both families together reach 232 distinct token start addresses, including 33 distinct physical literal references to `$F6EB/$F716/$F718/$F71A/$F71C`. The read/write and address-only distinctions are enumerated in [the physical trace](STAGE5-PHYSICAL-TRACE.md). The primitive `XT_LIT` pushes a literal; `XT_at` fetches a word; `XT_bang` stores a word; `XT_Bat` fetches a byte; `XT_BZERO` clears a byte. A `LIT` followed by `DUP` duplicates the address on the stack. Compound-word stack effects remain undefined until all external object/task token contracts are reconstructed.
-
-## Fixed-ROM object vocabulary: recovered stack contracts
-
-The Stage 5 state threads invoke PPS1's object setter/getter words. Inspection of their native Z80 bodies supplies actual stack effects:
+The presentation tasks invoke PPS1's object setter/getter words with these native stack effects:
 
 | PPS1 execution address | Word / implementation | Proven stack effect | Implementation evidence |
 | --- | --- | --- | --- |
@@ -281,37 +253,6 @@ The Stage 5 state threads invoke PPS1's object setter/getter words. Inspection o
 | `$1E7D` | Object byte-18 setter | `( byte -- )` | `POP DE`, write E to current record `+24` |
 | `$1E8E` | Object word-1D setter | `( word -- )` | `POP DE`, write E/D to current record `+29/+30` |
 
-These seven effects are recorded in the WB/ICEBOX current **platform dictionary**, and the `$1D54` compound effect is also present in the program-word dictionary. Naming and inline function headers were added to the original `src/pps1.asm`, with the ICEBOX project copy synchronized. This establishes the object-state transformation. The scheduler-aware task-entry contract is documented separately.
+The [bank-aware dictionary](../dictionary/README.md) records these effects. The coordinate accessor quartet is documented in [Graphics, Text and Animation](graphics_animation.md#animation-axes-and-display-hardware).
 
-
-## Recovered animation-axis semantics and display hardware
-
-Four original PPS1 native routines operate on two presentation-axis words in the active object record:
-
-| Native XT | Data stack | Object offset | Mechanism |
-| --- | --- | --- | --- |
-| `$1C5F` `XT_SET_CURRENT_OBJECT_AXIS_A` | `( axisA -- )` | `+$34/+$35` | Convert via `$1B3C` then store |
-| `$1C71` `XT_SET_CURRENT_OBJECT_AXIS_B` | `( axisB -- )` | `+$36/+$37` | Convert via `$1B9E` then store |
-| `$1C96` `XT_GET_OBJECT_AXIS_A` | `( object-record -- axisA )` | `+$34/+$35` | Read and convert via `$1B60` |
-| `$1CA5` `XT_GET_OBJECT_AXIS_B` | `( object-record -- axisB )` | `+$36/+$37` | Read and convert via `$1BB3` |
-
-The two true PPS8 root words compare object axes with these work-RAM targets and use per-axis steps to interpolate their presentation state:
-
-| RAM | Established role | Evidence |
-| --- | --- | --- |
-| `$F716` | Axis-B terminal target | Compared with `XT_GET_OBJECT_AXIS_B` at `$BA81/$BC3F` |
-| `$F718` | Axis-A terminal target | Compared with `XT_GET_OBJECT_AXIS_A` at `$BABD/$BC7B` |
-| `$F71A` | Feedback axis-B motion step | Read at `$BA91`, doubled and applied by `XT_SET_CURRENT_OBJECT_AXIS_B` |
-| `$F71C` | Feedback axis-A step and application shared step | Read at `$BAAA/$BC4F/$BC68`, doubled before corresponding axis setters |
-| `$F6EB` | Feedback animation phase counter | Zeroed at `$BA51`, incremented at `$BAE7`, checked against 1, 2, 3, and terminal 4 |
-
-The A/B axes correspond to two native presentation dimensions. Mapping these axes to horizontal and vertical screen coordinates is a remaining runtime observation.
-
-**Graphics I/O:** PPS1 `XT_OUTP` (`$02D8`) pops the port into BC and value into HL before `OUT (C),L`. Thus `$BBC2` outputs `$15` to `PORT_SCREEN_PAGE $BF`, `$BBF2` outputs `$2A` to the same port, and `$BCD3` outputs `$00`. These operations select the screen page. The normal application calls the genuine PPS2 `SCREEN_INTERCEPT_ACTION_2D2B` (`$BBF4`), whose native `$2D08` implementation writes `PORT_SCREEN_INTERCEPT $C3` and `PORT_SCREEN_WRITE_MASK $C5`. The tail calls the PPS2 glyph-refresh native XT `$2083`, which delegates to the fixed-ROM glyph routine `$1FC4`. These establish the display/drawing path from the animated state words; any sound response is outside these immediate calls.
-
-**Current runtime inventory:** `v20261102-0008`, one package per library, **100 native-root, 52 platform, 436 program-colon and 130 question-initializer words**. The extra program colon `$2D2B` is a true original `RST $08` action recovered during the Stage 5 graphics trace. 
-
-**Independent original-ROM acceptance:** the original `profpac.zip` archive SHA-1 `fc2c27f04a1a173ae79b5fb91c69ff85cc479c9c` and each of the 23 program/question ROM SHA-1s were checked against the library manifest; the reconstructed **617 PPS8 bytes (including both colon entry opcodes)** were compared directly against original PPS8 with zero mismatches. New `tools/verify_stage5_rom.js` makes this check reproducible, additionally validating the 16 decoded bytes of PPS2's `$2D2B` screen action. The complete zmac-produced ROM/ZIP rebuild is separately required and is invoked by `./build.sh --clean`, which now runs the Stage 5 checks.
-
-
-Stage 5 validated `XT_MINUS` ($0168) as unary negation `( n -- -n )`, distinct from binary `XT_minussign` ($0160). Using these native-root effects, 140 feedback and 92 application ROM token cells are balanced on every branch, with a post-scheduler `( -- )` stack contract for each animation word. The nonlocal task-entry/scheduler ABI is described separately in [the Stage 5 stack audit](STAGE5-STACK-HARDWARE-AUDIT.md).
+For the conditional task-entry ABI and deterministic resumed-body effects, see [TERSE runtime](terse.md#scheduler-task-entry).

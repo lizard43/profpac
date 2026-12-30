@@ -64,7 +64,7 @@ The original zmac listing accounts for each byte of the 23 physical ROMs. The ra
 
 The image, sound, directory and text types are established by existing source annotations. TERSE token, operand and symbolic address word counts describe the explicit source representation. Uniform byte declarations describe observed contents. Format review identifies physical regions that retain their original bytes and require further semantic classification.
 
-The [program ROM data reference](program-rom-data.md) describes the glyph dispatch table, image records, counted text, descriptor prefixes, diagnostic tables and observed fill tail.
+The [graphics and animation guide](graphics_animation.md) describes the glyph dispatch table, image records, counted text and descriptor prefixes.
 
 ## Range tables
 
@@ -76,3 +76,20 @@ Each TSV row records the physical ROM, configuration, selector, inclusive addres
 - [question-rom-ranges-11-14.tsv](reference/question-rom-ranges-11-14.tsv)
 
 Run `./build.sh` from the repository root to regenerate the full listing-derived inventory in `build/rom-ranges.tsv` and the aggregate counts in `build/rom-range-summary.json`.
+
+## Diagnostic Tables
+
+| Physical range | Structure | Native consumer |
+| --- | --- | --- |
+| PPS9:$DF00-$DF32 | 17 three-byte configuration/checksum records | PPS5:$499D |
+| PPS9:$DF38-$DF53 | 14 little-endian question-ROM checksum complements | PPS5:$49B5 |
+
+The diagnostics calculate the byte sum and add the stored complement and
+one. The [hardware reference](hardware.md) explains the bank-selection and
+diagnostic contracts.
+
+## Uniform Tail
+
+PPS6:$6E33-$7FFF is a contiguous 4,557-byte range of $FF values. The
+source names the physical tail and the audit checks every byte. Its format
+is established; the range remains in review for consumer/use classification.

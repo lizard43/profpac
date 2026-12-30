@@ -1,45 +1,36 @@
 # Professor Pac-Man Documentation
 
-## Hardware and Architecture
+## Hardware and Build
 
 - [Hardware and I/O](hardware.md)
-- [ROM Bank Switching](bank_switching.md)
-- [PLS153A logic equations](pls153a_equations.md)
-- [Native Z80 code](native_code.md)
-- [TERSE runtime](terse.md), [vocabulary](terse_vocabulary.md) and [threaded code](threaded_code.md)
-- [Release reference review](release-reference-review.md)
-- [Physical ROM range inventory](rom-range-inventory.md)
-- [Program ROM data structures](program-rom-data.md)
-- [DNA Design Reference — reusable techniques](dna-design-reference.md)
-- [Bank-aware TERSE dictionary](../dictionary/README.md)
-- [Game progression](game_progression.md) and [self test](self_test.md)
+- [Bank Switching](bank_switching.md)
+- [PLS153A Logic Equations](pls153a_equations.md)
+- [Build and Verification](build.md)
+- [Self-test and Operator Program](self_test.md)
 
-## Question Modules
+## Software Architecture
 
-- [Question ROM architecture](question_roms.md)
-- [Question-round controller](question_round.md)
-- [Question families](question_families.md)
-- [Presentation and scheduling](question_presentation.md)
-- [PPQ1 worked example](question_family_ppq1.md)
-- [Graphics and animation](graphics_animation.md)
+- [TERSE Runtime](terse.md) and [Vocabulary](terse_vocabulary.md)
+- [Bank-aware TERSE Dictionary](../dictionary/README.md)
+- [Native Z80 Code](native_code.md) and [Threaded Code](threaded_code.md)
+- [Main Game Progression](game_progression.md)
+- [Question-round Controller](question_round.md)
+- [Question ROM Architecture](question_roms.md) and [Family Inventory](question_families.md)
+- [Question Presentation Engine and PPQ1 Worked Example](question_presentation.md)
+- [Graphics, Text and Animation](graphics_animation.md)
 
-## Build and Research
+## Developer Reference
 
-- [Build details](build.md)
-- [Development status and ROM inventory](development_status.md)
-- [Development environment archaeology](development-residue.md)
-- [TERSE evolution and architecture](TERSE_evolution_and_architecture.md)
-- [Sprint plan](SPRINT-PLAN.md) and [technical debt](TECHNICAL-DEBT.md)
-- [Reassessment](PROFPAC-TERSE-REASSESSMENT-20261031.md), [native RE checkpoint](STAGE2-NATIVE-Z80-RE-20261101.md), [shared entrypoints](SHARED-TERSE-ENTRYPOINTS.md), [stage 5 acceptance](STAGE5-ACCEPTANCE.md)
+- [DNA Design Reference](dna-design-reference.md)
+- [Physical ROM Inventory](rom-range-inventory.md)
+- [TERSE Evolution and Architecture](TERSE_evolution_and_architecture.md)
+- [Development Environment Archaeology](development-residue.md)
+- [Reference Data and Original Sources](reference/README.md)
 
-The dated RE reports, token maps and physical traces remain in this directory
-as historical research. The five older `professor_pacman_*.md` paths link
-to their maintained replacements.
+## Release Maintenance
 
-## Original References
+- [Sprint Plan](SPRINT-PLAN.md)
+- [Technical Debt](TECHNICAL-DEBT.md)
 
-- [Professor Pac-Man documentation](ProfPac.pdf)
-- [Manual](professor-pacman-p1.pdf)
-- [KLOV reference](klov-profpac.pdf)
-- [MAME driver snapshot](astrocde.cpp)
-- [Archived reference material](reference/README.md)
+The maintained guides contain the current technical findings. Earlier research
+checkpoints are available in the [pre-consolidation Git revision](https://github.com/lizard43/profpac/tree/c22908e61b61119a8b0553242df19ea65e999dbf/docs).

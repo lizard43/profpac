@@ -1,4 +1,4 @@
-# Professor Pac-Man graphics and animation data
+# Graphics, Text and Animation
 
 Professor Pac-Man stores question artwork as native Astrocade two-bit
 pixels. Sea Wolf II uses one-bit masks and Function Generator expansion. Each PPQ image has a four-byte object-relative header followed by
@@ -98,18 +98,120 @@ Run `python3 tools/analyze_ppq_graphics.py roms/original/profpac.zip --check-sou
 to validate the record geometry, range separation, and inline source
 annotations.
 
+## Glyph Dispatch and Records
 
-## Inline source audit (2026-11-01)
+The fixed table at PPS1:$08C0-$097F holds 96 little-endian pointers indexed
+by character code minus $20. The TERSE word at $0980 checks its character
+range and looks up the same table. The native glyph renderer at $1FC4 uses
+the table at $1FDD. Zero-valued entries are retained in the table; the TERSE
+lookup examines zero entries at $09A6.
 
-The `ppq1`–`ppq14` images already have named bitmap records with
-4-byte geometry headers and row-by-row `.123` 2-bpp comments. This
-representation is retained so the existing graphics analyzer can continue
-to check every stored row against the ROM.
+Each nonzero pointer addresses an image header. The advance byte immediately
+precedes that header, as established by the native renderer at $2033-$2034.
 
-The configuration-0 program also contains a separate byte-encoded
-sound/pattern region beginning at `pps3:$8000`, including the pointers
-`$818C`, `$82D6`, `$82F8` and `$8414` passed to the paired sound state
-updater at `$82E0`. Those bytes should not be misclassified as graphical
-pixels simply because they are stored in long `DB` ranges. Their callers
-now have named TERSE labels. See
-[RE-PASS-20261101.md](RE-PASS-20261101.md).
+| Offset from pointer | Field |
+| ---: | --- |
+| -1 | Character advance |
+| 0 | X reference |
+| 1 | Y reference |
+| 2 | Source bytes per row |
+| 3 | Height in rows |
+| 4 onward | Packed 2-bpp raster, width × height bytes |
+
+The 71 distinct nonzero targets occupy four contiguous runs:
+
+| Physical ROM | Inclusive address range | Records | Bytes |
+| --- | --- | ---: | ---: |
+| PPS1, fixed | $09B6-$0C28 | 45 | 627 |
+| PPS2, fixed | $3325-$3388 | 10 | 100 |
+| PPS2, fixed | $3426-$349E | 10 | 121 |
+| PPS5, configuration 1 | $40A3-$40FC | 6 | 90 |
+| Total | | 71 | 938 |
+
+Source labels identify individual glyph records and their character-code
+references. The banked range requires configuration 1 when selected.
+The native build audit verifies all 96 table cells' nonzero targets, unique
+record count and geometry.
+
+## Direct Image and Text Records
+
+Fifteen initially identified directly referenced program images occupy 2,655 bytes across PPS2,
+PPS3, PPS4, PPS7, PPS8 and PPS9. Each record has a four-byte header followed
+by width-times-height packed bytes. A source label identifies each record,
+and its comment records the literal operand that reaches the native
+descriptor installer or draw wrapper.
+
+Three initially identified counted glyph strings (52 bytes including length bytes) have direct
+consumers: PPS3:$90DE, PPS8:$AFD2 and PPS8:$B7B5. The first byte gives
+character count; the following bytes are consumed by the glyph renderer.
+
+The extended descriptor installer at $1CB4 examines bit 7 of offset +2.
+Twelve initially identified directly referenced extended prefixes are named in source (36 bytes).
+Their variable payloads remain separate format-review ranges. The descriptor installer and renderer are described above.
+
+## Bank-Scoped Image Records
+
+The configuration-0 question-round graph establishes the callers of an
+additional 21 direct images in PPS3 and PPS4. The round-status task and the
+response-display task use fixed-ROM execution words with data residing in the
+configuration-0 upper banked window. Seven additional direct images reside in
+configuration 1 (PPS7 and PPS8), selected by the attract and game-over tasks.
+Together these 28 records add 8,676 bytes to the image inventory. The source
+comments identify the fixed or bank-local consumer and literal cell.
+
+### Image spanning two physical ROMs
+
+The configuration-1 attract task passes address $9D7F at PPS8:$B74E to the
+descriptor-and-position helper at $B750 and draws at $B752. Its native image
+header specifies 56 source bytes per row and 37 rows. The resulting 2,076-byte
+record (4 header bytes and 2,072 raster bytes) crosses the $A000 device boundary.
+
+| Physical segment | CPU range | Bytes |
+| --- | --- | ---: |
+| PPS7, header and initial raster | $9D7F-$9FFF | 641 |
+| PPS8, remaining raster | $A000-$A59A | 1,435 |
+| Total | $9D7F-$A59A | 2,076 |
+
+Both ROMs are simultaneously mapped in configuration 1. The native renderer
+can traverse the contiguous CPU address range with a single image pointer.
+The leaf physical segments retain distinct labels and the listing audit
+checks that their concatenated length equals the original image geometry.
+
+This record demonstrates why the data object boundary and physical device
+boundary are separate concepts. See [DNA design reference](dna-design-reference.md)
+for application to future banked TERSE systems.
+
+The pass also identifies a counted string at PPS8:$B5B6 (26 bytes) and three
+extended descriptor prefixes (9 bytes). Their exact source and consumer
+locations remain in the inventory.
+
+## Animation Axes and Display Hardware
+
+Four original PPS1 native routines operate on two presentation-axis words in the active object record:
+
+| Native XT | Data stack | Object offset | Mechanism |
+| --- | --- | --- | --- |
+| `$1C5F` `XT_SET_CURRENT_OBJECT_AXIS_A` | `( axisA -- )` | `+$34/+$35` | Convert via `$1B3C` then store |
+| `$1C71` `XT_SET_CURRENT_OBJECT_AXIS_B` | `( axisB -- )` | `+$36/+$37` | Convert via `$1B9E` then store |
+| `$1C96` `XT_GET_OBJECT_AXIS_A` | `( object-record -- axisA )` | `+$34/+$35` | Read and convert via `$1B60` |
+| `$1CA5` `XT_GET_OBJECT_AXIS_B` | `( object-record -- axisB )` | `+$36/+$37` | Read and convert via `$1BB3` |
+
+The two true PPS8 root words compare object axes with these work-RAM targets and use per-axis steps to interpolate their presentation state:
+
+| RAM | Established role | Evidence |
+| --- | --- | --- |
+| `$F716` | Axis-B terminal target | Compared with `XT_GET_OBJECT_AXIS_B` at `$BA81/$BC3F` |
+| `$F718` | Axis-A terminal target | Compared with `XT_GET_OBJECT_AXIS_A` at `$BABD/$BC7B` |
+| `$F71A` | Feedback axis-B motion step | Read at `$BA91`, doubled and applied by `XT_SET_CURRENT_OBJECT_AXIS_B` |
+| `$F71C` | Feedback axis-A step and application shared step | Read at `$BAAA/$BC4F/$BC68`, doubled before corresponding axis setters |
+| `$F6EB` | Feedback animation phase counter | Zeroed at `$BA51`, incremented at `$BAE7`, checked against 1, 2, 3, and terminal 4 |
+
+The A/B axes correspond to two native presentation dimensions. Mapping these axes to horizontal and vertical screen coordinates is a remaining runtime observation.
+
+**Graphics I/O:** PPS1 `XT_OUTP` (`$02D8`) pops the port into BC and value into HL before `OUT (C),L`. Thus `$BBC2` outputs `$15` to `PORT_SCREEN_PAGE $BF`, `$BBF2` outputs `$2A` to the same port, and `$BCD3` outputs `$00`. These operations select the screen page. The normal application calls the genuine PPS2 `SCREEN_INTERCEPT_ACTION_2D2B` (`$BBF4`), whose native `$2D08` implementation writes `PORT_SCREEN_INTERCEPT $C3` and `PORT_SCREEN_WRITE_MASK $C5`. The tail calls the PPS2 glyph-refresh native XT `$2083`, which delegates to the fixed-ROM glyph routine `$1FC4`. These establish the display/drawing path from the animated state words; any sound response is outside these immediate calls.
+
+The two task roots and their physical state-reference ledger are described in [TERSE runtime](terse.md#scheduler-task-entry) and [the shared-state trace](reference/shared-state-trace.md).
+
+## Source Verification
+
+The PPQ image checker validates 193 question images, their headers, pixel geometry and source annotations. The listing-derived audit validates program image geometry, glyph pointers, counted text, descriptor prefixes and cross-device image extents. Run the full [build](build.md) to execute both checks.

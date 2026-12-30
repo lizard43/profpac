@@ -30,7 +30,7 @@ counted string and a font table. Keep the original record convention explicit
 when teaching and tooling the library. For a new design, choose and document
 a character coverage policy and active-bank lifetime separately.
 
-Reference: [Program ROM data structures](program-rom-data.md#glyph-dispatch-and-records).
+Reference: [Graphics, Text and Animation](graphics_animation.md#glyph-dispatch-and-records).
 
 ## PP-D02 — Shared Image and Animation Interface
 
@@ -59,7 +59,7 @@ same CPU addresses simultaneously. A cartridge design can either keep each
 direct-draw record within a window, stage the record in RAM, or implement a
 bank-aware reader. Choose according to the actual hardware and transfer engine.
 
-Reference: [Bank-scoped image records](program-rom-data.md#bank-scoped-image-records).
+Reference: [Bank-scoped image records](graphics_animation.md#bank-scoped-image-records).
 
 ## PP-D04 — Resident Runtime and Bank-local Modules
 

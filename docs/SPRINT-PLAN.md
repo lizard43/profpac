@@ -33,96 +33,49 @@ DNA hardware, bank switching and TERSE.
   hardware qualification scope separately from native ROM qualification.
 - Review the release before merge and ownership transfer.
 
-## Baseline
+## Current Release Status
 
-| Metric | Baseline |
-| --- | ---: |
-| Native ROM images matching original | 23/23 |
-| Numeric native call/jump operands | 10 (25 resolved in prior increment) |
-| Numeric execution-token DW statements with explicit execution-token comments | 2,924 |
-| Address-only hexadecimal DB bytes | 186,626 |
-| Native root dictionary records | 100 |
-| Platform dictionary aliases | 54 |
-| Game colon dictionary records | 436 |
-| Question initializers indexed | 130 |
-| Reachable question colon definitions | 401 |
+| Work Package | Status |
+| --- | --- |
+| WP1 — Symbolic resolution | Bounded reference review complete; semantic exceptions tracked |
+| WP2 — Data classification | Physical inventory complete; program and question format review active |
+| WP3 — Source readability | Planned bounded source review |
+| WP4 — Technical documentation | Maintained guides consolidated; final coverage and shared DNA reference review |
+| WP5 — Release qualification | Native build passes; remaining release checks tracked |
 
-The dictionary's established WB component format remains the common format
-for the ROM viewer and workbench. The [Engineering Rules](../ENGINEERING-RULES.md)
-and [Technical Debt](TECHNICAL-DEBT.md) govern the sprint.
+| Metric | Sprint baseline | Current |
+| --- | ---: | ---: |
+| Direct numeric native calls/jumps | 35 | 0 |
+| Explicit numeric execution-token cells | 2,924 | 383 |
+| Platform dictionary aliases | 54 | 147 |
+| Root / program / question dictionary records | 100 / 436 / 130 | 100 / 436 / 535 |
+| Program ROM source-typed bytes | 30,728 | 45,467 |
+| Full ROM source-typed bytes | 111,637 | 126,376 |
+| Full ROM physical bytes inventoried | 303,104 | 303,104 |
+| Native ROM images matching original | 23/23 | 23/23 |
 
-## WP1 Interim Checkpoint
+The source-typed baseline is the first physical range audit, after WP1. The
+[ROM inventory](rom-range-inventory.md) maintains current per-device coverage.
 
-- Native numeric call/jump operands: 10 → 0 (35 → 0 across the sprint).
-- Explicit numeric execution-token statements: 2,924 → 619.
-- Platform aliases: 54 → 116.
-- Question dictionary: 130 initializers plus 401 reachable action definitions
-  and four other source-labeled definitions (535 total).
-- [Reference review inventory](release-reference-review.md) records the
-  remaining token cells by physical ROM and target for the final review.
-- Native ROM and archive qualification remains byte-exact. WP1 continued
-  through the final token and RAM/I/O review.
+## Remaining Work
 
-## WP1 Final Review
+- WP1 reference exceptions: 383 token cells, 866 direct/explicit RAM operands
+  and five immediate ports; resolve by established consumer or field role in
+  WP2/WP3. Source locations are in the [reference ledger](reference/release-reference-review.md).
+- WP2: 28,261 program-ROM and 148,467 question-ROM review bytes. Review the
+  remaining program tables and descriptor payloads, then question families.
+  Each reviewed range receives a name and structure where established.
+  Remaining ranges retain precise physical bounds and follow-up.
+- WP3: review 23 assembly files for block headers, routine and register
+  contracts, stack effects, labels and useful comments.
+- WP4: maintain one canonical guide per subject, keep machine-generated
+  evidence in reference data, remove superseded documents, and transfer
+  applicable [DNA design patterns](dna-design-reference.md) into the shared
+  DNA reference with source links.
+- WP5: repeat native assembly and verification, review documentation and
+  links, qualify additional hosts and runtime as available, review release
+  before merge and ownership transfer.
 
-The bounded symbolic review is complete. Native direct call/jump operands
-remain symbolic. The final pass reconciles bank-aware platform and game
-entries, established RAM fields, I/O ports and two screen-intercept wrappers.
-
-| Metric | Final review |
-| --- | ---: |
-| Numeric execution-token cells | 383 (2,924 at baseline) |
-| Platform aliases | 147 |
-| Dictionary records | 1,218 |
-| Remaining direct numeric RAM and adjacent TERSE memory operands | 866 |
-| Remaining immediate numeric I/O operands | 5 |
-
-The [reference review](release-reference-review.md) records the outstanding
-cells, addresses and next steps. Semantic resolution transfers to the relevant
-WP2 data and WP3 source contracts. Native ROM qualification remains byte-exact.
-
-## WP2 Physical Inventory
-
-The listing-derived range audit verifies all 303,104 bytes across all 23
-physical ROMs and produces 5,541 contiguous source ranges. The
-[ROM range inventory](rom-range-inventory.md) indexes 111,637 source-typed
-bytes and 191,467 bytes in preserved declarations for format review.
-
-The format review proceeds by ROM family and observed consumer: program
-tables, native graphics and sound records, question directories and action
-lists, counted text, then repeated declarations. Each reviewed block receives
-a meaningful source name and format where established; remaining ranges carry
-precise bounds and a follow-up. WP2 closes after the bounded family passes,
-with the resulting range report and original assembly qualification.
-
-### WP2 Program Data Increment 1
-
-- Native glyph ABI: 96 pointer cells, 71 distinct glyph records, 938 record
-  bytes and 192 table bytes, with physical ROM and character-code labels.
-- Fifteen direct program images (2,655 bytes), three counted strings (52
-  bytes), twelve extended descriptor prefixes (36 bytes) and two checksum
-  tables (79 bytes).
-- PPS6's 4,557-byte uniform FF tail has a named physical boundary and remains
-  in consumer review.
-- Program review bytes: 43,000 → 39,048. Overall source-typed bytes:
-  111,637 → 115,589; physical inventory: all 303,104 bytes in 5,666 ranges.
-- Native build and all audits pass; the original ROMs and ZIP are byte-exact.
-
-See [program ROM data structures](program-rom-data.md). The next bounded
-pass targets verified table consumers and the large banked data ranges.
-
-### WP2 Program Data Increment 2
-
-- Configuration-qualified round and application graph consumers establish
-  28 additional single-device image records (8,676 bytes), one cross-device
-  image record (2,076 bytes), one counted string (26 bytes) and three
-  extended descriptor prefixes (9 bytes).
-- Program review bytes: 39,048 → 28,261. Overall source-typed bytes:
-  115,589 → 126,376; 5,693 physical ranges account for every ROM byte.
-- Configuration-1 image at $9D7F spans PPS7/PPS8 through $A59A. Native listing
-  audit qualifies both physical segments and their combined geometry.
-- [DNA design reference](dna-design-reference.md) captures reusable original
-  interfaces and their modern TERSE, ROMster and Dr TERSE applications.
-  WP4 release review includes transferring suitable findings into the shared
-  DNA reference with original source links.
-- Native full build and all audits pass; original ROM and ZIP bytes match.
+The latest [build qualification](build.md) and [technical debt](TECHNICAL-DEBT.md)
+define the remaining acceptance boundary. Prior checkpoints remain in the
+[PR history](https://github.com/lizard43/profpac/pull/8).

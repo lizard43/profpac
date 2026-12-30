@@ -787,4 +787,4 @@ Each target is mapped to its physical range where caller context establishes it.
 | pps1 | `OUT $FB` | `$003F` |
 | pps1 | `OUT $FF` | `$0043` |
 
-The physical byte inventory is recorded in [ROM Range Inventory](rom-range-inventory.md).
+The physical byte inventory is recorded in [ROM Range Inventory](../rom-range-inventory.md).

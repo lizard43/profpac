@@ -142,7 +142,7 @@ each decoded image as one commented source line per raster row.
 The complete path for this family—including its four action tasks, nested image
 actions, three-slot permutation, selected-answer comparison, and scheduler
 completion contract—is documented in
-[question_family_ppq1.md](question_family_ppq1.md).
+[the PPQ1 worked example](question_presentation.md#worked-example-ppq1-mirror-image-and-flock-matching-family).
 
 ## Repeat suppression
 

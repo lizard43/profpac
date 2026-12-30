@@ -64,7 +64,7 @@ cartridge implements the same electrical interface.
 Configuration 1 exposes PPS7 and PPS8 contiguously. The image at
 $9D7F extends through PPS8:$A59A, demonstrating that native image records
 can cross physical device boundaries when both devices are mapped together.
-See [Program ROM data structures](program-rom-data.md#bank-scoped-image-records)
+See [Graphics, Text and Animation](graphics_animation.md#bank-scoped-image-records)
 and [DNA design reference](dna-design-reference.md#pp-d03--logical-records-across-physical-banks).
 
 ## Further Detail
