@@ -1,8 +1,7 @@
 # Professor Pac-Man graphics and animation data
 
 Professor Pac-Man stores question artwork as native Astrocade two-bit
-pixels. It does not use Sea Wolf II's one-bit masks plus Function Generator
-expansion. Each PPQ image has a four-byte object-relative header followed by
+pixels. Sea Wolf II uses one-bit masks and Function Generator expansion. Each PPQ image has a four-byte object-relative header followed by
 row-major packed pixels:
 
 | Offset | Field | Meaning |
@@ -15,8 +14,7 @@ row-major packed pixels:
 
 Within each byte, pixels are ordered bits 7-6, 5-4, 3-2, and 1-0.
 The source comments render palette indices as compact `.123` strings.
-Those digits are stored pixel values, not fixed colors: Astrocade color
-registers and object modes determine their displayed palette.
+The digits represent palette indices. Astrocade color registers and object modes determine their displayed palette.
 
 ## Rendering path
 

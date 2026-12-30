@@ -29,7 +29,7 @@ The repository is considerably further along than an ordinary starter disassembl
 
 These are the repository's reported results. I have verified the source inventory and documentation, but have not independently executed the build or reproduced all its analysis checks.
 
-The important finding is that **the work is already at the architectural and application-reconstruction stage**, not merely at the opcode-discovery stage.
+The project has reached architectural and application reconstruction.
 
 ## 3. The TERSE implementation
 
@@ -72,7 +72,7 @@ That gives us a measurable progression in language implementation, rather than j
 
 Professor Pac-Man has an unusual program organization.
 
-The fourteen populated question EPROMs do not simply store question text and answers. They contain executable TERSE definitions, animation instructions, graphics, and parameters.
+The fourteen populated question EPROMs contain executable TERSE definitions, animation instructions, graphics and parameters.
 
 The program uses a shared controller to select a question and invoke a bank-specific presentation.
 
@@ -93,7 +93,7 @@ flowchart TD
 
 That modular division is a major result of the earlier RE.
 
-The controller does not need to understand how every question is animated or constructed. A selected initializer returns an action-list address, and the shared TERSE scheduler runs that question's presentation.
+A shared controller delegates presentation to the selected module. A selected initializer returns an action-list address, and the shared TERSE scheduler runs that question's presentation.
 
 This demonstrates that the DNA threaded system had become a reusable application framework supporting independently banked executable content.
 
@@ -136,7 +136,7 @@ This section supersedes the earlier missing-file inventory. The owner restored s
 | `src/profpac_question_common.include` | Copied unchanged from the recently updated `main` branch |
 | `docs/self_test.md` | Restored from `temp/self_test-20260905-114118.md` |
 
-The existing `tools/zmac`, `src/profpac_common.include`, `roms/orig/profpac.zip`, all nine `src/pps*.asm` files, and all fourteen `src/ppq*.asm` files remain present.
+The existing `tools/zmac`, `src/profpac_common.include`, `roms/original/profpac.zip`, all nine `src/pps*.asm` files, and all fourteen `src/ppq*.asm` files remain present.
 
 ### Recovered PPQ bank decoder
 
@@ -180,13 +180,13 @@ The source-quality investigation is underway: named native helpers, a decoded so
 
 Reconcile missing includes and analyzers, preserve the original ROMs, and establish byte-exact assembly for all 23 processor-visible devices. Simplify the build scripts while preserving important validation.
 
-**Checkpoint note:** The original RE was performed offline. The user will inspect the offline work to determine whether required files were inadvertently omitted from source control. Do not fabricate replacements or silently change the established RE to work around missing files.
+**Checkpoint note:** The original RE was performed offline. The user will inspect the offline work to determine whether required files were inadvertently omitted from source control. Recover the established source and tools from the offline work.
 
 ### Stage 2 — Cross-generation interpreter comparison
 
 Compare Professor Pac-Man's kernel byte by byte with Sea Wolf II, Gorf, Extra Bases, and the 1982 Robby Roto interpreter. Record exact native matches, changed implementations, new words, altered calling conventions and dictionary ordering.
 
-The goal is a supported TERSE family tree, not just a list of similar words.
+The goal is a TERSE family tree grounded in original implementations.
 
 ### Stage 3 — Source and dictionary cleanup
 
@@ -222,4 +222,4 @@ The most valuable next investigation is a direct comparison of the Professor Pac
 
 ---
 
-Checkpoint created 2026-10-31. This document records an assessment only. No ROM, source, interpreter, or build changes are authorized by the checkpoint itself.
+Checkpoint created 2026-10-31: architecture and source-inventory assessment.

@@ -1,12 +1,14 @@
-# Technical debt — original software policy audit
+# Technical Debt
 
-This is a baseline audit register; it does not assert any defect is present in this repository. Preserve any additional historical debt tracked elsewhere.
-
-| ID | Status | Investigation / exit evidence |
+| ID | Status | Next Step |
 | --- | --- | --- |
-| ENG-001 | Audit required | Identify any host-language source parsers, definition extractors, synthetic dictionary/target maps or token relocation; migrate to original native mechanisms. |
-| ENG-002 | Audit required | Trace the complete original-language source-loading and native compiler/session through final executable output. |
-| ENG-003 | Audit required | Separate original gameplay, art and data from target-specific hardware adapters; secure advance approval for deviations. |
-| ENG-004 | Audit required | Distinguish source audits, actual compiler builds, binary checks, emulation and hardware testing with evidence. |
+| ENG-001 | Continuing audit | Classify host tools by orchestration, packaging and independent verification; retain native DNA execution and compiler ownership. |
+| ENG-002 | Source lineage research | Recover the original host source/loading session and XC output where archival material permits. |
+| ENG-003 | Target architecture established | Maintain original gameplay, data, graphics and native hardware interfaces. |
+| ENG-004 | Native ROM qualification | 23 ROMs and complete archive matched on Linux; schedule MAME, Windows and physical testing separately. |
+| BUILD-001 | Packaging compatibility | Retain the existing exact TorrentZip packager. A Node.js 24.24 trial produced a different archive SHA-1; qualify a Node-only packaging implementation across supported hosts before switching. Python analysis helpers remain independent RE verification. |
+| RE-001 | Development environment | Continue operand-aware FS.XC and PPQ residue comparison; commit a reproducible scan when ready. |
+| RE-002 | Display semantics | Map the native A/B presentation dimensions to screen axes through runtime observation. |
 
-Close only with project-specific proof. See [ENGINEERING-RULES.md](../ENGINEERING-RULES.md).
+See [Engineering Rules](../ENGINEERING-RULES.md) and the
+[Development Environment Archaeology](development-residue.md) research report.

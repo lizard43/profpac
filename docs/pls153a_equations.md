@@ -432,8 +432,8 @@ B9.oe = 1
 Run the decoder against the canonical MAME archive:
 
 ```sh
-python3 tools/decode_pls153a.py roms/orig/profpac.zip
-python3 tools/decode_pls153a.py --check roms/orig/profpac.zip
+python3 tools/decode_pls153a.py roms/original/profpac.zip
+python3 tools/decode_pls153a.py --check roms/original/profpac.zip
 ```
 
 The check validates the binary header, exact length, padding bits, all ten

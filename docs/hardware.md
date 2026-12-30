@@ -1,8 +1,7 @@
 # Professor Pac-Man hardware notes
 
 This map follows the supplied MAME driver and the Bally Midway operations
-manual. It describes the emulated production configuration, not a generic
-Astrocade board.
+manual. It describes the production configuration as implemented in MAME.
 
 ## Board set
 

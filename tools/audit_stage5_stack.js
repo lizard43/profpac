@@ -12,7 +12,7 @@ const {inventory}=require('./analyze_shared_threads.js');
 const root=path.resolve(__dirname,'..');
 const source=fs.readFileSync(path.join(root,'src/profpac_common.include'),'utf8');
 const originals=inventory(fs.readFileSync(process.argv[2]||
- path.join(root,'roms/orig/profpac.zip')),false);
+ path.join(root,'roms/original/profpac.zip')),false);
 const effectsByName={
  XT_LIT:1,XT_LITbyte:1,XT_0:1,XT_1:1,XT_DUP:1,XT_DROP:-1,
  XT_SWAP:0,XT_at:0,XT_Bat:0,XT_bang:-2,XT_BZERO:-1,

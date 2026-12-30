@@ -128,7 +128,7 @@ which feedback, accounting, and continuation path follows the comparison.
 | `$F757` | `QUESTION_CURSOR_STATE_ADDR` | Reset before answer-selection tasks begin |
 
 These names describe proven use in the controller and its reachable tasks.
-They do not assert original DNA source spellings.
+The reconstructed labels describe binary-level semantics.
 
 ## Source and verification
 

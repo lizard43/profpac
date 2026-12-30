@@ -47,7 +47,7 @@ The ROM output convention remains `roms/pps1`–`roms/pps9` and
 `roms/ppq1`–`roms/ppq14`, with listings in `build/`. Both locations
 are prepared by the script; source includes are still resolved from the repo
 root. The original per-ROM SHA-1 checks, byte comparisons against
-`roms/orig/profpac.zip`, full MAME archive comparison, and analyzer calls
+`roms/original/profpac.zip`, full MAME archive comparison, and analyzer calls
 remain unchanged.
 
 The tracked `src/pps1.bin` and `src/pps1.lst` generated files were

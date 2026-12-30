@@ -50,7 +50,7 @@ flowchart TD
 | 16K card | `$5576` | `EPROM_16K_CARD_TEST` |
 | 32K ROM card | `$5650` | `ROM_32K_CARD_TEST` |
 
-`USE_32K_ROM_CARD_LAYOUT` (`$51FD`, stack effect `( -- flag )`) reads the retained DIP state and selects the ROM-test presentation required by setting switch 5. The switch changes the displayed device organization, not normal game operation.
+`USE_32K_ROM_CARD_LAYOUT` (`$51FD`, stack effect `( -- flag )`) reads the retained DIP state and selects the ROM-test presentation required by setting switch 5. The switch selects the device organization shown by the diagnostic.
 
 The write-mode test exercises PLOP, XOR, transparent, and reverse transfers. The intercept test verifies intercept bits and pixel/plane combinations. RAM tests cover screen RAM, the static-RAM ranges, and the protected-write aperture. ROM tests select and checksum the populated Super Game and EPROM-board regions.
 
@@ -97,7 +97,7 @@ The device test contains ten dispatch entries: two coin counters, two LEDs, and 
 | Clear two-player time | `$5F9C` | `CLEAR_TWO_PLAYER_TIME_INDEX` |
 | Clear score index | `$6067` | `CLEAR_SCORE_INDEX` |
 
-One-player time uses 90-second buckets, two-player time uses 180-second buckets, and score statistics use 5,000-point buckets. The clearing menu affects these histograms and totals; it does not clear the all-time high-score table.
+One-player time uses 90-second buckets, two-player time uses 180-second buckets, and score statistics use 5,000-point buckets. The clearing menu resets these histograms and totals while retaining the all-time high-score table.
 
 ## Game settings
 

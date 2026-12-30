@@ -444,10 +444,10 @@ function report(result, markdown) {
 function main(args) {
   for (const a of args) if (a.startsWith('-') && !OPTIONS.has(a)) die('Unknown option ' + a);
   if (args.includes('--help')) {
-    console.log('Usage: node tools/analyze_shared_threads.js [roms/orig/profpac.zip] [--check-sources] [--markdown|--state|--state-detail|--state-audit|--token-map] [--state-check]');
+    console.log('Usage: node tools/analyze_shared_threads.js [roms/original/profpac.zip] [--check-sources] [--markdown|--state|--state-detail|--state-audit|--token-map] [--state-check]');
     return;
   }
-  const archiveName = args.find(a => !a.startsWith('-')) || 'roms/orig/profpac.zip';
+  const archiveName = args.find(a => !a.startsWith('-')) || 'roms/original/profpac.zip';
   const result = inventory(fs.readFileSync(path.resolve(ROOT, archiveName)),
     args.includes('--check-sources'));
   if (args.includes('--token-map')) stateTokenMap(result);

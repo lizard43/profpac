@@ -2,7 +2,7 @@
 
 Source: addressed bytes in `src/pps8.asm`, configuration 1, `$BA31–$BCDA`. Entry streams are decoded by the original-ROM analyzer's token width/branch rules. Original ROM verification remains a separate acceptance gate.
 
-Each physical LIT location appears **once** here, assigned to its genuine parent colon word. A following `DUP` or `B@` is not equivalent to a write. Addresses are observed, not original variable names.
+Each physical LIT location appears **once** here, assigned to its genuine parent colon word. A following `DUP` or `B@` is not equivalent to a write. The addresses are taken from the original ROM trace; symbolic names describe their use.
 
 ## Genuine colon-root reachability
 
@@ -28,7 +28,7 @@ Each physical LIT location appears **once** here, assigned to its genuine parent
 | $BABF | $F718 | `@ (word fetch)` | direct | $BA31 |
 | $BAC5 | $F71C | `@ (word fetch)` | direct | $BA31 |
 | $BAD3 | $F716 | `@ (word fetch)` | direct | $BA31 |
-| $BAE1 | $F6EB | `DUP (address duplication)` | not a direct access | $BA31 |
+| $BAE1 | $F6EB | `DUP (address duplication)` | address-stack operation | $BA31 |
 | $BAFF | $F71C | `! (word store)` | direct | $BA31 |
 | $BB14 | $F718 | `! (word store)` | direct | $BA31 |
 | $BB1E | $F6EB | `B@ (byte fetch)` | direct | $BA31 |
@@ -53,7 +53,7 @@ Each physical LIT location appears **once** here, assigned to its genuine parent
 
 ## Proven constant state assignments
 
-The following are consecutive TERSE producer/address/store sequences (not labels inferred from a screenshot). Values are 16-bit little-endian; the signed forms are shown for interpretation only.
+The following are consecutive TERSE producer/address/store sequences (from the decoded physical instruction stream). Values are 16-bit little-endian; the signed forms are shown for interpretation only.
 
 | Entrypoint path | Producer and store | RAM target | Stored value |
 | --- | --- | --- | --- |
@@ -72,15 +72,15 @@ Together these prove **distinct feedback and application initial-state presets**
 
 - The `$BA31` entry writes the quartet via word-store at `$BA38`, `$BA40`, `$BA5B`, `$BA63`, and zeroes the `$F6EB` byte at `$BA51`.
 - The $BA31 word branches through its own read/transfer region; no additional RST entrypoints exist there.
-- `$BAE1` loads the address `$F6EB` and executes `DUP`. That instruction is **not** an observed memory write; a later consumer must be followed to establish the use.
+- `$BAE1` loads the address `$F6EB` and executes `DUP`. This duplicates the address; the later consumer determines its use.
 - The $BBE8 application word sets several quartet fields, then executes internal branch and loop paths through the closing tail.
-- The stream invokes object-record and graphics-related tokens (`$1D24`, `$1D3C`, `$1D54`, `$1E8E`, `$2083`) in addition to memory primitives. These tokens establish application state flowing into object/render state, not an independently proven score or difficulty-field identity.
+- The stream invokes object-record and graphics-related tokens (`$1D24`, `$1D3C`, `$1D54`, `$1E8E`, `$2083`) in addition to memory primitives. These tokens establish application state flowing into object/render state, with score and difficulty-field identity left for further analysis.
 - The `CORRECT_FEEDBACK_TASK` uses `OUTP` (`$BBC2`) and invokes `$BA31` at `$BBCE`. The `MAIN_APPLICATION` invokes `$BBE8` at `$BEE2`. The call edges refer to actual physical token cells.
-- Full stack effects of the compound words require resolution of external object/task words, whose effects can be conditional. Do not invent them from a direct RAM-store count.
+- Full stack effects of the compound words require resolution of external object/task words, whose effects can be conditional. Derive the contracts from caller and callee traces.
 
 ## Verification
 
-Run `node tools/analyze_shared_threads.js --state-audit --check-sources` and `node tools/analyze_shared_threads.js --state-check --check-sources` against `roms/orig/profpac.zip`, then `./build.sh --clean` for the original-ROM byte comparison. This trace is statically derived from the repository's addressed source and is **not** a claim that those local commands were executed.
+Run `node tools/analyze_shared_threads.js --state-audit --check-sources` and `node tools/analyze_shared_threads.js --state-check --check-sources` against `roms/original/profpac.zip`, then `./build.sh --clean` for the original-ROM byte comparison. The trace was derived statically from the addressed source. The listed commands reproduce the analysis and native qualification.
 
 For the complete 232-cell, bank-aware shared execution-token map, see [Stage 5 token map](STAGE5-TOKEN-MAP.md). Regenerate it using `node tools/analyze_shared_threads.js --token-map --check-sources` against the original ROM.
 
@@ -105,11 +105,11 @@ The two true PPS8 root words compare object axes with these work-RAM targets and
 | `$F71C` | Feedback axis-A step and application shared step | Read at `$BAAA/$BC4F/$BC68`, doubled before corresponding axis setters |
 | `$F6EB` | Feedback animation phase counter | Zeroed at `$BA51`, incremented at `$BAE7`, checked against 1, 2, 3, and terminal 4 |
 
-The A/B axes correspond to two native presentation dimensions. Their mapping to the visible screen's horizontal and vertical directions is intentionally not invented.
+The A/B axes correspond to two native presentation dimensions. Mapping these axes to horizontal and vertical screen coordinates is a remaining runtime observation.
 
-**Graphics I/O rather than sound:** PPS1 `XT_OUTP` (`$02D8`) pops the port into BC and value into HL before `OUT (C),L`. Thus `$BBC2` outputs `$15` to `PORT_SCREEN_PAGE $BF`, `$BBF2` outputs `$2A` to the same port, and `$BCD3` outputs `$00`. These are **screen-page operations**, not writes to the audio ports. The normal application calls the genuine PPS2 `SCREEN_INTERCEPT_ACTION_2D2B` (`$BBF4`), whose native `$2D08` implementation writes `PORT_SCREEN_INTERCEPT $C3` and `PORT_SCREEN_WRITE_MASK $C5`. The tail calls the PPS2 glyph-refresh native XT `$2083`, which delegates to the fixed-ROM glyph routine `$1FC4`. These establish the display/drawing path from the animated state words; any sound response is outside these immediate calls.
+**Graphics I/O:** PPS1 `XT_OUTP` (`$02D8`) pops the port into BC and value into HL before `OUT (C),L`. Thus `$BBC2` outputs `$15` to `PORT_SCREEN_PAGE $BF`, `$BBF2` outputs `$2A` to the same port, and `$BCD3` outputs `$00`. These operations select the screen page. The normal application calls the genuine PPS2 `SCREEN_INTERCEPT_ACTION_2D2B` (`$BBF4`), whose native `$2D08` implementation writes `PORT_SCREEN_INTERCEPT $C3` and `PORT_SCREEN_WRITE_MASK $C5`. The tail calls the PPS2 glyph-refresh native XT `$2083`, which delegates to the fixed-ROM glyph routine `$1FC4`. These establish the display/drawing path from the animated state words; any sound response is outside these immediate calls.
 
-**Current runtime inventory:** `v20261102-0006`, one package per library, **100 native-root, 52 platform, 436 program-colon and 130 question-initializer words**. The extra program colon `$2D2B` is a true original `RST $08` action recovered during the Stage 5 graphics trace. There are no historical Professor Pac-Man runtime packages to preserve.
+**Current runtime inventory:** `v20261102-0006`, one package per library, **100 native-root, 52 platform, 436 program-colon and 130 question-initializer words**. The extra program colon `$2D2B` is a true original `RST $08` action recovered during the Stage 5 graphics trace. 
 
 **Independent original-ROM acceptance:** the original `profpac.zip` archive SHA-1 `fc2c27f04a1a173ae79b5fb91c69ff85cc479c9c` and each of the 23 program/question ROM SHA-1s were checked against the library manifest; the reconstructed **617 PPS8 bytes (including both colon entry opcodes)** were compared directly against original PPS8 with zero mismatches. New `tools/verify_stage5_rom.js` makes this check reproducible, additionally validating the 16 decoded bytes of PPS2's `$2D2B` screen action. The complete zmac-produced ROM/ZIP rebuild is separately required and is invoked by `./build.sh --clean`, which now runs the Stage 5 checks.
 

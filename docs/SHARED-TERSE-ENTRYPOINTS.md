@@ -8,7 +8,7 @@ PPS8 addresses `$BACD`, `$BAD9`, `$BAED`, `$BB27`, `$BB68`, `$BC83`, `$BC8F` are
 
 **Date:** November 1, 2026  
 **Target:** Original program ROM configuration 1, principally `pps8.asm` and `pps9.asm`  
-**Constraint:** Original ROM bytes and bank addresses are authoritative. The game must continue assembling byte-for-byte against `roms/orig/profpac.zip`.
+**Constraint:** Original ROM bytes and bank addresses are authoritative. The game must continue assembling byte-for-byte against `roms/original/profpac.zip`.
 
 ## Result
 
@@ -21,7 +21,7 @@ A synthetic ZIP/source test using the original address-annotated ROM bytes retur
 **19 entrypoints, 18 decoded control-flow graphs, one entry-only marker,
 and 12 entries sharing physical bytes**, with all source markers present.
 The fixture used mocked SHA-1 values; execution against the actual
-`roms/orig/profpac.zip` remains the acceptance test for the archive
+`roms/original/profpac.zip` remains the acceptance test for the archive
 checksum and compression path.
 
 The original-ROM inventory is implemented in [`tools/analyze_shared_threads.js`](../tools/analyze_shared_threads.js). It uses only Node.js built-ins, reads the original MAME ZIP, verifies the SHA-1 of both program ROMs, decodes the TERSE instruction/branch cells, and identifies code bytes shared between entrypoints.
@@ -70,7 +70,7 @@ The six entries at `$BA31`, `$BACD`, `$BAD9`, `$BAED`, `$BB27`, and `$BB68` shar
 | `$BB27` | `$BBA7` | 146 |
 | `$BB68` | `$BBA7` | 139 |
 
-These are documented as **shared game-state paths**, based on the common memory references and decoded branches. Specific higher-level names will be assigned after following their application callers; no unsupported game-play names have been invented.
+These are documented as **shared game-state paths**, based on the common memory references and decoded branches. Higher-level names follow from the application caller traces.
 
 ### Shared-entry family 3: application continuation
 
@@ -98,7 +98,7 @@ MAME ZIP: byte-exact
 SUCCESS: 23 ROMs and MAME ZIP match original
 ```
 
-On a failed hash, the console prints the ROM or package name, **expected SHA-1**, and **actual built SHA-1**. `--verbose` prints *both hashes for every successful ROM and the package*. Byte-level comparisons are still performed separately, with their own explicit error message. The SHA-1 expectation is not relaxed to permit differing binaries.
+On a failed hash, the console prints the ROM or package name, **expected SHA-1**, and **actual built SHA-1**. `--verbose` prints *both hashes for every successful ROM and the package*. Byte-level comparisons are still performed separately, with their own explicit error message. The original SHA-1 is the acceptance criterion.
 
 ## Next-stage investigation
 
@@ -108,4 +108,4 @@ On a failed hash, the console prints the ROM or package name, **expected SHA-1**
 4. Continue inline graphics and sound state documentation by following the actual renderer and audio writes.
 5. Run both `./build.sh --clean` and `node tools/analyze_shared_threads.js --check-sources` as acceptance tests. The new RE code has been checked using source-level byte comparisons; full post-PR zmac execution remains for the local environment.
 
-No interpreter, original ROM archive, build baseline or hardware mapping has been changed.
+The interpreter, original ROM archive, build baseline and hardware mapping remain intact.

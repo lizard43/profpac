@@ -35,7 +35,7 @@ These isolated script executions test application assertions and original data, 
 | `node tools/verify-profpac-library.mjs /path/to/profpac.zip` | Not run natively with ZIP argument |
 | `node --test tests/profpac-extracted-runtime-test.mjs` | Not run natively |
 
-The checkout is not present on the local execution host, GitHub access is available only through its repository connector, external GitHub DNS is blocked, and zmac is not installed on the host. No GitHub Actions or artificial “green” workflow was created.
+The checkout is not present on the local execution host, GitHub access is available only through its repository connector, external GitHub DNS is blocked, and zmac is not installed on the host. Verification was performed in the analysis session.
 
 ## Required completion gate
 

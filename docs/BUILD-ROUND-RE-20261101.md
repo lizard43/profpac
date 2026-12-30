@@ -94,4 +94,4 @@ The repo's ignore rules now cover `roms/ppq*`, `roms/pps*`, `__pycache__/`, `*.p
 4. Continue graphics/table inline commentary, keeping all original pixel bytes.
 5. Re-run the full zmac + analyzer suite after merging or checkout of this PR; use the per-ROM and archive hash checks as the final acceptance criteria.
 
-No GitHub Actions or ROM binaries were added.
+The changes were confined to build and source documentation.

@@ -3,8 +3,7 @@
 Professor Pac-Man contains a direct-threaded TERSE engine. The identification
 rests on the executable kernel in `pps1`, its byte-level correspondence with
 the mature Gorf engine, the recovered threaded application, and the documented
-TERSE vocabulary. It does not depend on a generic claim that the game was
-written in FORTH.
+TERSE vocabulary.
 
 ## Runtime entry points
 
@@ -73,8 +72,7 @@ TERSE_COLON_ENTRY:
 The dense native-code run beginning at `$00FD` has the expected Forth kernel
 shape: literal fetches from `(BC)`, stack shuffles, arithmetic, comparisons,
 memory fetch/store, port access, branches, loop control, and transitions back
-through `JP (IY)`. It is therefore treated as a primitive vocabulary, not as
-ordinary game control flow.
+through `JP (IY)`. This forms the resident primitive vocabulary.
 
 The resident vocabulary at `$00FD-$05B7` is decoded and named. It contains the
 foundational stack, arithmetic, comparison, loop, branch, frame, port-I/O, and
@@ -90,9 +88,8 @@ dispatcher and register ABI.
 
 Canonical TERSE names are used where the 1981 glossary, surviving source, or an
 implementation-identical Gorf word establishes the spelling and semantics.
-Behavioral names are used for game-specific or otherwise unproven entries.
-`TERSE_COLON_ENTRY` is deliberately descriptive: the standard glossary word
-`ENTER` creates a dictionary entry and is not the `$0008` runtime.
+Behavioral names identify game-specific entries and entries whose original spelling remains under study.
+`TERSE_COLON_ENTRY` describes the runtime at `$0008`. The glossary word `ENTER` creates a dictionary entry.
 
 The shared include defines `XT_*` constants for the fixed resident vocabulary.
 Banked assembly units use those constants in threaded `DW` cells while `pps1`

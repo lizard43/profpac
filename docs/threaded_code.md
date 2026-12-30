@@ -8,8 +8,7 @@ counted strings, and bounded `CASES` tables.
 `RST $08` places the nested body address on the shared SP stack. The fixed
 runtime at `$0008` moves that address into `BC` after saving the caller's `BC`
 on IX. `RETURN` at `$00FD` restores the saved threaded instruction pointer.
-These are runtime mechanics; the label `TERSE_COLON_ENTRY` does not assert that
-the standard glossary word `ENTER` names this operation.
+The descriptive label `TERSE_COLON_ENTRY` identifies this runtime operation.
 
 ## Coverage
 
@@ -28,7 +27,7 @@ The program ROMs contain 357 structurally validated colon definitions and
 | `pps8` | `$A000-$BFFF`, configuration 1 | 9 | 154 |
 | `pps9` | `$C000-$DFFF` fixed | 42 | 450 |
 
-`pps7` contains graphics, tables, and other data but no validated colon entry.
+`pps7` contains graphics, tables and other data; the validated colon-entry count is zero.
 The fixed-ROM definitions are decoded against both program-bank
 configurations; their physical counts are reported once.
 

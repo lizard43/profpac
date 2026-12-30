@@ -1,7 +1,6 @@
 # Professor Pac-Man question-ROM architecture
 
-The fourteen `ppq` EPROMs are executable presentation modules, not a flat
-database of question records. Each 16 KB bank combines compiled TERSE,
+The fourteen `ppq` EPROMs are executable presentation modules. Each 16 KB bank combines compiled TERSE,
 byte-counted action lists, text, graphics, animation data, and parameters for
 procedurally varied questions. The fixed program selects a bank and difficulty
 bucket, executes one initializer in that bank, then passes the returned action
@@ -73,7 +72,7 @@ banks at that same tier until it obtains an acceptable action list.
 
 ## Initializers and action lists
 
-The bucket does not point to text or a fixed record header. It points to code.
+Each bucket points to executable initializer code.
 That code can select a random variant, store parameters used by later actions,
 construct procedural state, and return one action-list address. The list
 address is both an executable presentation descriptor and the identity used by
@@ -236,8 +235,8 @@ bucket bounds, and the `RST $08` entry byte at every rooted initializer. It
 also reproduces the inventory table:
 
 ```sh
-python3 tools/analyze_question_banks.py roms/orig/profpac.zip
-python3 tools/analyze_question_banks.py --details roms/orig/profpac.zip
+python3 tools/analyze_question_banks.py roms/original/profpac.zip
+python3 tools/analyze_question_banks.py --details roms/original/profpac.zip
 ```
 
 The first form prints the summary. `--details` additionally prints every bucket

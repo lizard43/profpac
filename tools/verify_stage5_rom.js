@@ -11,7 +11,7 @@ const root = path.resolve(__dirname, '..');
 const assert = (condition, message) => { if (!condition) throw Error(message); };
 const sha1 = data => crypto.createHash('sha1').update(data).digest('hex');
 const hex = n => '$' + n.toString(16).toUpperCase().padStart(4,'0');
-const originalArchive = path.join(root, 'roms/orig/profpac.zip');
+const originalArchive = path.join(root, 'roms/original/profpac.zip');
 const zip = fs.readFileSync(originalArchive);
 const script = fs.readFileSync(path.join(root,'build.sh'),'utf8');
 const archiveHash = script.match(/^EXPECTED_ZIP_SHA1=([a-f0-9]{40})$/m)?.[1];

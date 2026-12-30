@@ -164,8 +164,7 @@ control-stack cell.
 
 Performance-sensitive rendering, collision, sound, input, and hardware code can
 remain native. Higher-level sequencing can use two-byte tokens. A native
-routine becomes a TERSE word by obeying the shared register and stack contract,
-not by passing through a separate foreign-function interface.
+routine becomes a TERSE word by obeying the shared register and stack contract.
 
 ### Inline operands
 
@@ -350,7 +349,7 @@ CODE DOIT  H POP, PCHL, NEXT
 ```
 
 `DOIT` removes an address from the parameter stack and transfers control to it.
-The assembler is not a separate source language pasted into TERSE; it is another
+The assembler is another
 vocabulary selected while defining a native word.
 
 ### VGS turns hardware into words
@@ -426,7 +425,7 @@ poll controls, manipulate counters, draw text, and update state. TERSE
 `BEGIN`/`UNTIL`, literals, byte stores, and nested returns define the control
 structure. The maximum observed parameter-stack depth is two 16-bit cells.
 
-This is not an incomplete general-purpose runtime. It is a complete,
+This is a complete,
 game-sized execution vocabulary selected for one 8 KB program.
 
 ### Engineering character
@@ -530,7 +529,7 @@ Robby Roto uses the same core contract seen in Gorf:
 - inline `LIT`, `LITbyte`, array bases, strings, and branches are consumed
   directly from the thread.
 
-The foundational implementation is not merely similar in concept. Robby Roto
+The foundational implementation shares native code. Robby Roto
 contains the same detailed primitive shapes and compiled service forms visible
 in Gorf, including `LITbyte`, `BARRAY`, `ARRAY`, `MAX`, `MIN`, `MOD`, `/`, `OF`,
 and the shared stack, comparison, loop, memory, and I/O vocabulary. Addresses
@@ -542,8 +541,7 @@ the execution ABI and implementation family remain stable.
 TERSE source was organized in numbered 1 KB screens or blocks. The Robby Roto
 index moves through player and monster behavior, maze generation, pathfinding,
 rendering, scoring, vector mathematics, animation, collision, game control, and
-diagnostics. These are not assembly modules. They are groups of words that
-extend the game vocabulary. The language is the project structure.
+diagnostics. These groups of TERSE words extend the game vocabulary. The language is the project structure.
 
 ### TERSE and VGER in one source
 
@@ -563,7 +561,7 @@ For example, the recovered player task begins:
     ...
 ```
 
-This is not a single foreground thread calling a handful of assembly routines.
+The game uses a cooperative task architecture.
 It is a task body compiled in TERSE and hosted by the VGER scheduling and vector
 services. Native `SUBR` and `CODE` routines remain available wherever collision,
 coordinate, drawing, or search work benefits from Z80 implementation.
@@ -661,7 +659,7 @@ operations to native code:
   by compiled definitions.
 
 This is evidence of source-level reuse followed by application-specific
-linking and optimization, not an invariant ROM image shared among games.
+linking and optimization, with title-specific ROM images.
 
 The recovered *Terse Verbs* screens clarify the frame extension. A screen headed
 `DOIT AND STACK FRAME VERBS` defines an indirect execution word and a family of
@@ -778,7 +776,7 @@ Any single feature could occur in another threaded interpreter. Their combined
 presence, including custom optimizations and word ordering, establishes shared
 TERSE source lineage.
 
-### Evolution, not binary inheritance
+### Evolution and Binary Lineage
 
 The ROMs also show deliberate divergence:
 
@@ -794,8 +792,7 @@ The ROMs also show deliberate divergence:
   release.
 
 TERSE should therefore be understood as a maintained software system with a
-stable execution contract and selectable vocabularies—not as one fixed engine
-copied byte-for-byte into every game.
+stable execution contract and game-specific vocabularies.
 
 ## Technical evaluation
 
@@ -839,7 +836,7 @@ The recovered ROMs and source establish a coherent TERSE development history:
    vocabulary to banked program ROM, protected memory, and a large question
    database.
 
-The central achievement is not the dispatcher alone. It is the durable
+The central achievement is the durable
 contract between compact threaded definitions and native Z80 code. That
 contract allowed Dave Nutting Associates to grow TERSE from a tiny game engine
 into reusable infrastructure, build VGER games in a vocabulary-oriented source
