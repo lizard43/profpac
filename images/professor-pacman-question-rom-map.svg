@@ -107,7 +107,7 @@
   <g transform="translate(28 1050)">
     <rect class="panel" width="944" height="430" rx="22" fill="url(#module)"/>
     <text class="heading" x="24" y="42">One selected PPQ bank at $4000-$7FFF</text>
-    <text class="body" x="24" y="76">Each physical EPROM is an executable presentation module, not a flat question record.</text>
+    <text class="body" x="24" y="76">Each physical EPROM is an executable presentation module.</text>
     <rect class="row" x="24" y="104" width="896" height="52" rx="8"/>
     <text class="mono cyan" x="42" y="137">$4000</text><text class="subhead" x="180" y="137">Root pointer</text><text class="small" x="390" y="137">address of the eight-entry tier directory</text>
     <rect class="row" x="24" y="166" width="896" height="52" rx="8"/>
